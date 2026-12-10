@@ -11,19 +11,19 @@
 ## 📌 1. Identitas & Parameter Kunci Riset
 
 * **Topik Skripsi:**  
-  *Pengaruh Hedonic Motivation ($X_1$), Desire for Completeness ($X_2$), dan Speculative Motive ($X_3$) terhadap Impulsive Buying ($Y$) Booster Pack Kartu Pokémon TCG dengan Self-Control ($Z$) sebagai Variabel Moderasi (Studi pada Konsumen di Jakarta Barat).*
+  *Pengaruh Hedonic Motivation ($X_1$), Desire for Completeness ($X_2$), dan Speculative Motive ($X_3$) terhadap Impulsive Buying ($Y$) Booster Pack Kartu Pokémon TCG dengan Self-Control ($M$) sebagai Variabel Moderasi (Studi pada Konsumen di Jakarta Barat).*
 * **Dosen Pembimbing:** [[07_Review_&_Audit/Revisi_Dosen/|Dr. Fredella Colline, S.E., M.M., CFP®, PFM, CHCP-A]]
 * **Metodologi Analisis:** Kuantitatif Asosiatif, Survei Kros-Seksional, *Moderated Regression Analysis (MRA)* dengan *Mean-Centering*.
-* **Status Naskah Terkini (Overhaul Pustaka 80/20 & Integrasi Multi-Agent 16 Okt 2026):**
-  - Naskah Utama Lengkap: [[01_Naskah_Utama/Proposal_Arthur_PokemonTCG.pdf|Proposal_Arthur_PokemonTCG.pdf]] (58 halaman settled pasca kompilasi XeLaTeX 16 Okt 2026; 54 entri referensi paritas 100% PASS; 14 fisik PDF mutakhir 100% LULUS MUTLAK READY FOR ADVISOR per [[07_Review_&_Audit/Paper_Audits/BERITA_ACARA_AUDIT_FISIK_FINAL_14_PDF_2026-10-16.md|Berita Acara Final 14/14]]; gerbang extended 11/11 PASS mutlak).
-  - Dokumen Word Hybrid (Native TOC Word/Docs): [[01_Naskah_Utama/Proposal_Arthur_PokemonTCG.docx|Proposal_Arthur_PokemonTCG.docx]] (terintegrasi penuh dengan 6 lembar frontmatter formal, 54 entri daftar pustaka alfabetis bebas angka, 54 bookmark DP, 161 hyperlink sitasi aktif; tipografi pure-black `#000000`, tab stop 14,0 cm dot leaders).
-  - Paritas Tipografi Miring & Rerangka Bus Sentral: Inviolable Rule [[.agents/rules/mandatory_cross_format_typography_and_italic_parity.md]] aktif; Gate G8 terpasang (258/258 ekspresi miring LaTeX 100.00% lolos di DOCX); Rerangka Gambar 2.1 Bus Sentral; Keputusan D32 tercatat.
-  - Multi-Agent Hermes Governance: Seluruh 6 sub-agen (`@auditor-skripsi`, `@literatur`, `@metodologi`, `@penulis`, `@statistik`, `@skripsi-orchestrator`) telah diperbarui `SOUL.md`-nya dengan 11 rules, 18 directives, dan dipasangi 6 thesis skills (`paper-audit`, `humanizer-id`, dll.) per [[04_Riset_&_Metodologi/PRD_DISTRIBUSI_RULES_DAN_SKILLS_MULTI_AGENT_SKRIPSI.md|PRD Distribusi Rules & Skills]].
-  - Rasio Pustaka 80/20 & Gold Open Access: 54 referensi (14 seminal klasik terkunci permanen + 40 mutakhir $\ge 2016$; 74,1% $\ge 2016$, 53,7% $\ge 2021$); 4 rujukan pengganti Gold OA (Lubis 2022, Nyrhinen 2024, Rafael 2023 ReMark, Jain 2023) tersinkronisasi 6-arah (TeX, Word, MD, BibTeX, RIS, PDF).
+* **Status Naskah & Survei Terkini (Transfer Penuh Hermes → Antigravity, 10 Des 2026):**
+  - Naskah Utama Lengkap: [[01_Naskah_Utama/Proposal_Arthur_PokemonTCG.pdf|Proposal_Arthur_PokemonTCG.pdf]] (63 halaman settled pasca revisi D40–D45 & audit 25 Nov 2026; 54 entri referensi paritas 6-arah 100% PASS; gerbang extended **12/12 PASS**).
+  - Dokumen Word Hybrid (Native TOC Word/Docs): [[01_Naskah_Utama/Proposal_Arthur_PokemonTCG.docx|Proposal_Arthur_PokemonTCG.docx]] (6 lembar frontmatter formal, 54 bookmark DP, 203 hyperlink sitasi aktif, proteksi gambar/caption `keep_together` + `keep_with_next`, tipografi pure-black `#000000`).
+  - Status Google Forms Live (`1W23UT6NnR1xchMGuQK_cIVctXGI3xPfPAUwsUJ7Z0Ws`): **`revisionId 00000030`** (B4 consent retensi/akses + email `arthur.312023002@civitas.ukrida.ac.id` + S3 inklusif + P3a + P5 marketplace; `DO_NOT_COLLECT`, 50 item, 13 halaman; **11 respons masuk** per cek *read-only* 10 Des 2026). Lihat [[03_Instrumen_&_Data_Survei/01_Kuesioner_Google_Forms/REKAP_PERBAIKAN_FORM_D45.md|Rekap Perbaikan Form D45]] & [[07_Review_&_Audit/Form_Readiness_2026-12-04/README.md|Arsip Audit 4–5 Des]].
+  - Integrasi Antigravity & Google Forms API: terpasang di plugin `arthur-hq` (`skripsi-specialist`, `thesis-orchestration`, `paper-audit`, `google-workspace`) dan skrip lokal [[execution/google_forms_api.py]] (jalur scope `drive`).
+  - Penjelasan Menyeluruh & Study Guide: [[PENJELASAN_SKRIPSI.md]] · [[02_Persiapan_Sidang/PANDUAN_BELAJAR_PROPOSAL.md]] (memuat Q36–Q38 masukan pembimbing).
   - Revisi Terkini Dosen: [[07_Review_&_Audit/Revisi_Dosen/2026-11-17_Revisi_Fredella_Colline_Validasi_Kuesioner_dan_Kanal_Belanja.md|Revisi Validasi Kuesioner (17 Nov 2026: Colline 2024, P5 Marketplace, S3 Jakarta Barat - D45)]] · [[07_Review_&_Audit/Revisi_Dosen/2026-10-27_Revisi_Fredella_Colline_Bimbingan_Pasca_Sempro.md|Revisi Pasca-Sempro (27 Okt 2026: H4–H6 Netral, N>=111, Uji F - D40–D44)]] · [[07_Review_&_Audit/Revisi_Dosen/2026-09-29_Revisi_Fredella_Colline_Populasi_Jakarta_Barat_dan_Judul.md|Revisi Dosen Pembimbing (29 Sep 2026: Populasi Jakarta Barat, Penyesuaian Judul & 4 Pilar Justifikasi - D31)]]
 * **Kickoff AI Sesi:** 🌐 [[PROMPT_KICKOFF.html|Buka Aplikasi Web Kickoff 1-Klik]] | 📋 [[00_PROMPT_MULAI_SESI_TINGGAL_COPY_PASTE.md|Versi Dokumen Markdown]]
 * **Status Mendeley Live:** 54 entri RIS/Bib (54 entri sinkron, 53 ber-websites; `sugiyono2019` buku cetak tanpa link); RIS siap impor [[06_Referensi_Jurnal_PDF/Mendeley_Library_Arthur_PokemonTCG.ris|Berkas RIS (54 Ref)]] | [[06_Referensi_Jurnal_PDF/Mendeley_Library_Arthur_PokemonTCG.bib|Berkas BibTeX (54 Ref)]]
-* **Framework Universal (pakai-ulang):** [[04_Riset_&_Metodologi/PRD_UNIVERSAL_SKRIPSI_FRAMEWORK_GRAPH_OF_AGENTS.md|Graph of Agents A0–A11]] · SOP [[directives/universal_thesis_graph_of_agents.md|F1–F11]] · Orchestrator `py -3.12 execution/run_thesis_graph.py --gate extended` (11/11 PASS Mutlak) · [[04_Riset_&_Metodologi/PRD_DISTRIBUSI_RULES_DAN_SKILLS_MULTI_AGENT_SKRIPSI.md|Tata Kelola Multi-Agent Hermes]]
+* **Framework Universal (pakai-ulang):** [[04_Riset_&_Metodologi/PRD_UNIVERSAL_SKRIPSI_FRAMEWORK_GRAPH_OF_AGENTS.md|Graph of Agents A0–A11]] · SOP [[directives/universal_thesis_graph_of_agents.md|F1–F11]] · Orchestrator `.venv/bin/python execution/run_thesis_graph.py --gate extended` (**12/12 PASS**) · [[04_Riset_&_Metodologi/PRD_DISTRIBUSI_RULES_DAN_SKILLS_MULTI_AGENT_SKRIPSI.md|Tata Kelola Multi-Agent]]
 * **Status Graphify Knowledge Graph:** 🌐 [[graphify-out/graph.html|Peta Pengetahuan Interaktif]] (2.524 Nodes, 2.776 Edges, 225 Komunitas — refresh 16 Okt 2026: AST update 29 file kode, sinkronisasi commit c9e1483)
 
 
@@ -62,7 +62,7 @@
 
 ### 📁 C. Riset, Metodologi, & Riwayat Sesi (Living Core)
 * **Framework Universal (Arsitektur Utama):** [[04_Riset_&_Metodologi/PRD_UNIVERSAL_SKRIPSI_FRAMEWORK_GRAPH_OF_AGENTS.md]] *(SOP Graph of Agents A0–A11)*
-* **Source of Truth (Parameter Kanonis):** [[04_Riset_&_Metodologi/SOURCE_OF_TRUTH.md]] *(Ketetapan definitif D01–D30+)*
+* **Source of Truth (Parameter Kanonis):** [[04_Riset_&_Metodologi/SOURCE_OF_TRUTH.md]] *(Ketetapan definitif D01–D45)*
 * **Matriks 54 Referensi Q1/SSCI:** [[04_Riset_&_Metodologi/LITERATURE_MATRIX.md]] *(Matriks pustaka terverifikasi)*
 * **Catatan Log Sesi Otomatis:** [[04_Riset_&_Metodologi/LOG_SESI_SECOND_BRAIN.md]] *(Catatan progres dan keputusan tiap sesi)*
 * **Ledger Bukti Halaman (D26):** [[04_Riset_&_Metodologi/EVIDENCE_LEDGER_HALAMAN.md]] *(15 klaim → halaman PDF; SOP [[directives/evidence_page_ledger.md]]; uji `verify_evidence_ledger.py`)*
@@ -91,7 +91,7 @@
 | **$X_1$** | *Hedonic Motivation* | *Hedonic Value* Babin et al. (1994) | 6 dimensi sumber, 5 diadaptasi (tanpa *Value Shopping*; Bab 2 §2.2.1) | Pranggabayu (2022), Apidana (2022) |
 | **$X_2$** | *Desire for Completeness* | *Completing the Set* Gao (2014) & Zeigarnik (1927) | *Pseudo-Set Framing* (Barasz et al., 2017) | Dewi et al. (2026) |
 | **$X_3$** | *Speculative Motive* | *Behavioral Finance* Shiller (2000) & Keynes (1936) | Arbitrase Grading PSA 10 & Secondary Market | Aryadi & Lingga (2024), Colline (2024) |
-| **$Z$** | *Self-Control* (Moderator) | *Self-Regulation Theory* Baumeister (2002) | *Brief Self-Control Scale* / BSCS (Tangney, 2004) | Artadita & Firmialy (2024), Lienardy (2024) |
+| **$M$** | *Self-Control* (Moderator) | *Self-Regulation Theory* Baumeister (2002) | *Brief Self-Control Scale* / BSCS (Tangney, 2004) | Artadita & Firmialy (2024), Lienardy & Panasea (2026) |
 
 ---
 

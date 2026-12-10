@@ -1,0 +1,24 @@
+{
+  "checked_at_utc": "2026-12-04T17:13:18.365024+00:00",
+  "revisionId": "00000030",
+  "description_chars": 1174,
+  "sha256": "94af009711da465fa5e73a0c9d0978c1b627937175b37eafdcb674a0cd15d4df",
+  "email": "arthur.312023002@civitas.ukrida.ac.id",
+  "checks": {
+    "revision_00000030": true,
+    "exact_one_email_replacement": true,
+    "matches_executor_after": true,
+    "new_email_once": true,
+    "old_email_absent": true,
+    "all_items_routing_identical": true,
+    "items_50": true,
+    "info_other_fields_identical": true,
+    "settings_unchanged": true,
+    "publishSettings_unchanged": true,
+    "linkedSheetId_unchanged": true,
+    "responderUri_unchanged": true,
+    "matches_independent_public_hash": true,
+    "only_description_and_revision_changed": true
+  },
+  "verdict": "PASS — correction email only, verified API and public; no production writes by verifier"
+}

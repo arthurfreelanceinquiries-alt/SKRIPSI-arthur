@@ -2,15 +2,15 @@
 
 > **Form:** Survei Perilaku Pembelian Booster Pack Kartu Pokémon TCG — Konsumen Jakarta Barat
 > **Form ID:** `1W23UT6NnR1xchMGuQK_cIVctXGI3xPfPAUwsUJ7Z0Ws`
-> **revisionId akhir:** `0000002d`
-> **Metode verifikasi:** Google Forms API (`forms.get`) + pembacaan formulir publik dengan *cache-busting* (bukan asumsi, bukan mock)
-> **Tanggal:** 24–25 November 2026
+> **revisionId akhir:** `00000030` (riwayat: `0000002c` P3a → `0000002e` baseline → `0000002f` B4 consent → `00000030` koreksi email kampus)
+> **Metode verifikasi:** Google Forms API (`forms.get`, `responses.list`) + pembacaan formulir publik dengan *cache-busting* (bukan asumsi, bukan mock)
+> **Tanggal:** 24–25 November 2026 (diperbarui 4–5 Desember & cek respons 10 Desember 2026)
 
 ---
 
 ## Ringkasan satu paragraf
 
-Formulir live sudah memuat **seluruh** revisi D45 dari Dr. Fredella Colline. Tiga gap awal yang dilaporkan (S3, P5, P3a) sudah tertutup: S3 direkonstruksi agar tidak mendiskualifikasi komuter, P5 mendapat opsi marketplace daring di urutan teratas, dan P3a ditambahkan sebagai pertanyaan baru. Struktur akhirnya: **50 item, 12 section, 38 pertanyaan, 33 wajib, 27 butir Likert**, tanpa mengumpulkan email atau identitas lain. Formulir sudah berstatus *published* dan *accepting responses*, tetapi **belum disebar** dan masih **0 respons**.
+Formulir live sudah memuat **seluruh** revisi D45 dari Dr. Fredella Colline serta penutupan consent/kontak B4 (`revisionId 00000030`). Tiga gap awal yang dilaporkan (S3, P5, P3a) dan kelengkapan B4 sudah tertutup: S3 direkonstruksi agar tidak mendiskualifikasi komuter, P5 mendapat opsi marketplace daring di urutan teratas, P3a ditambahkan sebagai pertanyaan baru, serta deskripsi pembuka sudah mencantumkan retensi data, akses terbatas, dan email kampus `arthur.312023002@civitas.ukrida.ac.id`. Struktur akhirnya: **50 item, 12 `pageBreakItem` (13 halaman aktual termasuk pengantar), 38 pertanyaan, 33 wajib, 27 butir Likert**, tanpa mengumpulkan email atau identitas lain (`DO_NOT_COLLECT`). Formulir berstatus *published* dan *accepting responses*, dan per cek *read-only* 10 Desember 2026 sudah tercatat **11 respons masuk** (pilot N=30 berjalan; pelurusan atribusi item X3 per audit `F001–F002` masih dicatat terbuka).
 
 ---
 
@@ -120,7 +120,7 @@ Naskah Bab III sebelumnya menyebut "tiga pertanyaan penyaring", padahal formulir
 | M — Kontrol diri | M1–M6 | 6 |
 | Halaman keluar | "Kriteria belum terpenuhi" · "Tidak menyetujui partisipasi" | 2 |
 
-**Total: 27 butir Likert (sesuai Tabel 3.2 naskah) · 38 pertanyaan · 33 wajib · 50 item · 12 section.**
+**Total: 27 butir Likert (sesuai Tabel 3.2 naskah) · 38 pertanyaan · 33 wajib · 50 item · 12 `pageBreakItem` (13 halaman aktual termasuk pengantar).**
 
 ### 3.1 Urutan X3 dan sitasi Colline (2024)
 
@@ -132,16 +132,16 @@ Keduanya konsisten. Tidak ada perubahan yang diperlukan pada X3.
 
 ---
 
-## 4. Yang BELUM boleh dilakukan
+## 4. Yang Perlu Dituntaskan & Batasan Operasional
 
-| Item | Status | Alasan |
+| Item | Status | Keterangan |
 |:---|:---:|:---|
-| Menyebarkan formulir | **BLOCK** | Menunggu konfirmasi kesiapan Arthur |
-| Uji coba pengisian (pilot) | **BLOCK** | Butuh izin eksplisit sebelum ada respons masuk |
-| Menjalankan `PATCH_D45_S3_P5_P3a.gs` | **DILARANG** | Ditandai SUPERSEDED; fungsi `perbaikiD45()` melempar `Error` dengan sengaja |
-| Mengubah pengaturan publikasi | Belum | `isAcceptingResponses=true` sudah benar untuk fase berikutnya |
+| Klarifikasi atribusi sumber X3 (`F001–F002`) | **OPEN** | Audit 4 Des (`07_Review_&_Audit/Form_Readiness_2026-12-04/instrument-review.md`) menemukan Q36 & DRAF mengklaim Colline (2024) / Aryadi & Lingga (2024) melampaui isi PDF asli; perlu pelurusan redaksi saat bimbingan / sebelum survei utama. |
+| Pengumpulan pilot (`N=30`) | **BERJALAN (11/30)** | Per 10 Des 2026 tercatat **11 respons** di form live (`00000030`). Uji validitas & reliabilitas baru dapat dijalankan setelah target pilot tercapai. |
+| Menjalankan `PATCH_D45_S3_P5_P3a.gs` | **DILARANG** | Ditandai SUPERSEDED; fungsi `perbaikiD45()` melempar `Error` dengan sengaja. |
+| Mengubah pengaturan publikasi | **HOLD** | `isAcceptingResponses=true` dipertahankan selama pengumpulan pilot. |
 
-**Mengapa skrip `.gs` lama tidak dipakai:** blok S3 di dalamnya mencampur `createChoice` yang bernavigasi dan yang tidak bernavigasi. Google menolak campuran semacam itu — jalur "Ya" menuju S4 akan rusak. Perbaikan P3a karenanya dilakukan langsung lewat Forms API, bukan skrip tersebut.
+**Mengapa skrip `.gs` lama tidak dipakai:** blok S3 di dalamnya mencampur `createChoice` yang bernavigasi dan yang tidak bernavigasi. Google menolak campuran semacam itu — jalur "Ya" menuju S4 akan rusak. Pengelolaan selanjutnya memakai [`execution/google_forms_api.py`](../../execution/google_forms_api.py) atau skill `google-workspace`.
 
 ---
 
@@ -149,19 +149,19 @@ Keduanya konsisten. Tidak ada perubahan yang diperlukan pada X3.
 
 | Pemeriksaan | Hasil |
 |:---|:---|
-| `forms.get` — revisionId | `0000002d` |
+| `forms.get` — revisionId | `00000030` (10 Des 2026) |
 | Jumlah item | 50 |
-| Jumlah section | 12 |
+| Jumlah halaman | 13 halaman (12 `pageBreakItem` + halaman pengantar) |
 | Jumlah pertanyaan | 38 |
 | Pertanyaan wajib | 33 |
 | Butir Likert | 27 |
 | Pengumpulan email | `DO_NOT_COLLECT` |
 | Status terbit | *Published*, `isAcceptingResponses=true` |
-| Jumlah respons | 0 |
+| Jumlah respons | **11** (per cek *read-only* 10 Des 2026) |
 | Urutan P3 → P3a → P4 | Terkonfirmasi |
-| Formulir publik (cache-busting) | Memuat S3 & P5 versi baru |
-| Spreadsheet respons | 39 kolom; P3a = kolom 39 |
+| Formulir publik (cache-busting) | Memuat B4 consent, email `arthur.312023002@civitas.ukrida.ac.id`, S3 & P5 versi baru |
+| Spreadsheet respons | 39 kolom (`15Qr6064kOsp6x2ALlQr3QwZvba7JVDhQRVPhxk-SjhQ`); P3a = kolom 39 |
 
 ---
 
-*Semua klaim di atas berasal dari respons API dan pembacaan formulir publik, bukan dari ingatan atau berkas draf. Yang belum diuji adalah pengiriman respons nyata — itu baru bisa dilakukan setelah izin pilot diberikan.*
+*Semua klaim di atas berasal dari respons API (`forms.get` / `responses.list --count-only`) dan pembacaan formulir publik, bukan dari ingatan atau berkas draf.*

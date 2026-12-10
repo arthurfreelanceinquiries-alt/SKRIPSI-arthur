@@ -14,10 +14,11 @@ Tiga hal yang harus dibedakan: **draf legacy**, **form live yang diperiksa**, da
 | Versi | Bukti | Pertanyaan | Kolom Sheets |
 |---|---|---|---|
 | LEGACY (sebelum D45) | Tidak diverifikasi ulang pada sesi ini | P3 kode 8 memuat Tanjung Duren; P5 empat opsi dengan marketplace terakhir | Tidak dipakai |
-| LIVE-20261124 | `forms.get` revisionId **0000002c**, spreadsheets.values.get pada lembar `Form Responses 1` | 38 pertanyaan; S3 redaksi inklusif; P5 lima opsi dengan marketplace pertama | **39** (Timestamp + 38 jawaban) |
-| Target D45 | Terpasang pada form live per 24 November 2026 | Sama dengan LIVE | Sama dengan LIVE |
+| LIVE-20261125 | `viewform` → `FB_PUBLIC_LOAD_DATA_` | 38 pertanyaan; S3 redaksi inklusif + keterangan section anti-komuter; P5 lima opsi dengan marketplace pertama; S4 opsi ke-2 diseragamkan menjadi **"6–12 bulan terakhir"** | **39** (Timestamp + 38 jawaban) |
+| LIVE-20261205 | `forms.get` revisionId **`00000030`** (10 Des 2026: **11** respons masuk) | Struktur sama dengan LIVE-20261125; deskripsi ditambah retensi data, akses terbatas, dan email `arthur.312023002@civitas.ukrida.ac.id` | **39** (Timestamp + 38 jawaban) |
+| Target D45 | Terpasang penuh pada form live | Sama dengan LIVE-20261205 | Sama dengan LIVE-20261205 |
 
-Bukti LIVE: form publik HTTP 200 (50 item, 13 section, 27 butir Likert), `isAcceptingResponses=true`, `emailCollectionType=DO_NOT_COLLECT`, dan lembar respons berisi **hanya baris header** (nol respons saat diperiksa). Patch P3a menaikkan revisionId `0000002b` → `0000002c`, menambah satu `itemId` (`105e79fe`), tanpa mengubah item, routing, pengaturan, atau status publikasi lain.
+Bukti LIVE: form publik HTTP 200 (50 item, 12 `pageBreakItem` / 13 halaman aktual, 27 butir Likert), `isPublished=true`, `isAcceptingResponses=true`, `emailCollectionType=DO_NOT_COLLECT`. Patch P3a menaikkan revisionId `0000002b` → `0000002c` (`itemId 105e79fe`), lalu penutupan B4 consent dan koreksi email kampus menghasilkan `0000002f` → **`00000030`** tanpa mengubah item/routing. Per pemeriksaan *read-only* 10 Desember 2026, tercatat **11 respons masuk** di form live.
 
 **Peringatan urutan kolom:** Google Sheets menambahkan pertanyaan baru di **ujung kanan** lembar, bukan pada posisi section-nya di form. P3a yang tampil setelah P3 di form justru berada di **kolom 39**, sesudah M6. Dataset analisis karena itu memakai urutan baku di bawah, bukan urutan mentah lembar, dan setiap impor wajib memetakan ulang nama kolom.
 
@@ -46,10 +47,10 @@ Angka kolom di bawah adalah **urutan dataset analisis**. Simpan ekspor mentah ap
 | S1_WNI | 1=Ya WNI; 0=Tidak | Warga Negara Indonesia | Bukan WNI |
 | S2_Usia17 | 1=Ya ≥17 tahun; 0=Tidak | Usia ≥17 | Usia <17 |
 | S3_Jakbar | 1=Ya (minimal salah satu keterkaitan: tinggal/kost, kuliah/kerja, atau berbelanja/bermain di LGS Jakarta Barat); 0=Tidak | Terkait Jakarta Barat | Tidak terkait |
-| S4_Beli | 1=Beli dalam ≤6 bulan terakhir; 2=Beli >6–≤12 bulan terakhir; 0=≥12 bulan lalu atau belum pernah | 1 atau 2 | 0 |
+| S4_Beli | 1=Beli dalam ≤6 bulan terakhir; 2=Beli >6–≤12 bulan terakhir; 0=>12 bulan lalu atau belum pernah | 1 atau 2 | 0 |
 | INCLUDE | 1=layak analisis; 0=eksklusi | S1=1 **dan** S2=1 **dan** S3=1 **dan** S4≥1 | Selain itu |
 
-> Rumus: `INCLUDE = 1 JIKA (S1=1 DAN S2=1 DAN S3=1 DAN S4>=1), SELAIN ITU 0`. Hanya baris INCLUDE=1 masuk SPSS (pilot 30 baris; final 111–150 baris lulus, di luar pilot).
+> Rumus: `INCLUDE = 1 JIKA (S1=1 DAN S2=1 DAN S3=1 DAN S4>=1), SELAIN ITU 0`. Hanya baris INCLUDE=1 masuk SPSS (pilot 30 baris; final minimal 111 baris lulus sesuai D41, di luar pilot).
 
 Eligibility tetap **12 bulan**. Profil P4 tetap berjendela **6 bulan** dan menyediakan kategori `0 kali`, sehingga responden yang lulus S4 kategori 2 tetap terwakili di profil demografi.
 
@@ -95,16 +96,16 @@ P001,1,1,1,1,1,1,2,2,2,1,2,4,3,4,5,3,4,5,4,3,4,5,4,5,4,5,4,3,4,4,3,4,4,4,3,4,4,3
 
 Kontrol kualitas pilot: 30 baris; tiap baris 27 butir Likert 1–5 terisi; S1–S4 lulus; C0=1; uji validitas Pearson r-hitung > r-tabel 0,361 (df=28, alfa 5% dua sisi) dengan *corrected item-total* ≥0,30 sebagai pendukung; reliabilitas per konstruk Cronbach Alpha ≥0,70. Butir yang gagal direvisi redaksinya, lalu penyebaran diulang sampai 30 baris lulus valid dan reliabel sebelum lanjut ke final.
 
-## 5. Template header CSV — FINAL (N=111–150 bersih, di luar pilot)
+## 5. Template header CSV — FINAL (minimal 111 responden bersih per D41, di luar pilot)
 
-Header **identik** dengan pilot agar sintaks SPSS berjalan tanpa penyuntingan; bedanya RespID R001… dan jumlah baris 111–150 dengan INCLUDE=1. Baris INCLUDE=0 disimpan terpisah (`log_eksklusi.csv`) dan tidak ikut analisis.
+Header **identik** dengan pilot agar sintaks SPSS berjalan tanpa penyuntingan; bedanya RespID R001… dan jumlah baris minimal 111 dengan INCLUDE=1 (realisasi akhir di atas 111 dilaporkan apa adanya di Bab IV). Baris INCLUDE=0 disimpan terpisah (`log_eksklusi.csv`) dan tidak ikut analisis.
 
 ```csv
 RespID,C0_Consent,S1_WNI,S2_Usia17,S3_Jakbar,S4_Beli,P1_JK,P2_Usia,P3_Kec,P4_Frek,P5_Kanal,P3a_Keterkaitan,Y1,Y2,Y3,Y4,Y5,Y6,X1_1,X1_2,X1_3,X1_4,X1_5,X2_1,X2_2,X2_3,X2_4,X2_5,X3_1,X3_2,X3_3,X3_4,X3_5,M1,M2,M3,M4,M5,M6,INCLUDE
 R001,1,1,1,1,2,2,1,5,1,2,4,4,4,3,5,4,5,5,4,3,4,4,4,5,3,4,4,5,3,4,4,3,4,5,3,4,4,3,1
 ```
 
-Kontrol kualitas final: N bersih 111–150 (memenuhi Green 1991: `N ≥ 50 + 8k` = 106 dan `N ≥ 104 + k` = 111 untuk k=7); sampling purposive; pastikan tidak ada RespID pilot yang masuk ulang; impor ke SPSS lalu jalankan `03_Output_SPSS_MRA/SINTAKS_MRA_2TAHAP.sps`.
+Kontrol kualitas final: N bersih minimal 111 (memenuhi Green 1991: `N ≥ 50 + 8k` = 106 dan `N ≥ 104 + k` = 111 untuk k=7); sampling purposive; pastikan tidak ada RespID pilot yang masuk ulang; impor ke SPSS lalu jalankan `03_Output_SPSS_MRA/SINTAKS_MRA_2TAHAP.sps`.
 
 ## 6. Prosedur ekspor dan verifikasi ulang
 

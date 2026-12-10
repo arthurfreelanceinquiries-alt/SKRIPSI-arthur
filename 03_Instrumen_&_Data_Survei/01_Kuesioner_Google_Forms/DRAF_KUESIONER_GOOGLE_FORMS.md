@@ -1,12 +1,12 @@
 > [!SUMMARY] Tujuan & Solusi Catatan Ini
-> - **Untuk Apa:** Spesifikasi baku Google Forms survei utama — menjadi acuan Tunggal pelaksanaan revisi D45.
-> - **Masalah yang Diselesaikan:** Menyelaraskan redaksi S3 (anti-kebingungan komuter), P5 (kanal marketplace), dan **urutan kode indikator X3** agar identik dengan Tabel 3.2 proposal.
-> - **Keputusan/Output:** 1 butir consent + 4 screening + 5 profil + 27 butir Likert, beserta skrip penerap `CREATE_GFORM_AUTOMATION.gs`.
+> - **Untuk Apa:** Spesifikasi baku Google Forms survei utama — disinkronkan 100% dengan form live (`revisionId 00000030`, 5 Des 2026).
+> - **Masalah yang Diselesaikan:** Menyelaraskan teks consent B4 & kontak kampus, redaksi S3 (anti-kebingungan komuter), P3a (bentuk keterkaitan Jakbar), P5 (kanal marketplace), dan urutan kode indikator X3 agar identik dengan Tabel 3.2 proposal.
+> - **Keputusan/Output:** 1 butir consent (C0) + 4 screening (S1–S4) + 6 profil (P1, P2, P3, P3a, P4, P5) + 27 butir Likert = 38 pertanyaan (50 item / 13 halaman termasuk pengantar), disertai panduan API [`execution/google_forms_api.py`](../../execution/google_forms_api.py).
 
 # DRAF KUESIONER GOOGLE FORMS — Impulsive Buying Booster Pack Pokemon TCG (Jakarta Barat)
 
-> **Acuan kanonis:** Tabel 3.2 Operasionalisasi Variabel (`01_Naskah_Utama/Proposal_Arthur_PokemonTCG.tex` baris 1100), `04_Riset_&_Metodologi/SOURCE_OF_TRUTH.md` (D06/D31/D45), dan `07_Review_&_Audit/Revisi_Dosen/2026-11-17_Revisi_Fredella_Colline_Validasi_Kuesioner_dan_Kanal_Belanja.md`.
-> **Status:** Revisi D45 **SUDAH DITERAPKAN** langsung pada form live (`1W23UT6NnR1xchMGuQK_cIVctXGI3xPfPAUwsUJ7Z0Ws`) per 25 Nov 2026 — judul S3, opsi S3, judul P5, dan 5 opsi P5 terverifikasi lewat `viewform`. Catatan anti-komuter S3 ditempatkan pada **deskripsi section "Penyaringan — S3"** (bukan help text per-butir, yang tidak dapat diisi pada build Forms tersebut).
+> **Acuan kanonis:** Tabel 3.2 Operasionalisasi Variabel (`01_Naskah_Utama/Proposal_Arthur_PokemonTCG.tex` baris 1100), `04_Riset_&_Metodologi/SOURCE_OF_TRUTH.md` (D06/D31/D45), `07_Review_&_Audit/Revisi_Dosen/2026-11-17_Revisi_Fredella_Colline_Validasi_Kuesioner_dan_Kanal_Belanja.md`, dan `07_Review_&_Audit/Form_Readiness_2026-12-04/instrument-review.md`.
+> **Status:** Terpasang dan terverifikasi pada form live (`1W23UT6NnR1xchMGuQK_cIVctXGI3xPfPAUwsUJ7Z0Ws`, `revisionId 00000030` per 5 Des 2026) lewat Google Forms API (`forms.get`) dan pembacaan publik tanpa cache.
 
 ---
 
@@ -16,13 +16,17 @@
 
 > Survei Perilaku Pembelian Booster Pack Kartu Pokémon TCG — Konsumen Jakarta Barat
 
-**Deskripsi (Section 1):**
+**Deskripsi (Section 1 — identik dengan `revisionId 00000030`):**
 
 > Perkenalkan, saya Arthur Reezan, mahasiswa S1 Manajemen FEB UKRIDA. Survei ini mendukung penelitian mengenai pengaruh Hedonic Motivation, Desire for Completeness, dan Speculative Motive terhadap Impulsive Buying Booster Pack Kartu Pokémon TCG dengan Self-Control sebagai Variabel Moderasi (Studi pada Konsumen di Jakarta Barat).
 >
 > Partisipasi bersifat sukarela. Peneliti tidak meminta nama, NIM, email, nomor telepon, atau alamat rumah. Jawaban digunakan untuk keperluan akademik dan dilaporkan secara agregat. Anda dapat berhenti dengan menutup formulir sebelum mengirim jawaban.
 >
-> **Kriteria:** WNI, berusia minimal 17 tahun, memiliki **minimal salah satu** keterkaitan dengan Jakarta Barat, dan pernah membeli booster pack fisik resmi Pokémon TCG berbahasa Indonesia dalam 12 bulan terakhir.
+> Jawaban Anda disimpan paling lambat sampai sidang skripsi selesai. Data hanya diakses oleh peneliti dan dosen pembimbing untuk keperluan verifikasi, tidak ada pihak lain yang diberi akses, dan setelah itu data dihapus. Tidak ada jawaban yang dilaporkan secara individual.
+>
+> Pertanyaan mengenai penelitian ini dapat disampaikan kepada peneliti melalui arthur.312023002@civitas.ukrida.ac.id.
+>
+> Kriteria: WNI, berusia minimal 17 tahun, memiliki minimal salah satu keterkaitan dengan Jakarta Barat, dan pernah membeli booster pack fisik resmi Pokémon TCG berbahasa Indonesia dalam 12 bulan terakhir.
 
 ---
 
@@ -43,7 +47,7 @@ Semua bertipe **pilihan ganda, wajib isi**. Opsi diskualifikasi mengarah ke hala
 | S1 | Apakah Anda Warga Negara Indonesia (WNI)? | Ya / Tidak | WNI |
 | S2 | Apakah usia Anda sudah mencapai 17 tahun atau lebih? | Ya, 17 tahun atau lebih / Tidak, di bawah 17 tahun | Usia ≥17 th |
 | **S3** | **Apakah Anda memiliki MINIMAL SALAH SATU keterkaitan dengan wilayah Jakarta Barat berikut?** (Contoh: tinggal/kost di Jakbar, ATAU kuliah/bekerja di Jakbar seperti kampus UKRIDA/Untar/kantor Jakbar, ATAU pernah atau rutin berbelanja/bermain kartu Pokemon di toko/mall/LGS wilayah Jakbar) | **Ya (memenuhi minimal salah satu kriteria di atas)** / **Tidak (sama sekali tidak memiliki keterkaitan dengan Jakarta Barat)** | Keterkaitan Jakbar (D31 & D45) |
-| S4 | Kapan TERAKHIR kali Anda membeli booster pack fisik resmi Pokémon TCG berbahasa Indonesia? | Dalam 6 bulan terakhir / Lebih dari 6 bulan s.d. 12 bulan terakhir / Lebih dari 12 bulan lalu atau belum pernah | Pembelian ≤12 bulan |
+| S4 | Kapan TERAKHIR kali Anda membeli booster pack fisik resmi Pokémon TCG berbahasa Indonesia? | Dalam 6 bulan terakhir / 6–12 bulan terakhir / Lebih dari 12 bulan lalu atau belum pernah | Pembelian ≤12 bulan |
 
 > **Catatan S3 (inti revisi D45):** redaksi sengaja memakai *"minimal salah satu"* agar responden komuter tidak salah diskualifikasi. Lokasi tinggal, kuliah/kerja, dan tempat bermain **boleh berbeda wilayah**; cukup satu di antaranya berada di Jakarta Barat. Bantuan (help text) butir S3 wajib menegaskan hal ini.
 
@@ -51,19 +55,21 @@ Semua bertipe **pilihan ganda, wajib isi**. Opsi diskualifikasi mengarah ke hala
 
 ---
 
-## D. Bagian 2 — Profil Responden (P1–P5)
+## D. Bagian 2 — Profil Responden (P1–P5, 6 butir termasuk P3a)
 
 | Kode | Pertanyaan | Opsi | Wajib |
 |---|---|---|---|
 | P1 | Jenis kelamin | Laki-laki / Perempuan | Tidak |
-| P2 | Kelompok usia | 17–20 / 21–25 / 26–30 / Lebih dari 30 tahun | Tidak |
+| P2 | Kelompok usia | 17–20 tahun / 21–25 tahun / 26–30 tahun / Lebih dari 30 tahun | Tidak |
 | P3 | Kecamatan aktivitas utama di Jakarta Barat | Cengkareng / Grogol Petamburan / Kalideres / Kebon Jeruk / Kembangan / Palmerah / Taman Sari / Tambora | Tidak |
+| **P3a** | **Bentuk keterkaitan utama Anda dengan wilayah Jakarta Barat** | Domisili / tempat tinggal / kost di Jakarta Barat / Tempat kuliah di Jakarta Barat (UKRIDA, Untar, Trisakti, Binus, dll.) / Tempat bekerja atau berkantor di Jakarta Barat / Lokasi bermain atau belanja kartu Pokemon (LGS / Mall Jakarta Barat) / Beberapa di antaranya sekaligus (komuter lintas wilayah) | Tidak |
 | P4 | Frekuensi pembelian booster pack dalam 6 bulan terakhir | 0 kali / 1 kali / 2–3 kali / 4–6 kali / Lebih dari 6 kali | Ya |
-| **P5** | **Kanal/tempat pembelian utama yang paling sering Anda gunakan** | **Marketplace daring / E-commerce (Tokopedia, Shopee, TikTok Shop, Blibli, dll.)** / Local Game Store (LGS) resmi (Tanjung Duren/Central Park/Mall Taman Anggrek/Puri Indah) / Minimarket atau toko buku (Indomaret/Alfamart/Gramedia/Toys Kingdom) / Transaksi langsung / COD komunitas / Lainnya | Tidak |
+| **P5** | **Kanal/tempat pembelian utama yang paling sering Anda gunakan (pilih yang PALING SERING, bukan yang pernah dicoba sekali)** | **Marketplace daring / E-commerce (Tokopedia, Shopee, TikTok Shop, Blibli, dll.)** / Local Game Store (LGS) resmi (Tanjung Duren/Central Park/Mall Taman Anggrek/Puri Indah) / Minimarket / toko buku (Indomaret/Alfamart/Gramedia/Toys Kingdom) / Transaksi langsung / COD komunitas / Lainnya | Tidak |
 
-> **Catatan P3:** help text wajib menulis *"Tanjung Duren termasuk Kecamatan Grogol Petamburan"* — kampus UKRIDA berada di sana.
-> **Catatan P4:** help text wajib menulis *"Jika pembelian terakhir Anda lebih dari 6 bulan lalu, pilih 0 kali."* Agar konsisten dengan S4, responden yang lolos (S4 ≤12 bulan) tetap boleh menjawab 0 kali bila pembeliannya 7–12 bulan lalu.
-> **Catatan P5 (inti revisi D45):** opsi **Marketplace daring ditempatkan di urutan pertama** dengan nama platform disebut eksplisit (Tokopedia, Shopee, TikTok Shop, Blibli).
+> **Catatan P3:** help text menulis *"Tanjung Duren termasuk Kecamatan Grogol Petamburan."* — kampus UKRIDA berada di sana.
+> **Catatan P3a (tambahan D45, `itemId 105e79fe`):** ditambahkan via Google Forms API (`revisionId 0000002c`) untuk merekam bukti empiris keterkaitan wilayah tanpa mengubah routing S3. Di Google Sheets hasil ekspor, Google menempatkan P3a di ujung kanan (**kolom ke-39**).
+> **Catatan P4:** help text menulis *"Jika pembelian terakhir Anda lebih dari 6 bulan lalu, pilih 0 kali."* Agar konsisten dengan S4, responden yang lolos (S4 ≤12 bulan) tetap boleh menjawab 0 kali bila pembeliannya 7–12 bulan lalu.
+> **Catatan P5 (inti revisi D45):** opsi **Marketplace daring ditempatkan di urutan pertama** dengan nama platform disebut eksplisit (Tokopedia, Shopee, TikTok Shop, Blibli) untuk mengakomodasi pembeli daring secara eksplisit.
 
 ---
 
@@ -122,19 +128,17 @@ Tipe: **Skala linear 1–5**, label kiri "Sangat Tidak Setuju", label kanan "San
 | X3_4 | 4. Persepsi likuiditas dan kemudahan penjualan kembali | Saya menilai kartu Pokémon TCG mudah dan cepat dijual kembali di pasar sekunder. |
 | X3_5 | 5. Ketertarikan pada kartu bersertifikasi resmi | Saya tertarik pada kartu Pokémon TCG bersertifikasi resmi (grading) karena berpotensi memiliki harga jual kembali yang lebih tinggi. |
 
-> *Sumber Indikator: Colline (2024); Aryadi dan Lingga (2026).*
+> *Sumber Indikator di Tabel 3.2: Colline (2024); Aryadi dan Lingga (2024).*
 
-#### E4.1 Pemetaan Sitasi Colline (2024) — jawaban atas pertanyaan Dosen Pembimbing
+#### E4.1 Catatan Asal-Usul Indikator & Sitasi Colline (2024) (Audit 4 Des 2026)
 
-Colline (2024) *"Biases in Indonesian Stock Investor Behavior"* tidak menyediakan skala psikometri kartu. Perannya adalah **landasan teoretis Behavioral Finance** tentang bias ekspektasi imbal hasil (*capital gain*), optimisme berlebih, dan ilusi keuntungan cepat pada pelaku transaksi di Indonesia. Peran itu masuk ke instrumen pada **dua butir**, bukan kelima butir:
+Berdasarkan audit naskah dan PDF sumber primer (`07_Review_&_Audit/Form_Readiness_2026-12-04/instrument-review.md`, temuan F001–F002):
 
-| Butir | Indikator | Peran Colline (2024) |
-|---|---|---|
-| **X3_2** | 2. Kelayakan biaya vs potensi keuntungan | **Operasionalisasi utama.** Inti artikel Colline adalah kalkulasi untung-rugi yang bias — persis logika "biaya pembelian sebanding potensi keuntungan". |
-| X3_1 | 1. Ekspektasi unit langka bernilai tinggi | **Dukungan konseptual.** Bias ekspektasi *return* menjelaskan mengapa pembeli membayangkan kartu langka bernilai tinggi. |
-| X3_3, X3_4, X3_5 | 3, 4, 5 | Tidak bersumber dari Colline. Disokong Baur et al. (2018) untuk aset alternatif, Aryadi dan Lingga (2026) untuk likuiditas serta *grading* di komunitas TCG Jabodetabek. |
+1. **Colline (2024)** (*"Biases in Indonesian Stock Investor Behavior"*, wawancara 5 investor saham Indonesia) **tidak menyediakan skala psikometri lima butir untuk kartu koleksi maupun item likuiditas/grading**. Artikel tersebut dipakai sebagai **konteks/analogi *Behavioral Finance* Indonesia** tentang bias perilaku (*herding*, *loss aversion*, *disposition effect*, *anchoring*, *availability*) dan ekspektasi *capital gain* secara umum.
+2. **Aryadi dan Lingga (2024)** (*©2024*, studi komunitas TCG Jabodetabek; salinan bernama 2026 terverifikasi identik secara hash) mendukung **konteks investasi TCG dan motif mencari kartu langka bernilai jual tinggi** (terutama relevan secara konseptual bagi **X3_1** dan **X3_3**), namun tidak memuat skala lima butir yang identik ataupun indikator *grading* PSA / likuiditas pasar sekunder.
+3. **Implikasi:** kelima butir X3 merupakan **adaptasi/pengembangan kontekstual peneliti** dari literatur keuangan perilaku dan konteks TCG tersebut (bukan salinan skala tervalidasi siap pakai dari Colline 2024 atau Aryadi & Lingga 2024). Kelayakan psikometri tiap butir diuji secara empiris melalui **pilot test N=30** ($r > 0{,}361$ dan Cronbach's $\alpha \ge 0{,}70$).
 
-> **Rumusan satu kalimat untuk dijelaskan ke Dosen:** *"Bu Colline, artikel 2024 Bu Colline dipakai sebagai payung teori behavioral finance soal bias ekspektasi keuntungan. Yang paling tepat mewakili itu indikator ke-2 — penilaian biaya versus potensi untung — dan indikator ke-1 sebagai pendukung. Tiga indikator lainnya bersumber dari Baur et al. (2018) dan Aryadi dan Lingga (2026)."*
+> **Rumusan jawaban yang akurat untuk Dosen Pembimbing:** *"Bu Colline, artikel Colline (2024) saya pakai sebagai konteks behavioral finance investor Indonesia mengenai bias ekspektasi capital gain dan perilaku ikut-ikutan, sementara Aryadi dan Lingga (2024) memberi konteks motif investasi di komunitas TCG. Kelima indikator X3 saya kembangkan secara kontekstual untuk booster pack Pokémon TCG dan akan saya uji validitas serta reliabilitasnya pada tahap pilot."*
 
 ### E5. M — Self-Control (6 butir, moderasi) · Section "Pengendalian diri saat berbelanja"
 
@@ -153,39 +157,38 @@ Colline (2024) *"Biases in Indonesian Stock Investor Behavior"* tidak menyediaka
 
 ## F. Halaman Penutup (2 jalur)
 
-1. **Penutup — Kriteria partisipasi belum terpenuhi** (dari S1/S2/S3/S4 gagal): *"Terima kasih atas kesediaan Anda. Survei ini dikhususkan untuk responden WNI, berusia minimal 17 tahun, memiliki keterkaitan dengan Jakarta Barat, dan pernah membeli booster pack fisik resmi Pokémon TCG berbahasa Indonesia dalam 12 bulan terakhir. Anda tidak perlu mengisi butir penelitian berikutnya."* → **Submit**.
-2. **Keluar — Tidak menyetujui partisipasi** (dari C0): halaman penutup tanpa submit; responden diminta menutup formulir.
+1. **Penutup — Kriteria partisipasi belum terpenuhi** (dari S1/S2/S3/S4 gagal): *"Terima kasih atas kesediaan Anda. Survei ini dikhususkan untuk responden WNI, berusia minimal 17 tahun, berdomisili atau rutin beraktivitas/bertransaksi di Jakarta Barat, dan pernah membeli booster pack fisik resmi Pokémon TCG berbahasa Indonesia dalam 12 bulan terakhir. Anda tidak perlu mengisi butir penelitian berikutnya. Jawaban screening yang dikirim tidak diikutsertakan dalam analisis utama."* → **Submit**.
+2. **Keluar — Tidak menyetujui partisipasi** (dari C0): *"Anda memilih tidak berpartisipasi. Tidak ada pertanyaan penelitian yang perlu diisi. Anda dapat menutup formulir ini tanpa menekan Kirim. Jika Anda menekan Kirim, pilihan penolakan akan tercatat dan tidak disertakan dalam analisis penelitian. Pengelolaan data oleh platform Google mengikuti kebijakan platform."*
 
 ---
 
 ## G. Penerapan & Verifikasi
 
-**Status penerapan (25 Nov 2026):** seluruh perubahan S3 dan P5 sudah aktif di form live. Verifikasi dilakukan dengan membaca `FB_PUBLIC_LOAD_DATA_` dari `viewform` — judul, opsi, keterangan section, dan logika cabang C0/S1–S4 semuanya sesuai. 27 butir Likert utuh berurutan Y1..M6.
+**Status penerapan (5 Des 2026):** seluruh revisi D45 (S3, P5, P3a) dan penutupan consent/email B4 sudah aktif pada form live (`1W23UT6NnR1xchMGuQK_cIVctXGI3xPfPAUwsUJ7Z0Ws`, `revisionId 00000030`). Verifikasi dilakukan via Google Forms API (`forms.get`) serta pembacaan halaman publik tanpa cache. 27 butir Likert utuh berurutan `Y1..M6`.
 
-**Cara menerapkan ulang (bila formulir diganti / tanpa OAuth):**
+**Pengelolaan via API langsung:**
+- Gunakan [`execution/google_forms_api.py`](../../execution/google_forms_api.py) atau skill `google-workspace` (`google_api.py`, menggunakan scope `drive` dengan guard `requiredRevisionId`).
+- **Peringatan skrip `.gs` lama:** `PATCH_D45_S3_P5_P3a.gs` berstatus **SUPERSEDED** (fungsi mutasinya diblokir guard agar tidak merusak routing S3/S4). `CREATE_GFORM_AUTOMATION.gs` adalah generator awal sebelum pemisahan C0/P3a dan hanya dipakai bila sengaja membangun form baru.
+- **Invarian routing:** S1–S4 **wajib tetap terpisah 4 halaman**; menggabungkan lebih dari satu pertanyaan ber-routing ke satu halaman menyebabkan Google hanya mengeksekusi navigasi pertanyaan terakhir yang dijawab.
 
-1. Buka **https://script.google.com** → **New project**.
-2. Tempel seluruh isi `03_Instrumen_&_Data_Survei/01_Kuesioner_Google_Forms/CREATE_GFORM_AUTOMATION.gs`.
-3. Pilih fungsi **`perbaikiKuesionerRevisiD45`** → **Run** → izinkan akses saat diminta.
-4. Buka **Execution log** untuk melihat ringkasan.
-5. Jalankan **`verifikasiKuesioner`** untuk memastikan S3, P5, dan urutan 27 butir sudah benar.
+**Ringkasan perubahan pada form live (`1W23UT6NnR1xchMGuQK_cIVctXGI3xPfPAUwsUJ7Z0Ws`):**
 
-**Yang diubah skrip pada form live (`1W23UT6NnR1xchMGuQK_cIVctXGI3xPfPAUwsUJ7Z0Ws`):**
-
-| Butir | Sebelum | Sesudah |
+| Butir / Bagian | Sebelum | Sesudah (`00000030`) |
 |---|---|---|
-| S3 | "Apakah Anda berdomisili ATAU rutin beraktivitas/bertransaksi (kuliah, kerja, COD, turnamen/LGS) di wilayah Jakarta Barat?" — opsi Ya/Tidak | Formula *"minimal salah satu keterkaitan"* + help text anti-komuter; opsi diperjelas |
-| P5 | 4 opsi, "Marketplace daring" di urutan **terakhir**, tanpa contoh platform | 5 opsi, "Marketplace daring / E-commerce (Tokopedia, Shopee, TikTok Shop, Blibli, dll.)" di urutan **pertama** |
-| C0, S1, S2, S4, P1–P4, 27 butir Likert | — | **Tidak diubah** (sudah benar) |
+| Deskripsi & Kontak (B4) | Belum memuat retensi, akses terbatas, dan alamat kontak benar | Memuat retensi s.d. sidang selesai lalu hapus, akses terbatas peneliti + pembimbing, dan `arthur.312023002@civitas.ukrida.ac.id` |
+| S3 | Redaksi lama gabung domisili/aktivitas — opsi Ya/Tidak | Formula *"MINIMAL SALAH SATU"* keterkaitan + keterangan section anti-komuter; opsi eksplisit |
+| P3a | Belum ada | Ditambahkan (`itemId 105e79fe`, opsional, 5 opsi) — terekam di kolom 39 Google Sheets |
+| P5 | 4 opsi, "Marketplace daring" di urutan terakhir | 5 opsi, "Marketplace daring / E-commerce (Tokopedia, Shopee, TikTok Shop, Blibli, dll.)" di urutan **pertama** |
+| S4 | Opsi ke-2 *"Lebih dari 6 bulan s.d. 12 bulan terakhir"* | Diseragamkan ke **"6–12 bulan terakhir"** |
+| C0, S1, S2, P1–P4, 27 butir Likert | — | **Utuh** |
 
 ---
 
 ## H. Catatan Setting Google Forms (wajib)
 
-1. **Wajib isi:** C0, S1–S4, P4, dan seluruh 27 butir Likert. P1–P3 dan P5 opsional.
+1. **Wajib isi:** C0, S1–S4, P4, dan seluruh 27 butir Likert. P1, P2, P3, P3a, dan P5 opsional.
 2. **Validasi Likert:** gunakan tipe "Skala linear" 1–5; jangan "Respons singkat" bernomor.
-3. **Section logic:** aktifkan "Go to section based on answer" pada C0, S1–S4. Aktifkan "Show progress bar".
-4. **Satu respons per orang:** pertimbangkan "Limit to 1 response" bila sebar daring; bila sebar luring di LGS, matikan limit tetapi pastikan "Collect email addresses = OFF" dan cek duplikasi lewat pola P1–P5.
+3. **Section logic:** aktifkan "Go to section based on answer" pada C0, S1–S4 (masing-masing di halamannya sendiri; total 13 halaman / 12 `pageBreakItem`). Aktifkan "Show progress bar".
+4. **Satu respons per orang:** pastikan `Collect email addresses = OFF` (`DO_NOT_COLLECT`) dan cek duplikasi lewat pola profil saat tabulasi.
 5. **Anti-bias:** matikan "Shuffle question order" agar urutan Y1..M6 tetap sesuai kodebook.
-6. **Uji coba:** sebelum pilot N=30, kirim *preview link* ke 2–3 kolektor; uji jalur diskualifikasi S1–S4 dan jalur consent "tidak setuju".
-7. **Ekspor:** unduh CSV/Excel, tabulasi mengikuti `02_Data_Mentah_Survei_Excel/KODEBOOK_DAN_TEMPLATE_TABULASI.md` dengan nama kolom persis.
+6. **Ekspor:** unduh CSV/Excel dari Google Sheets (`15Qr6064kOsp6x2ALlQr3QwZvba7JVDhQRVPhxk-SjhQ`), tabulasi mengikuti `02_Data_Mentah_Survei_Excel/KODEBOOK_DAN_TEMPLATE_TABULASI.md` (pemetaan berdasarkan teks pertanyaan karena P3a berada di kolom ke-39 paling kanan).

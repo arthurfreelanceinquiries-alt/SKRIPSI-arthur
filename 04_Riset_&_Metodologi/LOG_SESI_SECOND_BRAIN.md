@@ -2589,3 +2589,33 @@
 - Aturan privasi, kontak publik, akses data mentah, retensi, dan ketentuan institusi untuk peserta usia 17.
 - Pilot N=30 dan rekrutmen: **masih diblokir** sampai butir di atas selesai.
 - Draf balasan WhatsApp belum dikirim; menunggu Arthur.
+
+---
+
+## Sesi 4–5 Desember 2026 (Hermes `skripsi-orchestrator` & `llamrei` — Readiness Audit & Form `00000030`)
+
+### Ringkasan Aktivitas
+1. **Akses Google Forms API via Scope `drive`:** Profil Hermes memecahkan hambatan `403 restricted_client` (dari scope `forms.body`) menggunakan token `drive`/`spreadsheets`/`documents`, lalu menerapkannya pada live form `1W23UT6NnR1xchMGuQK_cIVctXGI3xPfPAUwsUJ7Z0Ws`.
+2. **Penambahan Persetujuan Responden (B4) & Koreksi Email Kontak:** Form diperbarui ke `revisionId 0000002f` (penambahan butir persetujuan di awal kuesioner) dan kemudian `revisionId 00000030` untuk memperbaiki alamat email kontak pada deskripsi form menjadi `arthur.312023002@civitas.ukrida.ac.id` (`50` items, `DO_NOT_COLLECT`, `isPublished: True`, `isAcceptingResponses: True`).
+3. **Audit Provenance X3 & Kesiapan Instrumen:** Audit menghasilkan catatan bahwa rujukan X3 (`Colline, 2024`; `Aryadi & Lingga, 2024`) belum menyediakan skala Likert 5 butir tervalidasi untuk likuiditas/grading PSA (`F001–F002`), sehingga klarifikasi pada [[PANDUAN_BELAJAR_PROPOSAL]] (`Q36`) tetap perlu dijaga untuk pembelaan metodologis.
+
+### Artefak Audit yang Diarsipkan
+- [[07_Review_&_Audit/Form_Readiness_2026-12-04/README]]
+- `07_Review_&_Audit/Form_Readiness_2026-12-04/instrument-review.md`
+- `07_Review_&_Audit/Form_Readiness_2026-12-04/readiness_report.md`
+- `07_Review_&_Audit/Form_Readiness_2026-12-04/report_b4_2f_final_acceptance.md`
+- `07_Review_&_Audit/Form_Readiness_2026-12-04/EMAIL_CORRECTION_VERIFIED_00000030.json`
+
+---
+
+## Sesi 10 Desember 2026 (Transfer Hermes → Antigravity & Sinkronisasi Repo)
+
+### Perubahan Sistem & Agent (`arthur-hq` & Antigravity)
+1. **Migrasi Google Forms API Auth (`~/.gemini/antigravity/google_auth/`):** OAuth client secret & token kerja dipindahkan secara aman (`chmod 700/600`, `.venv` lokal, di luar repo Git) serta skill `google-workspace` diadaptasi untuk Antigravity (`~/.gemini/config/plugins/arthur-hq/skills/google-workspace/`).
+2. **Sinkronisasi Skill & Persona Spesialis:** Skill `thesis-orchestration` dan `paper-audit` disinkronkan dari Hermes; agen `skripsi-specialist` (`~/.gemini/config/plugins/arthur-hq/agents/skripsi-specialist.md`) dikonsolidasikan dari profil orchestrator + spesialis dengan menjaga pagar kanonik D01–D45 (`minimal 111`, 27 Likert, `memoderasi` netral, `Uji Kelayakan Model (Uji F)`).
+3. **Refactor Tooling Repo:** `execution/google_forms_api.py` diperbarui ke stdlib murni dengan scope `drive`/`spreadsheets`/`documents`, fallback token ke `~/.gemini/antigravity/google_auth/google_token.json`, mode `--count-only`, dan penjagaan `requiredRevisionId` untuk mutasi live.
+
+### Sinkronisasi Dokumentasi & Status Live
+- `03_Instrumen_&_Data_Survei/01_Kuesioner_Google_Forms/DRAF_KUESIONER_GOOGLE_FORMS.md`, `REKAP_PERBAIKAN_FORM_D45.md`, dan `03_Instrumen_&_Data_Survei/02_Data_Mentah_Survei_Excel/KODEBOOK_DAN_TEMPLATE_TABULASI.md` diselaraskan ke state live `revisionId 00000030`.
+- `00_DASHBOARD_SECOND_BRAIN.md`, `docs/agent/PROJECT_STATE.md`, `docs/agent/OPEN_TASKS.md`, `docs/agent/DECISIONS.md`, dan `context-drafts/skripsi/` diperbarui (`11` respons live tercatat saat cek `--count-only`, target pilot `N=30`).
+- **Terbuka:** Penyelesaian pilot `N=30` (`11/30` respons masuk) dan klarifikasi provenance X3 (`F001–F002`) di [[PANDUAN_BELAJAR_PROPOSAL]] (`Q36`).
