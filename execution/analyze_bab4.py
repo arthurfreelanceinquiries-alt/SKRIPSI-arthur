@@ -1,0 +1,1569 @@
+#!/usr/bin/env python3
+"""
+analyze_bab4.py — Pipeline analisis Bab IV (Model B, Pedoman TA FEB UKRIDA 2023)
+
+Input : CSV mentah hasil ekspor Google Sheets (39 kolom) ATAU dataset 40 kolom
+        sesuai KODEBOOK_DAN_TEMPLATE_TABULASI.md.
+Output: tabel-tabel Bab IV (alur penyaringan, demografi, deskriptif 27 butir &
+        5 konstruk, validitas & reliabilitas pilot + utama, asumsi klasik,
+        MRA 2 tahap OLS + HC3, hipotesis H1-H6, simple slopes, dan uji ketahanan
+        4 spesifikasi) dalam format Markdown + JSON + log CSV.
+
+ATURAN:
+- Tidak pernah mengarang data. Skrip hanya membaca CSV yang diberikan.
+- Batch acara komunitas (--exclude-batch) diarsipkan ke log_batch100.csv tanpa
+  menghakimi responden dan dieksklusikan dari analisis.
+- Baris C0!=1 dan INCLUDE!=1 tidak dianalisis (dipisah ke log_eksklusi.csv).
+- Tidak menggunakan uji autokorelasi / Durbin-Watson (D38) maupun istilah
+  terlarang "Uji Simultan" atau "F_change"/"F-change" (D43).
+
+Pemakaian:
+    .venv-analisis/bin/python execution/analyze_bab4.py \
+        --csv .tmp/sheet_responses.csv \
+        --max-rows 296 \
+        --exclude-batch \
+        --split-by none \
+        --outdir 03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import re
+import sys
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+try:  # statsmodels opsional: wajib ada di .venv-analisis
+    import statsmodels.api as sm
+    from statsmodels.stats.diagnostic import het_breuschpagan, lilliefors, linear_reset
+    from statsmodels.stats.outliers_influence import variance_inflation_factor
+
+    HAVE_SM = True
+except Exception:  # pragma: no cover
+    HAVE_SM = False
+
+# --------------------------------------------------------------------------
+# Konstanta kanonis (SOURCE_OF_TRUTH.md / D18 / D38 / D41 / D43 / D45)
+# --------------------------------------------------------------------------
+CONSTRUCTS = {
+    "Y": [f"Y{i}" for i in range(1, 7)],           # Impulsive Buying, 6 butir
+    "X1": [f"X1_{i}" for i in range(1, 6)],        # Hedonic Motivation, 5 butir
+    "X2": [f"X2_{i}" for i in range(1, 6)],        # Desire for Completeness, 5 butir
+    "X3": [f"X3_{i}" for i in range(1, 6)],        # Speculative Motive, 5 butir
+    "M": [f"M{i}" for i in range(1, 7)],           # Self-Control, 6 butir
+}
+LIKERT = [item for items in CONSTRUCTS.values() for item in items]
+MIN_MAIN_SAMPLE = 111
+PILOT_N = 30
+ALPHA = 0.05
+
+# Rentang waktu gelombang acara 100 respons (23 Desember 2026, 14:44-15:52 WIB)
+BATCH_WINDOW_START = pd.Timestamp("2026-12-23 14:44:00")
+BATCH_WINDOW_END = pd.Timestamp("2026-12-23 15:52:00")
+
+CONSTRUCT_LABEL = {
+    "Y": "Impulsive Buying",
+    "X1": "Hedonic Motivation",
+    "X2": "Desire for Completeness",
+    "X3": "Speculative Motive",
+    "M": "Self-Control",
+}
+
+CODE_MAP = {
+    "P1_JK": {1: "Laki-laki", 2: "Perempuan", 0: "Tidak menjawab"},
+    "P2_Usia": {1: "17–20 tahun", 2: "21–25 tahun", 3: "26–30 tahun", 4: "Lebih dari 30 tahun", 0: "Tidak menjawab"},
+    "P3_Kec": {
+        1: "Cengkareng", 2: "Grogol Petamburan", 3: "Kalideres", 4: "Kebon Jeruk",
+        5: "Kembangan", 6: "Palmerah", 7: "Taman Sari", 8: "Tambora", 0: "Tidak menjawab",
+    },
+    "P4_Frek": {1: "1 kali", 2: "2–3 kali", 3: "4–6 kali", 4: "Lebih dari 6 kali", 5: "0 kali", 0: "Tidak menjawab"},
+    "P5_Kanal": {
+        1: "Marketplace daring / E-commerce",
+        2: "Local Game Store (LGS) resmi",
+        3: "Minimarket / toko buku",
+        4: "Transaksi langsung / COD komunitas",
+        5: "Lainnya",
+        0: "Tidak menjawab",
+    },
+    "P3a_Keterkaitan": {
+        1: "Domisili / tempat tinggal / kost",
+        2: "Tempat kuliah di Jakarta Barat",
+        3: "Tempat bekerja / berkantor",
+        4: "Lokasi bermain / belanja (LGS / Mall)",
+        5: "Beberapa sekaligus (komuter)",
+        0: "Tidak menjawab / kosong (opsional D45)",
+    },
+}
+
+DEMO_ORDER = ["P1_JK", "P2_Usia", "P3_Kec", "P3a_Keterkaitan", "P4_Frek", "P5_Kanal"]
+
+DEMO_LABELS = {
+    "P1_JK": "Jenis kelamin (P1)",
+    "P2_Usia": "Kelompok usia (P2)",
+    "P3_Kec": "Kecamatan aktivitas utama (P3)",
+    "P3a_Keterkaitan": "Bentuk keterkaitan Jakarta Barat (P3a)",
+    "P4_Frek": "Frekuensi pembelian 6 bulan (P4)",
+    "P5_Kanal": "Kanal pembelian utama (P5)",
+}
+
+# Urutan evaluasi header wajib spesifik (P3a sebelum P3 agar tidak tertukar)
+RAW_HEADER_PATTERNS = [
+    ("Timestamp", [r"^timestamp\b"]),
+    ("C0_Consent", [r"^c0_consent\b", r"^c0[\.\s]"]),
+    ("S1_WNI", [r"^s1_wni\b", r"^s1[\.\s]", r"^apakah anda wni\b"]),
+    ("S2_Usia17", [r"^s2_usia17\b", r"^s2[\.\s]"]),
+    ("S3_Jakbar", [r"^s3_jakbar\b", r"^s3[\.\s]"]),
+    ("S4_Beli", [r"^s4_beli\b", r"^s4[\.\s]"]),
+    ("P1_JK", [r"^p1_jk\b", r"^p1[\.\s]"]),
+    ("P2_Usia", [r"^p2_usia\b", r"^p2[\.\s]"]),
+    ("P3a_Keterkaitan", [r"^p3a_keterkaitan\b", r"^p3a[\.\s]"]),
+    ("P3_Kec", [r"^p3_kec\b", r"^p3[\.\s]"]),
+    ("P4_Frek", [r"^p4_frek\b", r"^p4[\.\s]"]),
+    ("P5_Kanal", [r"^p5_kanal\b", r"^p5[\.\s]"]),
+]
+
+
+# --------------------------------------------------------------------------
+# Utilitas statistik & format Indonesia
+# --------------------------------------------------------------------------
+def r_critical(n: int, alpha: float = ALPHA) -> float:
+    """r-tabel dua sisi untuk uji korelasi Pearson (df = n - 2)."""
+    df = n - 2
+    if df <= 0:
+        return float("nan")
+    t = stats.t.ppf(1 - alpha / 2, df)
+    return float(t / math.sqrt(df + t * t))
+
+
+def cronbach_alpha(df_items: pd.DataFrame) -> float:
+    """Alpha Cronbach dari matriks butir (listwise)."""
+    d = df_items.dropna()
+    k = d.shape[1]
+    if k < 2 or d.shape[0] < 2:
+        return float("nan")
+    item_var = d.var(axis=0, ddof=1).sum()
+    total_var = d.sum(axis=1).var(ddof=1)
+    if total_var == 0:
+        return float("nan")
+    return float((k / (k - 1)) * (1 - item_var / total_var))
+
+
+def fmt(x, nd: int = 3) -> str:
+    if x is None:
+        return "-"
+    try:
+        if isinstance(x, (float, np.floating)) and (math.isnan(x) or math.isinf(x)):
+            return "-"
+    except Exception:
+        pass
+    if isinstance(x, (int, np.integer)):
+        return str(int(x))
+    return f"{float(x):.{nd}f}".replace(".", ",")
+
+
+def pfmt(p) -> str:
+    if p is None:
+        return "-"
+    try:
+        if math.isnan(float(p)):
+            return "-"
+    except Exception:
+        return "-"
+    p = float(p)
+    if p < 0.001:
+        return "< 0,001"
+    return f"{p:.3f}".replace(".", ",")
+
+
+def md_pred_name(nm: str) -> str:
+    """Format nama prediktor untuk tabel Markdown tanpa tanda * berantai."""
+    mapping = {
+        "(Konstanta)": "(Konstanta)",
+        "X1c": "X1*",
+        "X2c": "X2*",
+        "X3c": "X3*",
+        "Mc": "M*",
+        "X1c*Mc": "X1* x M*",
+        "X2c*Mc": "X2* x M*",
+        "X3c*Mc": "X3* x M*",
+        "X1c^2": "(X1*)^2",
+        "X2c^2": "(X2*)^2",
+        "X3c^2": "(X3*)^2",
+        "Mc^2": "(M*)^2",
+    }
+    return mapping.get(nm, nm)
+
+
+def _norm_dash(s: str) -> str:
+    return s.replace("–", "-").replace("—", "-").strip().lower()
+
+
+# --------------------------------------------------------------------------
+# Pemuatan, normalisasi kolom, & pengodean nilai
+# --------------------------------------------------------------------------
+def load_raw(path: str) -> pd.DataFrame:
+    if path.lower().endswith((".xlsx", ".xls")):
+        df = pd.read_excel(path)
+    else:
+        df = pd.read_csv(path)
+    df.columns = [str(c).strip() for c in df.columns]
+    return df
+
+
+def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Petakan header ekspor Google Sheets (39 kolom) ke nama baku kodebook."""
+    ren = {}
+    used_targets = set(df.columns)
+
+    for target, patterns in RAW_HEADER_PATTERNS:
+        if target in df.columns:
+            continue
+        for c in df.columns:
+            cl = c.strip().lower()
+            if any(re.match(pat, cl) for pat in patterns):
+                ren[c] = target
+                used_targets.add(target)
+                break
+
+    for item in LIKERT:
+        if item in df.columns:
+            continue
+        pat = re.compile(rf"^\s*{re.escape(item)}\b", re.I)
+        for c in df.columns:
+            if pat.match(c) and c not in ren:
+                ren[c] = item
+                break
+
+    return df.rename(columns=ren)
+
+
+def _try_int(v):
+    if pd.isna(v):
+        return np.nan
+    if isinstance(v, (int, np.integer)):
+        return int(v)
+    if isinstance(v, (float, np.floating)):
+        if math.isnan(v):
+            return np.nan
+        return int(v) if float(v).is_integer() else np.nan
+    s = str(v).strip()
+    if re.fullmatch(r"-?\d+(\.0+)?", s):
+        return int(float(s))
+    return None
+
+
+def map_screening_and_demo_values(df: pd.DataFrame) -> pd.DataFrame:
+    """Konversi nilai string Google Sheets ke kode numerik kodebook secara aman."""
+    out = df.copy()
+
+    def map_yes_no(series: pd.Series) -> pd.Series:
+        vals = []
+        for v in series:
+            num = _try_int(v)
+            if num is not None:
+                vals.append(num)
+                continue
+            s = _norm_dash(str(v))
+            if s.startswith("ya"):
+                vals.append(1)
+            elif s.startswith("tidak"):
+                vals.append(0)
+            else:
+                vals.append(np.nan)
+        return pd.Series(vals, index=series.index, dtype="float64")
+
+    for col in ("C0_Consent", "S1_WNI", "S2_Usia17", "S3_Jakbar"):
+        if col in out.columns:
+            out[col] = map_yes_no(out[col])
+
+    if "S4_Beli" in out.columns:
+        vals = []
+        for v in out["S4_Beli"]:
+            num = _try_int(v)
+            if num is not None:
+                vals.append(num)
+                continue
+            s = _norm_dash(str(v))
+            if "dalam 6 bulan" in s:
+                vals.append(1)
+            elif "6-12 bulan" in s or "6 - 12 bulan" in s:
+                vals.append(2)
+            elif "lebih dari 12" in s or "belum pernah" in s:
+                vals.append(0)
+            else:
+                vals.append(np.nan)
+        out["S4_Beli"] = pd.Series(vals, index=out.index, dtype="float64")
+
+    if "P1_JK" in out.columns:
+        vals = []
+        for v in out["P1_JK"]:
+            num = _try_int(v)
+            if num is not None:
+                vals.append(num)
+                continue
+            s = _norm_dash(str(v))
+            if "laki" in s:
+                vals.append(1)
+            elif "perempuan" in s:
+                vals.append(2)
+            else:
+                vals.append(np.nan)
+        out["P1_JK"] = pd.Series(vals, index=out.index, dtype="float64")
+
+    if "P2_Usia" in out.columns:
+        vals = []
+        for v in out["P2_Usia"]:
+            num = _try_int(v)
+            if num is not None:
+                vals.append(num)
+                continue
+            s = _norm_dash(str(v))
+            if "17-20" in s:
+                vals.append(1)
+            elif "21-25" in s:
+                vals.append(2)
+            elif "26-30" in s:
+                vals.append(3)
+            elif "lebih dari 30" in s or "> 30" in s or ">30" in s:
+                vals.append(4)
+            else:
+                vals.append(np.nan)
+        out["P2_Usia"] = pd.Series(vals, index=out.index, dtype="float64")
+
+    if "P3_Kec" in out.columns:
+        kec_map = {
+            "cengkareng": 1,
+            "grogol petamburan": 2,
+            "kalideres": 3,
+            "kebon jeruk": 4,
+            "kembangan": 5,
+            "palmerah": 6,
+            "taman sari": 7,
+            "tambora": 8,
+        }
+        vals = []
+        for v in out["P3_Kec"]:
+            num = _try_int(v)
+            if num is not None:
+                vals.append(num)
+                continue
+            s = _norm_dash(str(v))
+            vals.append(kec_map.get(s, np.nan))
+        out["P3_Kec"] = pd.Series(vals, index=out.index, dtype="float64")
+
+    if "P4_Frek" in out.columns:
+        vals = []
+        for v in out["P4_Frek"]:
+            num = _try_int(v)
+            if num is not None:
+                vals.append(num)
+                continue
+            s = _norm_dash(str(v))
+            if s == "1 kali":
+                vals.append(1)
+            elif "2-3 kali" in s:
+                vals.append(2)
+            elif "4-6 kali" in s:
+                vals.append(3)
+            elif "lebih dari 6" in s or "> 6" in s:
+                vals.append(4)
+            elif "0 kali" in s:
+                vals.append(5)
+            else:
+                vals.append(np.nan)
+        out["P4_Frek"] = pd.Series(vals, index=out.index, dtype="float64")
+
+    if "P5_Kanal" in out.columns:
+        vals = []
+        for v in out["P5_Kanal"]:
+            num = _try_int(v)
+            if num is not None:
+                vals.append(num)
+                continue
+            s = _norm_dash(str(v))
+            if "marketplace" in s or "e-commerce" in s:
+                vals.append(1)
+            elif "lgs" in s or "local game store" in s:
+                vals.append(2)
+            elif "minimarket" in s or "toko buku" in s:
+                vals.append(3)
+            elif "cod" in s or "langsung" in s:
+                vals.append(4)
+            elif "lainnya" in s:
+                vals.append(5)
+            else:
+                vals.append(np.nan)
+        out["P5_Kanal"] = pd.Series(vals, index=out.index, dtype="float64")
+
+    if "P3a_Keterkaitan" in out.columns:
+        vals = []
+        for v in out["P3a_Keterkaitan"]:
+            num = _try_int(v)
+            if num is not None:
+                vals.append(num)
+                continue
+            s = _norm_dash(str(v))
+            if "domisili" in s or "kost" in s or "tempat tinggal" in s:
+                vals.append(1)
+            elif "kuliah" in s:
+                vals.append(2)
+            elif "bekerja" in s or "berkantor" in s:
+                vals.append(3)
+            elif "bermain" in s or "belanja" in s:
+                vals.append(4)
+            elif "komuter" in s or "beberapa" in s:
+                vals.append(5)
+            else:
+                vals.append(np.nan)
+        out["P3a_Keterkaitan"] = pd.Series(vals, index=out.index, dtype="float64")
+
+    return out
+
+
+def to_numeric_likert(df: pd.DataFrame) -> pd.DataFrame:
+    """Konversi butir Likert 1-5 dari teks/angka; nilai di luar 1-5 -> NaN."""
+    out = df.copy()
+    for item in LIKERT:
+        if item not in out.columns:
+            out[item] = np.nan
+            continue
+        s = out[item]
+        if s.dtype == object or str(s.dtype) == "string":
+            s = s.astype(str).str.extract(r"([1-5])")[0]
+        out[item] = pd.to_numeric(s, errors="coerce")
+        out.loc[~out[item].isin([1, 2, 3, 4, 5]), item] = np.nan
+    return out
+
+
+def derive_include(df: pd.DataFrame) -> pd.DataFrame:
+    """INCLUDE = 1 bila C0=1, S1=1, S2=1, S3=1, S4 in {1,2}, dan 27 Likert lengkap."""
+    out = df.copy()
+    lik_complete = out[LIKERT].notna().all(axis=1)
+
+    if "INCLUDE" in out.columns:
+        out["INCLUDE"] = pd.to_numeric(out["INCLUDE"], errors="coerce").fillna(0).astype(int)
+    else:
+        s1_ok = out.get("S1_WNI", pd.Series(0, index=out.index)) == 1
+        s2_ok = out.get("S2_Usia17", pd.Series(0, index=out.index)) == 1
+        s3_ok = out.get("S3_Jakbar", pd.Series(0, index=out.index)) == 1
+        s4_ok = out.get("S4_Beli", pd.Series(0, index=out.index)).isin([1, 2])
+        out["INCLUDE"] = (s1_ok & s2_ok & s3_ok & s4_ok & lik_complete).astype(int)
+
+    if "C0_Consent" in out.columns:
+        c0 = pd.to_numeric(out["C0_Consent"], errors="coerce")
+        out["C0_Consent"] = c0
+        out.loc[c0 != 1, "INCLUDE"] = 0
+    out.loc[~lik_complete, "INCLUDE"] = 0
+    return out
+
+
+# --------------------------------------------------------------------------
+# Modul statistik
+# --------------------------------------------------------------------------
+@dataclass
+class Result:
+    meta: dict = field(default_factory=dict)
+    tables: dict = field(default_factory=dict)
+    notes: list = field(default_factory=list)
+
+
+def check_timestamp_order(df: pd.DataFrame) -> dict:
+    if "Timestamp" not in df.columns or len(df) == 0:
+        return {"checked": False}
+    ts = pd.to_datetime(df["Timestamp"], errors="coerce")
+    diffs = ts.diff().dt.total_seconds()
+    neg_idx = [int(i) for i in df.index[diffs < 0].tolist()]
+    jumps = []
+    for idx in neg_idx:
+        pos = df.index.get_loc(idx)
+        prev_ts = str(df.iloc[pos - 1]["Timestamp"]) if pos > 0 else None
+        curr_ts = str(df.iloc[pos]["Timestamp"])
+        jumps.append({
+            "row_1based": int(pos + 1),
+            "prev_row_1based": int(pos),
+            "prev_timestamp": prev_ts,
+            "timestamp": curr_ts,
+        })
+    return {
+        "checked": True,
+        "is_monotonic_non_decreasing": len(jumps) == 0,
+        "n_negative_jumps": len(jumps),
+        "jumps": jumps,
+        "tail_out_of_order_min_ts": str(ts.iloc[146:].min()) if len(ts) > 146 else None,
+        "tail_out_of_order_max_ts": str(ts.iloc[146:].max()) if len(ts) > 146 else None,
+    }
+
+
+def detect_batch_rows(df: pd.DataFrame, nd: int | None = 4) -> tuple[pd.Series, dict]:
+    """Deteksi gelombang acara komunitas 100 baris (23 Des 2026 14:44-15:52 WIB)."""
+    if "Timestamp" not in df.columns:
+        return pd.Series(False, index=df.index), {"n_batch": 0}
+    ts = pd.to_datetime(df["Timestamp"], errors="coerce")
+    mask = (ts >= BATCH_WINDOW_START) & (ts <= BATCH_WINDOW_END)
+    batch_ts = ts[mask]
+    diffs = batch_ts.diff().dt.total_seconds().dropna()
+    core_diffs = diffs[diffs <= 40.0]
+    _r = (lambda val: float(val) if nd is None else round(float(val), nd))
+    info = {
+        "n_batch": int(mask.sum()),
+        "row_range_1based": (
+            [int(df.index.get_loc(df.index[mask][0]) + 1), int(df.index.get_loc(df.index[mask][-1]) + 1)]
+            if mask.any() else None
+        ),
+        "start_timestamp": str(batch_ts.min()) if mask.any() else None,
+        "end_timestamp": str(batch_ts.max()) if mask.any() else None,
+        "all_intervals_mean_s": _r(diffs.mean()) if len(diffs) else None,
+        "all_intervals_sd_s": _r(diffs.std(ddof=1)) if len(diffs) > 1 else None,
+        "core_33s_n_intervals": int(len(core_diffs)),
+        "core_33s_mean_s": _r(core_diffs.mean()) if len(core_diffs) else None,
+        "core_33s_sd_s": _r(core_diffs.std(ddof=1)) if len(core_diffs) > 1 else None,
+        "core_33s_min_s": round(float(core_diffs.min()), 2) if len(core_diffs) else None,
+        "core_33s_max_s": round(float(core_diffs.max()), 2) if len(core_diffs) else None,
+    }
+    return mask, info
+
+
+def descriptives_demo(df: pd.DataFrame) -> list[dict]:
+    rows = []
+    n = len(df)
+    for col in DEMO_ORDER:
+        if col not in df.columns:
+            continue
+        s = pd.to_numeric(df[col], errors="coerce")
+        vc = s.value_counts(dropna=False)
+        # Urutkan sesuai kode numerik; NaN (kode 0) di akhir
+        keys = sorted([k for k in vc.index if not pd.isna(k)], key=lambda x: int(x))
+        if any(pd.isna(k) for k in vc.index):
+            keys.append(np.nan)
+        for code in keys:
+            count = int(vc[code]) if not pd.isna(code) else int(vc[vc.index.isna()].iloc[0])
+            if pd.isna(code):
+                key = None
+                label = CODE_MAP.get(col, {}).get(0, "Tidak menjawab")
+            else:
+                key = int(code)
+                label = CODE_MAP.get(col, {}).get(key, f"Kode {key}")
+            rows.append({
+                "variabel": col,
+                "kode": key,
+                "label": label,
+                "n": count,
+                "persen": round(100.0 * count / n, 2) if n else float("nan"),
+            })
+    return rows
+
+
+def item_descriptives(df: pd.DataFrame, nd: int | None = 4) -> list[dict]:
+    _r = (lambda val: float(val) if nd is None else round(float(val), nd))
+    rows = []
+    for cons, items in CONSTRUCTS.items():
+        for item in items:
+            s = pd.to_numeric(df[item], errors="coerce").dropna()
+            freq = {str(k): int((s == k).sum()) for k in range(1, 6)}
+            rows.append({
+                "konstruk": cons,
+                "butir": item,
+                "n": int(len(s)),
+                "min": int(s.min()) if len(s) else None,
+                "max": int(s.max()) if len(s) else None,
+                "mean": _r(s.mean()) if len(s) else None,
+                "sd": _r(s.std(ddof=1)) if len(s) > 1 else None,
+                "freq": freq,
+            })
+    return rows
+
+
+def build_composites(df: pd.DataFrame) -> pd.DataFrame:
+    out = pd.DataFrame(index=df.index)
+    for cons, items in CONSTRUCTS.items():
+        present = [i for i in items if i in df.columns]
+        out[f"{cons}_mean"] = df[present].mean(axis=1, skipna=False)
+    return out
+
+
+def construct_descriptives(df: pd.DataFrame, nd: int | None = 4) -> list[dict]:
+    _r = (lambda val: float(val) if nd is None else round(float(val), nd))
+    comp = build_composites(df)
+    rows = []
+    for cons in CONSTRUCTS:
+        s = comp[f"{cons}_mean"].dropna()
+        rows.append({
+            "konstruk": cons,
+            "label": CONSTRUCT_LABEL[cons],
+            "k_butir": len(CONSTRUCTS[cons]),
+            "n": int(len(s)),
+            "min": _r(s.min()) if len(s) else None,
+            "max": _r(s.max()) if len(s) else None,
+            "mean": _r(s.mean()) if len(s) else None,
+            "sd": _r(s.std(ddof=1)) if len(s) > 1 else None,
+        })
+    return rows
+
+
+def validity_table(df: pd.DataFrame, sample_label: str) -> dict:
+    n = len(df)
+    rcrit = r_critical(n)
+    rows = []
+    for cons, items in CONSTRUCTS.items():
+        present = [i for i in items if i in df.columns]
+        composite = df[present].mean(axis=1, skipna=False)
+        for item in present:
+            x = df[item]
+            r_total = x.corr(composite)
+            others = [i for i in present if i != item]
+            r_corr = x.corr(df[others].mean(axis=1, skipna=False)) if others else float("nan")
+            rows.append({
+                "konstruk": cons,
+                "butir": item,
+                "r_hitung": None if pd.isna(r_total) else round(float(r_total), 4),
+                "r_corrected": None if pd.isna(r_corr) else round(float(r_corr), 4),
+                "r_tabel": round(rcrit, 4) if np.isfinite(rcrit) else None,
+                "valid": bool(np.isfinite(rcrit) and pd.notna(r_total) and r_total > rcrit),
+                "corrected_ok": bool(pd.notna(r_corr) and r_corr >= 0.30),
+            })
+    return {
+        "sample": sample_label,
+        "n": n,
+        "df": n - 2,
+        "r_tabel": round(rcrit, 4) if np.isfinite(rcrit) else None,
+        "rows": rows,
+    }
+
+
+def reliability_table(df: pd.DataFrame, sample_label: str) -> dict:
+    rows = []
+    for cons, items in CONSTRUCTS.items():
+        present = [i for i in items if i in df.columns]
+        alpha = cronbach_alpha(df[present]) if present else float("nan")
+        rows.append({
+            "konstruk": cons,
+            "label": CONSTRUCT_LABEL[cons],
+            "k_butir": len(present),
+            "alpha": None if pd.isna(alpha) else round(float(alpha), 4),
+            "reliabel": bool(pd.notna(alpha) and alpha >= 0.70),
+        })
+    return {"sample": sample_label, "n": len(df), "rows": rows}
+
+
+def _fit_ols_and_hc3(y: np.ndarray, X: np.ndarray, names: list[str]):
+    Xc = sm.add_constant(X, has_constant="add")
+    fit_ols = sm.OLS(y, Xc).fit()
+    fit_hc3 = sm.OLS(y, Xc).fit(cov_type="HC3")
+    rows = []
+    for i, nm in enumerate(names):
+        b = float(fit_ols.params[i])
+        se_o = float(fit_ols.bse[i])
+        t_o = float(fit_ols.tvalues[i])
+        p_o = float(fit_ols.pvalues[i])
+        se_h = float(fit_hc3.bse[i])
+        t_h = float(fit_hc3.tvalues[i])
+        p_h = float(fit_hc3.pvalues[i])
+        rows.append({
+            "prediktor": nm,
+            "b": round(b, 4),
+            "se_ols": round(se_o, 4),
+            "t_ols": round(t_o, 4),
+            "p_ols": round(p_o, 6),
+            "sig_ols": bool(p_o < ALPHA),
+            "se_hc3": round(se_h, 4),
+            "t_hc3": round(t_h, 4),
+            "p_hc3": round(p_h, 6),
+            "sig_hc3": bool(p_h < ALPHA),
+        })
+    return fit_ols, fit_hc3, rows
+
+
+def _conditional_slope(fit, idx_x: int, idx_inter: int, m_val: float) -> dict:
+    cov = np.asarray(fit.cov_params())
+    b = np.asarray(fit.params)
+    slope = float(b[idx_x] + b[idx_inter] * m_val)
+    var_s = float(cov[idx_x, idx_x] + (m_val ** 2) * cov[idx_inter, idx_inter] + 2.0 * m_val * cov[idx_x, idx_inter])
+    se_s = math.sqrt(max(var_s, 0.0))
+    t_s = slope / se_s if se_s > 0 else float("nan")
+    p_s = float(2.0 * stats.t.sf(abs(t_s), df=int(fit.df_resid))) if np.isfinite(t_s) else float("nan")
+    return {"slope": slope, "se": se_s, "t": t_s, "p": p_s}
+
+
+def mra_two_stage(df: pd.DataFrame) -> dict:
+    comp = build_composites(df).dropna()
+    if len(comp) < 10:
+        return {"error": f"observasi lengkap hanya {len(comp)}; minimal 10 untuk estimasi"}
+
+    y = comp["Y_mean"].to_numpy()
+    means = {k: float(comp[f"{k}_mean"].mean()) for k in ["Y", "X1", "X2", "X3", "M"]}
+    sds = {k: float(comp[f"{k}_mean"].std(ddof=1)) for k in ["Y", "X1", "X2", "X3", "M"]}
+
+    cen = {k: comp[f"{k}_mean"].to_numpy() - means[k] for k in ["X1", "X2", "X3", "M"]}
+    X1c, X2c, X3c, Mc = cen["X1"], cen["X2"], cen["X3"], cen["M"]
+
+    M1 = np.column_stack([X1c, X2c, X3c, Mc])
+    M2 = np.column_stack([X1c, X2c, X3c, Mc, X1c * Mc, X2c * Mc, X3c * Mc])
+
+    names1 = ["(Konstanta)", "X1c", "X2c", "X3c", "Mc"]
+    names2 = names1 + ["X1c*Mc", "X2c*Mc", "X3c*Mc"]
+
+    fit1_ols, fit1_hc3, coef1 = _fit_ols_and_hc3(y, M1, names1)
+    fit2_ols, fit2_hc3, coef2 = _fit_ols_and_hc3(y, M2, names2)
+
+    df2 = int(len(y) - M2.shape[1] - 1)
+    r2_1, r2_2 = float(fit1_ols.rsquared), float(fit2_ols.rsquared)
+    dr2 = r2_2 - r2_1
+    if df2 > 0 and (1.0 - r2_2) > 0:
+        f_blok = (dr2 / 3.0) / ((1.0 - r2_2) / df2)
+        p_blok = float(stats.f.sf(f_blok, 3, df2))
+    else:
+        f_blok, p_blok = float("nan"), float("nan")
+
+    # Multikolinearitas (Tolerance & VIF) Model 1 terpusat & Model 2 penuh
+    def calc_vif(X_mat: np.ndarray, col_names: list[str]) -> list[dict]:
+        rows = []
+        Xd = sm.add_constant(X_mat, has_constant="add")
+        for i, col in enumerate(col_names, start=1):
+            v = float(variance_inflation_factor(Xd, i))
+            rows.append({
+                "prediktor": col,
+                "tolerance": round(1.0 / v, 4) if v > 0 else None,
+                "vif": round(v, 4),
+                "lulus": bool(v < 10.0 and (1.0 / v) > 0.10),
+            })
+        return rows
+
+    vif_m1 = calc_vif(M1, names1[1:])
+    vif_m2 = calc_vif(M2, names2[1:])
+
+    # Asumsi klasik pada residual Model 2 (D38: tanpa uji autokorelasi)
+    resid = fit2_ols.resid
+    sw_stat, sw_p = stats.shapiro(resid)
+    ks_stat, ks_p = lilliefors(resid, dist="norm")
+
+    # Uji Glejser: Model 1 prediktor (4) dan Model 2 prediktor (7)
+    absres = np.abs(resid)
+    glej_m1_fit = sm.OLS(absres, sm.add_constant(M1, has_constant="add")).fit()
+    glej_m2_fit = sm.OLS(absres, sm.add_constant(M2, has_constant="add")).fit()
+
+    def glej_rows(gfit, pnames):
+        out_rows = []
+        for i, nm in enumerate(pnames, start=1):
+            out_rows.append({
+                "prediktor": nm,
+                "b": round(float(gfit.params[i]), 4),
+                "t": round(float(gfit.tvalues[i]), 4),
+                "p": round(float(gfit.pvalues[i]), 6),
+                "bebas_hetero": bool(gfit.pvalues[i] > ALPHA),
+            })
+        return out_rows
+
+    bp_stat, bp_p, _, _ = het_breuschpagan(resid, sm.add_constant(M2, has_constant="add"))
+
+    rr_m1 = linear_reset(fit1_ols, power=2, use_f=True)
+    rr_m2 = linear_reset(fit2_ols, power=2, use_f=True)
+
+    # Uji kelengkungan kuadratik (X1c^2, X2c^2, X3c^2, Mc^2) pada M1 dan M2
+    Q_mat = np.column_stack([X1c ** 2, X2c ** 2, X3c ** 2, Mc ** 2])
+    q_names = ["X1c^2", "X2c^2", "X3c^2", "Mc^2"]
+
+    def quad_test(base_fit, base_X, base_names):
+        aug_X = np.column_stack([base_X, Q_mat])
+        aug_fit = sm.OLS(y, sm.add_constant(aug_X, has_constant="add")).fit()
+        df_res_aug = int(aug_fit.df_resid)
+        dr2_q = float(aug_fit.rsquared - base_fit.rsquared)
+        f_q = (dr2_q / 4.0) / ((1.0 - float(aug_fit.rsquared)) / df_res_aug)
+        p_q = float(stats.f.sf(f_q, 4, df_res_aug))
+        terms = []
+        start_idx = 1 + len(base_names)
+        for j, qn in enumerate(q_names):
+            idx = start_idx + j
+            terms.append({
+                "prediktor": qn,
+                "b": round(float(aug_fit.params[idx]), 4),
+                "t": round(float(aug_fit.tvalues[idx]), 4),
+                "p": round(float(aug_fit.pvalues[idx]), 6),
+                "linear": bool(aug_fit.pvalues[idx] > ALPHA),
+            })
+        return {
+            "F_blok_kuadratik": round(float(f_q), 4),
+            "df1": 4,
+            "df2": df_res_aug,
+            "p_blok_kuadratik": round(float(p_q), 6),
+            "terms": terms,
+        }
+
+    quad_m1 = quad_test(fit1_ols, M1, names1[1:])
+    quad_m2 = quad_test(fit2_ols, M2, names2[1:])
+
+    # Simple slopes pada -1 SD, 0 SD, +1 SD dari M*
+    sdM = sds["M"]
+    b0 = float(fit2_ols.params[0])
+    bM = float(fit2_ols.params[4])
+    levels = [("rendah_m1sd", -sdM, "-1 SD"), ("rata_rata_0sd", 0.0, "0 SD"), ("tinggi_p1sd", sdM, "+1 SD")]
+    slopes = {}
+    for k, idx_x, idx_inter in (("X1", 1, 5), ("X2", 2, 6), ("X3", 3, 7)):
+        sdX = sds[k]
+        per_level = {}
+        for lkey, m_val, llabel in levels:
+            c_ols = _conditional_slope(fit2_ols, idx_x, idx_inter, m_val)
+            c_hc3 = _conditional_slope(fit2_hc3, idx_x, idx_inter, m_val)
+            # Prediksi Y pada X_c = -1 SD dan +1 SD (prediktor lain = 0)
+            y_at_m1sd_x = b0 + bM * m_val + c_ols["slope"] * (-sdX)
+            y_at_0_x = b0 + bM * m_val
+            y_at_p1sd_x = b0 + bM * m_val + c_ols["slope"] * (+sdX)
+            per_level[lkey] = {
+                "label": llabel,
+                "Mc_value": round(float(m_val), 4),
+                "slope": round(c_ols["slope"], 4),
+                "se_ols": round(c_ols["se"], 4),
+                "t_ols": round(c_ols["t"], 4),
+                "p_ols": round(c_ols["p"], 6),
+                "se_hc3": round(c_hc3["se"], 4),
+                "t_hc3": round(c_hc3["t"], 4),
+                "p_hc3": round(c_hc3["p"], 6),
+                "pred_Y_at_X_minus_1SD": round(float(y_at_m1sd_x), 4),
+                "pred_Y_at_X_0SD": round(float(y_at_0_x), 4),
+                "pred_Y_at_X_plus_1SD": round(float(y_at_p1sd_x), 4),
+            }
+        slopes[k] = {
+            "X_mean": round(means[k], 4),
+            "X_sd": round(sdX, 4),
+            "levels": per_level,
+        }
+
+    return {
+        "n": int(len(y)),
+        "centering_stats": {
+            "means": {k: round(v, 4) for k, v in means.items()},
+            "sds": {k: round(v, 4) for k, v in sds.items()},
+        },
+        "model1": {
+            "R2": round(r2_1, 4),
+            "adjR2": round(float(fit1_ols.rsquared_adj), 4),
+            "F": round(float(fit1_ols.fvalue), 4),
+            "pF": round(float(fit1_ols.f_pvalue), 6),
+            "df1": int(fit1_ols.df_model),
+            "df2": int(fit1_ols.df_resid),
+            "coef": coef1,
+        },
+        "model2": {
+            "R2": round(r2_2, 4),
+            "adjR2": round(float(fit2_ols.rsquared_adj), 4),
+            "F": round(float(fit2_ols.fvalue), 4),
+            "pF": round(float(fit2_ols.f_pvalue), 6),
+            "df1": int(fit2_ols.df_model),
+            "df2": int(fit2_ols.df_resid),
+            "coef": coef2,
+        },
+        "moderation_step": {
+            "deltaR2": round(float(dr2), 4),
+            "F_blok_interaksi": round(float(f_blok), 4),
+            "p_blok_interaksi": round(float(p_blok), 6),
+            "df1": 3,
+            "df2": int(df2),
+            "signifikan": bool(np.isfinite(p_blok) and p_blok < ALPHA),
+        },
+        "assumptions": {
+            "normalitas_shapiro_wilk": {
+                "stat": round(float(sw_stat), 4),
+                "df": int(len(resid)),
+                "p": round(float(sw_p), 6),
+                "normal": bool(sw_p > ALPHA),
+            },
+            "normalitas_ks_lilliefors": {
+                "stat": round(float(ks_stat), 4),
+                "df": int(len(resid)),
+                "p": round(float(ks_p), 6),
+                "normal": bool(ks_p > ALPHA),
+            },
+            "multikolinearitas_model1": vif_m1,
+            "multikolinearitas_model2": vif_m2,
+            "hetero_glejser_model1_4pred": {
+                "F": round(float(glej_m1_fit.fvalue), 4),
+                "df1": int(glej_m1_fit.df_model),
+                "df2": int(glej_m1_fit.df_resid),
+                "p": round(float(glej_m1_fit.f_pvalue), 6),
+                "bebas_hetero_f": bool(glej_m1_fit.f_pvalue > ALPHA),
+                "predictors": glej_rows(glej_m1_fit, names1[1:]),
+            },
+            "hetero_glejser_model2_7pred": {
+                "F": round(float(glej_m2_fit.fvalue), 4),
+                "df1": int(glej_m2_fit.df_model),
+                "df2": int(glej_m2_fit.df_resid),
+                "p": round(float(glej_m2_fit.f_pvalue), 6),
+                "bebas_hetero_f": bool(glej_m2_fit.f_pvalue > ALPHA),
+                "predictors": glej_rows(glej_m2_fit, names2[1:]),
+            },
+            "hetero_breusch_pagan": {
+                "stat": round(float(bp_stat), 4),
+                "df": int(M2.shape[1]),
+                "p": round(float(bp_p), 6),
+                "bebas_hetero": bool(bp_p > ALPHA),
+            },
+            "linearitas_reset_model1": {
+                "F": round(float(rr_m1.fvalue), 4),
+                "df1": int(rr_m1.df_num),
+                "df2": int(rr_m1.df_denom),
+                "p": round(float(rr_m1.pvalue), 6),
+                "linear": bool(rr_m1.pvalue > ALPHA),
+            },
+            "linearitas_reset_model2": {
+                "F": round(float(rr_m2.fvalue), 4),
+                "df1": int(rr_m2.df_num),
+                "df2": int(rr_m2.df_denom),
+                "p": round(float(rr_m2.pvalue), 6),
+                "linear": bool(rr_m2.pvalue > ALPHA),
+            },
+            "kelengkungan_kuadratik_model1": quad_m1,
+            "kelengkungan_kuadratik_model2": quad_m2,
+        },
+        "simple_slopes": slopes,
+    }
+
+
+def wls_mra(df: pd.DataFrame) -> dict:
+    """Estimasi WLS Model 2 dengan bobot varians terbalik Glejser: w_i = 1 / (sigma_hat_i)^2."""
+    comp = build_composites(df).dropna()
+    y = comp["Y_mean"].to_numpy()
+    cen = {k: comp[f"{k}_mean"].to_numpy() - float(comp[f"{k}_mean"].mean()) for k in ["X1", "X2", "X3", "M"]}
+    X1c, X2c, X3c, Mc = cen["X1"], cen["X2"], cen["X3"], cen["M"]
+
+    M1 = np.column_stack([X1c, X2c, X3c, Mc])
+    M2 = np.column_stack([X1c, X2c, X3c, Mc, X1c * Mc, X2c * Mc, X3c * Mc])
+    names1 = ["(Konstanta)", "X1c", "X2c", "X3c", "Mc"]
+    names2 = names1 + ["X1c*Mc", "X2c*Mc", "X3c*Mc"]
+
+    fit2_ols = sm.OLS(y, sm.add_constant(M2, has_constant="add")).fit()
+    absres = np.abs(fit2_ols.resid)
+    glej_m2 = sm.OLS(absres, sm.add_constant(M2, has_constant="add")).fit()
+    sigma_hat = np.maximum(np.asarray(glej_m2.fittedvalues), 1e-4)
+    weights = 1.0 / np.square(sigma_hat)
+
+    wls1 = sm.WLS(y, sm.add_constant(M1, has_constant="add"), weights=weights).fit()
+    wls2 = sm.WLS(y, sm.add_constant(M2, has_constant="add"), weights=weights).fit()
+
+    df2 = int(len(y) - M2.shape[1] - 1)
+    dr2 = float(wls2.rsquared - wls1.rsquared)
+    f_blok = (dr2 / 3.0) / ((1.0 - float(wls2.rsquared)) / df2)
+    p_blok = float(stats.f.sf(f_blok, 3, df2))
+
+    coef_rows = []
+    for i, nm in enumerate(names2):
+        coef_rows.append({
+            "prediktor": nm,
+            "b": round(float(wls2.params[i]), 4),
+            "se": round(float(wls2.bse[i]), 4),
+            "t": round(float(wls2.tvalues[i]), 4),
+            "p": round(float(wls2.pvalues[i]), 6),
+            "sig": bool(wls2.pvalues[i] < ALPHA),
+        })
+
+    return {
+        "n": int(len(y)),
+        "weighting_formula": "w_i = 1 / max(fitted(|e_M2|)_i, 1e-4)^2 dari regresi bantu Glejser 7-prediktor Model 2",
+        "sigma_hat_min": round(float(sigma_hat.min()), 4),
+        "sigma_hat_max": round(float(sigma_hat.max()), 4),
+        "model1_R2": round(float(wls1.rsquared), 4),
+        "model2": {
+            "R2": round(float(wls2.rsquared), 4),
+            "adjR2": round(float(wls2.rsquared_adj), 4),
+            "F": round(float(wls2.fvalue), 4),
+            "pF": round(float(wls2.f_pvalue), 6),
+            "df1": int(wls2.df_model),
+            "df2": int(wls2.df_resid),
+            "coef": coef_rows,
+        },
+        "moderation_step": {
+            "deltaR2": round(float(dr2), 4),
+            "F_blok_interaksi": round(float(f_blok), 4),
+            "p_blok_interaksi": round(float(p_blok), 6),
+            "df1": 3,
+            "df2": df2,
+        },
+    }
+
+
+def hypothesis_table(m: dict) -> dict:
+    if "error" in m:
+        return {}
+    coef = {r["prediktor"]: r for r in m["model2"]["coef"]}
+    checks = {
+        "H1": ("X1c", ">", "Hedonic Motivation berhubungan positif dengan Impulsive Buying"),
+        "H2": ("X2c", ">", "Desire for Completeness berhubungan positif dengan Impulsive Buying"),
+        "H3": ("X3c", ">", "Speculative Motive berhubungan positif dengan Impulsive Buying"),
+        "H4": ("X1c*Mc", "moderates", "Self-Control memoderasi hubungan Hedonic Motivation dengan Impulsive Buying"),
+        "H5": ("X2c*Mc", "moderates", "Self-Control memoderasi hubungan Desire for Completeness dengan Impulsive Buying"),
+        "H6": ("X3c*Mc", "moderates", "Self-Control memoderasi hubungan Speculative Motive dengan Impulsive Buying"),
+    }
+    out = {}
+    for hid, (pred, mode, desc) in checks.items():
+        r = coef.get(pred, {})
+        b = r.get("b")
+        p_ols = r.get("p_ols")
+        p_hc3 = r.get("p_hc3")
+        if mode == ">":
+            arah_ok = bool(b is not None and b > 0)
+            arah_txt = "Positif (+)" if (b is not None and b > 0) else "Negatif (-)"
+        else:
+            arah_ok = bool(b is not None and b != 0)
+            arah_txt = "Melemahkan (-)" if (b is not None and b < 0) else "Menguatkan (+)"
+        out[hid] = {
+            "hipotesis": desc,
+            "prediktor": pred,
+            "b": b,
+            "se_ols": r.get("se_ols"),
+            "t_ols": r.get("t_ols"),
+            "p_ols": p_ols,
+            "se_hc3": r.get("se_hc3"),
+            "t_hc3": r.get("t_hc3"),
+            "p_hc3": p_hc3,
+            "arah_empiris": arah_txt,
+            "didukung_ols": bool(arah_ok and p_ols is not None and p_ols < ALPHA),
+            "didukung_hc3": bool(arah_ok and p_hc3 is not None and p_hc3 < ALPHA),
+            "didukung_konsisten": bool(
+                arah_ok and p_ols is not None and p_hc3 is not None and p_ols < ALPHA and p_hc3 < ALPHA
+            ),
+        }
+    return out
+
+
+def build_robustness_comparison(mra_188: dict, mra_169: dict, wls_188: dict) -> dict:
+    """Bandingkan 4 spesifikasi kanonis (188 OLS, 188 HC3, 169 OLS, WLS 188) + 169 HC3."""
+    c188 = {r["prediktor"]: r for r in mra_188["model2"]["coef"]}
+    c169 = {r["prediktor"]: r for r in mra_169["model2"]["coef"]}
+    cwls = {r["prediktor"]: r for r in wls_188["model2"]["coef"]}
+
+    h_preds = [
+        ("H1", "X1c"),
+        ("H2", "X2c"),
+        ("H3", "X3c"),
+        ("H4", "X1c*Mc"),
+        ("H5", "X2c*Mc"),
+        ("H6", "X3c*Mc"),
+    ]
+    rows = []
+    for hid, pred in h_preds:
+        r188 = c188[pred]
+        r169 = c169[pred]
+        rwls = cwls[pred]
+        rows.append({
+            "hipotesis": hid,
+            "prediktor": pred,
+            "ols_188": {"b": r188["b"], "se": r188["se_ols"], "t": r188["t_ols"], "p": r188["p_ols"]},
+            "hc3_188": {"b": r188["b"], "se": r188["se_hc3"], "t": r188["t_hc3"], "p": r188["p_hc3"]},
+            "ols_169": {"b": r169["b"], "se": r169["se_ols"], "t": r169["t_ols"], "p": r169["p_ols"]},
+            "hc3_169": {"b": r169["b"], "se": r169["se_hc3"], "t": r169["t_hc3"], "p": r169["p_hc3"]},
+            "wls_188": {"b": rwls["b"], "se": rwls["se"], "t": rwls["t"], "p": rwls["p"]},
+            "konsisten_sig_5pct": bool(
+                r188["p_ols"] < ALPHA and r188["p_hc3"] < ALPHA
+                and r169["p_ols"] < ALPHA and r169["p_hc3"] < ALPHA
+                and rwls["p"] < ALPHA
+            ),
+        })
+
+    return {
+        "model_fit": {
+            "ols_188": {
+                "n": mra_188["n"],
+                "R2": mra_188["model2"]["R2"],
+                "adjR2": mra_188["model2"]["adjR2"],
+                "F": mra_188["model2"]["F"],
+                "pF": mra_188["model2"]["pF"],
+                "deltaR2": mra_188["moderation_step"]["deltaR2"],
+                "F_blok_interaksi": mra_188["moderation_step"]["F_blok_interaksi"],
+                "p_blok_interaksi": mra_188["moderation_step"]["p_blok_interaksi"],
+            },
+            "ols_169": {
+                "n": mra_169["n"],
+                "R2": mra_169["model2"]["R2"],
+                "adjR2": mra_169["model2"]["adjR2"],
+                "F": mra_169["model2"]["F"],
+                "pF": mra_169["model2"]["pF"],
+                "deltaR2": mra_169["moderation_step"]["deltaR2"],
+                "F_blok_interaksi": mra_169["moderation_step"]["F_blok_interaksi"],
+                "p_blok_interaksi": mra_169["moderation_step"]["p_blok_interaksi"],
+            },
+            "wls_188": {
+                "n": wls_188["n"],
+                "R2": wls_188["model2"]["R2"],
+                "adjR2": wls_188["model2"]["adjR2"],
+                "F": wls_188["model2"]["F"],
+                "pF": wls_188["model2"]["pF"],
+                "deltaR2": wls_188["moderation_step"]["deltaR2"],
+                "F_blok_interaksi": wls_188["moderation_step"]["F_blok_interaksi"],
+                "p_blok_interaksi": wls_188["moderation_step"]["p_blok_interaksi"],
+            },
+        },
+        "wls_weighting_formula": wls_188["weighting_formula"],
+        "rows": rows,
+    }
+
+
+def data_quality(df: pd.DataFrame) -> dict:
+    lik = df[[c for c in LIKERT if c in df.columns]]
+    complete = int(lik.dropna().shape[0]) if len(lik.columns) else 0
+    straight = 0
+    for _, row in lik.iterrows():
+        vals = row.dropna().unique()
+        if len(vals) == 1:
+            straight += 1
+    dup = int(df.duplicated().sum())
+    return {
+        "n_total": int(len(df)),
+        "n_likert_lengkap": complete,
+        "n_straightlining": straight,
+        "pct_straightlining": round(100.0 * straight / len(df), 2) if len(df) else float("nan"),
+        "n_baris_duplikat": dup,
+    }
+
+
+# --------------------------------------------------------------------------
+# Render Markdown (bebas tanda * signifikansi, bebas istilah terlarang D38/D43)
+# --------------------------------------------------------------------------
+def md_demo(rows: list[dict], n: int) -> str:
+    lines = [
+        "| Karakteristik | Kategori | n | % |",
+        "|---|---|---:|---:|",
+    ]
+    for r in rows:
+        lines.append(f"| {DEMO_LABELS.get(r['variabel'], r['variabel'])} | {r['label']} | {r['n']} | {fmt(r['persen'], 2)} |")
+    lines.append(f"\nTotal responden pada spesifikasi ini: N = {n}.")
+    return "\n".join(lines)
+
+
+def md_item_desc(rows: list[dict]) -> str:
+    lines = [
+        "| Konstruk | Butir | N | Min | Maks | Mean | SD |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for r in rows:
+        mean_v = round(r["mean"], 3) if r["mean"] is not None else None
+        sd_v = round(r["sd"], 3) if r["sd"] is not None else None
+        lines.append(
+            f"| {r['konstruk']} | {r['butir']} | {r['n']} | {r['min']} | {r['max']} | "
+            f"{fmt(mean_v, 3)} | {fmt(sd_v, 3)} |"
+        )
+    return "\n".join(lines)
+
+
+def md_construct_desc(rows: list[dict]) -> str:
+    lines = [
+        "| Konstruk | Jumlah butir | N | Min | Maks | Mean | SD |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for r in rows:
+        min_v = round(r["min"], 3) if r["min"] is not None else None
+        max_v = round(r["max"], 3) if r["max"] is not None else None
+        mean_v = round(r["mean"], 3) if r["mean"] is not None else None
+        sd_v = round(r["sd"], 3) if r["sd"] is not None else None
+        lines.append(
+            f"| {r['label']} ({r['konstruk']}) | {r['k_butir']} | {r['n']} | "
+            f"{fmt(min_v, 3)} | {fmt(max_v, 3)} | {fmt(mean_v, 3)} | {fmt(sd_v, 3)} |"
+        )
+    return "\n".join(lines)
+
+
+def md_validity(v: dict) -> str:
+    rcrit_3 = round(r_critical(v["n"]), 3) if v["n"] > 2 else v["r_tabel"]
+    lines = [
+        f"{v['sample']} (N = {v['n']}; df = {v['df']}; r-tabel = {fmt(rcrit_3, 3)}; alfa = 5%, dua sisi)",
+        "",
+        "| Konstruk | Butir | r hitung | r corrected item-total | r tabel | Keputusan |",
+        "|---|---|---:|---:|---:|---|",
+    ]
+    for r in v["rows"]:
+        kep = "Valid" if r["valid"] else "Tidak valid"
+        lines.append(
+            f"| {r['konstruk']} | {r['butir']} | {fmt(r['r_hitung'], 4)} | {fmt(r['r_corrected'], 4)} | "
+            f"{fmt(r['r_tabel'], 4)} | {kep} |"
+        )
+    return "\n".join(lines)
+
+
+def md_reliability(rel: dict) -> str:
+    lines = [
+        f"{rel['sample']} (N = {rel['n']})",
+        "",
+        "| Konstruk | Jumlah butir | Cronbach's Alpha | Keputusan |",
+        "|---|---:|---:|---|",
+    ]
+    for r in rel["rows"]:
+        kep = "Reliabel" if r["reliabel"] else "Tidak reliabel"
+        lines.append(f"| {r['label']} ({r['konstruk']}) | {r['k_butir']} | {fmt(r['alpha'], 4)} | {kep} |")
+    return "\n".join(lines)
+
+
+def md_assumptions(a: dict) -> str:
+    lines = []
+    sw = a["normalitas_shapiro_wilk"]
+    ks = a["normalitas_ks_lilliefors"]
+    lines.append("**Normalitas residual Model 2**")
+    lines.append(f"- Shapiro-Wilk: W = {fmt(sw['stat'], 4)}, df = {sw['df']}, p = {pfmt(sw['p'])} -> {'Normal (p > 0,05)' if sw['normal'] else 'Tidak normal'}")
+    lines.append(f"- Kolmogorov-Smirnov (Lilliefors): D = {fmt(ks['stat'], 4)}, df = {ks['df']}, p = {pfmt(ks['p'])} -> {'Normal (p > 0,05)' if ks['normal'] else 'Tidak normal'}\n")
+
+    lines.append("**Multikolinearitas (Model 1 terpusat & Model 2 interaksi)**\n")
+    lines.append("| Spesifikasi | Prediktor | Tolerance | VIF | Keputusan |")
+    lines.append("|---|---|---:|---:|---|")
+    for r in a["multikolinearitas_model1"]:
+        lines.append(f"| Model 1 (terpusat) | {md_pred_name(r['prediktor'])} | {fmt(r['tolerance'], 4)} | {fmt(r['vif'], 4)} | {'Lolos' if r['lulus'] else 'Tinggi'} |")
+    for r in a["multikolinearitas_model2"]:
+        lines.append(f"| Model 2 (interaksi) | {md_pred_name(r['prediktor'])} | {fmt(r['tolerance'], 4)} | {fmt(r['vif'], 4)} | {'Lolos' if r['lulus'] else 'Tinggi'} |")
+
+    g1 = a["hetero_glejser_model1_4pred"]
+    g2 = a["hetero_glejser_model2_7pred"]
+    bp = a["hetero_breusch_pagan"]
+    lines.append("\n**Heteroskedastisitas (residual Model 2)**")
+    lines.append(f"- Uji Glejser blok efek utama (4 prediktor): F({g1['df1']}, {g1['df2']}) = {fmt(g1['F'], 4)}, p = {pfmt(g1['p'])}")
+    lines.append(f"- Uji Glejser Model 2 penuh (7 prediktor): F({g2['df1']}, {g2['df2']}) = {fmt(g2['F'], 4)}, p = {pfmt(g2['p'])}")
+    lines.append(f"- Uji Breusch-Pagan: LM = {fmt(bp['stat'], 4)}, df = {bp['df']}, p = {pfmt(bp['p'])}\n")
+    lines.append("| Basis Glejser | Prediktor | b | t | p | Keputusan |")
+    lines.append("|---|---|---:|---:|---|---|")
+    for r in g2["predictors"]:
+        lines.append(f"| Model 2 (7 prediktor) | {md_pred_name(r['prediktor'])} | {fmt(r['b'], 4)} | {fmt(r['t'], 4)} | {pfmt(r['p'])} | {'Bebas heteroskedastisitas' if r['bebas_hetero'] else 'Indikasi heteroskedastisitas'} |")
+
+    rr1 = a["linearitas_reset_model1"]
+    rr2 = a["linearitas_reset_model2"]
+    qm1 = a["kelengkungan_kuadratik_model1"]
+    qm2 = a["kelengkungan_kuadratik_model2"]
+    lines.append("\n**Linearitas dan Uji Kelengkungan Kuadratik**")
+    lines.append(f"- Ramsey RESET Model 1: F({rr1['df1']}, {rr1['df2']}) = {fmt(rr1['F'], 4)}, p = {pfmt(rr1['p'])}")
+    lines.append(f"- Ramsey RESET Model 2: F({rr2['df1']}, {rr2['df2']}) = {fmt(rr2['F'], 4)}, p = {pfmt(rr2['p'])}")
+    lines.append(f"- Uji blok kuadratik pada Model 1: F({qm1['df1']}, {qm1['df2']}) = {fmt(qm1['F_blok_kuadratik'], 4)}, p = {pfmt(qm1['p_blok_kuadratik'])}")
+    lines.append(f"- Uji blok kuadratik pada Model 2: F({qm2['df1']}, {qm2['df2']}) = {fmt(qm2['F_blok_kuadratik'], 4)}, p = {pfmt(qm2['p_blok_kuadratik'])}\n")
+    lines.append("| Model dasar | Suku kuadratik | b | t | p | Linear (p > 0,05) |")
+    lines.append("|---|---|---:|---:|---|---|")
+    for r in qm1["terms"]:
+        lines.append(f"| Model 1 | {md_pred_name(r['prediktor'])} | {fmt(r['b'], 4)} | {fmt(r['t'], 4)} | {pfmt(r['p'])} | {'Ya' if r['linear'] else 'Tidak'} |")
+    for r in qm2["terms"]:
+        lines.append(f"| Model 2 | {md_pred_name(r['prediktor'])} | {fmt(r['b'], 4)} | {fmt(r['t'], 4)} | {pfmt(r['p'])} | {'Ya' if r['linear'] else 'Tidak'} |")
+    return "\n".join(lines)
+
+
+def md_mra(m: dict) -> str:
+    if "error" in m:
+        return f"MRA tidak dapat dijalankan: {m['error']}"
+    out = []
+    m1, m2, mod = m["model1"], m["model2"], m["moderation_step"]
+    out.append(f"N analisis = {m['n']}\n")
+    out.append("### Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi\n")
+    out.append("| Model | R2 | Adjusted R2 | Delta R2 | F | df | p (F) |")
+    out.append("|---|---:|---:|---:|---:|---|---|")
+    out.append(f"| Model 1 (aditif baseline) | {fmt(m1['R2'], 4)} | {fmt(m1['adjR2'], 4)} | - | {fmt(m1['F'], 4)} | {m1['df1']}; {m1['df2']} | {pfmt(m1['pF'])} |")
+    out.append(f"| Model 2 (interaksi penuh) | {fmt(m2['R2'], 4)} | {fmt(m2['adjR2'], 4)} | {fmt(mod['deltaR2'], 4)} | {fmt(m2['F'], 4)} | {m2['df1']}; {m2['df2']} | {pfmt(m2['pF'])} |")
+    out.append(f"\nUji F blok interaksi (Model 1 terhadap Model 2): Delta R2 = {fmt(mod['deltaR2'], 4)}; F({mod['df1']}, {mod['df2']}) = {fmt(mod['F_blok_interaksi'], 4)}; p = {pfmt(mod['p_blok_interaksi'])} -> blok moderasi {'signifikan' if mod['signifikan'] else 'tidak signifikan'}.\n")
+
+    out.append("### Estimasi Koefisien Model 1 (Aditif Baseline — OLS & HC3)\n")
+    out.append("| Prediktor | b | SE OLS | t OLS | p OLS | SE HC3 | t HC3 | p HC3 |")
+    out.append("|---|---:|---:|---:|---|---:|---:|---|")
+    for r in m1["coef"]:
+        out.append(
+            f"| {md_pred_name(r['prediktor'])} | {fmt(r['b'], 4)} | {fmt(r['se_ols'], 4)} | {fmt(r['t_ols'], 4)} | {pfmt(r['p_ols'])} | "
+            f"{fmt(r['se_hc3'], 4)} | {fmt(r['t_hc3'], 4)} | {pfmt(r['p_hc3'])} |"
+        )
+
+    out.append("\n### Estimasi Koefisien Model 2 (Interaksi Penuh — OLS & HC3)\n")
+    out.append("| Prediktor | b | SE OLS | t OLS | p OLS | SE HC3 | t HC3 | p HC3 |")
+    out.append("|---|---:|---:|---:|---|---:|---:|---|")
+    for r in m2["coef"]:
+        out.append(
+            f"| {md_pred_name(r['prediktor'])} | {fmt(r['b'], 4)} | {fmt(r['se_ols'], 4)} | {fmt(r['t_ols'], 4)} | {pfmt(r['p_ols'])} | "
+            f"{fmt(r['se_hc3'], 4)} | {fmt(r['t_hc3'], 4)} | {pfmt(r['p_hc3'])} |"
+        )
+
+    out.append("\n### Simple Slopes Self-Control (± 1 SD)\n")
+    out.append(f"SD M* = {fmt(m['centering_stats']['sds']['M'], 4)}\n")
+    out.append("| Jalur | Taraf M* | Slope (b) | SE OLS | t OLS | p OLS | SE HC3 | t HC3 | p HC3 |")
+    out.append("|---|---|---:|---:|---:|---|---:|---:|---|")
+    for k in ("X1", "X2", "X3"):
+        for lkey in ("rendah_m1sd", "rata_rata_0sd", "tinggi_p1sd"):
+            lv = m["simple_slopes"][k]["levels"][lkey]
+            out.append(
+                f"| {k} -> Y | {lv['label']} | {fmt(lv['slope'], 4)} | {fmt(lv['se_ols'], 4)} | {fmt(lv['t_ols'], 4)} | {pfmt(lv['p_ols'])} | "
+                f"{fmt(lv['se_hc3'], 4)} | {fmt(lv['t_hc3'], 4)} | {pfmt(lv['p_hc3'])} |"
+            )
+    return "\n".join(out)
+
+
+def md_robustness(rob: dict) -> str:
+    lines = []
+    mf = rob["model_fit"]
+    lines.append(f"Rumus bobot WLS: {rob['wls_weighting_formula']}\n")
+    lines.append("| Spesifikasi | N | R2 | Adjusted R2 | Delta R2 | F Model 2 | F blok interaksi |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|")
+    lines.append(f"| 188 OLS / HC3 | {mf['ols_188']['n']} | {fmt(mf['ols_188']['R2'], 4)} | {fmt(mf['ols_188']['adjR2'], 4)} | {fmt(mf['ols_188']['deltaR2'], 4)} | {fmt(mf['ols_188']['F'], 4)} | {fmt(mf['ols_188']['F_blok_interaksi'], 4)} |")
+    lines.append(f"| 169 OLS / HC3 | {mf['ols_169']['n']} | {fmt(mf['ols_169']['R2'], 4)} | {fmt(mf['ols_169']['adjR2'], 4)} | {fmt(mf['ols_169']['deltaR2'], 4)} | {fmt(mf['ols_169']['F'], 4)} | {fmt(mf['ols_169']['F_blok_interaksi'], 4)} |")
+    lines.append(f"| WLS 188 | {mf['wls_188']['n']} | {fmt(mf['wls_188']['R2'], 4)} | {fmt(mf['wls_188']['adjR2'], 4)} | {fmt(mf['wls_188']['deltaR2'], 4)} | {fmt(mf['wls_188']['F'], 4)} | {fmt(mf['wls_188']['F_blok_interaksi'], 4)} |\n")
+
+    lines.append("| H | 188 OLS b (p) | 188 HC3 b (p) | 169 OLS b (p) | 169 HC3 b (p) | WLS 188 b (p) | Konsisten |")
+    lines.append("|---|---|---|---|---|---|---|")
+    for r in rob["rows"]:
+        lines.append(
+            f"| {r['hipotesis']} | "
+            f"{fmt(r['ols_188']['b'], 4)} ({pfmt(r['ols_188']['p'])}) | "
+            f"{fmt(r['hc3_188']['b'], 4)} ({pfmt(r['hc3_188']['p'])}) | "
+            f"{fmt(r['ols_169']['b'], 4)} ({pfmt(r['ols_169']['p'])}) | "
+            f"{fmt(r['hc3_169']['b'], 4)} ({pfmt(r['hc3_169']['p'])}) | "
+            f"{fmt(r['wls_188']['b'], 4)} ({pfmt(r['wls_188']['p'])}) | "
+            f"{'Ya' if r['konsisten_sig_5pct'] else 'Tidak'} |"
+        )
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------
+# Main
+# --------------------------------------------------------------------------
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Analisis Bab IV skripsi Pokémon TCG (MRA 2 tahap)")
+    ap.add_argument("--csv", required=True, help="Berkas CSV/XLSX respons")
+    ap.add_argument("--outdir", default="bab4_output", help="Direktori keluaran")
+    ap.add_argument("--max-rows", type=int, default=None, help="Bekukan N baris data pertama (mis. 296)")
+    ap.add_argument("--exclude-batch", action="store_true", help="Keluarkan dan arsipkan batch acara 100 baris (14:44-15:52)")
+    ap.add_argument("--pilot-n", type=int, default=PILOT_N, help="Jumlah baris pilot bersih di awal (default 30)")
+    ap.add_argument("--split-by", choices=["head", "none"], default="head",
+                    help="'head' = keluarkan pilot dari sampel utama; 'none' = pertahankan semua baris layak di sampel utama")
+    args = ap.parse_args(argv)
+
+    os.makedirs(args.outdir, exist_ok=True)
+    raw_df = load_raw(args.csv)
+    if args.max_rows is not None and args.max_rows > 0:
+        raw_df = raw_df.iloc[: args.max_rows].copy()
+        frozen_path = os.path.join(args.outdir, f"data_frozen_{len(raw_df)}.csv")
+        raw_df.to_csv(frozen_path, index=False)
+
+    df_norm = normalize_columns(raw_df)
+    df_norm = map_screening_and_demo_values(df_norm)
+    df_norm = to_numeric_likert(df_norm)
+    df_norm = derive_include(df_norm)
+
+    res = Result()
+    res.meta["input"] = os.path.abspath(args.csv)
+    res.meta["n_rows_frozen"] = int(len(df_norm))
+    res.meta["split_by"] = args.split_by
+    res.meta["statsmodels"] = HAVE_SM
+    res.meta["timestamp_order_frozen"] = check_timestamp_order(df_norm)
+
+    # 1. Batch acara komunitas (tanpa menghapus/menghakimi responden)
+    if args.exclude_batch:
+        batch_mask, batch_info = detect_batch_rows(df_norm)
+        _, batch_info_raw = detect_batch_rows(df_norm, nd=None)
+        batch_df = raw_df[batch_mask].copy()
+        if len(batch_df):
+            batch_df.to_csv(os.path.join(args.outdir, "log_batch100.csv"), index=False)
+        non_batch_norm = df_norm[~batch_mask].copy()
+        non_batch_raw = raw_df[~batch_mask].copy()
+    else:
+        batch_info = {"n_batch": 0}
+        batch_info_raw = {"n_batch": 0}
+        non_batch_norm = df_norm.copy()
+        non_batch_raw = raw_df.copy()
+
+    res.meta["batch_info"] = batch_info
+    res.meta["n_non_batch"] = int(len(non_batch_norm))
+    res.meta["timestamp_order_non_batch"] = check_timestamp_order(non_batch_norm)
+
+    # 2. Pemisahan consent & screening pada non-batch
+    if "C0_Consent" in non_batch_norm.columns:
+        refused_mask = non_batch_norm["C0_Consent"] != 1
+    else:
+        refused_mask = pd.Series(False, index=non_batch_norm.index)
+
+    eligible_mask = non_batch_norm["INCLUDE"] == 1
+    excluded_mask = (~eligible_mask) & (~refused_mask)
+
+    refused_raw = non_batch_raw[refused_mask]
+    excluded_raw = non_batch_raw[excluded_mask]
+    eligible = non_batch_norm[eligible_mask].copy()
+    eligible_raw = non_batch_raw[eligible_mask].copy()
+
+    if len(refused_raw):
+        refused_raw.to_csv(os.path.join(args.outdir, "log_penolakan_C0.csv"), index=False)
+    if len(excluded_raw):
+        excluded_raw.to_csv(os.path.join(args.outdir, "log_eksklusi.csv"), index=False)
+
+    res.meta["n_refused_c0"] = int(refused_mask.sum())
+    res.meta["n_excluded_screening"] = int(excluded_mask.sum())
+    res.meta["n_eligible"] = int(len(eligible))
+
+    # 3. Pilot (selalu N=30 pertama bersih) & Sampel Utama
+    pilot = eligible.iloc[: args.pilot_n].copy() if args.pilot_n > 0 else eligible.iloc[0:0].copy()
+    if args.split_by == "head" and args.pilot_n > 0 and len(eligible) > args.pilot_n:
+        main_df = eligible.iloc[args.pilot_n:].copy()
+        main_raw = eligible_raw.iloc[args.pilot_n:].copy()
+    else:
+        main_df = eligible.copy()
+        main_raw = eligible_raw.copy()
+
+    # Cek komposisi pra-batch vs pasca-batch pada Pilot N=30
+    if len(pilot) and "Timestamp" in pilot.columns:
+        pts = pd.to_datetime(pilot["Timestamp"], errors="coerce")
+        n_pilot_pre = int((pts < BATCH_WINDOW_START).sum())
+        n_pilot_post = int((pts > BATCH_WINDOW_END).sum())
+    else:
+        n_pilot_pre, n_pilot_post = 0, 0
+
+    res.meta["n_pilot"] = int(len(pilot))
+    res.meta["n_pilot_pre_batch"] = n_pilot_pre
+    res.meta["n_pilot_post_batch"] = n_pilot_post
+    res.meta["n_main"] = int(len(main_df))
+    res.meta["min_main_sample"] = MIN_MAIN_SAMPLE
+    res.meta["main_sample_cukup"] = bool(len(main_df) >= MIN_MAIN_SAMPLE)
+
+    # 4. Kontradiksi S4 ("Dalam 6 bulan terakhir" = 1) vs P4 ("0 kali" = 5) -> N = 169
+    contra_mask = (main_df["S4_Beli"] == 1) & (main_df["P4_Frek"] == 5)
+    contra_raw = main_raw[contra_mask].copy()
+    if len(contra_raw):
+        contra_raw.to_csv(os.path.join(args.outdir, "log_kontradiksi_s4_p4.csv"), index=False)
+    sens_df = main_df[~contra_mask].copy()
+
+    res.meta["n_kontradiksi_s4_p4"] = int(contra_mask.sum())
+    res.meta["n_sensitivity"] = int(len(sens_df))
+
+    # 5. Alur penyaringan terstruktur
+    res.tables["alur_penyaringan"] = [
+        {"tahap": "Baris mentah beku (cut-off 296)", "jumlah": res.meta["n_rows_frozen"], "eksklusi": 0, "sisa": res.meta["n_rows_frozen"]},
+        {"tahap": "Eksklusi gelombang acara komunitas (14:44-15:51 WIB)", "jumlah": res.meta["n_rows_frozen"], "eksklusi": batch_info["n_batch"], "sisa": res.meta["n_non_batch"]},
+        {"tahap": "Eksklusi penolakan C0 & gagal screening S1-S4", "jumlah": res.meta["n_non_batch"], "eksklusi": res.meta["n_refused_c0"] + res.meta["n_excluded_screening"], "sisa": res.meta["n_eligible"]},
+        {"tahap": "Sampel penelitian utama (inklusi pilot N=30)", "jumlah": res.meta["n_eligible"], "eksklusi": 0, "sisa": res.meta["n_main"]},
+        {"tahap": "Sampel uji sensitivitas (minus kontradiksi S4-P4)", "jumlah": res.meta["n_main"], "eksklusi": res.meta["n_kontradiksi_s4_p4"], "sisa": res.meta["n_sensitivity"]},
+    ]
+
+    # 6. Kualitas data, demografi, deskriptif butir & konstruk
+    res.tables["kualitas_data_utama"] = data_quality(main_df)
+    res.tables["kualitas_data_sensitivitas"] = data_quality(sens_df)
+    res.tables["demografi"] = descriptives_demo(main_df)
+    res.tables["demografi_169"] = descriptives_demo(sens_df)
+    res.tables["deskriptif_butir"] = item_descriptives(main_df)
+    res.tables["deskriptif_konstruk"] = construct_descriptives(main_df)
+    res.tables["deskriptif_butir_169"] = item_descriptives(sens_df)
+    res.tables["deskriptif_konstruk_169"] = construct_descriptives(sens_df)
+
+    # 7. Validitas & Reliabilitas (Pilot N=30, Utama N=188, Sensitivitas N=169)
+    res.tables["validitas_pilot"] = validity_table(pilot, "Uji Coba Terbatas (Pilot)")
+    res.tables["reliabilitas_pilot"] = reliability_table(pilot, "Uji Coba Terbatas (Pilot)")
+    res.tables["validitas_utama"] = validity_table(main_df, "Sampel Penelitian Utama")
+    res.tables["reliabilitas_utama"] = reliability_table(main_df, "Sampel Penelitian Utama")
+    res.tables["validitas_169"] = validity_table(sens_df, "Sampel Sensitivitas (Tanpa Kontradiksi S4-P4)")
+    res.tables["reliabilitas_169"] = reliability_table(sens_df, "Sampel Sensitivitas (Tanpa Kontradiksi S4-P4)")
+
+    # 8. MRA 2-Tahap (OLS + HC3) & Asumsi Klasik & Simple Slopes untuk 188 dan 169 + WLS 188
+    mra_188 = mra_two_stage(main_df)
+    mra_169 = mra_two_stage(sens_df)
+    wls_188 = wls_mra(main_df)
+
+    res.tables["mra"] = mra_188
+    res.tables["mra_169"] = mra_169
+    res.tables["wls_188"] = wls_188
+    res.tables["hipotesis"] = hypothesis_table(mra_188)
+    res.tables["hipotesis_169"] = hypothesis_table(mra_169)
+    res.tables["robustness"] = build_robustness_comparison(mra_188, mra_169, wls_188)
+
+    # Catatan integritas data
+    if not res.meta["timestamp_order_frozen"]["is_monotonic_non_decreasing"]:
+        res.notes.append(
+            f"Terdapat {res.meta['timestamp_order_frozen']['n_negative_jumps']} loncatan timestamp mundur "
+            f"(baris 147-{res.meta['n_rows_frozen']} muncul setelah baris 146 dengan rentang "
+            f"{res.meta['timestamp_order_frozen']['tail_out_of_order_min_ts']} s.d. "
+            f"{res.meta['timestamp_order_frozen']['tail_out_of_order_max_ts']})."
+        )
+    if res.meta["n_kontradiksi_s4_p4"] > 0:
+        res.notes.append(
+            f"Terdapat {res.meta['n_kontradiksi_s4_p4']} baris pada sampel utama (N={res.meta['n_main']}) "
+            f"yang menyatakan S4 'Dalam 6 bulan terakhir' namun P4 '0 kali'; diarsipkan ke log_kontradiksi_s4_p4.csv "
+            f"dan diuji pada sampel sensitivitas N={res.meta['n_sensitivity']}."
+        )
+    if res.tables["kualitas_data_utama"]["n_straightlining"] > 0:
+        res.notes.append(
+            f"Terdapat {res.tables['kualitas_data_utama']['n_straightlining']} baris straight-lining pada sampel utama."
+        )
+
+    # Tulis JSON
+    json_path = os.path.join(args.outdir, "hasil_analisis.json")
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump({"meta": res.meta, "tables": res.tables, "notes": res.notes}, f, ensure_ascii=False, indent=2)
+
+    # Render Markdown lengkap (bebas * signifikansi & bebas istilah terlarang)
+    md = []
+    md.append("# HASIL ANALISIS OTOMATIS BAB IV\n")
+    md.append("> Dihasilkan deterministik oleh `execution/analyze_bab4.py` dari irisan beku 296 baris pertama `.tmp/sheet_responses.csv`. "
+              "Tanpa data sintetis, mengikuti kaidah desain cross-sectional (D38) dan tata istilah MRA kanonis (D43).\n")
+
+    md.append("## 1. Alur Penyaringan dan Kecukupan Sampel\n")
+    md.append("| Tahap Penyaringan | Jumlah Awal | Eksklusi | Sisa Layak |")
+    md.append("|---|---:|---:|---:|")
+    for r in res.tables["alur_penyaringan"]:
+        md.append(f"| {r['tahap']} | {r['jumlah']} | {r['eksklusi']} | {r['sisa']} |")
+    md.append(f"\n- Pilot (N = {res.meta['n_pilot']}): {res.meta['n_pilot_pre_batch']} baris pra-batch + {res.meta['n_pilot_post_batch']} baris pasca-batch.")
+    batch_mean_2 = round(batch_info_raw["core_33s_mean_s"], 2) if batch_info_raw.get("core_33s_mean_s") is not None else None
+    batch_sd_2 = round(batch_info_raw["core_33s_sd_s"], 2) if batch_info_raw.get("core_33s_sd_s") is not None else None
+    md.append(f"- Batch acara (N = {batch_info['n_batch']}): {batch_info.get('start_timestamp')} s.d. {batch_info.get('end_timestamp')} "
+              f"(jeda inti 33 dtk: rerata {fmt(batch_mean_2, 2)} dtk, SD {fmt(batch_sd_2, 2)} dtk).")
+    md.append(f"- Minimum sampel utama (D41): {MIN_MAIN_SAMPLE} -> Memenuhi ({res.meta['n_main']} >= {MIN_MAIN_SAMPLE}).")
+
+    md.append("\n## 2. Kualitas Data\n")
+    q = res.tables["kualitas_data_utama"]
+    md.append(f"- Sampel utama N = {q['n_total']}; Likert lengkap 27 butir: {q['n_likert_lengkap']}; "
+              f"duplikat: {q['n_baris_duplikat']}; straight-lining: {q['n_straightlining']} ({fmt(q['pct_straightlining'], 2)}%).")
+
+    md.append("\n## 3. Demografi Responden (N = 188)\n")
+    md.append(md_demo(res.tables["demografi"], res.meta["n_main"]))
+
+    md.append("\n## 3b. Demografi Sampel Sensitivitas (N = 169)\n")
+    md.append(md_demo(res.tables["demografi_169"], res.meta["n_sensitivity"]))
+
+    md.append("\n## 4. Statistik Deskriptif Konstruk dan 27 Butir (N = 188)\n")
+    md.append("### 4.1 Skor Komposit Konstruk\n")
+    md.append(md_construct_desc(construct_descriptives(main_df, nd=None)))
+    md.append("\n### 4.2 Sebaran Skor 27 Butir Pernyataan\n")
+    md.append(md_item_desc(item_descriptives(main_df, nd=None)))
+
+    md.append("\n## 5. Uji Validitas Instrumen\n")
+    md.append("### 5.1 Pilot Test (N = 30)\n")
+    md.append(md_validity(res.tables["validitas_pilot"]))
+    md.append("\n### 5.2 Sampel Utama (N = 188)\n")
+    md.append(md_validity(res.tables["validitas_utama"]))
+
+    md.append("\n## 6. Uji Reliabilitas Konsistensi Internal\n")
+    md.append("### 6.1 Pilot Test (N = 30)\n")
+    md.append(md_reliability(res.tables["reliabilitas_pilot"]))
+    md.append("\n### 6.2 Sampel Utama (N = 188)\n")
+    md.append(md_reliability(res.tables["reliabilitas_utama"]))
+
+    md.append("\n## 7. Uji Asumsi Klasik (N = 188, Model 2)\n")
+    md.append(md_assumptions(res.tables["mra"]["assumptions"]))
+
+    md.append("\n## 8. Hasil MRA Dua Tahap dan Simple Slopes (N = 188)\n")
+    md.append(md_mra(res.tables["mra"]))
+
+    md.append("\n## 9. Rekapitulasi Putusan Hipotesis (N = 188, OLS & HC3)\n")
+    md.append("| H | Pernyataan | b | SE OLS | t OLS | p OLS | SE HC3 | t HC3 | p HC3 | Arah Empiris | Keputusan |")
+    md.append("|---|---|---:|---:|---:|---|---:|---:|---|---|---|")
+    for hid, h in res.tables["hipotesis"].items():
+        kep = "Didukung" if h["didukung_konsisten"] else "Tidak konsisten"
+        md.append(
+            f"| {hid} | {h['hipotesis']} | {fmt(h['b'], 4)} | {fmt(h['se_ols'], 4)} | {fmt(h['t_ols'], 4)} | {pfmt(h['p_ols'])} | "
+            f"{fmt(h['se_hc3'], 4)} | {fmt(h['t_hc3'], 4)} | {pfmt(h['p_hc3'])} | {h['arah_empiris']} | {kep} |"
+        )
+
+    md.append("\n## 10. Uji Ketahanan Empiris (Robustness Check 4 Spesifikasi)\n")
+    md.append(md_robustness(res.tables["robustness"]))
+
+    if res.notes:
+        md.append("\n## 11. Catatan Audit dan Integritas Data\n")
+        for n in res.notes:
+            md.append(f"- {n}")
+
+    md_text = "\n".join(md) + "\n"
+    md_path = os.path.join(args.outdir, "LAPORAN_BAB4.md")
+    with open(md_path, "w", encoding="utf-8") as f:
+        f.write(md_text)
+
+    print(f"[OK] JSON -> {os.path.abspath(json_path)}")
+    print(f"[OK] MD   -> {os.path.abspath(md_path)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

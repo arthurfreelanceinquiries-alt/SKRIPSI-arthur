@@ -7,6 +7,59 @@
 
 ---
 
+## 📅 Sesi 24 Desember 2026 (Sesi 43): Penguncian A1–A5 ($N = 188$ Primer + $N = 169$ Sensitivitas), Penulisan Bab III (Batch 100), Bab IV–V, dan Sinkronisasi TUGAS AKHIR
+
+> [!SUMMARY] Tujuan & Solusi Catatan Ini
+> - **Untuk Apa:** Mencatat penguncian keputusan Plan-First Gate A1–A5 (2026-12-23T21:30:28Z), eksekusi analisis statistik penuh Bab IV ($N = 188$ sampel utama + $N = 169$ sensitivitas), penulisan pembaruan Bab III (batch 100), Bab IV–V lengkap, serta transisi naskah `PROPOSAL SKRIPSI` menjadi `TUGAS AKHIR`.
+> - **Masalah yang Diselesaikan:** Menggantikan angka pra-A1 pada `KESIAPAN_DATA_BAB4.md` ($N=169$ utama, $R^2=0{,}5476$, Glejser $p=0{,}017$, H4/H6 non-signifikan pada HC3) dengan eksekusi deterministik berbasis irisan beku 296 baris pertama `.tmp/sheet_responses.csv` (`--max-rows 296 --exclude-batch --split-by none`), sekaligus menyediakan arsip tabel eksternal Bab IV dan naskah `TUGAS AKHIR` yang utuh dan sinkron.
+> - **Keputusan/Output:**
+>   - **Keputusan A1–A5 Arthur Reezan (`2026-12-23T21:30:28Z`):**
+>     - **A1 (Sampel & Irisan Beku):** 296 baris pertama `.tmp/sheet_responses.csv` dikunci sebagai sumber otoritatif (`--max-rows 296 --exclude-batch --split-by none`); sampel utama **$N = 188$** (surplus +77 atas ambang D41 = 111, menyertakan pilot $N = 30$ di dalam sampel utama) dan sampel sensitivitas **$N = 169$** (mengeluarkan 19 kontradiksi S4/P4) menggantikan putusan sementara Sesi 42 ($N = 169$ utama).
+>     - **A2 (Status Naskah):** Transisi label resmi dari `PROPOSAL SKRIPSI` menjadi `TUGAS AKHIR` secara konsisten di seluruh berkas naskah (`01_Naskah_Utama/`).
+>     - **A3 (Struktur Bab):** Mengikuti struktur **Model B Pedoman Penulisan Tugas Akhir FEB UKRIDA 2023** (Bab III pembaruan batch 100 + Bab IV hasil & pembahasan + Bab V simpulan, implikasi, keterbatasan, saran).
+>     - **A4 (Cakupan Wilayah):** Variabel profil `P3` mencakup 100% delapan kecamatan di Jakarta Barat (Cengkareng, Grogol Petamburan, Kalideres, Kebon Jeruk, Kembangan, Palmerah, Taman Sari, Tambora).
+>     - **A5 (Arsip Statistik Eksternal):** Seluruh luaran deterministik Python/MRA diarsipkan pada `03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4/` (`LAPORAN_BAB4.md`, `hasil_analisis.json`, `log_kontradiksi_s4_p4.csv`).
+>   - **Hasil Statistik Kanonis (`LAPORAN_BAB4.md` / `hasil_analisis.json`):**
+>     - **Validitas & Reliabilitas:** Pada pilot $N = 30$ ($r_{\text{tabel}} = 0{,}361$), butir `M2` mencatat $r_{\text{corrected}} = 0{,}3125 < 0{,}361$ dengan Cronbach's Alpha konstruk $M = 0{,}7502$; pada sampel utama $N = 188$ ($r_{\text{tabel}} = 0{,}1432$), **seluruh 27 butir valid** dengan `M2` naik menjadi $r_{\text{corrected}} = 0{,}6928$ serta Cronbach's Alpha tinggi (`Y = 0,9521`, `X1 = 0,8978`, `X2 = 0,9076`, `X3 = 0,9151`, `M = 0,9015`).
+>     - **Uji Asumsi Klasik ($N = 188$, Model 2):** Normalitas residual terpenuhi (Shapiro-Wilk $W = 0{,}9925$, $p = 0{,}451$; Kolmogorov-Smirnov $D = 0{,}0426$, $p = 0{,}589$); multikolinearitas aman (Max VIF Model 2 = $1{,}2056$ pada $X_1^* \times M^*$); bebas heteroskedastisitas (Glejser 4 prediktor $F(4,183) = 0{,}6132$, $p = 0{,}654$; Glejser 7 prediktor $F(7,180) = 0{,}4243$, $p = 0{,}886$; Breusch-Pagan $LM = 4{,}8948$, $p = 0{,}673$); uji blok kuadratik tidak signifikan pada Model 1 maupun Model 2 ($p \ge 0{,}237$); Ramsey RESET signifikan ($p < 0{,}001$) dan dicatat jujur sebagai keterbatasan bentuk fungsional (*functional-form limitation*); sesuai kaidah desain *cross-sectional* ([[04_Riset_&_Metodologi/SOURCE_OF_TRUTH.md]] D38), uji autokorelasi tidak diterapkan dengan pencantuman *disclaimer* eksplisit.
+>     - **MRA Dua Tahap & Hipotesis ($N = 188$):** Model 1 $R^2 = 0{,}4662$ (Adjusted $R^2 = 0{,}4546$, $F(4,183) = 39{,}9625$, $p < 0{,}001$); Model 2 $R^2 = 0{,}5911$ (Adjusted $R^2 = 0{,}5752$, $F(7,180) = 37{,}1751$, $p < 0{,}001$); peningkatan varian $\Delta R^2 = 0{,}1249$ ($F(3,180) = 18{,}3250$, $p < 0{,}001$). Seluruh hipotesis **H1–H6 didukung ($p < 0{,}05$)** secara konsisten pada empat spesifikasi (`188 OLS`, `188 HC3`, `169 OLS`/`HC3`, dan `WLS 188`): $X_1^*$ ($b = +0{,}3604$), $X_2^*$ ($b = +0{,}3846$), $X_3^*$ ($b = +0{,}3385$), $X_1^* \times M^*$ ($b = -0{,}2688$), $X_2^* \times M^*$ ($b = -0{,}1959$), dan $X_3^* \times M^*$ ($b = -0{,}2722$).
+>   - **Keterbatasan Transparan yang Didokumentasikan:**
+>     - 100 baris batch acara komunitas (baris 14–113, `14:44:07`–`15:51:56` WIB, jeda inti 33 detik dengan SD $0{,}58$ detik) dikecualikan dari analisis dan diarsipkan sebagai bukti; redaksi Bab III ditulis jujur sebagai pengisian didampingi peneliti / jawaban lisan.
+>     - 19 baris kontradiksi S4 ("6 bulan terakhir") vs P4 ("0 kali") tetap dipertahankan pada sampel utama $N = 188$, diarsipkan di `log_kontradiksi_s4_p4.csv`, dan diuji ketahanannya melalui sampel sensitivitas $N = 169$.
+>     - Tercatat 1 loncatan *timestamp* mundur (baris 146 $\rightarrow$ baris 147, rentang `2026-12-08 07:35:45` s.d. `2026-12-21 06:11:27`) pada irisan beku 296 baris.
+>     - Ekspor PDF `TUGAS AKHIR` dilakukan melalui LibreOffice dari `.docx` karena toolchain `xelatex`/`pdflatex`/`bibtex`/`pandoc` tidak tersedia di lingkungan lokal; penyampaian draf jawaban Q36 kepada Dr. Fredella Colline **belum dilakukan** (*human gate* tetap terbuka).
+
+* **File yang Terkait:**
+  - [[03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4/LAPORAN_BAB4.md]]
+  - [[03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4/hasil_analisis.json]]
+  - [[01_Naskah_Utama/Proposal_Arthur_PokemonTCG.tex]]
+  - [[01_Naskah_Utama/PROPOSAL_SKRIPSI_POKEMON_TCG.md]]
+  - [[01_Naskah_Utama/Proposal_Arthur_PokemonTCG.docx]]
+  - [[01_Naskah_Utama/Proposal_Arthur_PokemonTCG.pdf]]
+  - [[04_Riset_&_Metodologi/SOURCE_OF_TRUTH.md]]
+  - [[docs/agent/PROJECT_STATE.md]]
+  - [[docs/agent/OPEN_TASKS.md]]
+
+---
+
+## 📅 Sesi 24 Desember 2026 (Sesi 42 — Audit Pagi): Konfirmasi Lisan Usia ≥ 17 Tahun, Integritas Data Survei, & Penguncian 4 Keputusan Awal Bab IV (Pra-A1)
+
+> [!SUMMARY] Tujuan & Solusi Catatan Ini
+> - **Untuk Apa:** Mencatat bukti konfirmasi kebijakan responden usia ≥ 17 tahun dari Dosen Pembimbing, hasil audit integritas data Google Forms/Sheets (23–24 Des 2026), serta 4 keputusan final Arthur Reezan sebelum penulisan Bab IV–V.
+> - **Masalah yang Diselesaikan:** Menutup temuan terbuka terkait catatan konfirmasi etik/usia ≥ 17 tahun (`Proposal_Arthur_PokemonTCG.tex:981`) dan menyelesaikan 4 keputusan terbuka pada `KESIAPAN_DATA_BAB4.md` §6.
+> - **Keputusan/Output:**
+>   - **Konfirmasi Kebijakan Usia ≥ 17 Tahun (Pembimbing):** Dinyatakan oleh Arthur Reezan bahwa Dr. Fredella Colline telah membaca naskah skripsi berulang kali dan menyatakan oke/menyetujui kebijakan kriteria inklusi usia ≥ 17 tahun serta *informed consent* mandiri secara **lisan** selama rangkaian bimbingan (tidak ada tangkapan layar atau surat tertulis terpisah; dikonfirmasi Arthur pada 24 Des 2026).
+>   - **Audit Integritas & Pembekuan Data:** Total **296 baris** di Google Sheets (`15Qr6064kOsp6x2ALlQr3QwZvba7JVDhQRVPhxk-SjhQ`); **100 baris** batch acara Pokémon berjeda 33,2 dtk (`sd 0,33`) dikecualikan dari analisis dan disimpan sebagai arsip bukti dengan redaksi Bab III yang jujur (pengisian didampingi peneliti / jawaban lisan, bukan kuesioner mandiri daring). Dari **196 baris** di luar batch, **188** lolos screening awal (`C0, S1–S4`) dan lengkap 27 Likert.
+>   - **4 Keputusan Final Bab IV (Arthur, 24 Des 2026):** (1) Dataset analisis dibekukan pada cut-off 296 total baris; (2) Butir **M2** dipertahankan dengan catatan transparan pilot $N=30$ ($r=0{,}313 < 0{,}361$, Alpha $M=0{,}750$) vs sampel analisis akhir; (3) Pelaporan MRA menyajikan **koefisien OLS bersama *standard error* robust HC3 secara berdampingan** (H1–H3 & H5 kokoh; H4 tidak didukung; H6 tidak kokoh pada HC3); (4) **19 baris kontradiksi S4/P4 dibuang dari sampel utama**, sehingga sampel bersih final menjadi **$N = 169$** (surplus +58 atas ambang D41 = 111).
+
+* **File yang Terkait:**
+  - [[07_Review_&_Audit/Respons_Integrity_2026-12-23/LAPORAN_INTEGRITAS_RESPONS.md]]
+  - [[07_Review_&_Audit/Respons_Integrity_2026-12-23/KESIAPAN_DATA_BAB4.md]]
+  - [[docs/agent/PROJECT_STATE.md]]
+  - [[docs/agent/OPEN_TASKS.md]]
+
+---
+
 ## 📅 Sesi 16 Oktober 2026 (Sesi 41): Resolusi Pustaka 80/20, Verifikasi Fisik 14 PDF Full-Text 100% Lulus, dan Distribusi Rules & Skills ke Seluruh Sub-Agent
 
 > [!SUMMARY] Tujuan & Solusi Catatan Ini

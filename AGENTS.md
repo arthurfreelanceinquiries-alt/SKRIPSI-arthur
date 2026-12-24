@@ -1,5 +1,14 @@
 # Agent Instructions
 
+<!-- >>> ARTHURHQ-MEMORY-POINTER (dikelola otomatis, jangan hapus penanda) >>> -->
+## Memori & Identitas Global
+
+Sebelum menjawab pertanyaan tentang Arthur, proyeknya, preferensinya, atau orang yang ia kenal:
+baca `~/Documents/ArthurHQ/AGENTS.md`, lalu `~/Documents/ArthurHQ/index.md`.
+Kontrak ini berlaku di samping kontrak proyek di bawah — bukan menggantikannya.
+Tulis pengetahuan baru HANYA ke `~/Documents/ArthurHQ/inbox/`.
+<!-- <<< ARTHURHQ-MEMORY-POINTER <<< -->
+
 > `AGENTS.md` is the canonical cross-harness contract. `CLAUDE.md`, `GEMINI.md`, and Copilot instructions are thin adapters that point here.
 
 ## Cross-Harness Session Bootstrap (Canonical)

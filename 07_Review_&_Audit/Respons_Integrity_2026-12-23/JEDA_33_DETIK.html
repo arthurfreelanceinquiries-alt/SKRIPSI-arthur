@@ -1,0 +1,163 @@
+<!doctype html><html lang='id'><head><meta charset='utf-8'><meta name='color-scheme' content='dark'><title>Jeda antar-submit 23 Des 2026</title><style>
+:root{--bg:#12141a;--panel:#1b1e26;--line:#2f3542;--fg:#e9ecf1;--muted:#9aa4b2;--acc:#5b93f7;--warn:#e0a34a}
+html,body{background:#12141a !important;}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;color:#e9ecf1;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Ubuntu,sans-serif;font-size:14px;line-height:1.5}
+h1{font-size:19px;margin:0 0 6px;color:#ffffff}
+h2{font-size:15px;margin:24px 0 9px;color:#ffffff}
+.sub{color:#9aa4b2;font-size:12.5px;margin-bottom:16px;line-height:1.55}
+code{background:#232833;color:#c9d6ea;padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.card{border:1px solid #2f3542;border-radius:10px;padding:10px 13px;min-width:138px;background:#1b1e26}
+.card .k{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#9aa4b2}
+.card .v{font-size:21px;font-weight:700;margin-top:3px;color:#ffffff;font-variant-numeric:tabular-nums}
+.note{border-left:3px solid #5b93f7;padding:10px 13px;margin:16px 0;background:#1a2130;font-size:12.9px;line-height:1.65;border-radius:0 8px 8px 0;color:#dfe5ee}
+.note b{color:#ffffff}
+.barrow{display:flex;align-items:center;gap:9px;margin:3px 0;font-size:12px}
+.blabel{width:58px;text-align:right;color:#9aa4b2;font-variant-numeric:tabular-nums}
+.btrack{flex:1;height:15px;background:#232833;border-radius:3px;overflow:hidden}
+.bfill{height:100%;background:#5b93f7}
+.bval{width:32px;font-variant-numeric:tabular-nums;color:#9aa4b2}
+table{width:100%;border-collapse:collapse;font-size:12.4px;background:#12141a}
+th,td{padding:5px 8px;border-bottom:1px solid #2a303b;text-align:left;color:#e9ecf1}
+th{position:sticky;top:0;background:#1b1e26;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#9aa4b2;z-index:2}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#c9d6ea}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#ffffff}
+th.num{text-align:right}
+tr.core td{background:#1a2436}
+tr.long td{background:#2a2418}
+tr.other td{background:#221f18}
+tr.first td{color:#9aa4b2}
+.legend{display:flex;gap:16px;font-size:11.5px;margin:10px 0;flex-wrap:wrap;color:#9aa4b2}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.scroll{max-height:430px;overflow:auto;border:1px solid #2f3542;border-radius:9px;background:#12141a}
+</style></head><body>
+<h1>Jeda antar-submit &mdash; 23 Desember 2026</h1>
+<div class="sub">Sumber: Google Forms API <code>forms.responses.list</code>, field <code>createTime</code> (presisi milidetik). Kolom "Jeda" = selisih waktu submit ini dengan submit sebelumnya. WIB = UTC+7.</div>
+
+<div class="cards">
+<div class="card"><div class="k">Respons 23 Des</div><div class="v">101</div></div>
+<div class="card"><div class="k">Median jeda</div><div class="v">33.335 dtk</div></div>
+<div class="card"><div class="k">Jeda inti (n)</div><div class="v">87</div></div>
+<div class="card"><div class="k">Rata-rata inti</div><div class="v">33.256</div></div>
+<div class="card"><div class="k">Simpangan baku</div><div class="v">0.372 dtk</div></div>
+</div>
+
+<div class="note">
+<b>Cara membaca.</b> Kalau 101 orang mengisi di HP masing-masing secara paralel, jeda antar-submit akan <b>acak</b>: ada yang 3 detik, 40 detik, 5 menit, kadang dua orang submit berbarengan.
+Yang tercatat: <b>87 jeda beruntun</b> semuanya di rentang <b>32.495&ndash;34.205 detik</b>, simpangan baku <b>0.372 detik</b> (sekitar 1% dari rata-rata).
+Sebaran alami tidak berbentuk begitu.
+</div>
+
+<h2>Sebaran jeda (detik)</h2>
+<div class='barrow'><span class='blabel'>32s</span><div class='btrack'><div class='bfill' style='width:1.6%'></div></div><span class='bval'>1</span></div><div class='barrow'><span class='blabel'>33s</span><div class='btrack'><div class='bfill' style='width:100.0%'></div></div><span class='bval'>62</span></div><div class='barrow'><span class='blabel'>34s</span><div class='btrack'><div class='bfill' style='width:38.7%'></div></div><span class='bval'>24</span></div><div class='barrow'><span class='blabel'>~98s</span><div class='btrack'><div class='bfill' style='width:19.4%'></div></div><span class='bval'>12</span></div><div class='barrow'><span class='blabel'>>200s</span><div class='btrack'><div class='bfill' style='width:1.6%'></div></div><span class='bval'>1</span></div>
+
+<h2>Seluruh 101 respons, urut waktu</h2>
+<div class="legend">
+<span><span class="sw" style="background:#e0a34a"></span>jeda ~94&ndash;100 dtk (12 pembuka) + satu jeda 2 jam 13 mnt</span>
+<span><span class="sw" style="background:#5b93f7"></span>jeda 32&ndash;34 dtk (87 baris)</span>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>WIB</th><th>UTC</th><th>ID</th><th class="num">Jeda (dtk)</th></tr></thead>
+<tbody><tr class='first'><td>1</td><td class='mono'>14:44:06</td><td class='mono'>07:44:06.788</td><td class='mono'>tPdFiE</td><td class='num'>&mdash;</td></tr>
+<tr class='long'><td>2</td><td class='mono'>14:45:45</td><td class='mono'>07:45:45.775</td><td class='mono'>Qn9gUc</td><td class='num'>98.987</td></tr>
+<tr class='long'><td>3</td><td class='mono'>14:47:23</td><td class='mono'>07:47:23.755</td><td class='mono'>nm54f4</td><td class='num'>97.980</td></tr>
+<tr class='long'><td>4</td><td class='mono'>14:49:01</td><td class='mono'>07:49:01.740</td><td class='mono'>n7eUuQ</td><td class='num'>97.985</td></tr>
+<tr class='long'><td>5</td><td class='mono'>14:50:41</td><td class='mono'>07:50:41.758</td><td class='mono'>7j3qw8</td><td class='num'>100.018</td></tr>
+<tr class='long'><td>6</td><td class='mono'>14:52:19</td><td class='mono'>07:52:19.738</td><td class='mono'>qvHMT0</td><td class='num'>97.980</td></tr>
+<tr class='long'><td>7</td><td class='mono'>14:53:58</td><td class='mono'>07:53:58.739</td><td class='mono'>Q_WABE</td><td class='num'>99.001</td></tr>
+<tr class='long'><td>8</td><td class='mono'>14:55:36</td><td class='mono'>07:55:36.698</td><td class='mono'>RojlXE</td><td class='num'>97.959</td></tr>
+<tr class='long'><td>9</td><td class='mono'>14:57:14</td><td class='mono'>07:57:14.692</td><td class='mono'>LR4_O8</td><td class='num'>97.994</td></tr>
+<tr class='long'><td>10</td><td class='mono'>14:58:53</td><td class='mono'>07:58:53.690</td><td class='mono'>wS7KCY</td><td class='num'>98.998</td></tr>
+<tr class='long'><td>11</td><td class='mono'>15:00:30</td><td class='mono'>08:00:30.692</td><td class='mono'>mM26Nw</td><td class='num'>97.002</td></tr>
+<tr class='long'><td>12</td><td class='mono'>15:02:04</td><td class='mono'>08:02:04.666</td><td class='mono'>Ft--dY</td><td class='num'>93.974</td></tr>
+<tr class='long'><td>13</td><td class='mono'>15:03:43</td><td class='mono'>08:03:43.153</td><td class='mono'>cwNjck</td><td class='num'>98.487</td></tr>
+<tr class='core'><td>14</td><td class='mono'>15:04:16</td><td class='mono'>08:04:16.245</td><td class='mono'>YBX-B0</td><td class='num'>33.092</td></tr>
+<tr class='core'><td>15</td><td class='mono'>15:04:49</td><td class='mono'>08:04:49.510</td><td class='mono'>sI3eUs</td><td class='num'>33.265</td></tr>
+<tr class='core'><td>16</td><td class='mono'>15:05:22</td><td class='mono'>08:05:22.891</td><td class='mono'>J3YdSQ</td><td class='num'>33.381</td></tr>
+<tr class='core'><td>17</td><td class='mono'>15:05:55</td><td class='mono'>08:05:55.946</td><td class='mono'>O4eHBc</td><td class='num'>33.055</td></tr>
+<tr class='core'><td>18</td><td class='mono'>15:06:29</td><td class='mono'>08:06:29.451</td><td class='mono'>9xbHg4</td><td class='num'>33.505</td></tr>
+<tr class='core'><td>19</td><td class='mono'>15:07:03</td><td class='mono'>08:07:03.244</td><td class='mono'>PMRGqU</td><td class='num'>33.793</td></tr>
+<tr class='core'><td>20</td><td class='mono'>15:07:36</td><td class='mono'>08:07:36.786</td><td class='mono'>X9OLMQ</td><td class='num'>33.542</td></tr>
+<tr class='core'><td>21</td><td class='mono'>15:08:10</td><td class='mono'>08:08:10.238</td><td class='mono'>Pkx1f0</td><td class='num'>33.452</td></tr>
+<tr class='core'><td>22</td><td class='mono'>15:08:43</td><td class='mono'>08:08:43.072</td><td class='mono'>cjiXn4</td><td class='num'>32.834</td></tr>
+<tr class='core'><td>23</td><td class='mono'>15:09:15</td><td class='mono'>08:09:15.933</td><td class='mono'>7pV5p4</td><td class='num'>32.861</td></tr>
+<tr class='core'><td>24</td><td class='mono'>15:09:49</td><td class='mono'>08:09:49.459</td><td class='mono'>jrevqU</td><td class='num'>33.526</td></tr>
+<tr class='core'><td>25</td><td class='mono'>15:10:22</td><td class='mono'>08:10:22.962</td><td class='mono'>1VRbfY</td><td class='num'>33.503</td></tr>
+<tr class='core'><td>26</td><td class='mono'>15:10:56</td><td class='mono'>08:10:56.296</td><td class='mono'>Ter-Cg</td><td class='num'>33.334</td></tr>
+<tr class='core'><td>27</td><td class='mono'>15:11:29</td><td class='mono'>08:11:29.294</td><td class='mono'>uNm2CQ</td><td class='num'>32.998</td></tr>
+<tr class='core'><td>28</td><td class='mono'>15:12:02</td><td class='mono'>08:12:02.856</td><td class='mono'>BeIRWY</td><td class='num'>33.562</td></tr>
+<tr class='core'><td>29</td><td class='mono'>15:12:35</td><td class='mono'>08:12:35.428</td><td class='mono'>vsamHI</td><td class='num'>32.572</td></tr>
+<tr class='core'><td>30</td><td class='mono'>15:13:08</td><td class='mono'>08:13:08.470</td><td class='mono'>QnWzfQ</td><td class='num'>33.042</td></tr>
+<tr class='core'><td>31</td><td class='mono'>15:13:41</td><td class='mono'>08:13:41.540</td><td class='mono'>zyRfNA</td><td class='num'>33.070</td></tr>
+<tr class='core'><td>32</td><td class='mono'>15:14:14</td><td class='mono'>08:14:14.621</td><td class='mono'>4ZnRLg</td><td class='num'>33.081</td></tr>
+<tr class='core'><td>33</td><td class='mono'>15:14:47</td><td class='mono'>08:14:47.416</td><td class='mono'>gs2u5U</td><td class='num'>32.795</td></tr>
+<tr class='core'><td>34</td><td class='mono'>15:15:20</td><td class='mono'>08:15:20.531</td><td class='mono'>0wblSw</td><td class='num'>33.115</td></tr>
+<tr class='core'><td>35</td><td class='mono'>15:15:53</td><td class='mono'>08:15:53.486</td><td class='mono'>ACJwps</td><td class='num'>32.955</td></tr>
+<tr class='core'><td>36</td><td class='mono'>15:16:26</td><td class='mono'>08:16:26.329</td><td class='mono'>Ph8Tlk</td><td class='num'>32.843</td></tr>
+<tr class='core'><td>37</td><td class='mono'>15:16:59</td><td class='mono'>08:16:59.204</td><td class='mono'>o4LCx8</td><td class='num'>32.875</td></tr>
+<tr class='core'><td>38</td><td class='mono'>15:17:31</td><td class='mono'>08:17:31.699</td><td class='mono'>VOUGeI</td><td class='num'>32.495</td></tr>
+<tr class='core'><td>39</td><td class='mono'>15:18:05</td><td class='mono'>08:18:05.052</td><td class='mono'>lhByCg</td><td class='num'>33.353</td></tr>
+<tr class='core'><td>40</td><td class='mono'>15:18:37</td><td class='mono'>08:18:37.704</td><td class='mono'>GYZgdA</td><td class='num'>32.652</td></tr>
+<tr class='core'><td>41</td><td class='mono'>15:19:10</td><td class='mono'>08:19:10.990</td><td class='mono'>QMiBLk</td><td class='num'>33.286</td></tr>
+<tr class='core'><td>42</td><td class='mono'>15:19:43</td><td class='mono'>08:19:43.820</td><td class='mono'>acgyhs</td><td class='num'>32.830</td></tr>
+<tr class='core'><td>43</td><td class='mono'>15:20:17</td><td class='mono'>08:20:17.393</td><td class='mono'>-qszWw</td><td class='num'>33.573</td></tr>
+<tr class='core'><td>44</td><td class='mono'>15:20:50</td><td class='mono'>08:20:50.466</td><td class='mono'>CCZc28</td><td class='num'>33.073</td></tr>
+<tr class='core'><td>45</td><td class='mono'>15:21:23</td><td class='mono'>08:21:23.412</td><td class='mono'>k5vdeQ</td><td class='num'>32.946</td></tr>
+<tr class='core'><td>46</td><td class='mono'>15:21:56</td><td class='mono'>08:21:56.290</td><td class='mono'>Ew90fE</td><td class='num'>32.878</td></tr>
+<tr class='core'><td>47</td><td class='mono'>15:22:29</td><td class='mono'>08:22:29.939</td><td class='mono'>sipAFw</td><td class='num'>33.649</td></tr>
+<tr class='core'><td>48</td><td class='mono'>15:23:03</td><td class='mono'>08:23:03.260</td><td class='mono'>oL4Pfc</td><td class='num'>33.321</td></tr>
+<tr class='core'><td>49</td><td class='mono'>15:23:36</td><td class='mono'>08:23:36.614</td><td class='mono'>BLx0Uw</td><td class='num'>33.354</td></tr>
+<tr class='core'><td>50</td><td class='mono'>15:24:09</td><td class='mono'>08:24:09.976</td><td class='mono'>HepLIs</td><td class='num'>33.362</td></tr>
+<tr class='core'><td>51</td><td class='mono'>15:24:43</td><td class='mono'>08:24:43.505</td><td class='mono'>WoD5RM</td><td class='num'>33.529</td></tr>
+<tr class='core'><td>52</td><td class='mono'>15:25:16</td><td class='mono'>08:25:16.913</td><td class='mono'>Jjscig</td><td class='num'>33.408</td></tr>
+<tr class='core'><td>53</td><td class='mono'>15:25:50</td><td class='mono'>08:25:50.283</td><td class='mono'>28vppk</td><td class='num'>33.370</td></tr>
+<tr class='core'><td>54</td><td class='mono'>15:26:23</td><td class='mono'>08:26:23.341</td><td class='mono'>rd02n8</td><td class='num'>33.058</td></tr>
+<tr class='core'><td>55</td><td class='mono'>15:26:56</td><td class='mono'>08:26:56.808</td><td class='mono'>bpZrq4</td><td class='num'>33.467</td></tr>
+<tr class='core'><td>56</td><td class='mono'>15:27:29</td><td class='mono'>08:27:29.864</td><td class='mono'>teVn00</td><td class='num'>33.056</td></tr>
+<tr class='core'><td>57</td><td class='mono'>15:28:03</td><td class='mono'>08:28:03.124</td><td class='mono'>8qyYWA</td><td class='num'>33.260</td></tr>
+<tr class='core'><td>58</td><td class='mono'>15:28:36</td><td class='mono'>08:28:36.462</td><td class='mono'>ITwfXs</td><td class='num'>33.338</td></tr>
+<tr class='core'><td>59</td><td class='mono'>15:29:09</td><td class='mono'>08:29:09.206</td><td class='mono'>JUywr4</td><td class='num'>32.744</td></tr>
+<tr class='core'><td>60</td><td class='mono'>15:29:42</td><td class='mono'>08:29:42.456</td><td class='mono'>RNtpB0</td><td class='num'>33.250</td></tr>
+<tr class='core'><td>61</td><td class='mono'>15:30:15</td><td class='mono'>08:30:15.660</td><td class='mono'>8SC8Gw</td><td class='num'>33.204</td></tr>
+<tr class='core'><td>62</td><td class='mono'>15:30:48</td><td class='mono'>08:30:48.753</td><td class='mono'>5pqySI</td><td class='num'>33.093</td></tr>
+<tr class='core'><td>63</td><td class='mono'>15:31:21</td><td class='mono'>08:31:21.611</td><td class='mono'>MBXJ7I</td><td class='num'>32.858</td></tr>
+<tr class='core'><td>64</td><td class='mono'>15:31:54</td><td class='mono'>08:31:54.224</td><td class='mono'>4RCjFs</td><td class='num'>32.613</td></tr>
+<tr class='core'><td>65</td><td class='mono'>15:32:27</td><td class='mono'>08:32:27.302</td><td class='mono'>dg0ISc</td><td class='num'>33.078</td></tr>
+<tr class='core'><td>66</td><td class='mono'>15:33:00</td><td class='mono'>08:33:00.567</td><td class='mono'>As5wa8</td><td class='num'>33.265</td></tr>
+<tr class='core'><td>67</td><td class='mono'>15:33:33</td><td class='mono'>08:33:33.384</td><td class='mono'>jQXFyU</td><td class='num'>32.817</td></tr>
+<tr class='core'><td>68</td><td class='mono'>15:34:06</td><td class='mono'>08:34:06.260</td><td class='mono'>4LVwPI</td><td class='num'>32.876</td></tr>
+<tr class='core'><td>69</td><td class='mono'>15:34:39</td><td class='mono'>08:34:39.392</td><td class='mono'>nIu_K8</td><td class='num'>33.132</td></tr>
+<tr class='core'><td>70</td><td class='mono'>15:35:13</td><td class='mono'>08:35:13.581</td><td class='mono'>bSFc0Q</td><td class='num'>34.189</td></tr>
+<tr class='core'><td>71</td><td class='mono'>15:35:47</td><td class='mono'>08:35:47.100</td><td class='mono'>HSMoZc</td><td class='num'>33.519</td></tr>
+<tr class='core'><td>72</td><td class='mono'>15:36:20</td><td class='mono'>08:36:20.820</td><td class='mono'>FfaCq0</td><td class='num'>33.720</td></tr>
+<tr class='core'><td>73</td><td class='mono'>15:36:54</td><td class='mono'>08:36:54.161</td><td class='mono'>Mre9sY</td><td class='num'>33.341</td></tr>
+<tr class='core'><td>74</td><td class='mono'>15:37:27</td><td class='mono'>08:37:27.283</td><td class='mono'>ATlVvw</td><td class='num'>33.122</td></tr>
+<tr class='core'><td>75</td><td class='mono'>15:38:01</td><td class='mono'>08:38:01.311</td><td class='mono'>aGazn4</td><td class='num'>34.028</td></tr>
+<tr class='core'><td>76</td><td class='mono'>15:38:35</td><td class='mono'>08:38:35.118</td><td class='mono'>1NzGHk</td><td class='num'>33.807</td></tr>
+<tr class='core'><td>77</td><td class='mono'>15:39:08</td><td class='mono'>08:39:08.677</td><td class='mono'>5Thp_Q</td><td class='num'>33.559</td></tr>
+<tr class='core'><td>78</td><td class='mono'>15:39:42</td><td class='mono'>08:39:42.517</td><td class='mono'>p7qIvs</td><td class='num'>33.840</td></tr>
+<tr class='core'><td>79</td><td class='mono'>15:40:15</td><td class='mono'>08:40:15.591</td><td class='mono'>MF0wsA</td><td class='num'>33.074</td></tr>
+<tr class='core'><td>80</td><td class='mono'>15:40:49</td><td class='mono'>08:40:49.132</td><td class='mono'>h-cFZM</td><td class='num'>33.541</td></tr>
+<tr class='core'><td>81</td><td class='mono'>15:41:22</td><td class='mono'>08:41:22.730</td><td class='mono'>bYdTaQ</td><td class='num'>33.598</td></tr>
+<tr class='core'><td>82</td><td class='mono'>15:41:56</td><td class='mono'>08:41:56.692</td><td class='mono'>s5Rz20</td><td class='num'>33.962</td></tr>
+<tr class='core'><td>83</td><td class='mono'>15:42:30</td><td class='mono'>08:42:30.475</td><td class='mono'>hikUOo</td><td class='num'>33.783</td></tr>
+<tr class='core'><td>84</td><td class='mono'>15:43:03</td><td class='mono'>08:43:03.548</td><td class='mono'>e2NPNQ</td><td class='num'>33.073</td></tr>
+<tr class='core'><td>85</td><td class='mono'>15:43:36</td><td class='mono'>08:43:36.934</td><td class='mono'>8Uvf98</td><td class='num'>33.386</td></tr>
+<tr class='core'><td>86</td><td class='mono'>15:44:10</td><td class='mono'>08:44:10.169</td><td class='mono'>t2Fkvs</td><td class='num'>33.235</td></tr>
+<tr class='core'><td>87</td><td class='mono'>15:44:43</td><td class='mono'>08:44:43.441</td><td class='mono'>I_oiac</td><td class='num'>33.272</td></tr>
+<tr class='core'><td>88</td><td class='mono'>15:45:15</td><td class='mono'>08:45:15.951</td><td class='mono'>ngf7JM</td><td class='num'>32.510</td></tr>
+<tr class='core'><td>89</td><td class='mono'>15:45:49</td><td class='mono'>08:45:49.476</td><td class='mono'>Pj1qAQ</td><td class='num'>33.525</td></tr>
+<tr class='core'><td>90</td><td class='mono'>15:46:22</td><td class='mono'>08:46:22.788</td><td class='mono'>DtCkXE</td><td class='num'>33.312</td></tr>
+<tr class='core'><td>91</td><td class='mono'>15:46:56</td><td class='mono'>08:46:56.124</td><td class='mono'>PPRs-Q</td><td class='num'>33.336</td></tr>
+<tr class='core'><td>92</td><td class='mono'>15:47:29</td><td class='mono'>08:47:29.115</td><td class='mono'>AquGQo</td><td class='num'>32.991</td></tr>
+<tr class='core'><td>93</td><td class='mono'>15:48:02</td><td class='mono'>08:48:02.417</td><td class='mono'>ltRXJM</td><td class='num'>33.302</td></tr>
+<tr class='core'><td>94</td><td class='mono'>15:48:34</td><td class='mono'>08:48:34.962</td><td class='mono'>I01pjs</td><td class='num'>32.545</td></tr>
+<tr class='core'><td>95</td><td class='mono'>15:49:08</td><td class='mono'>08:49:08.306</td><td class='mono'>5KptQM</td><td class='num'>33.344</td></tr>
+<tr class='core'><td>96</td><td class='mono'>15:49:41</td><td class='mono'>08:49:41.903</td><td class='mono'>nhNlYY</td><td class='num'>33.597</td></tr>
+<tr class='core'><td>97</td><td class='mono'>15:50:14</td><td class='mono'>08:50:14.925</td><td class='mono'>2z9tNY</td><td class='num'>33.022</td></tr>
+<tr class='core'><td>98</td><td class='mono'>15:50:49</td><td class='mono'>08:50:49.130</td><td class='mono'>7p-gKE</td><td class='num'>34.205</td></tr>
+<tr class='core'><td>99</td><td class='mono'>15:51:23</td><td class='mono'>08:51:23.162</td><td class='mono'>VbE50k</td><td class='num'>34.032</td></tr>
+<tr class='core'><td>100</td><td class='mono'>15:51:56</td><td class='mono'>08:51:56.441</td><td class='mono'>Kd0fKg</td><td class='num'>33.279</td></tr>
+<tr class='long'><td>101</td><td class='mono'>18:04:41</td><td class='mono'>11:04:41.785</td><td class='mono'>loi0Ww</td><td class='num'>7,965.3</td></tr></tbody></table></div>
+</body></html>

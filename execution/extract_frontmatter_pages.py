@@ -38,6 +38,7 @@ from build_proposal_word import (
     make_run_pure_black,
     add_body_paragraph,
     add_frontmatter_heading,
+    parse_markdown_runs,
     set_col_widths_fixed,
     remove_table_borders,
     set_cell_margins,
@@ -112,7 +113,7 @@ def build_01_pernyataan():
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if c_idx == 1 else WD_ALIGN_PARAGRAPH.LEFT
             make_run_pure_black(p.add_run(val), "Times New Roman", Pt(12), bold=(c_idx == 2))
 
-    add_body_paragraph(doc, "Dengan ini menyatakan dengan sesungguhnya bahwa Proposal Skripsi yang berjudul:", indent=False)
+    add_body_paragraph(doc, "Dengan ini menyatakan dengan sesungguhnya bahwa Tugas Akhir yang berjudul:", indent=False)
 
     p_j = doc.add_paragraph()
     p_j.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -156,7 +157,7 @@ def build_01_pernyataan():
     p_r.paragraph_format.space_before = Pt(12)
     p_r.paragraph_format.line_spacing = 1.15
     p_r.paragraph_format.first_line_indent = Cm(0)
-    make_run_pure_black(p_r.add_run("Jakarta, 12 September 2026\nYang membuat pernyataan,\n\n\n\n\n"), "Times New Roman", Pt(12))
+    make_run_pure_black(p_r.add_run("Jakarta,                  2026\nYang membuat pernyataan,\n\n\n\n\n"), "Times New Roman", Pt(12))
     make_run_pure_black(p_r.add_run("Arthur Reezan\n"), "Times New Roman", Pt(12), bold=True)
     make_run_pure_black(p_r.add_run("NIM: 312023002"), "Times New Roman", Pt(12))
 
@@ -167,12 +168,12 @@ def build_01_pernyataan():
 
 
 # ---------------------------------------------------------------------------
-# 2. Halaman Persetujuan Proposal Skripsi
+# 2. Halaman Persetujuan Tugas Akhir
 # ---------------------------------------------------------------------------
 def build_02_persetujuan():
     doc = _new_doc()
-    add_frontmatter_heading(doc, "HALAMAN PERSETUJUAN PROPOSAL SKRIPSI", page_break=False)
-    add_body_paragraph(doc, "Proposal Skripsi ini diajukan oleh:", indent=False)
+    add_frontmatter_heading(doc, "HALAMAN PERSETUJUAN TUGAS AKHIR", page_break=False)
+    add_body_paragraph(doc, "Tugas Akhir ini diajukan oleh:", indent=False)
 
     tbl_per = doc.add_table(rows=4, cols=3)
     tbl_per.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -199,7 +200,7 @@ def build_02_persetujuan():
     p_j2.paragraph_format.first_line_indent = Cm(0)
     make_run_pure_black(p_j2.add_run(JUDUL), "Times New Roman", Pt(11), bold=True)
 
-    add_body_paragraph(doc, "Telah disetujui untuk diajukan dalam Seminar Proposal Skripsi Program Studi S1 Manajemen Fakultas Ekonomi dan Bisnis Universitas Kristen Krida Wacana.", indent=False)
+    add_body_paragraph(doc, "Telah disetujui untuk diajukan dalam Sidang Tugas Akhir Program Studi S1 Manajemen Fakultas Ekonomi dan Bisnis Universitas Kristen Krida Wacana.", indent=False)
 
     tbl_apv = doc.add_table(rows=3, cols=2)
     tbl_apv.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -247,12 +248,12 @@ def build_02_persetujuan():
 
 
 # ---------------------------------------------------------------------------
-# 3. Halaman Pengesahan Tim Penguji Seminar Proposal
+# 3. Halaman Pengesahan Tim Penguji Tugas Akhir
 # ---------------------------------------------------------------------------
 def build_03_pengesahan():
     doc = _new_doc()
-    add_frontmatter_heading(doc, "HALAMAN PENGESAHAN TIM PENGUJI SEMINAR PROPOSAL", page_break=False)
-    add_body_paragraph(doc, "Proposal Skripsi yang berjudul:", indent=False)
+    add_frontmatter_heading(doc, "HALAMAN PENGESAHAN TIM PENGUJI TUGAS AKHIR", page_break=False)
+    add_body_paragraph(doc, "Tugas Akhir yang berjudul:", indent=False)
 
     p_j3 = doc.add_paragraph()
     p_j3.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -262,7 +263,7 @@ def build_03_pengesahan():
     p_j3.paragraph_format.first_line_indent = Cm(0)
     make_run_pure_black(p_j3.add_run(JUDUL), "Times New Roman", Pt(11), bold=True)
 
-    add_body_paragraph(doc, "Telah dipertahankan di hadapan Tim Penguji Seminar Proposal Skripsi Program Studi S1 Manajemen Fakultas Ekonomi dan Bisnis Universitas Kristen Krida Wacana pada tanggal yang ditetapkan dan dinyatakan telah memenuhi syarat kelayakan.", indent=False)
+    add_body_paragraph(doc, "Telah dipertahankan di hadapan Tim Penguji Tugas Akhir Program Studi S1 Manajemen Fakultas Ekonomi dan Bisnis Universitas Kristen Krida Wacana pada tanggal yang ditetapkan dan dinyatakan telah memenuhi syarat kelayakan.", indent=False)
 
     tbl_penguji = doc.add_table(rows=2, cols=2)
     tbl_penguji.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -297,18 +298,17 @@ def build_04_kata_pengantar():
     doc = _new_doc()
     add_frontmatter_heading(doc, "KATA PENGANTAR", page_break=False)
 
-    add_body_paragraph(doc, "Puji dan syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa atas kasih, anugerah, dan penyertaan-Nya yang senantiasa melimpah, sehingga penulis dapat menyelesaikan penyusunan proposal skripsi yang berjudul **\u201cPENGARUH HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, DAN SPECULATIVE MOTIVE TERHADAP IMPULSIVE BUYING BOOSTER PACK KARTU POK\u00c9MON TCG DENGAN SELF-CONTROL SEBAGAI VARIABEL MODERASI (STUDI PADA KONSUMEN DI JAKARTA BARAT)\u201d** dengan baik, lancar, dan tepat waktu.")
-    add_body_paragraph(doc, "Proposal skripsi ini disusun sebagai salah satu tahapan akademik yang diwajibkan dalam rangka menempuh ujian seminar proposal guna menyelesaikan studi pada Program Studi S1 Manajemen, Konsentrasi Manajemen Keuangan, Fakultas Ekonomi dan Bisnis, Universitas Kristen Krida Wacana (UKRIDA), Jakarta.")
-    add_body_paragraph(doc, "Dalam proses penyusunan naskah proposal ini, penulis mendapatkan banyak bimbingan, arahan metodologis, dukungan moril, serta fasilitas dari berbagai pihak. Oleh karena itu, dengan penuh rasa hormat dan kerendahan hati, penulis menyampaikan terima kasih dan apresiasi yang setinggi-tingginya kepada:")
+    add_body_paragraph(doc, "Puji dan syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa atas limpahan kasih, rahmat, dan karunia-Nya, sehingga tugas akhir berjudul **\u201cPENGARUH HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, DAN SPECULATIVE MOTIVE TERHADAP IMPULSIVE BUYING BOOSTER PACK KARTU POK\u00c9MON TCG DENGAN SELF-CONTROL SEBAGAI VARIABEL MODERASI (STUDI PADA KONSUMEN DI JAKARTA BARAT)\u201d** ini dapat diselesaikan dengan baik sebagai salah satu syarat memperoleh gelar Sarjana Manajemen pada Program Studi S1 Manajemen, Konsentrasi Manajemen Keuangan, Fakultas Ekonomi dan Bisnis, Universitas Kristen Krida Wacana (UKRIDA).")
+    add_body_paragraph(doc, "Dalam proses penyusunan tugas akhir ini, penulis menerima bimbingan, arahan akademis, dan dorongan moral yang sangat berharga. Rasa hormat dan terima kasih mendalam penulis sampaikan kepada:")
 
     kp_points = [
-        "Dr. Fredella Colline, S.E., M.M., CFP\u00ae, PFM, CHCP-A, selaku Dosen Pembimbing Skripsi, yang telah dengan luar biasa sabar, teliti, kritis, dan penuh dedikasi meluangkan waktu serta mencurahkan tenaga dan pikiran dalam membimbing, mengarahkan, dan menyempurnakan naskah proposal ini sejak tahap awal perumusan gagasan hingga penyusunan naskah komprehensif.",
-        "Rita Amelinda, S.E., M.M., selaku Ketua Program Studi S1 Manajemen FEB UKRIDA, atas segala arahan, kemudahan proses administratif, dan bimbingan akademik yang diberikan.",
-        "Bapak dan Ibu Dosen Penguji Seminar Proposal, yang telah bersedia meluangkan waktu untuk menguji, memberikan koreksi kritis, serta masukan yang konstruktif guna menyempurnakan naskah penelitian ini.",
-        "Seluruh Dosen dan Staf Pengajar FEB UKRIDA, yang telah membagikan ilmu pengetahuan, wawasan analisis keuangan, serta etika profesional selama masa perkuliahan penulis.",
-        "Kedua Orang Tua dan Keluarga Tercinta, atas doa yang tiada putus, limpahan kasih sayang, ketulusan pengorbanan, serta dorongan moral dan material yang menjadi sumber kekuatan utama bagi penulis.",
-        "Rekan-rekan Mahasiswa Manajemen FEB UKRIDA Angkatan 2023 dan sahabat seperjuangan, atas diskusi yang membangun, motivasi, dan kerja sama selama proses perkuliahan.",
-        "Komunitas Kolektor dan Pemain Pok\u00e9mon TCG di Jakarta Barat dan Indonesia, yang telah memberikan gambaran nyata mengenai fenomena pasar kartu koleksi di lapangan.",
+        "Dr. Fredella Colline, S.E., M.M., CFP\u00ae, PFM, CHCP-A, selaku Dosen Pembimbing Tugas Akhir, atas ketelitian, kesabaran, bimbingan kritis, dan dedikasi luar biasa dalam membimbing penyusunan tugas akhir ini hingga selesai.",
+        "Rita Amelinda, S.E., M.M., selaku Ketua Program Studi S1 Manajemen FEB UKRIDA, atas arahan administratif dan bimbingan akademik yang senantiasa memudahkan studi penulis.",
+        "Bapak dan Ibu Tim Penguji Tugas Akhir, atas kesediaan menguji serta masukan kritis yang konstruktif demi penyempurnaan naskah penelitian ini.",
+        "Seluruh Dosen dan Staf Pengajar FEB UKRIDA, atas ilmu pengetahuan analisis keuangan dan integritas etika profesional yang telah dibagikan selama masa perkuliahan.",
+        "Kedua Orang Tua dan Keluarga Tercinta, atas doa tiada henti, kasih sayang, dan pengorbanan tulus yang menjadi sumber kekuatan utama bagi penulis.",
+        "Rekan-rekan Mahasiswa Manajemen FEB UKRIDA Angkatan 2023, atas diskusi ilmiah, motivasi, dan persahabatan erat selama masa studi.",
+        "Komunitas Kolektor dan Pemain Pok\u00e9mon TCG di Jakarta Barat dan Indonesia, atas partisipasi dan dinamika empiris pasar kartu hobi di lapangan.",
     ]
     for idx, kpt in enumerate(kp_points):
         p_kp = doc.add_paragraph()
@@ -321,7 +321,7 @@ def build_04_kata_pengantar():
         make_run_pure_black(p_kp.add_run(f"{idx+1}.  "), "Times New Roman", Pt(12), bold=True)
         make_run_pure_black(p_kp.add_run(kpt), "Times New Roman", Pt(12))
 
-    add_body_paragraph(doc, "Penulis menyadari bahwa proposal ini masih jauh dari kesempurnaan. Kritik dan saran yang membangun sangat diharapkan demi penyempurnaan karya ilmiah ini ke depan. Semoga proposal skripsi ini dapat memberikan manfaat akademis dan praktis bagi perkembangan kajian ilmu manajemen keuangan perilaku di Indonesia.")
+    add_body_paragraph(doc, "Penulis menyadari bahwa tugas akhir ini masih memiliki keterbatasan. Segala kritik dan saran membangun sangat diharapkan demi penyempurnaan karya ilmiah selanjutnya.")
 
     p_tutup = doc.add_paragraph()
     p_tutup.alignment = WD_ALIGN_PARAGRAPH.RIGHT
@@ -342,13 +342,14 @@ def build_04_kata_pengantar():
 # ---------------------------------------------------------------------------
 def build_05_abstrak():
     doc = _new_doc()
-    add_frontmatter_heading(doc, "ABSTRAK", page_break=False)
+    h_abs = add_frontmatter_heading(doc, "ABSTRAK", page_break=False)
+    h_abs.paragraph_format.space_after = Pt(8)
 
     p_j4 = doc.add_paragraph()
     p_j4.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_j4.paragraph_format.space_before = Pt(0)
-    p_j4.paragraph_format.space_after = Pt(12)
-    p_j4.paragraph_format.line_spacing = 1.15
+    p_j4.paragraph_format.space_after = Pt(6)
+    p_j4.paragraph_format.line_spacing = 1.05
     rj4 = p_j4.add_run(
         "PENGARUH HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, DAN SPECULATIVE MOTIVE "
         "TERHADAP IMPULSIVE BUYING BOOSTER PACK KARTU POK\u00c9MON TCG DENGAN SELF-CONTROL "
@@ -359,39 +360,30 @@ def build_05_abstrak():
     )
     make_run_pure_black(rj4, "Times New Roman", Pt(12), bold=True)
 
-    p_abs = doc.add_paragraph()
-    p_abs.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p_abs.paragraph_format.line_spacing = 1.0
-    p_abs.paragraph_format.space_before = Pt(6)
-    p_abs.paragraph_format.space_after = Pt(6)
-    p_abs.paragraph_format.first_line_indent = Cm(1.25)
-    r_abs = p_abs.add_run(
-        "Penelitian ini bertujuan untuk menganalisis dan menguji secara empiris pengaruh hedonic motivation (motivasi hedonis), "
-        "desire for completeness (hasrat kelengkapan koleksi), dan speculative motive (motif spekulasi finansial) terhadap impulsive buying "
-        "(pembelian impulsif) booster pack kartu Pok\u00e9mon Trading Card Game (Pok\u00e9mon TCG) fisik resmi berbahasa Indonesia pada konsumen di Jakarta Barat, "
-        "serta menguji peran kontrol diri (self-control) sebagai variabel moderasi dalam memperlemah pengaruh ketiga variabel anteseden tersebut. "
-        "Penelitian ini menggunakan pendekatan kuantitatif asosiatif dengan desain survei cross-sectional. Data primer dikumpulkan melalui penyebaran kuesioner daring "
-        "berbasis skala Likert 5 poin kepada responden yang dipilih melalui teknik purposive sampling. Kriteria inklusi sampel adalah konsumen atau kolektor "
-        "Warga Negara Indonesia (WNI) berusia minimal 17 tahun yang berdomisili atau beraktivitas/bertransaksi aktif di wilayah Jakarta Barat serta pernah membeli "
-        "booster pack Pok\u00e9mon TCG fisik resmi dalam rentang waktu 12 bulan terakhir. Jumlah sampel yang ditargetkan adalah minimal 111 responden, "
-        "mengacu pada rekomendasi ukuran sampel Green (1991) dan Cohen (1988) untuk mencapai kekuatan uji statistik (statistical power) yang memadai pada model regresi "
-        "linear berganda. Metode analisis data menggunakan analisis regresi berganda dan Moderated Regression Analysis (MRA) dengan prosedur pemusatan rata-rata "
-        "(mean-centering) guna mereduksi potensi multikolinearitas non-esensial antara variabel prediktor dengan produk interaksinya (Aiken dan West, 1991; Ghozali, 2018), yang diolah menggunakan perangkat lunak "
-        "IBM SPSS Statistics. Penelitian ini menawarkan kebaruan teoritis (novelty) dengan mengintegrasikan kerangka psikologi lingkungan Stimulus-Organism-Response (S-O-R), "
-        "psikologi kolektor (Zeigarnik Effect dan The Completing the Set Effect), teori regulasi diri (Self-Regulation Theory), serta prinsip-prinsip keuangan perilaku "
-        "(behavioral finance) pada fenomena komoditas hobi fisik bernilai spekulatif tinggi di kawasan metropolitan Jakarta Barat. Hasil penelitian ini diharapkan memberikan kontribusi empiris bagi konsumen "
-        "muda dalam menjaga kontrol diri finansial, serta masukan aplikatif bagi komunitas hobi dan pemangku kebijakan edukasi keuangan generasi muda di Indonesia."
-    )
-    make_run_pure_black(r_abs, "Times New Roman", Pt(12))
+    for p_abs_text in [
+        "Penelitian ini menguji secara empiris pengaruh *hedonic motivation*, *desire for completeness*, dan *speculative motive* terhadap *impulsive buying* *booster pack* kartu Pok\u00e9mon *Trading Card Game* (Pok\u00e9mon TCG) fisik resmi berbahasa Indonesia pada konsumen di Jakarta Barat, serta mengevaluasi peran *self-control* dalam memoderasi ketiga hubungan tersebut.",
+        "Penelitian menggunakan pendekatan kuantitatif asosiatif dengan desain survei *cross-sectional* dan teknik *purposive sampling* terhadap WNI berusia minimal 17 tahun yang berdomisili atau beraktivitas di Jakarta Barat serta pernah membeli *booster pack* resmi dalam 12 bulan terakhir. Dari 296 baris respons mentah yang terkumpul, 100 respons gelombang acara komunitas berjeda pencatatan seragam dan 8 respons gagal penyaringan dikecualikan sehingga diperoleh sampel utama bersih sebanyak *N* = 188 responden (melampaui ambang desain minimal 111 responden menurut Green, 1991 dan Cohen, 1988), disertai sub-sampel uji sensitivitas *N* = 169 responden. Data dianalisis menggunakan *Moderated Regression Analysis* (MRA) dua tahap berbasis *mean-centering* (Aiken & West, 1991; Hayes, 2018) dengan pendamping *standard error* robust HC3 serta uji ketahanan *Weighted Least Squares* (WLS).",
+        "Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama (α ≥ 0,898), bebas multikolinearitas dan heteroskedastisitas, serta berdistribusi residual normal. Pada Model 1 aditif, *R*² = 0,4662; penambahan blok interaksi pada Model 2 meningkatkan *R*² menjadi 0,5911 (*Adjusted R*² = 0,5752; Δ*R*² = 0,1249; *F*(3, 180) = 18,325; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,360), *desire for completeness* (*b* = 0,385), dan *speculative motive* (*b* = 0,339) berhubungan positif signifikan dengan *impulsive buying* (*p* < 0,001). *Self-control* terbukti memoderasi dengan arah melemahkan ketiga hubungan tersebut (masing-masing *b* = −0,269, *p* HC3 = 0,013; *b* = −0,196, *p* HC3 = 0,009; dan *b* = −0,272, *p* HC3 < 0,001), konsisten pada sampel sensitivitas *N* = 169 dan WLS. Temuan ini menegaskan bahwa penguatan kendali diri dan literasi anggaran sangat berperan menahan dorongan belanja spontan pada produk hobi berbasis kemasan acak.",
+    ]:
+        p_abs = doc.add_paragraph()
+        p_abs.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p_abs.paragraph_format.line_spacing = 1.0
+        p_abs.paragraph_format.space_before = Pt(2)
+        p_abs.paragraph_format.space_after = Pt(2)
+        p_abs.paragraph_format.first_line_indent = Cm(1.25)
+        parse_markdown_runs(p_abs, p_abs_text, base_size=Pt(12))
 
     p_kw = doc.add_paragraph()
     p_kw.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    p_kw.paragraph_format.line_spacing = 1.15
-    p_kw.paragraph_format.space_before = Pt(6)
+    p_kw.paragraph_format.line_spacing = 1.0
+    p_kw.paragraph_format.space_before = Pt(2)
     p_kw.paragraph_format.first_line_indent = Cm(0)
     make_run_pure_black(p_kw.add_run("Kata Kunci: "), "Times New Roman", Pt(12), bold=True)
-    r_kw = p_kw.add_run("Impulsive Buying, Hedonic Motivation, Desire for Completeness, Speculative Motive, Self-Control, Moderated Regression Analysis, Pok\u00e9mon TCG, Jakarta Barat, Keuangan Perilaku (Behavioral Finance).")
-    make_run_pure_black(r_kw, "Times New Roman", Pt(12), italic=True)
+    parse_markdown_runs(
+        p_kw,
+        "*Impulsive Buying*, *Hedonic Motivation*, *Desire for Completeness*, *Speculative Motive*, *Self-Control*, *Moderated Regression Analysis*, Pok\u00e9mon TCG, Jakarta Barat, Keuangan Perilaku (*Behavioral Finance*).",
+        base_size=Pt(12),
+    )
 
     out = OUT_DIR / "05_Abstrak_Indonesia.docx"
     doc.save(str(out))
@@ -404,53 +396,67 @@ def build_05_abstrak():
 # ---------------------------------------------------------------------------
 def build_06_abstract():
     doc = _new_doc()
-    add_frontmatter_heading(doc, "ABSTRACT", page_break=False)
+    h_abs_en = add_frontmatter_heading(doc, "ABSTRACT", page_break=False)
+    h_abs_en.paragraph_format.space_after = Pt(4)
 
     p_j5 = doc.add_paragraph()
     p_j5.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_j5.paragraph_format.space_before = Pt(0)
-    p_j5.paragraph_format.space_after = Pt(12)
-    p_j5.paragraph_format.line_spacing = 1.15
+    p_j5.paragraph_format.space_after = Pt(4)
+    p_j5.paragraph_format.line_spacing = 1.0
     rj5 = p_j5.add_run(
         "THE EFFECT OF HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, AND SPECULATIVE MOTIVE "
         "ON IMPULSIVE BUYING OF POK\u00c9MON TCG BOOSTER PACKS WITH SELF-CONTROL AS A MODERATING VARIABLE "
-        "(A STUDY ON CONSUMERS IN WEST JAKARTA)\n\n"
+        "(A STUDY ON CONSUMERS IN WEST JAKARTA)\n"
         "Arthur Reezan (312023002)\n"
         "Undergraduate Program in Management, Faculty of Economics and Business, UKRIDA\n"
         "Thesis Advisor: Dr. Fredella Colline, S.E., M.M., CFP\u00ae, PFM, CHCP-A"
     )
     make_run_pure_black(rj5, "Times New Roman", Pt(12), bold=True)
 
-    p_abs_en = doc.add_paragraph()
-    p_abs_en.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p_abs_en.paragraph_format.line_spacing = 1.0
-    p_abs_en.paragraph_format.space_before = Pt(6)
-    p_abs_en.paragraph_format.space_after = Pt(6)
-    p_abs_en.paragraph_format.first_line_indent = Cm(1.25)
-    r_abs_en = p_abs_en.add_run(
-        "This research aims to analyze and empirically test the effects of hedonic motivation, desire for completeness, and speculative motive "
-        "on the impulsive buying behavior of official Indonesian-language physical Pok\u00e9mon Trading Card Game (Pok\u00e9mon TCG) booster packs among consumers in West Jakarta, as well as to evaluate "
-        "the moderating role of self-control in weakening the relationships between these three antecedent variables and impulsive buying. "
-        "This study adopts an associative quantitative approach utilizing a cross-sectional survey design. Primary data are gathered via self-administered online "
-        "questionnaires employing a 5-point Likert scale, distributed to respondents selected through purposive sampling. The sample inclusion criteria comprise "
-        "Indonesian citizens aged 17 and above residing or actively transacting in West Jakarta who have purchased official physical booster packs within the past 6 to 12 months. The targeted sample size ranges from "
-        "120 to 150 respondents, consistent with the statistical power criteria established by Green (1991) and Cohen (1988) for multiple regression frameworks. "
-        "The empirical model is estimated using multiple linear regression and Moderated Regression Analysis (MRA) with mean-centering procedures to reduce non-essential "
-        "multicollinearity between predictor variables and their interaction products (Aiken dan West, 1991; Ghozali, 2018), executed via IBM SPSS Statistics software. This study provides theoretical novelty by synthesizing the "
-        "Stimulus-Organism-Response (S-O-R) paradigm, collector psychology (the Zeigarnik Effect and The Completing the Set Effect), Self-Regulation Theory, and behavioral finance "
-        "principles in the context of tangible alternative assets exhibiting volatile secondary market premiums in the West Jakarta urban area. The findings are expected to offer practical insights for young "
-        "consumers in exercising financial discipline regarding discretionary collectibles and provide strategic inputs for community organizers and financial educators targeting Generation Z."
-    )
-    make_run_pure_black(r_abs_en, "Times New Roman", Pt(12), italic=True)
+    for p_abs_en_text in [
+        "This study empirically examines the associations of hedonic motivation, desire for completeness, and speculative motive with impulsive buying of official Indonesian physical Pok\u00e9mon Trading Card Game (Pok\u00e9mon TCG) booster packs among consumers in West Jakarta, and evaluates the moderating role of self-control.",
+        "Using an associative quantitative cross-sectional survey with purposive sampling, primary data were gathered from Indonesian citizens aged 17 and above residing or transacting in West Jakarta who purchased official booster packs within the past 12 months. From 296 frozen raw entries, 100 community-event batch entries and 8 screening failures were excluded, yielding a clean primary sample of N = 188 respondents (exceeding the minimum design threshold of 111 respondents per Green, 1991 and Cohen, 1988) alongside an N = 169 sensitivity subsample. Data were analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) (Aiken & West, 1991; Hayes, 2018) with HC3 robust standard errors and Weighted Least Squares (WLS) checks.",
+        "All 27 items met validity and reliability criteria in the primary sample (α ≥ 0.898), with normal residuals and no multicollinearity or heteroscedasticity. Model 1 achieved R² = 0.4662, and adding the interaction block in Model 2 raised R² to 0.5911 (Adjusted R² = 0.5752; ΔR² = 0.1249; F(3, 180) = 18.325; p < 0.001). Hedonic motivation (b = 0.360), desire for completeness (b = 0.385), and speculative motive (b = 0.339) were positively associated with impulsive buying (p < 0.001). Self-control significantly weakened all three relationships (b = −0.269, p HC3 = 0.013; b = −0.196, p HC3 = 0.009; b = −0.272, p HC3 < 0.001), holding consistently across HC3, N = 169, and WLS specifications. These results highlight the role of personal budgeting discipline in curbing spontaneous spending on blind-pack collectibles.",
+    ]:
+        p_abs_en = doc.add_paragraph()
+        p_abs_en.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p_abs_en.paragraph_format.line_spacing = 1.0
+        p_abs_en.paragraph_format.space_before = Pt(2)
+        p_abs_en.paragraph_format.space_after = Pt(2)
+        p_abs_en.paragraph_format.first_line_indent = Cm(1.25)
+        r_abs_en = p_abs_en.add_run(p_abs_en_text)
+        make_run_pure_black(r_abs_en, "Times New Roman", Pt(12), italic=True)
 
     p_kw_en = doc.add_paragraph()
     p_kw_en.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    p_kw_en.paragraph_format.line_spacing = 1.15
-    p_kw_en.paragraph_format.space_before = Pt(6)
+    p_kw_en.paragraph_format.line_spacing = 1.0
+    p_kw_en.paragraph_format.space_before = Pt(2)
+    p_kw_en.paragraph_format.space_after = Pt(2)
     p_kw_en.paragraph_format.first_line_indent = Cm(0)
-    make_run_pure_black(p_kw_en.add_run("Keywords: "), "Times New Roman", Pt(12), bold=True)
+    make_run_pure_black(p_kw_en.add_run("Keywords: "), "Times New Roman", Pt(12), bold=True, italic=True)
     r_kw_en = p_kw_en.add_run("Impulsive Buying, Hedonic Motivation, Desire for Completeness, Speculative Motive, Self-Control, Moderated Regression Analysis, Pok\u00e9mon TCG, West Jakarta, Behavioral Finance.")
     make_run_pure_black(r_kw_en, "Times New Roman", Pt(12), italic=True)
+
+    tbl_abs_sig = doc.add_table(rows=1, cols=2)
+    tbl_abs_sig.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_col_widths_fixed(tbl_abs_sig, [Cm(6.0), Cm(8.0)])
+    remove_table_borders(tbl_abs_sig)
+    for c_idx, (role_lbl, name_lbl, id_lbl) in enumerate([
+        ("Mahasiswa", "(Arthur Reezan)", "NIM: 312023002"),
+        ("Dosen Pembimbing", "(Dr. Fredella Colline, S.E., M.M., CFP\u00ae, PFM, CHCP-A)", "NIDN: [NIDN_DOSEN]"),
+    ]):
+        cell = tbl_abs_sig.rows[0].cells[c_idx]
+        set_cell_margins(cell, top=0, bottom=0, left=0 if c_idx == 0 else 40, right=40)
+        p_s = cell.paragraphs[0]
+        p_s.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        p_s.paragraph_format.space_before = Pt(2)
+        p_s.paragraph_format.space_after = Pt(0)
+        p_s.paragraph_format.line_spacing = 1.05
+        p_s.paragraph_format.first_line_indent = Cm(0)
+        make_run_pure_black(p_s.add_run(f"{role_lbl}\n\n\n"), "Times New Roman", Pt(12))
+        make_run_pure_black(p_s.add_run(f"{name_lbl}\n"), "Times New Roman", Pt(12), bold=True)
+        make_run_pure_black(p_s.add_run(id_lbl), "Times New Roman", Pt(12))
 
     out = OUT_DIR / "06_Abstract_English.docx"
     doc.save(str(out))

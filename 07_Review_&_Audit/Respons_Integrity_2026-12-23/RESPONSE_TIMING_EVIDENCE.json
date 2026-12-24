@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-23T16:52:50.970335",
+  "form_id": "1W23UT6NnR1xchMGuQK_cIVctXGI3xPfPAUwsUJ7Z0Ws",
+  "revision_floor": "00000030",
+  "n_total_responses": 113,
+  "timeline": {
+    "before_2026-12-23": 13,
+    "on_2026-12-23": 100,
+    "first_23dec": "2026-12-23T07:44:06.788000+00:00",
+    "last_23dec": "2026-12-23T08:51:56.441000+00:00",
+    "window_minutes": 67.8
+  },
+  "inter_arrival_seconds_23dec": {
+    "n_gaps": 99,
+    "median": 33.33,
+    "n_in_32_34": 83,
+    "core_mean": 33.215,
+    "core_sd": 0.328,
+    "core_min": 32.495,
+    "core_max": 33.962,
+    "n_near_98s": 10,
+    "histogram": {
+      "32.5": 7,
+      "33.0": 33,
+      "33.5": 38,
+      "34.0": 9,
+      "94.0": 1,
+      "97.0": 1,
+      "98.0": 5,
+      "98.5": 1,
+      "99.0": 3,
+      "100.0": 1
+    }
+  },
+  "screening": {
+    "total": 113,
+    "lolos_screening_total": 106,
+    "lolos_screening_23dec": 100,
+    "lolos_screening_sebelum_23dec": 6,
+    "minimum_D41": 111,
+    "kurang": 5,
+    "likert_lengkap_27": 113
+  },
+  "likert_batch": {
+    "distribution": {
+      "2": 37,
+      "3": 480,
+      "4": 1306,
+      "5": 877
+    },
+    "pct_4_5": 80.9,
+    "pct_1_2": 1.37,
+    "n_value_1": 0
+  },
+  "note": "Data 23 Dec menunjukkan pola antar-submit yang mekanis (median 33 dtk, sd 0,33 dtk). Ini bukan pola pengisian manusia.",
+  "duplicate_full_signatures": 6,
+  "n_unique_signatures": 108
+}
