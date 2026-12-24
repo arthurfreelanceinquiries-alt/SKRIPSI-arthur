@@ -1,1670 +1,1874 @@
 {
   "04_Riset_&_Metodologi/KONSEP_SKRIPSI_POKEMON_TCG.md": {
-    "mtime": 1789294770.8994117,
-    "seen": 1792168171.0709248,
-    "ast_hash": "3eba09b71f1c914cd09ec2796a55c79f",
+    "mtime": 1795592084.0342956,
+    "seen": 1798089708.0593703,
+    "ast_hash": "a644d18758c66966be7bf5bf27cbcda1",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/REUSABLE_THESIS_PLAYBOOK.md": {
-    "mtime": 1789294770.909676,
-    "seen": 1792168171.0709488,
-    "ast_hash": "6f298d8be4de69d274f49d7b7a202136",
+    "mtime": 1793193604.2882042,
+    "seen": 1798089708.0593824,
+    "ast_hash": "2c123f3ace36d35c684f84c1723da02e",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/SOURCE_OF_TRUTH.md": {
-    "mtime": 1790760583.3091052,
-    "seen": 1792168171.070979,
-    "ast_hash": "87c33266fe0861f974ce7d03a57abaa8",
+    "mtime": 1795592433.1312356,
+    "seen": 1798089708.0593872,
+    "ast_hash": "e6aa5f476bbc2eaa363b75e004798b97",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/skills.md": {
-    "mtime": 1789361466.3178382,
-    "seen": 1792168171.0709915,
-    "ast_hash": "6d4dd05e8647b884af7d1feae24e5d70",
+    "mtime": 1793193604.2882042,
+    "seen": 1798089708.0593927,
+    "ast_hash": "4f62b150b843762f9654963f917cbaeb",
     "semantic_hash": ""
   },
   "05_Pedoman_&_Referensi/Buku Pedoman Penyusunan Skripsi FEB Ukrida 2022.md": {
-    "mtime": 1788504031.5633354,
-    "seen": 1792168171.0709949,
-    "ast_hash": "59e28c45212ad48972116bc484dd6d7a",
+    "mtime": 1793193604.2882042,
+    "seen": 1798089708.0593948,
+    "ast_hash": "94499124a2687b675ac123b8b8f6c138",
     "semantic_hash": ""
   },
   "05_Pedoman_&_Referensi/PRD_AI_Dosen_Pembimbing_Skripsi_v2.md": {
-    "mtime": 1788504031.575585,
-    "seen": 1792168171.071003,
-    "ast_hash": "8a461c870a7d45ac47beab519e5b83fe",
+    "mtime": 1793193604.2922044,
+    "seen": 1798089708.0593991,
+    "ast_hash": "3c5416f01bdd6d47ca287e622cd831c5",
     "semantic_hash": ""
   },
   "MASTER_GUIDE_SKRIPSI.md": {
-    "mtime": 1790742740.0440009,
-    "seen": 1792168171.0711315,
-    "ast_hash": "20882e999cd0e348fd959c97fdfd094e",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.05949,
+    "ast_hash": "fee81251c5b36c192776a9acc4fec715",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1790761596.9183395,
-    "seen": 1792168171.071139,
-    "ast_hash": "73e11503225d026ba7c4099b589ff9ab",
+    "mtime": 1795592084.0342956,
+    "seen": 1798089708.0594962,
+    "ast_hash": "7d31fb3da5414613954143997cf8ba9c",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/presentasi_interaktif/app.js": {
-    "mtime": 1789678099.7158017,
-    "seen": 1792168171.0703216,
-    "ast_hash": "277f998c908cacd65716beb1526148c5",
-    "semantic_hash": "277f998c908cacd65716beb1526148c5"
+    "mtime": 1795592443.2152727,
+    "seen": 1798089708.0590224,
+    "ast_hash": "d1516eb6ac3898f31790dcd503b0ccd4",
+    "semantic_hash": ""
   },
   "execution/analyze_completeness_construct.py": {
-    "mtime": 1789676848.6311312,
-    "seen": 1792168171.0703406,
-    "ast_hash": "87d6efed29511760e31cfb1c1fd0da9f",
-    "semantic_hash": "87d6efed29511760e31cfb1c1fd0da9f"
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0590456,
+    "ast_hash": "916721c2e47fda034c0df97259530528",
+    "semantic_hash": ""
   },
   "execution/build_interactive_presentation.py": {
-    "mtime": 1789677920.4861977,
-    "seen": 1792168171.0703483,
-    "ast_hash": "c394d2f28b84f4ca4b5e55d911cfd5f9",
-    "semantic_hash": "c394d2f28b84f4ca4b5e55d911cfd5f9"
+    "mtime": 1795592433.1352358,
+    "seen": 1798089708.0590522,
+    "ast_hash": "9bedb375fda6e26ee2445590b6b69dcd",
+    "semantic_hash": ""
   },
   "execution/build_proposal_word.py": {
-    "mtime": 1791198121.8398142,
-    "seen": 1792168171.0703554,
-    "ast_hash": "724a94825b08e83c0f7eb040380c2642",
+    "mtime": 1798077291.399282,
+    "seen": 1798089708.0590572,
+    "ast_hash": "ca055dce4ee5ac1c625a53c90b1121ce",
     "semantic_hash": ""
   },
   "execution/generate_journal_catalog.py": {
-    "mtime": 1789676848.7491906,
-    "seen": 1792168171.070389,
-    "ast_hash": "edf123e8950f65b7c404d7ab826b75bb",
-    "semantic_hash": "edf123e8950f65b7c404d7ab826b75bb"
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590725,
+    "ast_hash": "d9992479b644e487348a4582e06a050b",
+    "semantic_hash": ""
   },
   "execution/verify_pdf_headers.py": {
-    "mtime": 1789325601.5599005,
-    "seen": 1792168171.0704558,
-    "ast_hash": "064aca47611a20b256e4cc505506d01b",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0591145,
+    "ast_hash": "716cb94e959030e882d0b0c3f777745f",
     "semantic_hash": ""
   },
   "execution/verify_word_layout.py": {
-    "mtime": 1789637421.1756203,
-    "seen": 1792168171.0704634,
-    "ast_hash": "3527c8aca95e3bfdf247dbddfea1a57f",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0591185,
+    "ast_hash": "55a7525064cd24250fd47b9061428a73",
     "semantic_hash": ""
   },
   "execution/verify_word_outline.py": {
-    "mtime": 1791197686.5119088,
-    "seen": 1792168171.0704668,
-    "ast_hash": "bf8a9943bec2712f7c4b089eaf2f58c1",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0591207,
+    "ast_hash": "aaa34fbb691affed4f24dd712ca55f88",
     "semantic_hash": ""
   },
   ".agents/rules/3_layer_architecture.md": {
-    "mtime": 1789294770.8149016,
-    "seen": 1792168171.0704708,
-    "ast_hash": "284f3c5fb3092a372e294402a56357c8",
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.059125,
+    "ast_hash": "36c2e41ce2fd5e53e90317a539ddd153",
     "semantic_hash": ""
   },
   "01_Naskah_Utama/PROPOSAL_SKRIPSI_POKEMON_TCG.md": {
-    "mtime": 1792165261.7686963,
-    "seen": 1792168171.0706658,
-    "ast_hash": "8d099aad2b0d909cdd0afef849d87275",
+    "mtime": 1798077377.4581723,
+    "seen": 1798089708.0592227,
+    "ast_hash": "27605cccec8ad46ccb37614c284ad9b3",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/PANDUAN_BELAJAR_PROPOSAL.md": {
-    "mtime": 1790750534.5980208,
-    "seen": 1792168171.0707147,
-    "ast_hash": "76132209aae955cdac5e7367f3f21cce",
+    "mtime": 1798089673.0408955,
+    "seen": 1798089708.0592506,
+    "ast_hash": "5b660440ce3406ce990d9c8013351fe2",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/PRESENTASI_PANDUAN_BELAJAR.html": {
-    "mtime": 1789678099.7226167,
-    "seen": 1792168171.0707183,
-    "ast_hash": "5cfeb10661c64e368632331bc9d5f596",
-    "semantic_hash": "5cfeb10661c64e368632331bc9d5f596"
+    "mtime": 1795592443.2152727,
+    "seen": 1798089708.0592532,
+    "ast_hash": "733a18680b34886452a99d48641cff5b",
+    "semantic_hash": ""
   },
   "02_Persiapan_Sidang/PROGRESS_TRACKER_PROPOSAL.md": {
-    "mtime": 1789294770.8817348,
-    "seen": 1792168171.0707223,
-    "ast_hash": "b1d3bd7fa21c3801bb512bf69d21c1e5",
+    "mtime": 1795592139.2266698,
+    "seen": 1798089708.0592554,
+    "ast_hash": "d4a1bd24a9adf26e897be0b43c0346d1",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/presentasi_interaktif/index.html": {
-    "mtime": 1789678099.7178104,
-    "seen": 1792168171.070788,
-    "ast_hash": "89da76fb51dc05713e4700da81328b65",
+    "mtime": 1795592443.2152727,
+    "seen": 1798089708.0592914,
+    "ast_hash": "606f29730ef475b314959225ce94e1b0",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/LITERATURE_MATRIX.md": {
-    "mtime": 1789677867.7187283,
-    "seen": 1792168171.070933,
-    "ast_hash": "f75b1da55ba6f3577d8c85820fd49682",
-    "semantic_hash": "f75b1da55ba6f3577d8c85820fd49682"
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.0593743,
+    "ast_hash": "390d83652e97ad1b32549a569335ac1a",
+    "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/SEARCH_LOG.md": {
-    "mtime": 1789294770.909676,
-    "seen": 1792168171.0709527,
-    "ast_hash": "9cbd8a170a58acec38d6f3360d646c0c",
+    "mtime": 1793193604.2882042,
+    "seen": 1798089708.059385,
+    "ast_hash": "140aa0995d657a9128b4ad916519f378",
     "semantic_hash": ""
   },
   "05_Pedoman_&_Referensi/Buku Pedoman Penyusunan Tugas Akhir 2023.md": {
-    "mtime": 1789294770.915725,
-    "seen": 1792168171.0709991,
-    "ast_hash": "13f4800a66429fd78df6f589c742f10f",
+    "mtime": 1793193604.2922044,
+    "seen": 1798089708.059397,
+    "ast_hash": "803edf10d782fd499f5e67aeb4d6d808",
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1791196190.4790976,
-    "seen": 1792168171.0711274,
-    "ast_hash": "8e3369ccfd294af82c9386804c9c48f3",
+    "mtime": 1798057743.708322,
+    "seen": 1798089708.0594847,
+    "ast_hash": "64d444a9745ce0d85eb51035c737be27",
     "semantic_hash": ""
   },
   "directives/download_journal_references.md": {
-    "mtime": 1789325614.773078,
-    "seen": 1792168171.0711596,
-    "ast_hash": "2fb26d551fd0c57a75ca892b7f71f0cb",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.059507,
+    "ast_hash": "c5a4afdd7286473bcc56e3f48b24101c",
     "semantic_hash": ""
   },
   "directives/generate_interactive_study_presentation.md": {
-    "mtime": 1789325491.8363318,
-    "seen": 1792168171.0711746,
-    "ast_hash": "c62074f08ee766d72aef61696272a7c1",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595148,
+    "ast_hash": "1e60b4340ca593c058cf57de75768ffc",
     "semantic_hash": ""
   },
   "directives/generate_thesis_word_document.md": {
-    "mtime": 1790742286.8649251,
-    "seen": 1792168171.0711782,
-    "ast_hash": "7cfa96c03673e50ab66b0708d9d89fa6",
+    "mtime": 1795592301.4148486,
+    "seen": 1798089708.0595167,
+    "ast_hash": "2b8f7b0b4d3342fdaf23e0a199fdcde0",
     "semantic_hash": ""
   },
   "directives/review_desire_for_completeness.md": {
-    "mtime": 1789294771.1041574,
-    "seen": 1792168171.0711854,
-    "ast_hash": "28bac3010821e51a579c3f08c183fe6e",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595205,
+    "ast_hash": "34dde5c468dd7a94790adef1fedd8330",
     "semantic_hash": ""
   },
   "01_Naskah_Utama/images/diagram_alur_penelitian.png": {
-    "mtime": 1790190608.0374918,
-    "seen": 1792168171.071225,
+    "mtime": 1793193604.1202028,
+    "seen": 1798089708.0595474,
     "ast_hash": "da59f0a28e3f6ee70db195d00ed335b6",
     "semantic_hash": ""
   },
   "01_Naskah_Utama/images/gambar_rerangka_penelitian.png": {
-    "mtime": 1790756390.2294953,
-    "seen": 1792168171.0712392,
-    "ast_hash": "6079035083dc9739fe7f79a364879ec4",
+    "mtime": 1793193604.1282027,
+    "seen": 1798089708.0595577,
+    "ast_hash": "9c137a8d17340cad7b0c9c74c6d31228",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/scripts/proofing_scan.py": {
-    "mtime": 1789637346.6559393,
-    "seen": 1792168171.0702877,
-    "ast_hash": "c662145d6472b75fcaf57ee52c4401db",
+    "mtime": 1793193604.0802023,
+    "seen": 1798089708.0590055,
+    "ast_hash": "29f90f155332e8ecd0d19648d6f883e7",
     "semantic_hash": ""
   },
   "execution/build_study_guide_pdf.py": {
-    "mtime": 1790749646.268262,
-    "seen": 1792168171.0703592,
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590594,
     "ast_hash": "29345c1c15cc8d881937a2208147672c",
     "semantic_hash": ""
   },
   "execution/compare_pdf_docx_fidelity.py": {
-    "mtime": 1789676848.6291158,
-    "seen": 1792168171.0703626,
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590618,
     "ast_hash": "f9e5323a422edfa45d467ccd80a4005b",
     "semantic_hash": ""
   },
   "execution/generate_bab1_figures.py": {
-    "mtime": 1789637421.150819,
-    "seen": 1792168171.0703838,
-    "ast_hash": "bdeca78eb26821a9ac32e936924f6dfc",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590703,
+    "ast_hash": "8ebf0e59e6d7f88906dd55c24af34eed",
     "semantic_hash": ""
   },
   "execution/generate_mendeley_library.py": {
-    "mtime": 1791199357.463788,
-    "seen": 1792168171.0703926,
-    "ast_hash": "3a60846ac76c65bbf2cbb73ad351974d",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590749,
+    "ast_hash": "a085f9c8b75b226097cdaa279800a70c",
     "semantic_hash": ""
   },
   "execution/sync_markdown_from_tex.py": {
-    "mtime": 1791197662.9042225,
-    "seen": 1792168171.0704074,
-    "ast_hash": "80b183b8ebc69dd266980fd9a70c1964",
+    "mtime": 1798077369.7262676,
+    "seen": 1798089708.0590854,
+    "ast_hash": "76215bd651e434c3fef6acc09449d1f7",
     "semantic_hash": ""
   },
   "execution/verify_docx_typography.py": {
-    "mtime": 1791197955.5991864,
-    "seen": 1792168171.0704176,
-    "ast_hash": "d8cc21859551922fa0e8b73761d78c25",
+    "mtime": 1793989721.2949479,
+    "seen": 1798089708.0590932,
+    "ast_hash": "39a633f71249d131dffe342b1bc14652",
     "semantic_hash": ""
   },
   "execution/verify_format_and_typos.py": {
-    "mtime": 1789637421.1652603,
-    "seen": 1792168171.0704248,
-    "ast_hash": "b447fc264940a405b3fd3bfee277cfa8",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590973,
+    "ast_hash": "4e1b665192de6d10844c2e42ea5d53ce",
     "semantic_hash": ""
   },
   "execution/verify_live_urls.py": {
-    "mtime": 1790166185.0336368,
-    "seen": 1792168171.0704405,
-    "ast_hash": "fada4b5bd9d49b62ae01b6df8772ac56",
-    "semantic_hash": "fada4b5bd9d49b62ae01b6df8772ac56"
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.059106,
+    "ast_hash": "4c964293dcf27a2461eaf9c9bb112aaf",
+    "semantic_hash": ""
   },
   "execution/verify_mendeley_integrity.py": {
-    "mtime": 1792158480.6300995,
-    "seen": 1792168171.0704448,
-    "ast_hash": "0e938ab64818e62c8f8d41b620a3df3d",
+    "mtime": 1794033831.0469713,
+    "seen": 1798089708.059108,
+    "ast_hash": "82f2454b9c522279ca33ba0a166b29e4",
     "semantic_hash": ""
   },
   "execution/verify_pdf_docx_parity.py": {
-    "mtime": 1791197724.3350222,
-    "seen": 1792168171.0704525,
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0591123,
     "ast_hash": "bb0e9292f7e75bd0277157dd006d4347",
     "semantic_hash": ""
   },
   "execution/verify_ukrida_compliance.py": {
-    "mtime": 1790166171.8722517,
-    "seen": 1792168171.0704596,
-    "ast_hash": "b8e86377e98d094db5426637f50d9586",
-    "semantic_hash": "b8e86377e98d094db5426637f50d9586"
+    "mtime": 1794033866.8788245,
+    "seen": 1798089708.0591164,
+    "ast_hash": "1710ee64257dfc17de19fd6889e1bedf",
+    "semantic_hash": ""
   },
   ".agents/rules/mandatory_thesis_sync_and_quality.md": {
-    "mtime": 1789366987.6700113,
-    "seen": 1792168171.0704942,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591373,
     "ast_hash": "4cd8f0e1e5852fb03be627f0ad42b60b",
     "semantic_hash": "4cd8f0e1e5852fb03be627f0ad42b60b"
   },
   ".agents/rules/no_login_wall_empirical_sources.md": {
-    "mtime": 1789637346.6478875,
-    "seen": 1792168171.0705101,
-    "ast_hash": "81830acc38be4acebf97211f25f3636a",
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591433,
+    "ast_hash": "1067fd82bdee9b7ffcdae82ad4c778c2",
     "semantic_hash": ""
   },
   ".agents/rules/obsidian_second_brain.md": {
-    "mtime": 1791196190.4276001,
-    "seen": 1792168171.0705147,
-    "ast_hash": "1c7459cd4faeee11edad21bde845c49a",
+    "mtime": 1794898815.2420125,
+    "seen": 1798089708.0591455,
+    "ast_hash": "4a86ecfa9733bc3a5a9f75b990f97bb9",
     "semantic_hash": ""
   },
   ".agents/skills/obsidian-second-brain/SKILL.md": {
-    "mtime": 1789358382.4475198,
-    "seen": 1792168171.0705729,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591729,
     "ast_hash": "28dfa0e6b15be42e766a97ea54291bfc",
     "semantic_hash": "28dfa0e6b15be42e766a97ea54291bfc"
   },
   ".agents/skills/paper-audit/SKILL.md": {
-    "mtime": 1789637346.6498964,
-    "seen": 1792168171.0705776,
-    "ast_hash": "efe25953ff1fc55c0b1be0dec3842f47",
+    "mtime": 1796900399.6920226,
+    "seen": 1798089708.059175,
+    "ast_hash": "30213777cb51aaf2ce99ed0d9711f060",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/references/biomedical-ml.md": {
-    "mtime": 1789637346.6519065,
-    "seen": 1792168171.0706186,
-    "ast_hash": "86bbb16fd06a14bca3135755d86492f9",
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.059193,
+    "ast_hash": "4b8f09bd7842e278fcf208c72e89e831",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/references/findings-and-evidence.md": {
-    "mtime": 1789637346.6519065,
-    "seen": 1792168171.0706224,
-    "ast_hash": "d4656a7aa0e9be7e36e71771f653b785",
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591946,
+    "ast_hash": "b9af724876274943c349f92042cc4bfb",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/references/formats.md": {
-    "mtime": 1789637346.6519065,
-    "seen": 1792168171.0706258,
-    "ast_hash": "0766ffd1df95f521dba9235cdcb8fcff",
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591972,
+    "ast_hash": "0c8799acef5f903fac248709bffcae07",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/references/orchestration.md": {
-    "mtime": 1789637346.6539145,
-    "seen": 1792168171.0706294,
-    "ast_hash": "6d6a34a17c657758c877d71e45c96651",
+    "mtime": 1793193604.0802023,
+    "seen": 1798089708.059199,
+    "ast_hash": "323ecd7cad2cc178a2aae24ddf31ed21",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/references/review-rubric.md": {
-    "mtime": 1789637346.6539145,
-    "seen": 1792168171.0706325,
-    "ast_hash": "d7ad4f93ddee5989c8e1f824c40ed251",
+    "mtime": 1793193604.0802023,
+    "seen": 1798089708.0592012,
+    "ast_hash": "d78089c61dea3e93596abd2f57b3eed9",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/references/sources-and-integrations.md": {
-    "mtime": 1789637346.6539145,
-    "seen": 1792168171.0706356,
-    "ast_hash": "63214bbe7a666061000aaa7aee2bdbac",
+    "mtime": 1793193604.0802023,
+    "seen": 1798089708.0592034,
+    "ast_hash": "1091835a26a64bf906d7d28015d1a7f2",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/references/thesis.md": {
-    "mtime": 1789637346.6559393,
-    "seen": 1792168171.0706387,
-    "ast_hash": "89ebb43ee40e5880eaff0d35e57f8dd3",
+    "mtime": 1796900399.7120223,
+    "seen": 1798089708.0592053,
+    "ast_hash": "e6dbb903fd9998f52700e2f7606ba682",
     "semantic_hash": ""
   },
   "00_DASHBOARD_SECOND_BRAIN.md": {
-    "mtime": 1791198241.8748753,
-    "seen": 1792168171.0706465,
-    "ast_hash": "2ec95e660b234e2b9f0242c4f2e97bc5",
+    "mtime": 1796900587.2746665,
+    "seen": 1798089708.0592117,
+    "ast_hash": "3686bde32519a294ff5fa1d6ceb92489",
     "semantic_hash": ""
   },
   "00_PANDUAN_OBSIDIAN_SECOND_BRAIN.md": {
-    "mtime": 1789358505.9209876,
-    "seen": 1792168171.0706503,
+    "mtime": 1793193604.0802023,
+    "seen": 1798089708.059214,
     "ast_hash": "835d122f87d798afd8040e61aef9b029",
     "semantic_hash": "835d122f87d798afd8040e61aef9b029"
   },
   "00_PROMPT_MULAI_SESI_TINGGAL_COPY_PASTE.md": {
-    "mtime": 1791196190.431618,
-    "seen": 1792168171.0706542,
-    "ast_hash": "5414c109cbabc96546bfb88f3c1d6f8d",
+    "mtime": 1793193604.0802023,
+    "seen": 1798089708.0592165,
+    "ast_hash": "4667a3b032db22817aef4a6552dcc114",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/01_Bank_Soal_&_Flashcard/01_BANK_SOAL_LATIHAN.md": {
-    "mtime": 1789294770.8704822,
-    "seen": 1792168171.07067,
-    "ast_hash": "461de51070c9891005cfe2158912173d",
+    "mtime": 1795592083.8502936,
+    "seen": 1798089708.0592246,
+    "ast_hash": "1fab8cbcfe02a683bd6efe2d28553041",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/01_Bank_Soal_&_Flashcard/02_FLASHCARD_ISTILAH.md": {
-    "mtime": 1789393714.9409077,
-    "seen": 1792168171.0706742,
-    "ast_hash": "ace91ca86e7f09828d462b3140a03426",
-    "semantic_hash": "ace91ca86e7f09828d462b3140a03426"
+    "mtime": 1795592083.8502936,
+    "seen": 1798089708.059227,
+    "ast_hash": "f3715f1aea0a7f7c68d55ace9c679bbd",
+    "semantic_hash": ""
   },
   "02_Persiapan_Sidang/01_Bank_Soal_&_Flashcard/03_PERTANYAAN_SIDANG_SULIT.md": {
-    "mtime": 1790179561.3639762,
-    "seen": 1792168171.070678,
-    "ast_hash": "2b8a9ac5d7dbdb83666d96529e681977",
+    "mtime": 1795592125.606673,
+    "seen": 1798089708.0592291,
+    "ast_hash": "1602b55da35b67084a407c7a91369aee",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/01_Bank_Soal_&_Flashcard/04_STATISTIK_UNTUK_PEMULA.md": {
-    "mtime": 1790187458.0313306,
-    "seen": 1792168171.0706818,
-    "ast_hash": "ce8b58ca6e6d027d8a80ca52fa5d0125",
+    "mtime": 1795592083.8542938,
+    "seen": 1798089708.0592313,
+    "ast_hash": "9d5fa8d4eb907f8cd951ef53aab6b118",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/LOG_SESI_SECOND_BRAIN.md": {
-    "mtime": 1792167728.8199632,
-    "seen": 1792168171.070937,
-    "ast_hash": "bc1dce65bf2eb2eb992d9ab53be7fb09",
+    "mtime": 1798077488.6248894,
+    "seen": 1798089708.0593767,
+    "ast_hash": "e6e30f813e25128d02738a4e3237d9e9",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/VERIFIED_EMPIRICAL_DATA.md": {
-    "mtime": 1789637346.7710586,
-    "seen": 1792168171.0709877,
-    "ast_hash": "3432209e4307872f8d55a6b989405505",
+    "mtime": 1793193604.2882042,
+    "seen": 1798089708.059391,
+    "ast_hash": "14ee5e816e1bfc86828b99bf6a4d3253",
     "semantic_hash": ""
   },
   "06_Referensi_Jurnal_PDF/KATALOG_REFERENSI_JURNAL.md": {
-    "mtime": 1790742636.0522127,
-    "seen": 1792168171.0710154,
-    "ast_hash": "ee9592553d572b860e99fe9a8b79fe7b",
+    "mtime": 1793193605.3922148,
+    "seen": 1798089708.0594049,
+    "ast_hash": "18524ac76869c98f974713631b537eb5",
     "semantic_hash": ""
   },
   "06_Referensi_Jurnal_PDF/PANDUAN_IMPORT_MENDELEY_1_MENIT.md": {
-    "mtime": 1790004069.09562,
-    "seen": 1792168171.071019,
-    "ast_hash": "c722c0a133205f3212cce126556dfdb5",
+    "mtime": 1793193605.3922148,
+    "seen": 1798089708.0594068,
+    "ast_hash": "15b7877f1fd33ac3094497365fe672e8",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Paper_Audits/README.md": {
-    "mtime": 1790742297.4538422,
-    "seen": 1792168171.0710437,
-    "ast_hash": "72363b55a2031a01b3c8c33a0849b374",
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594282,
+    "ast_hash": "61083fd743a50e1548e56476024a6d7b",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Revisi_Dosen/2026-09-08_Revisi_Lengkap_Dosen_Bab1.md": {
-    "mtime": 1788884423.022685,
-    "seen": 1792168171.0710678,
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.059445,
     "ast_hash": "c1ffb25a60d27d5be8cb81026e245fb2",
     "semantic_hash": "c1ffb25a60d27d5be8cb81026e245fb2"
   },
   "07_Review_&_Audit/Revisi_Dosen/2026-09-09_Revisi_Dosen_dan_Opsi_Moderasi.md": {
-    "mtime": 1789361472.4761949,
-    "seen": 1792168171.0710723,
-    "ast_hash": "3b2d7922f1b2f28c3a447d0d3067a8ad",
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594473,
+    "ast_hash": "27cc163eee46bd35d23e5b0d39a1c21d",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Revisi_Dosen/2026-09-14_Review_Teknis_Prism_AI_dan_Matriks_Resolusi.md": {
-    "mtime": 1789387809.6241715,
-    "seen": 1792168171.0710762,
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594494,
     "ast_hash": "a0cfac693c80044d44681ce3d5c26ebe",
     "semantic_hash": "a0cfac693c80044d44681ce3d5c26ebe"
   },
   "07_Review_&_Audit/Revisi_Dosen/2026-09-16_Revisi_Dosen_Sumber_Pokemon_Mendeley_Daftar_Pustaka.md": {
-    "mtime": 1789637421.1197872,
-    "seen": 1792168171.07108,
-    "ast_hash": "e9ed8d30bcf2a551ff3025b560a7ace8",
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594513,
+    "ast_hash": "177c7f4294fb67c47a02fe12f7532ea6",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Revisi_Dosen/README.md": {
-    "mtime": 1788878256.8940473,
-    "seen": 1792168171.071105,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0594718,
     "ast_hash": "682767ac17d46e8427ec2eb798642692",
     "semantic_hash": "682767ac17d46e8427ec2eb798642692"
   },
   "07_Review_&_Audit/Revisi_Dosen/TEMPEL_CHAT_DOSEN_DISINI.md": {
-    "mtime": 1789637421.123181,
-    "seen": 1792168171.0711086,
-    "ast_hash": "6b86c7285d34b450ce1ff89b0da20d31",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0594742,
+    "ast_hash": "9e01a9d4a768383360bae8214785bfaa",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/review-format.md": {
-    "mtime": 1788504461.5900657,
-    "seen": 1792168171.0711122,
-    "ast_hash": "c78ab4e4813a264c266cb009b0348bb0",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0594761,
+    "ast_hash": "2d4ca7f2dfd54dadd2de92a65bfb8bbf",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/review-language.md": {
-    "mtime": 1788504461.592072,
-    "seen": 1792168171.0711157,
-    "ast_hash": "d1d8766cf4f1d5ccfdfad349014bd5b9",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0594785,
+    "ast_hash": "97b54af00c37cefdf7a0d13b5326b8a0",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/review-methodology.md": {
-    "mtime": 1788504461.592072,
-    "seen": 1792168171.0711195,
-    "ast_hash": "81257c1afee39c072d89c1c05f30fc52",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0594804,
+    "ast_hash": "e9d5ec9477fd8edb2f9f368b0cf0a35b",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/review-output.md": {
-    "mtime": 1788504461.594077,
-    "seen": 1792168171.0711231,
-    "ast_hash": "b1dcd6de0e85669c7cef488a506019e7",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0594823,
+    "ast_hash": "e61f1bbac5fc4832ff58d392023de5a1",
     "semantic_hash": ""
   },
   "directives/audit_pdf_vs_docx_fidelity.md": {
-    "mtime": 1789298088.2243693,
-    "seen": 1792168171.0711434,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0594983,
     "ast_hash": "391328157f66a7f74ea4c24a91f8c790",
     "semantic_hash": "391328157f66a7f74ea4c24a91f8c790"
   },
   "directives/build_docx_without_chapter3.md": {
-    "mtime": 1789299424.7524192,
-    "seen": 1792168171.0711477,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595002,
     "ast_hash": "22bc12959914db59a574364c4c47aa48",
     "semantic_hash": "22bc12959914db59a574364c4c47aa48"
   },
   "directives/build_pdf_without_chapter3.md": {
-    "mtime": 1789325171.4681847,
-    "seen": 1792168171.071152,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595026,
     "ast_hash": "66f0eab42419d9139332042a3f8edbe6",
     "semantic_hash": "66f0eab42419d9139332042a3f8edbe6"
   },
   "directives/curate_bab1_market_graphics.md": {
-    "mtime": 1790742280.662646,
-    "seen": 1792168171.0711558,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595047,
     "ast_hash": "ee7888e30297f614427af035e673b02f",
     "semantic_hash": ""
   },
   "directives/empirical_source_verification.md": {
-    "mtime": 1789637421.1285584,
-    "seen": 1792168171.0711637,
-    "ast_hash": "6b8edbbd527e48747a1f4992508a1328",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595088,
+    "ast_hash": "77368fa2d393a3cc1628063a7ab247db",
     "semantic_hash": ""
   },
   "directives/run_paper_audit.md": {
-    "mtime": 1789637421.1319327,
-    "seen": 1792168171.071189,
-    "ast_hash": "f46e9963132e142e1b1b09624c55ddf4",
+    "mtime": 1795592084.0382955,
+    "seen": 1798089708.0595226,
+    "ast_hash": "73a98ad58abcfa65c3336365ae45a42b",
     "semantic_hash": ""
   },
   "directives/update_study_guide_and_pdf.md": {
-    "mtime": 1789299422.657533,
-    "seen": 1792168171.0711958,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595267,
     "ast_hash": "dbc9ad1fc09239c7c04ec0a3b28a040f",
     "semantic_hash": "dbc9ad1fc09239c7c04ec0a3b28a040f"
   },
   "directives/verify_mendeley_integrity.md": {
-    "mtime": 1789637421.1339424,
-    "seen": 1792168171.0712023,
-    "ast_hash": "cdbedeaca30043c5c548ba063e13a60d",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595305,
+    "ast_hash": "8bcd9003510ac6ffa0f09cbec6d2cdc7",
     "semantic_hash": ""
   },
   "directives/verify_ukrida_2023_guidelines.md": {
-    "mtime": 1789441815.6577768,
-    "seen": 1792168171.0712063,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595324,
     "ast_hash": "f23942ff774a4ded6d5eef925b961470",
     "semantic_hash": "f23942ff774a4ded6d5eef925b961470"
   },
   "07_Review_&_Audit/Paper_Audits/audit_libgen_books_report.json": {
-    "mtime": 1792167840.4422712,
-    "seen": 1792168171.0703325,
-    "ast_hash": "8ecbdda2ef5ebaaf71c8d5f266b3ee65",
-    "semantic_hash": "8ecbdda2ef5ebaaf71c8d5f266b3ee65"
+    "mtime": 1798088620.8810368,
+    "seen": 1798089708.0590317,
+    "ast_hash": "33365b03354d1af51ddabfa1ab9ae9db",
+    "semantic_hash": ""
   },
   "execution/download_libgen_books.py": {
-    "mtime": 1789637421.1488118,
-    "seen": 1792168171.0703661,
-    "ast_hash": "0f102516b76303a50e0f94e3bc51f893",
+    "mtime": 1795592387.8390818,
+    "seen": 1798089708.059064,
+    "ast_hash": "ab7a43b4e3f6d8c5d66c5af2ec01f5fd",
     "semantic_hash": ""
   },
   "execution/run_thesis_graph.py": {
-    "mtime": 1790759280.365491,
-    "seen": 1792168171.0704038,
-    "ast_hash": "eee2e05beedd652625a19c817e2bbae9",
-    "semantic_hash": "eee2e05beedd652625a19c817e2bbae9"
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.059083,
+    "ast_hash": "962e8e394b3127d135525934dc23c3b1",
+    "semantic_hash": ""
   },
   "execution/verify_book_sources.py": {
-    "mtime": 1789637421.1599567,
-    "seen": 1792168171.0704138,
-    "ast_hash": "b5a13806dff1b7aeec83b249abfe70ef",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.059091,
+    "ast_hash": "764cbb1194157b428e299bc11308d67f",
     "semantic_hash": ""
   },
   ".agents/rules/mandatory_verifiable_theories_and_books.md": {
-    "mtime": 1789637346.6478875,
-    "seen": 1792168171.0704992,
-    "ast_hash": "65c548a5f0002c4bd1dc5bf469d9040d",
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591393,
+    "ast_hash": "ba4962bc0500283e9a85b0047cc2108d",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/agents/openai.yaml": {
-    "mtime": 1789637346.6498964,
-    "seen": 1792168171.070583,
-    "ast_hash": "1d1b4111f963970b986a1a4e4f762c09",
-    "semantic_hash": "1d1b4111f963970b986a1a4e4f762c09"
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0589945,
+    "ast_hash": "2c44c9e921fa28d2885c590a36b89622",
+    "semantic_hash": ""
   },
   "02_Persiapan_Sidang/PANDUAN_BELAJAR_PROPOSAL.html": {
-    "mtime": 1790750663.3343155,
-    "seen": 1792168171.0707114,
-    "ast_hash": "517a26fcd2d10293354e5322667e64a2",
+    "mtime": 1795596116.8053656,
+    "seen": 1798089708.0592487,
+    "ast_hash": "5438dc247b528d9b565418c3f6910181",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/PRD_UNIVERSAL_SKRIPSI_FRAMEWORK_GRAPH_OF_AGENTS.md": {
-    "mtime": 1790760598.2005053,
-    "seen": 1792168171.070945,
-    "ast_hash": "e16bb6f3a73adef49b08a50722164bc1",
+    "mtime": 1795592433.1312356,
+    "seen": 1798089708.0593808,
+    "ast_hash": "a791a9317536c9442c01dd2bfc3a98ab",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/TEMPLATE_SOURCE_OF_TRUTH_UNIVERSAL.md": {
-    "mtime": 1789637346.7649968,
-    "seen": 1792168171.0709846,
-    "ast_hash": "8ccc2f4c53120f9d1b7b2c14d6371bec",
+    "mtime": 1793193604.2882042,
+    "seen": 1798089708.0593889,
+    "ast_hash": "6bb89b12b5e9af9f420b818b707690e7",
     "semantic_hash": ""
   },
   "06_Referensi_Jurnal_PDF/Buku_Referensi/README.md": {
-    "mtime": 1789637421.0864353,
-    "seen": 1792168171.0710113,
-    "ast_hash": "e45ac08040b5b38667111ed8e2a92aa8",
+    "mtime": 1793193605.3922148,
+    "seen": 1798089708.0594027,
+    "ast_hash": "2f3684dc3d1f2f57a4be819b8a20697f",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Paper_Audits/review-2026-09-16-164500.md": {
-    "mtime": 1789637421.117777,
-    "seen": 1792168171.0710511,
-    "ast_hash": "a30dae29e9487b379cd1b427d8e21237",
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.05943,
+    "ast_hash": "fdf57696274aa59edda9e0f33af8b0e0",
     "semantic_hash": ""
   },
   "PROMPT_KICKOFF.html": {
-    "mtime": 1791196190.4790976,
-    "seen": 1792168171.0711353,
-    "ast_hash": "5e1af1328d6edbef80fb0a78a8cb1917",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0594938,
+    "ast_hash": "21f68f52efd7d38f76d14e32b9d5d28b",
     "semantic_hash": ""
   },
   "directives/universal_thesis_graph_of_agents.md": {
-    "mtime": 1791196190.4847121,
-    "seen": 1792168171.0711927,
-    "ast_hash": "b079cdf6ea93eba718c482a72faa4f8f",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595245,
+    "ast_hash": "6d50f378b8797e7906403f606cfe762c",
     "semantic_hash": ""
   },
   "directives/verify_book_sources_libgen.md": {
-    "mtime": 1789637421.1339424,
-    "seen": 1792168171.071199,
-    "ast_hash": "08f9c67fe82b928f67bca84760a86a75",
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595284,
+    "ast_hash": "8502da32b57b01d67edaef9b79ae4c4f",
     "semantic_hash": ""
   },
   "01_Naskah_Utama/images/Logo_UKRIDA_300x300.png": {
-    "mtime": 1789325417.536662,
-    "seen": 1792168171.0712214,
+    "mtime": 1793193604.1162026,
+    "seen": 1798089708.0595455,
     "ast_hash": "1676b08f435f4419ccbdec6213d6d118",
     "semantic_hash": "1676b08f435f4419ccbdec6213d6d118"
   },
   "01_Naskah_Utama/images/gambar1_1_media_franchise_ranking.png": {
-    "mtime": 1789637346.7433324,
-    "seen": 1792168171.0712285,
+    "mtime": 1793193604.1202028,
+    "seen": 1798089708.0595493,
     "ast_hash": "7fef7af8d5447b15cd56baaff6fd6a17",
     "semantic_hash": "7fef7af8d5447b15cd56baaff6fd6a17"
   },
   "01_Naskah_Utama/images/gambar1_2_pokemon_tcg_production_growth.png": {
-    "mtime": 1789314519.6350012,
-    "seen": 1792168171.071232,
+    "mtime": 1793193604.1242027,
+    "seen": 1798089708.0595512,
     "ast_hash": "5298a2968bd2c6c0180050bc4bb3c51f",
     "semantic_hash": "5298a2968bd2c6c0180050bc4bb3c51f"
   },
   "01_Naskah_Utama/images/gambar1_3_psa_grading_price_disparity.png": {
-    "mtime": 1789637346.7488735,
-    "seen": 1792168171.0712357,
+    "mtime": 1793193604.1282027,
+    "seen": 1798089708.059553,
     "ast_hash": "403eb061e80f8c9a0995f196ffa1346a",
     "semantic_hash": "403eb061e80f8c9a0995f196ffa1346a"
   },
   "01_Naskah_Utama/images/ukrida_pentagram.png": {
-    "mtime": 1789325417.543301,
-    "seen": 1792168171.0712426,
+    "mtime": 1793193604.1322029,
+    "seen": 1798089708.0595596,
     "ast_hash": "bda6caca8cf84717edd7bfbc6268bca6",
     "semantic_hash": "bda6caca8cf84717edd7bfbc6268bca6"
   },
   "01_Naskah_Utama/images/ukrida_pentagram.svg": {
-    "mtime": 1789325417.543301,
-    "seen": 1792168171.071246,
-    "ast_hash": "1292d506e1b6cfa404edf1a25d2c62bd",
+    "mtime": 1793193604.1322029,
+    "seen": 1798089708.0595617,
+    "ast_hash": "146ee1e92d6fc8dd77bfcdbfb2c07e31",
     "semantic_hash": ""
   },
   "execution/mendeley_connector.py": {
-    "mtime": 1791196190.4927614,
-    "seen": 1792168171.0703967,
-    "ast_hash": "9c21a9c96431e91a163dd3041ab68bbe",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590787,
+    "ast_hash": "53f28807871354a5636cb3c9d287a30e",
     "semantic_hash": ""
   },
   "execution/resolve_mendeley_urls.py": {
-    "mtime": 1789637421.156596,
-    "seen": 1792168171.0704,
-    "ast_hash": "8146e51735dc520ae450c158a1efb961",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590806,
+    "ast_hash": "1d5dceefa0ef8f85e3569012dbe1537b",
     "semantic_hash": ""
   },
   "06_Referensi_Jurnal_PDF/03_Buku_Referensi_PDF/README.md": {
-    "mtime": 1789637421.072044,
-    "seen": 1792168171.071007,
-    "ast_hash": "44912c45d412e38fdd48490f9192d0a1",
+    "mtime": 1793193605.3922148,
+    "seen": 1798089708.059401,
+    "ast_hash": "a34190423722e891af5ba065190b0c13",
     "semantic_hash": ""
   },
   "execution/verify_all_citation_links.py": {
-    "mtime": 1791199380.4380388,
-    "seen": 1792168171.0704107,
-    "ast_hash": "d85c4306256939d99f4ae8d580e721c4",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590875,
+    "ast_hash": "029305794afbfb99f5f77f0d47c60a9b",
     "semantic_hash": ""
   },
   "execution/verify_intext_citations.py": {
-    "mtime": 1789637421.1652603,
-    "seen": 1792168171.0704284,
-    "ast_hash": "4a8dedd7a5db180b4cbcb01592514a35",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590994,
+    "ast_hash": "b7b4b684169940e6ffddf5e35c966e31",
     "semantic_hash": ""
   },
   "execution/verify_italic_typography.py": {
-    "mtime": 1791197966.8823283,
-    "seen": 1792168171.0704367,
-    "ast_hash": "84b6ba5f1d46699dec2e8cb4cd1a1024",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.059104,
+    "ast_hash": "6400e82b90b995c8236a3e863d4f8fb7",
     "semantic_hash": ""
   },
   ".agents/rules/mandatory_citation_typography_and_gap_rules.md": {
-    "mtime": 1789647948.1771247,
-    "seen": 1792168171.0704744,
-    "ast_hash": "09c293433848042376e94ff2203af643",
-    "semantic_hash": "09c293433848042376e94ff2203af643"
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591269,
+    "ast_hash": "47a4d5d244027ddd40c40f525b55bf01",
+    "semantic_hash": ""
   },
   "07_Review_&_Audit/Revisi_Dosen/2026-09-16_Revisi_Malam_Research_Gap_Bab1_dan_Format_Sitasi.md": {
-    "mtime": 1789637421.1197872,
-    "seen": 1792168171.071084,
-    "ast_hash": "631e8b6de12efecd0c9f92761853ff70",
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594537,
+    "ast_hash": "9de6316ded25920d667ff422b7d0245b",
     "semantic_hash": ""
   },
   "directives/highlight_mendeley_citations.md": {
-    "mtime": 1789676556.550655,
-    "seen": 1792168171.0711815,
-    "ast_hash": "2779994da171179558d4eb88645b3e9f",
-    "semantic_hash": "2779994da171179558d4eb88645b3e9f"
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595186,
+    "ast_hash": "943c088036d986e617b54450e71c795f",
+    "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/scripts/audit_text.py": {
-    "mtime": 1789468644.6054966,
-    "seen": 1792168171.070265,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0589886,
     "ast_hash": "123e44f6f84bd94c924df382f62b8b92",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/paper-audit/scripts/proofing_scan.py": {
-    "mtime": 1789468662.9401543,
-    "seen": 1792168171.0702808,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.059002,
     "ast_hash": "29f90f155332e8ecd0d19648d6f883e7",
     "semantic_hash": ""
   },
   "execution/build_form_bimbingan.py": {
-    "mtime": 1789707660.4847631,
-    "seen": 1792168171.0703442,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.05905,
     "ast_hash": "3dc1b9058c54735f4d7a4e587ce62e61",
     "semantic_hash": ""
   },
   "execution/build_lembar_persetujuan.py": {
-    "mtime": 1790745380.8002114,
-    "seen": 1792168171.0703518,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0590546,
     "ast_hash": "9f7a0b25647d9f92821bb23a9b189a4e",
     "semantic_hash": ""
   },
   "execution/verify_evidence_ledger.py": {
-    "mtime": 1789677982.7315986,
-    "seen": 1792168171.0704212,
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590954,
     "ast_hash": "5bfe487a53aba94f974db7f2ac574f35",
     "semantic_hash": ""
   },
   ".agents/rules/mandatory_gdocs_and_docx_citation_linking.md": {
-    "mtime": 1789647923.3382041,
-    "seen": 1792168171.0704784,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591288,
     "ast_hash": "f59059fc538e9836ee86f2240c8d8394",
     "semantic_hash": ""
   },
   ".agents/skills/auto-compact/SKILL.md": {
-    "mtime": 1789641195.7891493,
-    "seen": 1792168171.0705194,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591476,
     "ast_hash": "50a95abbe21cf27d76139ec30c211fb7",
     "semantic_hash": ""
   },
   ".agents/skills/gdocs-citation-linker/SKILL.md": {
-    "mtime": 1789647903.4949057,
-    "seen": 1792168171.0705228,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591495,
     "ast_hash": "4e8bbff8498ef7d34a02b7059879d47f",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/SKILL.md": {
-    "mtime": 1789468644.412885,
-    "seen": 1792168171.070531,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591536,
     "ast_hash": "6a090a0656fd9d971cb08c24e64caa40",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/agents/openai.yaml": {
-    "mtime": 1789468644.4449315,
-    "seen": 1792168171.0705345,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0589774,
     "ast_hash": "e0f73577fcbe4c67ea844afff9f30bcb",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/references/evaluation.md": {
-    "mtime": 1789468644.4728463,
-    "seen": 1792168171.0705373,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591557,
     "ast_hash": "dbb2de4ebe884d931ff9e32c56b4821d",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/references/examples.md": {
-    "mtime": 1789468644.4877162,
-    "seen": 1792168171.0705402,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.059158,
     "ast_hash": "a9412a4e38107ea0f96d825f289568c3",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/references/fidelity.md": {
-    "mtime": 1789468644.5016892,
-    "seen": 1792168171.0705452,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591598,
     "ast_hash": "9c6abbc24aa572eb84a9f842d4a540bd",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/references/indonesian.md": {
-    "mtime": 1789468644.5209763,
-    "seen": 1792168171.0705483,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591621,
     "ast_hash": "b02b1a026b95ac3d11032590411801e4",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/references/orchestration.md": {
-    "mtime": 1789468644.5357797,
-    "seen": 1792168171.0705519,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.059164,
     "ast_hash": "84f4e2d6172209e0fc22ccdff614ddf2",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/references/registers.md": {
-    "mtime": 1789468644.5503569,
-    "seen": 1792168171.070555,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591664,
     "ast_hash": "4337bc00db23224f116d73851473eb06",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/references/sources.md": {
-    "mtime": 1789468644.5643065,
-    "seen": 1792168171.0705588,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591686,
     "ast_hash": "8e7cca858e46ff1661ba52964d20b3d2",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/humanizer-id/references/taxonomy.md": {
-    "mtime": 1789468644.5767689,
-    "seen": 1792168171.0705628,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591705,
     "ast_hash": "c1164dbee3b37e08054f9014e9264ca3",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/paper-audit/SKILL.md": {
-    "mtime": 1789468662.7525494,
-    "seen": 1792168171.0705867,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.059177,
     "ast_hash": "821eaa20511ffc8914ee6e3f875cf5a7",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/paper-audit/agents/openai.yaml": {
-    "mtime": 1789468662.7839642,
-    "seen": 1792168171.0705903,
-    "ast_hash": "1d1b4111f963970b986a1a4e4f762c09",
-    "semantic_hash": "1d1b4111f963970b986a1a4e4f762c09"
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0589986,
+    "ast_hash": "2c44c9e921fa28d2885c590a36b89622",
+    "semantic_hash": ""
   },
   ".agents/skills/paper-audit/paper-audit/references/biomedical-ml.md": {
-    "mtime": 1789468662.8066807,
-    "seen": 1792168171.0705936,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.059179,
     "ast_hash": "4b8f09bd7842e278fcf208c72e89e831",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/paper-audit/references/findings-and-evidence.md": {
-    "mtime": 1789468662.822381,
-    "seen": 1792168171.0705972,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591807,
     "ast_hash": "b9af724876274943c349f92042cc4bfb",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/paper-audit/references/formats.md": {
-    "mtime": 1789468662.8425064,
-    "seen": 1792168171.0706005,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.059183,
     "ast_hash": "0c8799acef5f903fac248709bffcae07",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/paper-audit/references/orchestration.md": {
-    "mtime": 1789468662.8613753,
-    "seen": 1792168171.0706038,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591846,
     "ast_hash": "323ecd7cad2cc178a2aae24ddf31ed21",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/paper-audit/references/review-rubric.md": {
-    "mtime": 1789468662.8798501,
-    "seen": 1792168171.0706074,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591867,
     "ast_hash": "d78089c61dea3e93596abd2f57b3eed9",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/paper-audit/references/sources-and-integrations.md": {
-    "mtime": 1789468662.9001164,
-    "seen": 1792168171.0706108,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591888,
     "ast_hash": "1091835a26a64bf906d7d28015d1a7f2",
     "semantic_hash": ""
   },
   ".agents/skills/paper-audit/paper-audit/references/thesis.md": {
-    "mtime": 1789468662.9149153,
-    "seen": 1792168171.070614,
+    "mtime": 1793193604.0762022,
+    "seen": 1798089708.0591908,
     "ast_hash": "4064a49b700d1c3265fdfc560eb75809",
     "semantic_hash": ""
   },
   ".agents/skills/task-breakdown/SKILL.md": {
-    "mtime": 1789641195.8039458,
-    "seen": 1792168171.0706425,
+    "mtime": 1793193604.0802023,
+    "seen": 1798089708.0592074,
     "ast_hash": "f8f6e20371a604c9424e02b165218d6d",
     "semantic_hash": ""
   },
   "01_Naskah_Utama/01_Lembar_Persetujuan_Proposal/IMPLEMENTATION_PLAN_Halaman_Persetujuan.md": {
-    "mtime": 1789642136.8099341,
-    "seen": 1792168171.070659,
+    "mtime": 1793193604.0882025,
+    "seen": 1798089708.0592184,
     "ast_hash": "c83879ccae4e9e98091a857e663e2b46",
     "semantic_hash": ""
   },
   "01_Naskah_Utama/01_Lembar_Persetujuan_Proposal/PRD_Halaman_Persetujuan_Proposal.md": {
-    "mtime": 1789645002.1487696,
-    "seen": 1792168171.0706618,
+    "mtime": 1793193604.0882025,
+    "seen": 1798089708.0592206,
     "ast_hash": "e4422cc208c360b6ff27ed868b96f3d2",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/EVIDENCE_LEDGER_HALAMAN.md": {
-    "mtime": 1789677996.4238372,
-    "seen": 1792168171.0709202,
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.059368,
     "ast_hash": "3f824e1443b66671c8205705b94158cc",
     "semantic_hash": ""
   },
   "06_Referensi_Jurnal_PDF/snapshots/pokemon_co_figures_2026-09-18.html": {
-    "mtime": 1789677213.3053617,
-    "seen": 1792168171.0710225,
+    "mtime": 1793193605.3922148,
+    "seen": 1798089708.0594087,
     "ast_hash": "2a5bf2bf5f3685ee91cd0a21f058a28d",
     "semantic_hash": "2a5bf2bf5f3685ee91cd0a21f058a28d"
   },
   "06_Referensi_Jurnal_PDF/snapshots/pricecharting_shining_fates_2026-09-18.html": {
-    "mtime": 1789677213.6960745,
-    "seen": 1792168171.071026,
+    "mtime": 1793193605.3922148,
+    "seen": 1798089708.059411,
     "ast_hash": "c06013617ce0c1a4f3d24f67322d8e18",
     "semantic_hash": "c06013617ce0c1a4f3d24f67322d8e18"
   },
   "06_Referensi_Jurnal_PDF/snapshots/statista_24277_2026-09-18.html": {
-    "mtime": 1789677212.4534466,
-    "seen": 1792168171.0710294,
+    "mtime": 1793193605.3922148,
+    "seen": 1798089708.059413,
     "ast_hash": "c965e4894700261e0ffdefc95714e70e",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Paper_Audits/review-2026-09-17-164319.md": {
-    "mtime": 1789638234.132474,
-    "seen": 1792168171.071055,
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594323,
     "ast_hash": "1220d13a1fa01c82d9c188ecbb83e035",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Paper_Audits/review-2026-09-18-213000.md": {
-    "mtime": 1789696059.3089488,
-    "seen": 1792168171.071059,
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594342,
     "ast_hash": "a429b3647e73d025e19f49c846867912",
     "semantic_hash": ""
   },
   "directives/evidence_page_ledger.md": {
-    "mtime": 1789677920.493817,
-    "seen": 1792168171.0711672,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595107,
     "ast_hash": "cae9c4697c0851629ea8f7260a75ddf9",
     "semantic_hash": ""
   },
   "directives/fix_gdocs_citation_links.md": {
-    "mtime": 1789642173.8011055,
-    "seen": 1792168171.0711708,
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0595126,
     "ast_hash": "f7eebcd57db36b636f5767996f38500e",
     "semantic_hash": ""
   },
   "01_Naskah_Utama/01_Lembar_Persetujuan_Proposal/Halaman_Persetujuan_Proposal_Arthur_Reezan.png": {
-    "mtime": 1789645831.5467167,
-    "seen": 1792168171.0712104,
+    "mtime": 1793193604.0882025,
+    "seen": 1798089708.0595398,
     "ast_hash": "90bfd41d713c377c92086ecf3024381e",
     "semantic_hash": "90bfd41d713c377c92086ecf3024381e"
   },
   "01_Naskah_Utama/01_Lembar_Persetujuan_Proposal/page_1.png": {
-    "mtime": 1789707689.7136288,
-    "seen": 1792168171.0712137,
+    "mtime": 1793193604.0882025,
+    "seen": 1798089708.0595417,
     "ast_hash": "ee1f5875f699e52ef6a8b81f21b59ec3",
     "semantic_hash": "ee1f5875f699e52ef6a8b81f21b59ec3"
   },
   "01_Naskah_Utama/01_Lembar_Persetujuan_Proposal/page_2.png": {
-    "mtime": 1789707689.8169935,
-    "seen": 1792168171.0712173,
+    "mtime": 1793193604.0882025,
+    "seen": 1798089708.0595438,
     "ast_hash": "d8c057d74cd2953d06283f9de835a2f7",
     "semantic_hash": "d8c057d74cd2953d06283f9de835a2f7"
   },
   "05_Pedoman_&_Referensi/lampiran_2_preview.png": {
-    "mtime": 1789641957.276917,
-    "seen": 1792168171.071389,
+    "mtime": 1793193604.3042045,
+    "seen": 1798089708.0596406,
     "ast_hash": "5e2eb05c56362b48ab6f51e90525a992",
     "semantic_hash": "5e2eb05c56362b48ab6f51e90525a992"
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/check_images.js": {
-    "mtime": 1789997096.5948813,
-    "seen": 1792168171.0702932,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0590086,
     "ast_hash": "8765d99fb5655213e76c259bfe31df04",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/check_slides.js": {
-    "mtime": 1789996756.2413647,
-    "seen": 1792168171.070299,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0590107,
     "ast_hash": "4b7feab77f0db001f7c0fee483a5098a",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/check_text_styles.js": {
-    "mtime": 1789996983.259354,
-    "seen": 1792168171.0703032,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0590134,
     "ast_hash": "473925ef0bd1c94255a6e495eeb26e5a",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/fix_slides.js": {
-    "mtime": 1789996801.3559036,
-    "seen": 1792168171.0703075,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0590155,
     "ast_hash": "d8e915e688e0088585ab39f0ccaf2479",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/fix_text_styles.js": {
-    "mtime": 1789997015.5271761,
-    "seen": 1792168171.0703123,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0590177,
     "ast_hash": "4f3e542627a363d46cc2b59c18c535b1",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/task.json": {
-    "mtime": 1789995606.3510792,
-    "seen": 1792168171.070316,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0590198,
     "ast_hash": "c56c7bad6f4dc938921ef73516ec438b",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide01.html": {
-    "mtime": 1789997028.0030527,
-    "seen": 1792168171.0707333,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.059261,
     "ast_hash": "e2d010a3a0f24bbd82bbae4e086a2436",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide02.html": {
-    "mtime": 1789997028.1354997,
-    "seen": 1792168171.0707371,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0592632,
     "ast_hash": "7f9f06790e43846199bd6b7e66b72c3a",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide03.html": {
-    "mtime": 1789997105.6599276,
-    "seen": 1792168171.0707407,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0592654,
     "ast_hash": "fce1fbdea60c58c6f0d622f92860fde6",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide04.html": {
-    "mtime": 1789997028.975897,
-    "seen": 1792168171.0707438,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0592675,
     "ast_hash": "5d1646b29c7ebe7de3768e11c66aa0fe",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide05.html": {
-    "mtime": 1789997029.4029033,
-    "seen": 1792168171.070748,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0592697,
     "ast_hash": "febf12678eb20bb6c07ac20e4748bfc8",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide06.html": {
-    "mtime": 1789997029.7119272,
-    "seen": 1792168171.0707517,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0592716,
     "ast_hash": "c0c80db9344575f1935b25dff0a1a9fb",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide07.html": {
-    "mtime": 1789997029.8597093,
-    "seen": 1792168171.0707552,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0592737,
     "ast_hash": "f09378bf62456cf5326b36341cd88a20",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide08.html": {
-    "mtime": 1789997030.2169511,
-    "seen": 1792168171.070759,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0592756,
     "ast_hash": "bdfaf9516a51fe1741b50535959324df",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide09.html": {
-    "mtime": 1789997030.4092321,
-    "seen": 1792168171.0707636,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0592775,
     "ast_hash": "0fcde526a10f7bbba678d86324661392",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide10.html": {
-    "mtime": 1789997031.115589,
-    "seen": 1792168171.0707676,
-    "ast_hash": "6edee6ac151d8c187ef3a1cda43a5c29",
+    "mtime": 1795592125.606673,
+    "seen": 1798089708.0592794,
+    "ast_hash": "dc4a54ec6806685028679211aaa24bf3",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide11.html": {
-    "mtime": 1789997031.3124528,
-    "seen": 1792168171.0707707,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.059281,
     "ast_hash": "74309d2b41b21b1a430dbe34156aeeec",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide12.html": {
-    "mtime": 1789997031.4496255,
-    "seen": 1792168171.0707738,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0592835,
     "ast_hash": "e093b51cb6ab02ffaabe81f685af2fab",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide13.html": {
-    "mtime": 1789997031.6508348,
-    "seen": 1792168171.0707777,
-    "ast_hash": "2fb95f052f8b70431a817216cc4b857e",
+    "mtime": 1795592084.0302956,
+    "seen": 1798089708.0592852,
+    "ast_hash": "0bec9312db32a9396a0752ddb4d0474b",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide14.html": {
-    "mtime": 1789997031.9938762,
-    "seen": 1792168171.0707812,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0592873,
     "ast_hash": "1e01aedde6fa3ae6c85afb20341bc3e5",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/slides/slide15.html": {
-    "mtime": 1789997032.334033,
-    "seen": 1792168171.0707846,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0592895,
     "ast_hash": "2aa3009fbee4aa7d8e52b2e14963a824",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/assets/Logo_UKRIDA_300x300.png": {
-    "mtime": 1789325417.536662,
-    "seen": 1792168171.071356,
+    "mtime": 1793193604.2682042,
+    "seen": 1798089708.0596237,
     "ast_hash": "1676b08f435f4419ccbdec6213d6d118",
     "semantic_hash": "1676b08f435f4419ccbdec6213d6d118"
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/assets/diagram_alur_penelitian.png": {
-    "mtime": 1790190608.1704547,
-    "seen": 1792168171.07136,
+    "mtime": 1793193604.2682042,
+    "seen": 1798089708.059626,
     "ast_hash": "da59f0a28e3f6ee70db195d00ed335b6",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/assets/gambar1_1_media_franchise_ranking.png": {
-    "mtime": 1789637346.7433324,
-    "seen": 1792168171.071364,
+    "mtime": 1793193604.2722042,
+    "seen": 1798089708.0596282,
     "ast_hash": "7fef7af8d5447b15cd56baaff6fd6a17",
     "semantic_hash": "7fef7af8d5447b15cd56baaff6fd6a17"
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/assets/gambar1_2_pokemon_tcg_production_growth.png": {
-    "mtime": 1789314519.6350012,
-    "seen": 1792168171.0713725,
+    "mtime": 1793193604.2722042,
+    "seen": 1798089708.0596304,
     "ast_hash": "5298a2968bd2c6c0180050bc4bb3c51f",
     "semantic_hash": "5298a2968bd2c6c0180050bc4bb3c51f"
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/assets/gambar1_3_psa_grading_price_disparity.png": {
-    "mtime": 1789637346.7488735,
-    "seen": 1792168171.0713758,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0596323,
     "ast_hash": "403eb061e80f8c9a0995f196ffa1346a",
     "semantic_hash": "403eb061e80f8c9a0995f196ffa1346a"
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/assets/gambar_rerangka_penelitian.png": {
-    "mtime": 1790756390.2294953,
-    "seen": 1792168171.071379,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.059635,
     "ast_hash": "6079035083dc9739fe7f79a364879ec4",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/assets/ukrida_pentagram.png": {
-    "mtime": 1789325417.543301,
-    "seen": 1792168171.0713825,
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0596368,
     "ast_hash": "bda6caca8cf84717edd7bfbc6268bca6",
     "semantic_hash": "bda6caca8cf84717edd7bfbc6268bca6"
   },
   "02_Persiapan_Sidang/ppt_seminar_proposal/assets/ukrida_pentagram.svg": {
-    "mtime": 1789325417.543301,
-    "seen": 1792168171.0713859,
-    "ast_hash": "1292d506e1b6cfa404edf1a25d2c62bd",
-    "semantic_hash": "1292d506e1b6cfa404edf1a25d2c62bd"
+    "mtime": 1793193604.276204,
+    "seen": 1798089708.0596385,
+    "ast_hash": "146ee1e92d6fc8dd77bfcdbfb2c07e31",
+    "semantic_hash": ""
   },
   "execution/extract_frontmatter_pages.py": {
-    "mtime": 1790745325.6283731,
-    "seen": 1792168171.0703697,
-    "ast_hash": "2359d40fb8bfdaed56799f689d205440",
+    "mtime": 1798077226.3562005,
+    "seen": 1798089708.0590663,
+    "ast_hash": "3e791db02d91c0bde710896af2185f34",
     "semantic_hash": ""
   },
   "execution/fix_libreoffice_toc_links.py": {
-    "mtime": 1790065374.8031385,
-    "seen": 1792168171.070373,
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590684,
     "ast_hash": "e7f808465edc7505a99f725aeef17579",
     "semantic_hash": ""
   },
   "execution/verify_no_ai_markers.py": {
-    "mtime": 1790169485.6149495,
-    "seen": 1792168171.0704482,
-    "ast_hash": "2642167de658482817bbe7006b04b5f9",
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0591102,
+    "ast_hash": "d2a85c95d5da61100fa01e9f650546c7",
     "semantic_hash": ""
   },
   ".agents/rules/mandatory_humanized_academic_tone.md": {
-    "mtime": 1790747637.5904908,
-    "seen": 1792168171.070482,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.059131,
     "ast_hash": "56ea740b2bf6b7ae871a862f7cce29aa",
     "semantic_hash": ""
   },
   ".agents/rules/mandatory_no_ai_markers.md": {
-    "mtime": 1790169787.4508362,
-    "seen": 1792168171.0704854,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591328,
     "ast_hash": "78b8010916369d0b55094324f9a0451d",
     "semantic_hash": ""
   },
   ".agents/rules/mandatory_no_raw_latex_in_docx.md": {
-    "mtime": 1790006919.892501,
-    "seen": 1792168171.07049,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.059135,
     "ast_hash": "f17323e1ea5cc304c3d7e0dadae7a822",
     "semantic_hash": ""
   },
   ".agents/rules/mandatory_zero_unsupported_claims.md": {
-    "mtime": 1790748886.2679822,
-    "seen": 1792168171.0705042,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591414,
     "ast_hash": "f921eac9131f5b5403c15e4b0cbbb59d",
     "semantic_hash": ""
   },
   ".agents/skills/humanizer-id/SKILL.md": {
-    "mtime": 1790747044.0418458,
-    "seen": 1792168171.0705268,
+    "mtime": 1793193604.0722022,
+    "seen": 1798089708.0591516,
     "ast_hash": "53f67398bcd3f416f6fd5ea16778a824",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/ALUR_PRESENTASI_7_SLIDE_DETAIL.md": {
-    "mtime": 1790749399.7655523,
-    "seen": 1792168171.0706859,
-    "ast_hash": "0fd8de160e7c67714f086d29d4756c5f",
+    "mtime": 1795592301.4148486,
+    "seen": 1798089708.059234,
+    "ast_hash": "3a42c0f649fcdb4d0021bc357ae6aa2d",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/IMPLEMENTATION_PLAN_PPT_SEMPRO_7_SLIDE.md": {
-    "mtime": 1790199568.0286357,
-    "seen": 1792168171.0706892,
-    "ast_hash": "75db99499b8f7f0b27856284ae813aaf",
+    "mtime": 1795592084.0262954,
+    "seen": 1798089708.0592358,
+    "ast_hash": "3d722cd4c064773ff86fb8639f63603f",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/PRD_PPT_SEMPRO_7_SLIDE.md": {
-    "mtime": 1790199552.4772115,
-    "seen": 1792168171.0706925,
-    "ast_hash": "c78173a5c76b5469e3218cfe9fd2286d",
+    "mtime": 1795592084.0262954,
+    "seen": 1798089708.0592384,
+    "ast_hash": "8796162c4dd8098340126c4045ac981c",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/PROMPT_CLAUDE_7SLIDE_SIAP_TEMPEL.md": {
-    "mtime": 1790175505.465158,
-    "seen": 1792168171.070697,
-    "ast_hash": "8fbf3664ec2b1938f1dc9dbf123a4edc",
+    "mtime": 1795592084.0262954,
+    "seen": 1798089708.05924,
+    "ast_hash": "714e21f2c973da2a384f166f547dc21f",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/PROMPT_UNTUK_AI_LAIN.md": {
-    "mtime": 1790175395.7084408,
-    "seen": 1792168171.0707,
-    "ast_hash": "5439763c18e110ba22039a9f32271557",
+    "mtime": 1795592084.0262954,
+    "seen": 1798089708.0592427,
+    "ast_hash": "68c7ba33a0a4035b505ee4cc081b5f0b",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/README.md": {
-    "mtime": 1790069879.3299825,
-    "seen": 1792168171.070704,
+    "mtime": 1793193604.140203,
+    "seen": 1798089708.0592449,
     "ast_hash": "92069ff47e7ce925230d727c801baae4",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/index.html": {
-    "mtime": 1790749514.722886,
-    "seen": 1792168171.070707,
-    "ast_hash": "928d6dffaa4c0fbf1cfde3d8d04e8252",
+    "mtime": 1795592301.4148486,
+    "seen": 1798089708.0592468,
+    "ast_hash": "ccd5afd90a7ab049056ce4a532ee097d",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/SEMPRO_7_SLIDE_ARTHUR.html": {
-    "mtime": 1790749487.056618,
-    "seen": 1792168171.0707252,
-    "ast_hash": "5fbc6d5327613f591d80566f625a2942",
+    "mtime": 1795592281.8188076,
+    "seen": 1798089708.0592573,
+    "ast_hash": "d0dc5cabc7e0e65236f0c0ebcb318845",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/SEMPRO_7_SLIDE_MOBILE_STANDALONE.html": {
-    "mtime": 1790749584.3118932,
-    "seen": 1792168171.0707295,
-    "ast_hash": "8f70b75a8f259ed625155b9c6ecde9d3",
+    "mtime": 1795592281.8588078,
+    "seen": 1798089708.0592592,
+    "ast_hash": "84bdf84f6f6a85c60b94217de05113d8",
     "semantic_hash": ""
   },
   "03_Instrumen_&_Data_Survei/README.md": {
-    "mtime": 1790742658.0083385,
-    "seen": 1792168171.070804,
-    "ast_hash": "84e617ff99221c358d982eddc6ef1e17",
+    "mtime": 1795592084.0302956,
+    "seen": 1798089708.0593033,
+    "ast_hash": "46bc9f39e080ee96b954d0519e57e52c",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/BUKTI_AKSES_SITASI_WALLED.md": {
-    "mtime": 1789649020.5782979,
-    "seen": 1792168171.0708084,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593052,
     "ast_hash": "21d808bcfa43bbd5ce120580de1a6f00",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/Draf_Awal_September_2026/BAB_III_METODE_PENELITIAN.md": {
-    "mtime": 1789693673.0209029,
-    "seen": 1792168171.0708132,
-    "ast_hash": "8f547afb8b155cde586dae5356efc5b5",
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593078,
+    "ast_hash": "b183e0a767a60f9b80debea6f80aa726",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/Draf_Awal_September_2026/BAB_II_TINJAUAN_PUSTAKA.md": {
-    "mtime": 1790260552.4886932,
-    "seen": 1792168171.0708165,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593095,
     "ast_hash": "58982c8d5f0d3eadb9e1cc1ba8878281",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/Draf_Awal_September_2026/BAB_I_PENDAHULUAN.md": {
-    "mtime": 1789695684.387123,
-    "seen": 1792168171.0708199,
-    "ast_hash": "e3204888312491ca1bb751e8d5c55cf9",
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593119,
+    "ast_hash": "8da989137a05a788273e948b57d1575e",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/Draf_Awal_September_2026/DAFTAR_PUSTAKA_TENTATIF.md": {
-    "mtime": 1789676617.0707448,
-    "seen": 1792168171.0708234,
-    "ast_hash": "26d385099158f8c444cf86244dd955b3",
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.059314,
+    "ast_hash": "cffc67b249d8cecb127a778aa0157937",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/IMPLEMENTATION_PLAN_AUDIT_SITASI_WALLED.md": {
-    "mtime": 1789647379.4340014,
-    "seen": 1792168171.0708275,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593162,
     "ast_hash": "535f3bbf3cc63b47ceefdb7b8f0a56c6",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/IMPLEMENTATION_PLAN_LOT_LOF_MENDELEY.md": {
-    "mtime": 1789647978.6086357,
-    "seen": 1792168171.0708306,
-    "ast_hash": "79a1ebb97bfbeefe78bd5e989ecfc101",
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593183,
+    "ast_hash": "b72338d5dc337de7c298df02359b526d",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/LAPORAN_KOMPARASI_PDF_VS_DOCX.md": {
-    "mtime": 1790192734.2435422,
-    "seen": 1792168171.070834,
-    "ast_hash": "8b1cbf24b9e7b62f71fa9a4389ca54a9",
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593202,
+    "ast_hash": "c4b6c0954bea3d07d6791b40af9c4668",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PANDUAN_STANDARISASI_HEADING_DAN_DAFTAR_ISI_DOCX.md": {
-    "mtime": 1789377719.4951284,
-    "seen": 1792168171.0708375,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.059322,
     "ast_hash": "aac3d9a6ff30fccdf73f39a06078c69e",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_AUDIT_DAN_PENYELARASAN_PEDOMAN_FEB_UKRIDA_2023.md": {
-    "mtime": 1789441780.685809,
-    "seen": 1792168171.070841,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593243,
     "ast_hash": "642f1a4e88824b00228c71786f58be94",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_AUDIT_PDF_VS_DOCX.md": {
-    "mtime": 1789298095.952446,
-    "seen": 1792168171.0708444,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593264,
     "ast_hash": "d656ab3163f471338ffe9e985fd569de",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_AUDIT_SITASI_WALLED_2026-09-17.md": {
-    "mtime": 1789649037.6271517,
-    "seen": 1792168171.070848,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593286,
     "ast_hash": "baa88e40eab274fef147129b4d49c070",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_DOCX_HEADING_OUTLINE_TABS.md": {
-    "mtime": 1789294770.905661,
-    "seen": 1792168171.070852,
-    "ast_hash": "dc2a0aa24ff51b1bbdd0405aa5ba337c",
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593302,
+    "ast_hash": "2b6c91445d61b07c2debea0675872d1e",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_DOWNLOAD_BUKU_REFERENSI_LIBGEN.md": {
-    "mtime": 1789637346.7569313,
-    "seen": 1792168171.070856,
-    "ast_hash": "518ac925059ffc6722adc78f7c8b1837",
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593324,
+    "ast_hash": "63fc8382cbf7848ae8a6804f10a5f902",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_ELIMINASI_SUMBER_PALSU_DAN_VERIFIKASI_DATA_PRIMER_BAB1.md": {
-    "mtime": 1789637346.7569313,
-    "seen": 1792168171.0708604,
-    "ast_hash": "58f6f8ddaaed58c4ec1d6025096a73fd",
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593345,
+    "ast_hash": "c1b9d23dd69ce4a2ccfdc58cde9cab3a",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_GRAFIK_EMPIRIS_BAB1.md": {
-    "mtime": 1789391682.587563,
-    "seen": 1792168171.0708644,
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0593362,
     "ast_hash": "b3f876cd745041264352beff1e08139c",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_HUMANISASI_KEASLIAN_TULISAN_AI_20_PERSEN.md": {
-    "mtime": 1789693557.657533,
-    "seen": 1792168171.070868,
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.0593383,
     "ast_hash": "01a38bd8237b79906348c2c4f03ab76a",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_HYBRID_PANDOC_SCRIPT_GENERATOR.md": {
-    "mtime": 1789371899.16239,
-    "seen": 1792168171.0708718,
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.0593402,
     "ast_hash": "208bffbb403da59fa295a1488a5e173e",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_INTEGRASI_SKILL_PAPER_AUDIT.md": {
-    "mtime": 1789637346.7589397,
-    "seen": 1792168171.0708754,
-    "ast_hash": "8b031d8e59dba4ac729ea4b796ff980b",
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.0593429,
+    "ast_hash": "d8f35c96ad4868c9ddd2698f0ba95d6d",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_PENELITIAN.md": {
-    "mtime": 1789294770.9076693,
-    "seen": 1792168171.0708795,
-    "ast_hash": "865b2218a4858e2985952349e7a32965",
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.0593452,
+    "ast_hash": "44afe4c3978a9f90dd199e733f1e365c",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_REMEDIASI_AI_70_PERSEN_HUMANIZER.md": {
-    "mtime": 1789708998.5798628,
-    "seen": 1792168171.0708828,
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.0593474,
     "ast_hash": "ec929f5b29df459c686932a2591108ec",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_RESOLUSI_REVIEW_TEKNIS_PRISM_AI.md": {
-    "mtime": 1789387792.3142643,
-    "seen": 1792168171.0708861,
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.0593495,
     "ast_hash": "af68b91cdd181c924c23d9b2b2fbeef3",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_RESOLUSI_REVISI_DOSEN_RESEARCH_GAP_BAB1.md": {
-    "mtime": 1789637346.7589397,
-    "seen": 1792168171.0708897,
-    "ast_hash": "c682467974ac5fd2d067110c9a752cba",
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.059352,
+    "ast_hash": "b5416e17e5e7d415f3c24eef5ba7cc50",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_REVISI_DOCX_KUALITAS_LATEX.md": {
-    "mtime": 1790006876.081713,
-    "seen": 1792168171.0708933,
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.059354,
     "ast_hash": "44310b796b420141e20e3bab58c9ea1c",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_SINKRONISASI_DOCX_DAN_AUDIT_FILE.md": {
-    "mtime": 1789361962.7233531,
-    "seen": 1792168171.0708969,
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.0593562,
     "ast_hash": "fb439ca7f25ea75638dc003a6134ccb8",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_SISTEM_INTEGRITAS_DAN_VERIFIKASI_MENDELEY.md": {
-    "mtime": 1789637346.7609532,
-    "seen": 1792168171.0709014,
-    "ast_hash": "fe101820d1da7e051769c064515ed2f7",
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.0593581,
+    "ast_hash": "fef64f41d0c540c149976c2123ffd5b9",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_STANDARISASI_URL_SITASI_APA7_DATA_POKEMON.md": {
-    "mtime": 1789637346.7609532,
-    "seen": 1792168171.0709057,
-    "ast_hash": "2a3b367d61c115a6882528068603598c",
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.05936,
+    "ast_hash": "c07ff891bc13230e470a51a496748f1b",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_SUBSTITUSI_GAMBAR_1_3_DATA_LEGIT_BAB1.md": {
-    "mtime": 1789637346.7609532,
-    "seen": 1792168171.0709095,
-    "ast_hash": "e02cbca17ed6e3cb88e4fa30794414af",
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.059362,
+    "ast_hash": "dbd6f92b6e3e596999d2753c6c216f7f",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/PRD_VERIFIKASI_SUMBER_BUKU_LIBGEN_DAN_RULES.md": {
-    "mtime": 1789637346.7639785,
-    "seen": 1792168171.070913,
-    "ast_hash": "bf95a5178fa782eefc75a03a957dcd30",
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.059364,
+    "ast_hash": "d1f49d826498085f3c5f9b9d7f1d88c1",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/00_Arsip_PRD_Selesai/README.md": {
-    "mtime": 1790742190.0014012,
-    "seen": 1792168171.070917,
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.059366,
     "ast_hash": "c6e8fe07b42ae9a39daa9f89a57403db",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Paper_Audits/review-2026-09-29-011500.md": {
-    "mtime": 1790739097.2287385,
-    "seen": 1792168171.0710635,
-    "ast_hash": "31dfcda5d29a5920405908022c84a7cc",
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594363,
+    "ast_hash": "bd8dc664f4a49ceb44444d5d0fc6e233",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Revisi_Dosen/2026-09-22_Arahan_Dosen_Struktur_PPT_Sempro_7_Slide.md": {
-    "mtime": 1790069650.7310083,
-    "seen": 1792168171.0710883,
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594554,
     "ast_hash": "2f76c874481ed39c1b7255b04cf7bc43",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Revisi_Dosen/2026-09-23_Revisi_Sylvia_Pascapangkas_Bab1.md": {
-    "mtime": 1790163513.8603506,
-    "seen": 1792168171.0710924,
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594575,
     "ast_hash": "a92257614fa7e1df4051b1e3cf366b88",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Revisi_Dosen/2026-09-24_Catatan_Revisi_Seminar_Proposal_Sempro.md": {
-    "mtime": 1790739090.7692227,
-    "seen": 1792168171.0710967,
-    "ast_hash": "ad454ad21166acd4fc8c56b29071ad3c",
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594592,
+    "ast_hash": "03c70449c1cf65f5aec52886001549cc",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Revisi_Dosen/2026-09-29_Revisi_Fredella_Colline_Populasi_Jakarta_Barat_dan_Judul.md": {
-    "mtime": 1790744620.629783,
-    "seen": 1792168171.071101,
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594614,
     "ast_hash": "afb273546bc174cfb2ed3febe7cbef8b",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/Logo_UKRIDA_300x300.png": {
-    "mtime": 1789325417.536662,
-    "seen": 1792168171.07125,
+    "mtime": 1793193604.144203,
+    "seen": 1798089708.0595639,
     "ast_hash": "1676b08f435f4419ccbdec6213d6d118",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/charizard.png": {
-    "mtime": 1790194347.4112084,
-    "seen": 1792168171.071254,
+    "mtime": 1793193604.148203,
+    "seen": 1798089708.0595658,
     "ast_hash": "2d32cf3c3042861de658c96052673408",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/diagram_alur_penelitian.png": {
-    "mtime": 1790190608.1704547,
-    "seen": 1792168171.0712583,
+    "mtime": 1793193604.156203,
+    "seen": 1798089708.0595682,
     "ast_hash": "da59f0a28e3f6ee70db195d00ed335b6",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/eevee.png": {
-    "mtime": 1790194348.3809042,
-    "seen": 1792168171.0712628,
+    "mtime": 1793193604.156203,
+    "seen": 1798089708.05957,
     "ast_hash": "c157545ab985be295c9566b427102231",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/gambar1_1_media_franchise_ranking.png": {
-    "mtime": 1789637346.7433324,
-    "seen": 1792168171.0712664,
+    "mtime": 1793193604.160203,
+    "seen": 1798089708.0595725,
     "ast_hash": "7fef7af8d5447b15cd56baaff6fd6a17",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/gambar1_2_pokemon_tcg_production_growth.png": {
-    "mtime": 1789314519.6350012,
-    "seen": 1792168171.0712705,
+    "mtime": 1793193604.160203,
+    "seen": 1798089708.0595748,
     "ast_hash": "5298a2968bd2c6c0180050bc4bb3c51f",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/gambar1_3_psa_grading_price_disparity.png": {
-    "mtime": 1789637346.7488735,
-    "seen": 1792168171.0712748,
+    "mtime": 1793193604.1642032,
+    "seen": 1798089708.0595767,
     "ast_hash": "403eb061e80f8c9a0995f196ffa1346a",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/gambar_rerangka_penelitian.png": {
-    "mtime": 1790756390.2294953,
-    "seen": 1792168171.0712786,
+    "mtime": 1793193604.168203,
+    "seen": 1798089708.0595791,
     "ast_hash": "6079035083dc9739fe7f79a364879ec4",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/gengar.png": {
-    "mtime": 1790194348.896462,
-    "seen": 1792168171.0712826,
+    "mtime": 1793193604.168203,
+    "seen": 1798089708.0595815,
     "ast_hash": "8a2c3ce0cfd5c38bb0ebd086f3a48741",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/mewtwo.png": {
-    "mtime": 1790194347.8538446,
-    "seen": 1792168171.0712874,
+    "mtime": 1793193604.168203,
+    "seen": 1798089708.0595834,
     "ast_hash": "0c7aa137c662e4a53500eefd342f8968",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/pikachu.png": {
-    "mtime": 1790194346.863879,
-    "seen": 1792168171.071292,
+    "mtime": 1793193604.168203,
+    "seen": 1798089708.0595856,
     "ast_hash": "53dbfd304766b5858ee6e139646713c7",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/rayquaza.png": {
-    "mtime": 1790194349.4145727,
-    "seen": 1792168171.0712948,
+    "mtime": 1793193604.168203,
+    "seen": 1798089708.0595875,
     "ast_hash": "9fb9c20d893c3d08b214c2b02273da9b",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/ukrida_pentagram.png": {
-    "mtime": 1789325417.543301,
-    "seen": 1792168171.0712986,
+    "mtime": 1793193604.1722033,
+    "seen": 1798089708.0595899,
     "ast_hash": "bda6caca8cf84717edd7bfbc6268bca6",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/02_Rencana_PPT_Sempro_7_Slide/assets/ukrida_pentagram.svg": {
-    "mtime": 1789325417.543301,
-    "seen": 1792168171.0713024,
-    "ast_hash": "1292d506e1b6cfa404edf1a25d2c62bd",
+    "mtime": 1793193604.1722033,
+    "seen": 1798089708.0595922,
+    "ast_hash": "146ee1e92d6fc8dd77bfcdbfb2c07e31",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/Logo_UKRIDA_300x300.png": {
-    "mtime": 1789325417.536662,
-    "seen": 1792168171.0713067,
+    "mtime": 1793193604.2082036,
+    "seen": 1798089708.0595942,
     "ast_hash": "1676b08f435f4419ccbdec6213d6d118",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/charizard.png": {
-    "mtime": 1790194347.2625391,
-    "seen": 1792168171.0713105,
+    "mtime": 1793193604.2082036,
+    "seen": 1798089708.0595963,
     "ast_hash": "2d32cf3c3042861de658c96052673408",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/diagram_alur_penelitian.png": {
-    "mtime": 1790190608.1704547,
-    "seen": 1792168171.071315,
+    "mtime": 1793193604.2122035,
+    "seen": 1798089708.0595984,
     "ast_hash": "da59f0a28e3f6ee70db195d00ed335b6",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/eevee.png": {
-    "mtime": 1790194348.2510517,
-    "seen": 1792168171.0713189,
+    "mtime": 1793193604.2122035,
+    "seen": 1798089708.0596006,
     "ast_hash": "c157545ab985be295c9566b427102231",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/gambar1_1_media_franchise_ranking.png": {
-    "mtime": 1789637346.7433324,
-    "seen": 1792168171.0713224,
+    "mtime": 1793193604.2122035,
+    "seen": 1798089708.0596027,
     "ast_hash": "7fef7af8d5447b15cd56baaff6fd6a17",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/gambar1_2_pokemon_tcg_production_growth.png": {
-    "mtime": 1789314519.6350012,
-    "seen": 1792168171.071326,
+    "mtime": 1793193604.2162037,
+    "seen": 1798089708.059605,
     "ast_hash": "5298a2968bd2c6c0180050bc4bb3c51f",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/gambar1_3_psa_grading_price_disparity.png": {
-    "mtime": 1789637346.7488735,
-    "seen": 1792168171.0713296,
+    "mtime": 1793193604.2162037,
+    "seen": 1798089708.059607,
     "ast_hash": "403eb061e80f8c9a0995f196ffa1346a",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/gambar_rerangka_penelitian.png": {
-    "mtime": 1790756390.2294953,
-    "seen": 1792168171.0713327,
+    "mtime": 1793193604.2202036,
+    "seen": 1798089708.0596092,
     "ast_hash": "6079035083dc9739fe7f79a364879ec4",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/gengar.png": {
-    "mtime": 1790194348.7702668,
-    "seen": 1792168171.071336,
+    "mtime": 1793193604.2202036,
+    "seen": 1798089708.0596113,
     "ast_hash": "8a2c3ce0cfd5c38bb0ebd086f3a48741",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/mewtwo.png": {
-    "mtime": 1790194347.7374663,
-    "seen": 1792168171.0713398,
+    "mtime": 1793193604.2202036,
+    "seen": 1798089708.0596135,
     "ast_hash": "0c7aa137c662e4a53500eefd342f8968",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/pikachu.png": {
-    "mtime": 1790194340.5397224,
-    "seen": 1792168171.0713437,
+    "mtime": 1793193604.2202036,
+    "seen": 1798089708.0596154,
     "ast_hash": "53dbfd304766b5858ee6e139646713c7",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/rayquaza.png": {
-    "mtime": 1790194349.309446,
-    "seen": 1792168171.0713465,
+    "mtime": 1793193604.2202036,
+    "seen": 1798089708.0596175,
     "ast_hash": "9fb9c20d893c3d08b214c2b02273da9b",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/ukrida_pentagram.png": {
-    "mtime": 1789325417.543301,
-    "seen": 1792168171.0713491,
+    "mtime": 1793193604.2202036,
+    "seen": 1798089708.05962,
     "ast_hash": "bda6caca8cf84717edd7bfbc6268bca6",
     "semantic_hash": ""
   },
   "02_Persiapan_Sidang/assets/ukrida_pentagram.svg": {
-    "mtime": 1789325417.543301,
-    "seen": 1792168171.071352,
-    "ast_hash": "1292d506e1b6cfa404edf1a25d2c62bd",
+    "mtime": 1793193604.2202036,
+    "seen": 1798089708.0596218,
+    "ast_hash": "146ee1e92d6fc8dd77bfcdbfb2c07e31",
     "semantic_hash": ""
   },
   "execution/verify_italic_parity.py": {
-    "mtime": 1790759259.9418237,
-    "seen": 1792168171.0704331,
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.059102,
     "ast_hash": "eaea7c873c48d51d45871449abdd4ed5",
     "semantic_hash": ""
   },
   "03_Instrumen_&_Data_Survei/01_Kuesioner_Google_Forms/DRAF_KUESIONER_GOOGLE_FORMS.md": {
-    "mtime": 1791196190.465478,
-    "seen": 1792168171.0707917,
-    "ast_hash": "63597ce52cba1398d5ecef4a9f8091f9",
+    "mtime": 1796900528.3190413,
+    "seen": 1798089708.0592935,
+    "ast_hash": "dccb4b06700a081c08ccf3bc35befe1b",
     "semantic_hash": ""
   },
   "03_Instrumen_&_Data_Survei/02_Data_Mentah_Survei_Excel/KODEBOOK_DAN_TEMPLATE_TABULASI.md": {
-    "mtime": 1791196190.4675193,
-    "seen": 1792168171.0707955,
-    "ast_hash": "821e3e47c3e9afa53dee89b25744da54",
+    "mtime": 1796900554.2708712,
+    "seen": 1798089708.0592976,
+    "ast_hash": "426c7fe4bb14f7e5e52540dd0a720b7b",
     "semantic_hash": ""
   },
   "03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/README_OUTPUT.md": {
-    "mtime": 1791196190.4695265,
-    "seen": 1792168171.0707996,
-    "ast_hash": "9679158d7f6d2eb5d77ffb3e3be5b974",
+    "mtime": 1793193604.2802043,
+    "seen": 1798089708.0592992,
+    "ast_hash": "c50f0023d481f2363eb20233478b0f59",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/LAPORAN_KOMPARASI_PDF_VS_DOCX.md": {
-    "mtime": 1790758376.032095,
-    "seen": 1792168171.0709288,
-    "ast_hash": "191ea7feca09c46bc999047ab9f4d59c",
+    "mtime": 1793193604.2842042,
+    "seen": 1798089708.0593722,
+    "ast_hash": "e33e3270a9fb7fca4e42bacdd2409097",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Paper_Audits/audit_fisik_14_doi_2026-10-16.json": {
-    "mtime": 1792163621.738014,
-    "seen": 1792168171.070327,
-    "ast_hash": "55c307d58fe3a281834e7f732e343eae",
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0590296,
+    "ast_hash": "8a0dc713023d7bd4b5ecaaf901675434",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Paper_Audits/reaudit_fisik_final_14_doi_2026-10-16.json": {
-    "mtime": 1792166010.680913,
-    "seen": 1792168171.070336,
-    "ast_hash": "f942227f5b889813e984603529d1af46",
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0590343,
+    "ast_hash": "d6e4b76db6deac5fc91bb0dce0275a74",
     "semantic_hash": ""
   },
   "04_Riset_&_Metodologi/PRD_DISTRIBUSI_RULES_DAN_SKILLS_MULTI_AGENT_SKRIPSI.md": {
-    "mtime": 1792167595.9503958,
-    "seen": 1792168171.0709407,
+    "mtime": 1793193604.2882042,
+    "seen": 1798089708.0593786,
     "ast_hash": "63b205a376ce1f82faa9c0dd3eb3527d",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Paper_Audits/BERITA_ACARA_AUDIT_FISIK_14_PDF_PENGGANTI_2026-10-16.md": {
-    "mtime": 1792163613.9975188,
-    "seen": 1792168171.0710332,
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594237,
     "ast_hash": "d049155c65b8e18b628a50431dbdefe6",
     "semantic_hash": ""
   },
   "07_Review_&_Audit/Paper_Audits/BERITA_ACARA_AUDIT_FISIK_FINAL_14_PDF_2026-10-16.md": {
-    "mtime": 1792165962.6650124,
-    "seen": 1792168171.0710375,
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594258,
     "ast_hash": "2191b7d96f25bbcdc578d9563798a598",
+    "semantic_hash": ""
+  },
+  "03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4/hasil_analisis.json": {
+    "mtime": 1798076908.1420562,
+    "seen": 1798089708.0590246,
+    "ast_hash": "0d7baac5c06d167b9b0d34527e210a8a",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Form_Readiness_2026-12-04/EMAIL_CORRECTION_VERIFIED_00000030.json": {
+    "mtime": 1796900487.0913298,
+    "seen": 1798089708.0590267,
+    "ast_hash": "5c5844ed829d2c0decb57b94bc4ced31",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Respons_Integrity_2026-12-23/RESPONSE_TIMING_EVIDENCE.json": {
+    "mtime": 1798019585.5334394,
+    "seen": 1798089708.0590367,
+    "ast_hash": "0f368f3a31cc4341e79e53b36bf6488f",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Respons_Integrity_2026-12-23/jeda_33_detik_data.json": {
+    "mtime": 1798024061.5151274,
+    "seen": 1798089708.0590384,
+    "ast_hash": "d7e522a694520aeadf913269e82e9efd",
+    "semantic_hash": ""
+  },
+  "check_citations.py": {
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0590408,
+    "ast_hash": "86405cd792a510ad9a3b99ef9c41541b",
+    "semantic_hash": ""
+  },
+  "execution/analyze_bab4.py": {
+    "mtime": 1798076902.7621803,
+    "seen": 1798089708.0590432,
+    "ast_hash": "743686949488610698dc868d9b78f8b9",
+    "semantic_hash": ""
+  },
+  "execution/audit_difficult_words.py": {
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0590477,
+    "ast_hash": "83f34e41431a10e11639f1a1af9d13d8",
+    "semantic_hash": ""
+  },
+  "execution/google_forms_api.py": {
+    "mtime": 1796900469.5114598,
+    "seen": 1798089708.0590763,
+    "ast_hash": "376c01b1940168e2f83c59ef3db4cac7",
+    "semantic_hash": ""
+  },
+  "execution/verify_anti_regression.py": {
+    "mtime": 1793193605.4042149,
+    "seen": 1798089708.0590892,
+    "ast_hash": "0c08fa8731e1aa1d4ab1b80b4aba48cf",
+    "semantic_hash": ""
+  },
+  "task": {
+    "mtime": 1794899483.9823318,
+    "seen": 1798089708.0591228,
+    "ast_hash": "14ec332e2a67301e4f85213fa4864706",
+    "semantic_hash": ""
+  },
+  ".github/copilot-instructions.md": {
+    "mtime": 1794898503.0458956,
+    "seen": 1798089708.0592096,
+    "ast_hash": "25d4690190cbee886169cd96160ad96a",
+    "semantic_hash": ""
+  },
+  "03_Instrumen_&_Data_Survei/01_Kuesioner_Google_Forms/REKAP_PERBAIKAN_FORM_D45.md": {
+    "mtime": 1796900554.4988697,
+    "seen": 1798089708.0592952,
+    "ast_hash": "2894c95045cca5d3146c7b7b669fd906",
+    "semantic_hash": ""
+  },
+  "03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4/LAPORAN_BAB4.md": {
+    "mtime": 1798076908.1620557,
+    "seen": 1798089708.0593011,
+    "ast_hash": "66906a4b3d4c8b563ad10f25a70c22df",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Form_Readiness_2026-12-04/README.md": {
+    "mtime": 1796900500.4112341,
+    "seen": 1798089708.0594149,
+    "ast_hash": "78b7114554fe7a7ca1bb65ddd0923f75",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Form_Readiness_2026-12-04/instrument-review.md": {
+    "mtime": 1796900487.0753298,
+    "seen": 1798089708.0594168,
+    "ast_hash": "d52dbf15cc9701d649413412cc2182cd",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Form_Readiness_2026-12-04/readiness_report.md": {
+    "mtime": 1796900487.0793297,
+    "seen": 1798089708.0594184,
+    "ast_hash": "c5b86800b006799f7aaee45d15a479de",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Form_Readiness_2026-12-04/report_b4_2f_final_acceptance.md": {
+    "mtime": 1796900487.08333,
+    "seen": 1798089708.05942,
+    "ast_hash": "744a87b7dd10394153da95e50fc253c1",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Paper_Audits/AUDIT_REFERENSI_PROPOSAL_ARTHUR.md": {
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594218,
+    "ast_hash": "d694cf4f75c4ded9940dd88f7b2f4fe1",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Respons_Integrity_2026-12-23/JEDA_33_DETIK.html": {
+    "mtime": 1798025320.5943625,
+    "seen": 1798089708.0594378,
+    "ast_hash": "461fde987386e09ad1e5a79ef1f2a712",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Respons_Integrity_2026-12-23/KESIAPAN_DATA_BAB4.md": {
+    "mtime": 1798048669.874564,
+    "seen": 1798089708.0594397,
+    "ast_hash": "630166ee1886e72e1699ad1aad6ad595",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Respons_Integrity_2026-12-23/LAPORAN_INTEGRITAS_RESPONS.md": {
+    "mtime": 1798022323.3790784,
+    "seen": 1798089708.059441,
+    "ast_hash": "b0f3d04d6ccaad2a456f13edd323d83b",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Respons_Integrity_2026-12-23/VALIDASI_RESPONS_BARU.md": {
+    "mtime": 1798037229.18412,
+    "seen": 1798089708.059443,
+    "ast_hash": "1be4cdc97a2b94dfac870d029287f07b",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Revisi_Dosen/2026-10-06_Revisi_Fredella_Colline_Storytelling_Bab1_Hipotesis_dan_Operasionalisasi_Tabel32.md": {
+    "mtime": 1793193605.396215,
+    "seen": 1798089708.0594633,
+    "ast_hash": "549bc810a786292c6ab3e0fecd0d0a77",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Revisi_Dosen/2026-10-27_Revisi_Fredella_Colline_Bimbingan_Pasca_Sempro.md": {
+    "mtime": 1793704695.2350276,
+    "seen": 1798089708.059465,
+    "ast_hash": "d8d8b0ca5691d36a28c71f8e6fc0b04c",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Revisi_Dosen/2026-11-17_Revisi_Fredella_Colline_Validasi_Kuesioner_dan_Kanal_Belanja.md": {
+    "mtime": 1795522736.4811735,
+    "seen": 1798089708.0594666,
+    "ast_hash": "e5c218cc3ed355520606994277e9997f",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Revisi_Dosen/2026-11-24_Draf_Balasan_WA_Fredella_Revisi_D45.md": {
+    "mtime": 1795588927.8998306,
+    "seen": 1798089708.0594683,
+    "ast_hash": "929cf7c9d18a3b5324a8ab3b5169c1bc",
+    "semantic_hash": ""
+  },
+  "07_Review_&_Audit/Revisi_Dosen/DRAF_LENGKAP_REVISI_BIMBINGAN_06_OKTOBER_2026.md": {
+    "mtime": 1793193605.400215,
+    "seen": 1798089708.0594702,
+    "ast_hash": "1ecfc1704c05ea0cee8bed0a43900373",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1794898503.0018957,
+    "seen": 1798089708.0594862,
+    "ast_hash": "585f9a2f2eb0d237601fc73534f64b14",
+    "semantic_hash": ""
+  },
+  "GEMINI.md": {
+    "mtime": 1794898503.0218956,
+    "seen": 1798089708.059488,
+    "ast_hash": "585f9a2f2eb0d237601fc73534f64b14",
+    "semantic_hash": ""
+  },
+  "PENJELASAN_SKRIPSI.md": {
+    "mtime": 1795591703.190499,
+    "seen": 1798089708.0594919,
+    "ast_hash": "bbfbd808f2527822b2287fab0ca06505",
+    "semantic_hash": ""
+  },
+  "docs/agent/DECISIONS.md": {
+    "mtime": 1796900587.5986645,
+    "seen": 1798089708.059534,
+    "ast_hash": "f9b3d0594f255918531a841a833c2c65",
+    "semantic_hash": ""
+  },
+  "docs/agent/OPEN_TASKS.md": {
+    "mtime": 1798089537.5093505,
+    "seen": 1798089708.059536,
+    "ast_hash": "2f3c997c600edca50121c303d0aa9850",
+    "semantic_hash": ""
+  },
+  "docs/agent/PROJECT_STATE.md": {
+    "mtime": 1798077503.1807323,
+    "seen": 1798089708.0595376,
+    "ast_hash": "48d3d1775450b9c4872f2fa83e68a15e",
+    "semantic_hash": ""
+  },
+  "01_Naskah_Utama/images/gambar4_1_simple_slopes.png": {
+    "mtime": 1798061675.3411605,
+    "seen": 1798089708.0595548,
+    "ast_hash": "9dd87da6f7f964d31015847031cc665a",
     "semantic_hash": ""
   }
 }
