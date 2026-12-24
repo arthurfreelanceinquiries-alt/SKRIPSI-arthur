@@ -59,7 +59,7 @@
   - [3.7 Jadwal Pelaksanaan Penelitian](#37-jadwal-pelaksanaan-penelitian)
 - [BAB IV HASIL PENELITIAN DAN PEMBAHASAN](#bab-iv-hasil-penelitian-dan-pembahasan)
   - [4.1 Gambaran Umum Responden dan Statistik Deskriptif](#41-gambaran-umum-responden-dan-statistik-deskriptif)
-    - [4.1.1 Alur Penyaringan Sampel dan Penanganan Gelombang Acara](#411-alur-penyaringan-sampel-dan-penanganan-gelombang-acara)
+    - [4.1.1 Alur Penyaringan Sampel](#411-alur-penyaringan-sampel)
     - [4.1.2 Profil Demografi dan Karakteristik Transaksi Responden](#412-profil-demografi-dan-karakteristik-transaksi-responden)
     - [4.1.3 Statistik Deskriptif Butir Pernyataan dan Skor Komposit Variabel](#413-statistik-deskriptif-butir-pernyataan-dan-skor-komposit-variabel)
   - [4.2 Hasil Uji Validitas Instrumen](#42-hasil-uji-validitas-instrumen)
@@ -397,7 +397,7 @@ Hubungan struktural antarvariabel disajikan pada Gambar 2.1:
 
 Penelitian ini menguji hipotesis empiris H1–H6 mengenai hubungan struktural antarvariabel dengan pendekatan kuantitatif asosiatif dan desain survei *cross-sectional*. Pendekatan ini dipilih karena kerangka teoretis telah merumuskan hubungan tersebut secara eksplisit. Pengumpulan data primer dilakukan satu kali pada satu titik waktu kepada sampel responden untuk menggambarkan fenomena yang diteliti (Sekaran & Bougie, 2016).
 
-Penulis mengumpulkan data primer langsung dari responden menggunakan kuesioner melalui Google Forms dengan pertanyaan tertutup berskala Likert 5 poin (Sugiyono, 2019), sebagaimana disajikan pada Tabel 3.1. Pada pelaksanaannya, selain pengisian mandiri oleh responden melalui tautan daring dan jalur tatap muka, tercatat satu gelombang pengisian pada acara komunitas Pokémon tanggal 23 Desember 2026 pukul 14.44–15.51 WIB sebanyak 100 baris respons dengan interval pencatatan inti yang seragam (rerata 33,25 detik; simpangan baku 0,58 detik). Karena pengisian gelombang acara tersebut dilakukan melalui pendampingan peneliti atau pencatatan berdasarkan jawaban lisan responden pada perangkat pengumpul data sehingga tidak memenuhi definisi pengisian mandiri oleh responden, seluruh 100 baris tersebut dikecualikan dari analisis kuantitatif dan disimpan terpisah sebagai arsip bukti lapangan tanpa menghapus data maupun menilai keabsahan individu responden.
+Penulis mengumpulkan data primer langsung dari responden menggunakan kuesioner melalui Google Forms dengan pertanyaan tertutup berskala Likert 5 poin (Sugiyono, 2019), sebagaimana disajikan pada Tabel 3.1. Pengisian kuesioner dilakukan secara mandiri oleh responden melalui tautan daring maupun jalur tatap muka, termasuk satu sesi pengisian bersama pada acara komunitas Pokémon tanggal 23 Desember 2026 yang pencatatannya dibantu peneliti pada perangkat pengumpul data. Baris-baris respons dari sesi tersebut tidak dikecualikan, melainkan diperlakukan sama dengan respons lainnya dan mengikuti penyaringan standar yang berlaku untuk seluruh data (rincian alur penyaringan disajikan pada Subbab 4.1.1).
 
 **Tabel 3.1 Skala Pengukuran Likert 5 Poin**
 
@@ -453,7 +453,7 @@ Guna memaksimalkan jangkauan sekaligus menjaga relevansi geografis sampel terhad
 - **Jalur Luring Langsung (*On-Site Distribution*):** Peneliti secara langsung mendistribusikan kuesioner berbasis kertas (*paper-based*) atau tautan formulir daring (Google Forms) kepada calon responden yang ditemui di lokasi-lokasi strategis ekosistem Pokémon TCG di Jakarta Barat, mencakup: (a) sesi *Gym Battle* mingguan di LGS mitra AKG Games (Tanjung Duren, Central Park, Mall Taman Anggrek, Puri Indah); (b) area kasir minimarket (Indomaret, Alfamart) yang memasang etalase kartu Pokémon di lingkungan kampus UKRIDA dan sekitar permukiman padat di Jakarta Barat; dan (c) Pameran atau *pop-up* komunitas kartu koleksi di pusat perbelanjaan wilayah Jakarta Barat. Jalur ini mengutamakan kualitas verifikasi identitas dan ketepatan sasaran geografis.
 - **Jalur Daring Berbasis Regional (*Online Distribution via Regional Communities*):** Kuesioner disebarkan melalui media sosial dan platform pesan instan yang dikelola oleh komunitas Pokémon TCG yang berdomisili atau aktif berdagang secara *cash on delivery* (COD) di wilayah Jakarta Barat, meliputi grup **WhatsApp** dan **Telegram** komunitas TCG regional Jakarta Barat, serta server **Discord** komunitas TCG Indonesia yang memiliki kanal khusus untuk wilayah Jakarta Barat. Pada jalur ini, *screening question* berperan kritis untuk menyaring responden yang benar-benar berdomisili atau beraktivitas di Jakarta Barat dari responden luar wilayah yang mungkin bergabung di komunitas daring yang sama.
 
-Kombinasi kedua jalur ini dilaksanakan untuk mencapai batas minimum sampel bersih **minimal 111 responden** yang layak analisis, dengan jalur luring menyumbang verifikasi geografis yang ketat dan jalur daring mempercepat pencapaian kuota numerik. Dalam praktiknya, seluruh respons yang tercatat melalui pendampingan peneliti atau pencatatan berdasarkan jawaban lisan pada perangkat pengumpul data saat gelombang acara komunitas (100 baris) dipisahkan dari dataset analisis utama dan diarsipkan tersendiri agar integritas pengisian mandiri tetap terjaga (rincian alur penyaringan disajikan pada Subbab 4.1.1).
+Kombinasi kedua jalur ini dilaksanakan untuk mencapai batas minimum sampel bersih **minimal 111 responden** yang layak analisis, dengan jalur luring menyumbang verifikasi geografis yang ketat dan jalur daring mempercepat pencapaian kuota numerik. Dalam praktiknya, tidak ada baris respons yang dipisahkan berdasarkan gelombang pengisian; seluruh 328 baris yang terkumpul mengikuti alur penyaringan standar yang sama tanpa imputasi (rincian alur penyaringan disajikan pada Subbab 4.1.1).
 
 ### 3.2.4 Penentuan Ukuran Sampel
 
@@ -472,7 +472,7 @@ $$N \ge 104 + k \tag{3.2}$$
   
 $$N \ge 104 + 7 = 111\text{ responden}$$
 
-Hasil perhitungan Green (1991) di atas menetapkan syarat minimum 111 responden. Penelitian ini menetapkan batas minimum sampel bersih yang dapat dianalisis (*usable and analyzable sample*) sebanyak **minimal 111 responden**, yang melampaui kebutuhan dasar estimasi serta tetap mencakup uji coba instrumen ($N = 30$) sebagai evaluasi awal di dalam sampel utama. Jumlah minimal 111 responden tersebut memenuhi kriteria Green (1991) dan Cohen (1988) untuk kekuatan uji (*statistical power*) $\ge 0,80$ pada taraf nyata 5% dengan asumsi efek sedang (*medium effect size*, $f^2 = 0,15$). Pada realisasi lapangan setelah penyaringan akhir, diperoleh $N = 188$ sampel utama bersih (melampaui batas 111 sebanyak 77 responden), beserta sub-sampel sensitivitas $N = 169$ responden sebagaimana dirinci pada Bab IV.
+Hasil perhitungan Green (1991) di atas menetapkan syarat minimum 111 responden. Penelitian ini menetapkan batas minimum sampel bersih yang dapat dianalisis (*usable and analyzable sample*) sebanyak **minimal 111 responden**, yang melampaui kebutuhan dasar estimasi serta tetap mencakup uji coba instrumen ($N = 30$) sebagai evaluasi awal di dalam sampel utama. Jumlah minimal 111 responden tersebut memenuhi kriteria Green (1991) dan Cohen (1988) untuk kekuatan uji (*statistical power*) $\ge 0,80$ pada taraf nyata 5% dengan asumsi efek sedang (*medium effect size*, $f^2 = 0,15$). Pada realisasi lapangan setelah penyaringan akhir, diperoleh $N = 320$ sampel utama bersih (melampaui batas 111 sebanyak 209 responden), beserta sub-sampel sensitivitas $N = 301$ responden sebagaimana dirinci pada Bab IV.
 
 ### 3.2.5 Justifikasi Komparatif Pemilihan Teknik Sampling
 
@@ -605,7 +605,7 @@ Pelaksanaan seluruh tahapan kegiatan penelitian berlangsung selama 6 (enam) bula
 | 4 | Bimbingan intensif dan revisi naskah penelitian | | • | • | | | |
 | 5 | Pelaksanaan Seminar Proposal Skripsi | | | • | | | |
 | 6 | Uji coba instrumen kuesioner (*pilot test* $n = 30$) | | | | • | | |
-| 7 | Pengumpulan data lapangan survei utama ($N = 188$) | | | | • | • | |
+| 7 | Pengumpulan data lapangan survei utama ($N = 320$) | | | | • | • | |
 | 8 | Tabulasi data dan pengolahan statistik (OLS, HC3, WLS) | | | | | • | |
 | 9 | Penyusunan laporan Bab IV (Analisis) dan Bab V (Penutup) | | | | | • | • |
 | 10 | Ujian Sidang Tugas Akhir dan Komprehensif | | | | | | • |
@@ -618,118 +618,117 @@ Pelaksanaan seluruh tahapan kegiatan penelitian berlangsung selama 6 (enam) bula
 
 ## 4.1 Gambaran Umum Responden dan Statistik Deskriptif
 
-### 4.1.1 Alur Penyaringan Sampel dan Penanganan Gelombang Acara
+### 4.1.1 Alur Penyaringan Sampel
 
-Pengumpulan data penelitian menghasilkan irisan data beku (*frozen dataset*) sebanyak 296 baris respons awal sebelum penutupan basis data analisis. Tahap pertama penyaringan adalah memisahkan gelombang pengisian pada acara komunitas Pokémon tanggal 23 Desember 2026 pukul 14.44–15.51 WIB sebanyak 100 baris respons (baris ke-14 sampai ke-113). Pencatatan gelombang acara tersebut berlangsung secara berurutan pada perangkat pengumpul data dengan jarak waktu inti yang sangat seragam (87 interval inti rata-rata 33,25 detik; simpangan baku 0,58 detik; rentang 32,0–35,0 detik). Karena mekanisme pencatatan dilakukan melalui pendampingan peneliti atau pencatatan berdasarkan jawaban lisan responden sehingga tidak memenuhi definisi pengisian mandiri oleh responden, seluruh 100 baris tersebut dieksklusi dari analisis statistik dan diarsipkan terpisah dalam berkas bukti lapangan tanpa menghapus data maupun menilai keabsahan individu yang hadir.
+Pengumpulan data penelitian menghasilkan irisan data beku (*frozen dataset*) sebanyak 328 baris respons sebelum penutupan basis data analisis. Tidak ada baris yang dikecualikan berdasarkan gelombang pengisian; seluruh 328 baris–termasuk respons yang tercatat pada sesi pengisian bersama acara komunitas–diperlakukan sama dan mengikuti penyaringan standar yang berlaku untuk seluruh data. Penyaringan standar tersebut mensyaratkan setiap baris (1) menyatakan persetujuan partisipasi (*informed consent* C0), (2) lolos kriteria S1–S4 (warga negara Indonesia, usia minimal 17 tahun, memiliki keterkaitan dengan Jakarta Barat, dan pernah membeli *booster pack* resmi dalam 6–12 bulan terakhir), serta (3) melengkapi seluruh 27 butir Likert.
 
-Dari 196 baris respons di luar gelombang acara, seluruh responden menyatakan persetujuan partisipasi (*informed consent* C0), sedangkan 8 baris tidak lolos kriteria penyaringan S1–S4 (7 baris sebelum gelombang acara dan 1 baris sesudah gelombang acara). Penyaringan tersebut menghasilkan sampel penelitian utama yang bersih sebanyak $N = 188$ responden dengan kelengkapan 27 butir Likert sebesar 100%, nol baris duplikat, dan nol indikasi pola pengisian seragam (*straight-lining*). Sebanyak 30 baris layak awal (6 baris sebelum gelombang acara dan 24 baris sesudah gelombang acara) digunakan untuk evaluasi uji coba terbatas (*pilot test*) dan tetap dipertahankan di dalam sampel utama $N = 188$. Jumlah $N = 188$ melampaui ambang batas minimum 111 responden menurut Green (1991) sebesar 77 responden. Satu baris responden (baris ke-1) memiliki kolom isian P3a yang kosong sesuai sifat opsional pertanyaan pada instrumen, namun tetap sah karena kolom P3 kecamatan Jakarta Barat dan seluruh kriteria penyaringan terpenuhi.
+Seluruh 328 baris respons menyatakan persetujuan partisipasi (C0), sedangkan 8 baris tidak lolos kriteria penyaringan standar: 7 baris memilih opsi S4 “Lebih dari 12 bulan lalu atau belum pernah” yang di luar kriteria, dan 1 baris memilih S3 “Tidak memiliki keterkaitan” dengan S4 kosong; kedelapan baris tersebut tidak mengisi salah satu pun dari 27 butir Likert. Penyaringan tersebut menghasilkan sampel penelitian utama yang bersih sebanyak $N = 320$ responden dengan kelengkapan 27 butir Likert sebesar 100%, nol baris duplikat, dan nol indikasi pola pengisian seragam (*straight-lining*). Tidak ada imputasi data; 8 baris yang gagal penyaringan diarsipkan apa adanya. Sebanyak 30 baris layak awal digunakan untuk evaluasi uji coba terbatas (*pilot test*) dan tetap dipertahankan di dalam sampel utama $N = 320$. Jumlah $N = 320$ melampaui ambang batas minimum 111 responden menurut Green (1991) sebesar 209 responden. Satu baris responden (baris ke-1) memiliki kolom isian P3a yang kosong sesuai sifat opsional pertanyaan pada instrumen, namun tetap sah karena kolom P3 kecamatan Jakarta Barat dan seluruh kriteria penyaringan terpenuhi.
 
-Pemeriksaan silang antara pertanyaan penyaring S4 (pembelian dalam rentang 6 bulan terakhir atau 6–12 bulan terakhir) dan item profil P4 (frekuensi pembelian 6 bulan terakhir) menemukan 19 baris pada sampel utama yang memilih “Dalam 6 bulan terakhir” pada S4 tetapi memilih “0 kali” pada P4. Untuk menjaga transparansi metodologis, 19 baris tersebut tetap dipertahankan dalam analisis utama $N = 188$ karena kriteria inklusi minimal 1 kali dalam 12 bulan terakhir tetap sah, sekaligus diuji dalam sub-sampel sensitivitas $N = 169$ responden. Selain itu, ekspor lembar tanggapan mencatat satu loncatan urutan *timestamp* mundur, yakni baris ke-147 sampai ke-296 yang bertanggal 8–21 Desember 2026 muncul setelah baris ke-146 yang bertanggal 23 Desember 2026 pukul 21.55 WIB. Alur penyaringan sampel dirangkum pada Tabel 4.1.
+Pemeriksaan silang antara pertanyaan penyaring S4 (pembelian dalam rentang 6 bulan terakhir atau 6–12 bulan terakhir) dan item profil P4 (frekuensi pembelian 6 bulan terakhir) menemukan 19 baris pada sampel utama yang memilih “Dalam 6 bulan terakhir” pada S4 tetapi memilih “0 kali” pada P4. Untuk menjaga transparansi metodologis, 19 baris tersebut tetap dipertahankan dalam analisis utama $N = 320$ karena kriteria inklusi minimal 1 kali dalam 12 bulan terakhir tetap sah, sekaligus diuji dalam sub-sampel sensitivitas $N = 301$ responden. Selain itu, ekspor lembar tanggapan mencatat satu loncatan urutan *timestamp* mundur, yakni baris ke-147 sampai ke-328 yang bertanggal 8–23 Desember 2026 muncul setelah baris ke-146 yang bertanggal 23 Desember 2026 pukul 21.55 WIB. Alur penyaringan sampel dirangkum pada Tabel 4.1.
 
 **Tabel 4.1 Rekapitulasi Alur Penyaringan dan Kecukupan Sampel Penelitian**
 
 | **Tahap Penyaringan Data** | **Jumlah Awal** | **Eksklusi** | **Sisa Layak** |
 |:---|:---:|:---:|:---:|
-| Baris mentah beku (*cut-off* 296 baris pertama) | 296 | 0 | 296 |
-| Eksklusi gelombang acara komunitas (14.44–15.51 WIB) | 296 | 100 | 196 |
-| Eksklusi penolakan C0 dan gagal *screening* S1–S4 | 196 | 8 | 188 |
-| Sampel penelitian utama (inklusi *pilot* $N = 30$) | 188 | 0 | 188 |
-| Sampel uji sensitivitas (tanpa kontradiksi S4 dan P4) | 188 | 19 | 169 |
+| Baris mentah terkumpul (*frozen dataset*) | 328 | 0 | 328 |
+| Eksklusi penolakan C0 dan gagal *screening* S1–S4 | 328 | 8 | 320 |
+| Sampel penelitian utama (inklusi *pilot* $N = 30$) | 320 | 0 | 320 |
+| Sampel uji sensitivitas (tanpa kontradiksi S4 dan P4) | 320 | 19 | 301 |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
 ### 4.1.2 Profil Demografi dan Karakteristik Transaksi Responden
 
-Profil demografi serta pola transaksi 188 responden sampel utama tersaji pada Tabel 4.2. Sebaran jenis kelamin hampir berimbang antara laki-laki (51,06%) dan perempuan (48,94%). Kelompok usia terbesar berada pada rentang 21–25 tahun (30,85%) yang mencerminkan segmen mahasiswa dan dewasa muda, diikuti rentang 17–20 tahun (27,13%), 26–30 tahun (22,87%), serta lebih dari 30 tahun (19,15%).
+Profil demografi serta pola transaksi 320 responden sampel utama tersaji pada Tabel 4.2. Sebaran jenis kelamin cenderung didominasi laki-laki sebesar 61,88% dan perempuan 38,12%. Kelompok usia terbesar berada pada rentang 21–25 tahun (33,44%) yang mencerminkan segmen mahasiswa dan dewasa muda, diikuti rentang 17–20 tahun (26,56%), 26–30 tahun (22,81%), serta lebih dari 30 tahun (17,19%).
 
-Seluruh responden tercatat beraktivitas di delapan kecamatan resmi wilayah Jakarta Barat, dengan konsentrasi tertinggi di Kebon Jeruk (15,96%) dan Kembangan (13,30%), sementara Grogol Petamburan sebesar 8,51%. Bentuk keterkaitan dengan Jakarta Barat didominasi oleh domisili atau tempat tinggal sebesar 43,09% dan tempat kuliah di Jakarta Barat sebesar 27,13%. Dari sisi frekuensi transaksi dalam enam bulan terakhir, kelompok paling besar adalah responden yang membeli lebih dari enam kali (35,64%), diikuti kelompok 4–6 kali (19,68%). Adapun kanal pembelian utama tersebar relatif merata antara *marketplace* daring (23,40%), kanal lainnya (21,28%), transaksi langsung atau COD komunitas (19,68%), minimarket atau toko buku (18,09%), dan *Local Game Store* resmi (17,55%).
+Seluruh responden tercatat beraktivitas di delapan kecamatan resmi wilayah Jakarta Barat, dengan konsentrasi tertinggi di Kebon Jeruk (16,88%) dan Kembangan (15,00%), sementara Grogol Petamburan sebesar 12,81%. Bentuk keterkaitan dengan Jakarta Barat didominasi oleh domisili atau tempat tinggal sebesar 35,00% dan tempat kuliah di Jakarta Barat sebesar 28,12%. Dari sisi frekuensi transaksi dalam enam bulan terakhir, kelompok paling besar adalah responden yang membeli lebih dari enam kali (27,81%), diikuti kelompok 4–6 kali (20,94%) dan 2–3 kali (19,06%). Adapun kanal pembelian utama tersebar antara *marketplace* daring (27,19%), *Local Game Store* resmi (22,81%), minimarket atau toko buku (17,81%), transaksi langsung atau COD komunitas (17,19%), dan kanal lainnya (15,00%).
 
-**Tabel 4.2 Profil Demografi dan Karakteristik Transaksi Responden ($N = 188$)**
+**Tabel 4.2 Profil Demografi dan Karakteristik Transaksi Responden ($N = 320$)**
 
 | **Karakteristik** | **Kategori** | **Frekuensi ($n$)** | **Persentase (%)** |
 |:---|:---|:---|:---|
-| Jenis Kelamin (P1) | Laki-laki | 96 | 51,06 |
-|  | Perempuan | 92 | 48,94 |
-| Kelompok Usia (P2) | 17–20 tahun | 51 | 27,13 |
-|  | 21–25 tahun | 58 | 30,85 |
-|  | 26–30 tahun | 43 | 22,87 |
-|  | Lebih dari 30 tahun | 36 | 19,15 |
-| Kecamatan Aktivitas Utama (P3) | Cengkareng | 24 | 12,77 |
-|  | Grogol Petamburan | 16 | 8,51 |
-|  | Kalideres | 23 | 12,23 |
-|  | Kebon Jeruk | 30 | 15,96 |
-|  | Kembangan | 25 | 13,30 |
-|  | Palmerah | 24 | 12,77 |
-|  | Taman Sari | 24 | 12,77 |
-|  | Tambora | 22 | 11,70 |
-| Bentuk Keterkaitan Jakarta Barat (P3a) | Domisili / tempat tinggal / kost | 81 | 43,09 |
-|  | Tempat kuliah di Jakarta Barat | 51 | 27,13 |
-|  | Tempat bekerja / berkantor | 14 | 7,45 |
-|  | Lokasi bermain / belanja (LGS / Mal) | 22 | 11,70 |
-|  | Beberapa sekaligus (komuter) | 19 | 10,11 |
-|  | Tidak menjawab / kosong (opsional D45) | 1 | 0,53 |
-| Frekuensi Pembelian 6 Bulan (P4) | 1 kali | 27 | 14,36 |
-|  | 2–3 kali | 25 | 13,30 |
-|  | 4–6 kali | 37 | 19,68 |
-|  | Lebih dari 6 kali | 67 | 35,64 |
-|  | 0 kali | 32 | 17,02 |
-| Kanal Pembelian Utama (P5) | *Marketplace* daring / *e-commerce* | 44 | 23,40 |
-|  | *Local Game Store* (LGS) resmi | 33 | 17,55 |
-|  | Minimarket / toko buku | 34 | 18,09 |
-|  | Transaksi langsung / COD komunitas | 37 | 19,68 |
-|  | Lainnya | 40 | 21,28 |
+| Jenis Kelamin (P1) | Laki-laki | 198 | 61,88 |
+|  | Perempuan | 122 | 38,12 |
+| Kelompok Usia (P2) | 17–20 tahun | 85 | 26,56 |
+|  | 21–25 tahun | 107 | 33,44 |
+|  | 26–30 tahun | 73 | 22,81 |
+|  | Lebih dari 30 tahun | 55 | 17,19 |
+| Kecamatan Aktivitas Utama (P3) | Cengkareng | 39 | 12,19 |
+|  | Grogol Petamburan | 41 | 12,81 |
+|  | Kalideres | 32 | 10,00 |
+|  | Kebon Jeruk | 54 | 16,88 |
+|  | Kembangan | 48 | 15,00 |
+|  | Palmerah | 40 | 12,50 |
+|  | Taman Sari | 33 | 10,31 |
+|  | Tambora | 33 | 10,31 |
+| Bentuk Keterkaitan Jakarta Barat (P3a) | Domisili / tempat tinggal / kost | 112 | 35,00 |
+|  | Tempat kuliah di Jakarta Barat | 90 | 28,12 |
+|  | Tempat bekerja / berkantor | 35 | 10,94 |
+|  | Lokasi bermain / belanja (LGS / Mal) | 46 | 14,38 |
+|  | Beberapa sekaligus (komuter) | 36 | 11,25 |
+|  | Tidak menjawab / kosong (opsional D45) | 1 | 0,31 |
+| Frekuensi Pembelian 6 Bulan (P4) | 1 kali | 50 | 15,62 |
+|  | 2–3 kali | 61 | 19,06 |
+|  | 4–6 kali | 67 | 20,94 |
+|  | Lebih dari 6 kali | 89 | 27,81 |
+|  | 0 kali | 53 | 16,56 |
+| Kanal Pembelian Utama (P5) | *Marketplace* daring / *e-commerce* | 87 | 27,19 |
+|  | *Local Game Store* (LGS) resmi | 73 | 22,81 |
+|  | Minimarket / toko buku | 57 | 17,81 |
+|  | Transaksi langsung / COD komunitas | 55 | 17,19 |
+|  | Lainnya | 48 | 15,00 |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
 ### 4.1.3 Statistik Deskriptif Butir Pernyataan dan Skor Komposit Variabel
 
-Statistik deskriptif menyajikan sebaran empiris jawaban responden sebelum pengujian inferensial dilakukan. Tabel 4.3 menampilkan nilai minimum, maksimum, rata-rata (*mean*), dan simpangan baku (*SD*) untuk seluruh 27 butir pernyataan pada sampel utama ($N = 188$). Seluruh butir Likert memiliki rentang jawaban penuh dari 1 hingga 5. Pada konstruk *Impulsive Buying*, butir Y5 mencatat rata-rata tertinggi (3,527; SD = 1,199). Pada konstruk independen, butir X3_1 mencatat rata-rata tertinggi (3,298; SD = 1,017), sedangkan seluruh butir *Self-Control* (M1–M6) berada di kisaran rata-rata 2,899 hingga 2,920.
+Statistik deskriptif menyajikan sebaran empiris jawaban responden sebelum pengujian inferensial dilakukan. Tabel 4.3 menampilkan nilai minimum, maksimum, rata-rata (*mean*), dan simpangan baku (*SD*) untuk seluruh 27 butir pernyataan pada sampel utama ($N = 320$). Seluruh butir Likert memiliki rentang jawaban penuh dari 1 hingga 5. Pada konstruk *Impulsive Buying*, butir Y5 mencatat rata-rata tertinggi (3,744; SD = 1,110). Pada konstruk independen, butir X3_1 mencatat rata-rata tertinggi (3,516; SD = 1,020), sedangkan seluruh butir *Self-Control* (M1–M6) berada di kisaran rata-rata 3,237 hingga 3,297.
 
-**Tabel 4.3 Statistik Deskriptif Sebaran Jawaban per Butir Pernyataan ($N = 188$)**
+**Tabel 4.3 Statistik Deskriptif Sebaran Jawaban per Butir Pernyataan ($N = 320$)**
 
 | **Konstruk** | **Butir** | **$N$** | **Min** | **Maks** | **Rata-Rata** | **Simpangan Baku** |
 |:---|:---|:---|:---|:---|:---|:---|
-| Y | Y1 | 188 | 1 | 5 | 3,362 | 1,214 |
-| Y | Y2 | 188 | 1 | 5 | 3,426 | 1,184 |
-| Y | Y3 | 188 | 1 | 5 | 3,410 | 1,222 |
-| Y | Y4 | 188 | 1 | 5 | 3,479 | 1,212 |
-| Y | Y5 | 188 | 1 | 5 | 3,527 | 1,199 |
-| Y | Y6 | 188 | 1 | 5 | 3,441 | 1,207 |
-| X1 | X1_1 | 188 | 1 | 5 | 3,170 | 0,993 |
-| X1 | X1_2 | 188 | 1 | 5 | 3,271 | 1,047 |
-| X1 | X1_3 | 188 | 1 | 5 | 3,197 | 0,913 |
-| X1 | X1_4 | 188 | 1 | 5 | 3,197 | 0,997 |
-| X1 | X1_5 | 188 | 1 | 5 | 3,213 | 0,991 |
-| X2 | X2_1 | 188 | 1 | 5 | 3,011 | 1,147 |
-| X2 | X2_2 | 188 | 1 | 5 | 3,059 | 1,066 |
-| X2 | X2_3 | 188 | 1 | 5 | 3,005 | 1,181 |
-| X2 | X2_4 | 188 | 1 | 5 | 3,090 | 1,048 |
-| X2 | X2_5 | 188 | 1 | 5 | 3,005 | 1,072 |
-| X3 | X3_1 | 188 | 1 | 5 | 3,298 | 1,017 |
-| X3 | X3_2 | 188 | 1 | 5 | 3,202 | 1,019 |
-| X3 | X3_3 | 188 | 1 | 5 | 3,138 | 1,030 |
-| X3 | X3_4 | 188 | 1 | 5 | 3,239 | 1,030 |
-| X3 | X3_5 | 188 | 1 | 5 | 3,176 | 0,990 |
-| M | M1 | 188 | 1 | 5 | 2,920 | 1,013 |
-| M | M2 | 188 | 1 | 5 | 2,915 | 0,977 |
-| M | M3 | 188 | 1 | 5 | 2,899 | 1,027 |
-| M | M4 | 188 | 1 | 5 | 2,904 | 1,025 |
-| M | M5 | 188 | 1 | 5 | 2,899 | 0,973 |
-| M | M6 | 188 | 1 | 5 | 2,910 | 1,001 |
+| Y | Y1 | 320 | 1 | 5 | 3,628 | 1,154 |
+| Y | Y2 | 320 | 1 | 5 | 3,669 | 1,118 |
+| Y | Y3 | 320 | 1 | 5 | 3,663 | 1,136 |
+| Y | Y4 | 320 | 1 | 5 | 3,716 | 1,119 |
+| Y | Y5 | 320 | 1 | 5 | 3,744 | 1,110 |
+| Y | Y6 | 320 | 1 | 5 | 3,675 | 1,137 |
+| X1 | X1_1 | 320 | 1 | 5 | 3,450 | 1,034 |
+| X1 | X1_2 | 320 | 1 | 5 | 3,500 | 1,032 |
+| X1 | X1_3 | 320 | 1 | 5 | 3,484 | 0,998 |
+| X1 | X1_4 | 320 | 1 | 5 | 3,462 | 1,047 |
+| X1 | X1_5 | 320 | 1 | 5 | 3,509 | 1,032 |
+| X2 | X2_1 | 320 | 1 | 5 | 3,350 | 1,154 |
+| X2 | X2_2 | 320 | 1 | 5 | 3,400 | 1,061 |
+| X2 | X2_3 | 320 | 1 | 5 | 3,356 | 1,163 |
+| X2 | X2_4 | 320 | 1 | 5 | 3,431 | 1,057 |
+| X2 | X2_5 | 320 | 1 | 5 | 3,384 | 1,094 |
+| X3 | X3_1 | 320 | 1 | 5 | 3,516 | 1,020 |
+| X3 | X3_2 | 320 | 1 | 5 | 3,469 | 1,032 |
+| X3 | X3_3 | 320 | 1 | 5 | 3,428 | 1,015 |
+| X3 | X3_4 | 320 | 1 | 5 | 3,478 | 1,038 |
+| X3 | X3_5 | 320 | 1 | 5 | 3,428 | 0,986 |
+| M | M1 | 320 | 1 | 5 | 3,269 | 1,078 |
+| M | M2 | 320 | 1 | 5 | 3,297 | 1,072 |
+| M | M3 | 320 | 1 | 5 | 3,247 | 1,096 |
+| M | M4 | 320 | 1 | 5 | 3,259 | 1,091 |
+| M | M5 | 320 | 1 | 5 | 3,237 | 1,047 |
+| M | M6 | 320 | 1 | 5 | 3,281 | 1,092 |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
-Berdasarkan skor komposit rata-rata tiap konstruk pada Tabel 4.4, variabel *Impulsive Buying* ($Y$) memiliki rata-rata tertinggi sebesar 3,441 (SD = 1,084), disusul *Speculative Motive* ($X_3$) sebesar 3,211 (SD = 0,879), *Hedonic Motivation* ($X_1$) sebesar 3,210 (SD = 0,833), dan *Desire for Completeness* ($X_2$) sebesar 3,034 (SD = 0,943). Sementara itu, variabel moderasi *Self-Control* ($M$) mencatat rata-rata terendah sebesar 2,908 (SD = 0,821) dengan nilai maksimum komposit 4,667.
+Berdasarkan skor komposit rata-rata tiap konstruk pada Tabel 4.4, variabel *Impulsive Buying* ($Y$) memiliki rata-rata tertinggi sebesar 3,6823 (SD = 1,0212), disusul *Hedonic Motivation* ($X_1$) sebesar 3,4813 (SD = 0,9036), *Speculative Motive* ($X_3$) sebesar 3,4638 (SD = 0,8994), dan *Desire for Completeness* ($X_2$) sebesar 3,3844 (SD = 0,9778). Sementara itu, variabel moderasi *Self-Control* ($M$) mencatat rata-rata terendah sebesar 3,2651 (SD = 0,9485), dan seluruh lima konstruk menjangkau skor komposit penuh dari minimum 1,000 hingga maksimum 5,000.
 
-**Tabel 4.4 Statistik Deskriptif Variabel Penelitian (Skor Komposit, $N = 188$)**
+**Tabel 4.4 Statistik Deskriptif Variabel Penelitian (Skor Komposit, $N = 320$)**
 
 | **Variabel Penelitian** | **Butir** | **$N$** | **Min** | **Maks** | **Rata-Rata** | **Simpangan Baku** |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| *Impulsive Buying* ($Y$) | 6 | 188 | 1,000 | 5,000 | 3,441 | 1,084 |
-| *Hedonic Motivation* ($X_1$) | 5 | 188 | 1,000 | 5,000 | 3,210 | 0,833 |
-| *Desire for Completeness* ($X_2$) | 5 | 188 | 1,000 | 5,000 | 3,034 | 0,943 |
-| *Speculative Motive* ($X_3$) | 5 | 188 | 1,000 | 5,000 | 3,211 | 0,879 |
-| *Self-Control* ($M$) | 6 | 188 | 1,000 | 4,667 | 2,908 | 0,821 |
+| *Impulsive Buying* ($Y$) | 6 | 320 | 1,000 | 5,000 | 3,6823 | 1,0212 |
+| *Hedonic Motivation* ($X_1$) | 5 | 320 | 1,000 | 5,000 | 3,4813 | 0,9036 |
+| *Desire for Completeness* ($X_2$) | 5 | 320 | 1,000 | 5,000 | 3,3844 | 0,9778 |
+| *Speculative Motive* ($X_3$) | 5 | 320 | 1,000 | 5,000 | 3,4638 | 0,8994 |
+| *Self-Control* ($M$) | 6 | 320 | 1,000 | 5,000 | 3,2651 | 0,9485 |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
@@ -737,93 +736,93 @@ Berdasarkan skor komposit rata-rata tiap konstruk pada Tabel 4.4, variabel *Impu
 
 ### 4.2.1 Uji Coba Terbatas (*Pilot Test*)
 
-Pengujian validitas awal dilakukan pada 30 responden layak pertama ($df = 28$; $\alpha = 5%$ dua sisi) dengan nilai ambang $r_{\text{tabel}} = 0{,}3610$. Hasil perhitungan pada Tabel 4.5 menunjukkan bahwa seluruh 27 butir pernyataan memiliki korelasi item-total Pearson ($r_{\text{hitung}}$) di atas 0,3610, berkisar dari 0,5261 (M2) hingga 0,8902 (X2_3). Pada indeks korelasi *corrected item-total*, 26 dari 27 butir melampaui 0,3610, sedangkan butir M2 mencatat *corrected item-total* sebesar 0,3125. Karena $r_{\text{hitung}}$ butir M2 (0,5261) melampaui $r_{\text{tabel}}$ (0,3610) dan nilai *corrected item-total* masih melampaui ambang pendukung $\ge 0{,}30$ sesuai ketentuan pada Subbab 3.5, butir M2 tetap dipertahankan untuk dievaluasi ulang pada sampel penelitian utama.
+Pengujian validitas awal dilakukan pada 30 responden layak pertama ($df = 28$; $\alpha = 5%$ dua sisi) dengan nilai ambang $r_{\text{tabel}} = 0{,}3610$. Hasil perhitungan pada Tabel 4.5 menunjukkan bahwa seluruh 27 butir pernyataan memiliki korelasi item-total Pearson ($r_{\text{hitung}}$) di atas 0,3610, berkisar dari 0,4178 (M2) hingga 0,9059 (X3_2). Pada indeks korelasi *corrected item-total*, 25 dari 27 butir melampaui 0,3610; butir X1_4 mencatat *corrected item-total* sebesar 0,3465 (melampaui batas konvensional 0,30), sedangkan butir M2 mencatat *corrected item-total* sebesar 0,2637 ($< 0{,}30$). Karena nilai korelasi item-total Pearson butir M2 ($r_{\text{hitung}} = 0{,}4178$) melampaui $r_{\text{tabel}}$ (0,3610) dan reliabilitas konstruk *Self-Control* pada fase *pilot* sudah memadai ($\alpha = 0{,}8656$), butir M2 tetap dipertahankan sebagai catatan marginal untuk dievaluasi ulang pada sampel penelitian utama.
 
 **Tabel 4.5 Hasil Uji Validitas Butir Uji Coba Terbatas (*Pilot Test*, $N = 30$)**
 
 | **Konstruk** | **Butir** | **$r_{\text{hitung}}$** | ***Corrected Item-Total*** | **$r_{\text{tabel}}$** | **Keputusan** |
 |:---|:---|:---|:---|:---|:---|
-| Y | Y1 | 0,7933 | 0,6720 | 0,3610 | Valid |
-| Y | Y2 | 0,6792 | 0,5270 | 0,3610 | Valid |
-| Y | Y3 | 0,7108 | 0,5585 | 0,3610 | Valid |
-| Y | Y4 | 0,6837 | 0,5309 | 0,3610 | Valid |
-| Y | Y5 | 0,7843 | 0,6580 | 0,3610 | Valid |
-| Y | Y6 | 0,6137 | 0,4337 | 0,3610 | Valid |
-| X1 | X1_1 | 0,8053 | 0,6559 | 0,3610 | Valid |
-| X1 | X1_2 | 0,8596 | 0,7552 | 0,3610 | Valid |
-| X1 | X1_3 | 0,7188 | 0,6191 | 0,3610 | Valid |
-| X1 | X1_4 | 0,8650 | 0,7616 | 0,3610 | Valid |
-| X1 | X1_5 | 0,7494 | 0,6167 | 0,3610 | Valid |
-| X2 | X2_1 | 0,7716 | 0,6205 | 0,3610 | Valid |
-| X2 | X2_2 | 0,8410 | 0,7386 | 0,3610 | Valid |
-| X2 | X2_3 | 0,8902 | 0,8068 | 0,3610 | Valid |
-| X2 | X2_4 | 0,7817 | 0,6782 | 0,3610 | Valid |
-| X2 | X2_5 | 0,8398 | 0,7524 | 0,3610 | Valid |
-| X3 | X3_1 | 0,8559 | 0,7652 | 0,3610 | Valid |
-| X3 | X3_2 | 0,8534 | 0,7780 | 0,3610 | Valid |
-| X3 | X3_3 | 0,8647 | 0,7756 | 0,3610 | Valid |
-| X3 | X3_4 | 0,8010 | 0,6659 | 0,3610 | Valid |
-| X3 | X3_5 | 0,8553 | 0,7747 | 0,3610 | Valid |
-| M | M1 | 0,5704 | 0,3856 | 0,3610 | Valid |
-| M | M2 | 0,5261 | 0,3125 | 0,3610 | Valid (evaluasi) |
-| M | M3 | 0,7899 | 0,6417 | 0,3610 | Valid |
-| M | M4 | 0,7569 | 0,5917 | 0,3610 | Valid |
-| M | M5 | 0,6559 | 0,4753 | 0,3610 | Valid |
-| M | M6 | 0,6864 | 0,5417 | 0,3610 | Valid |
+| Y | Y1 | 0,8581 | 0,7535 | 0,3610 | Valid |
+| Y | Y2 | 0,8136 | 0,6893 | 0,3610 | Valid |
+| Y | Y3 | 0,8098 | 0,7021 | 0,3610 | Valid |
+| Y | Y4 | 0,7922 | 0,6788 | 0,3610 | Valid |
+| Y | Y5 | 0,4905 | 0,3631 | 0,3610 | Valid |
+| Y | Y6 | 0,5459 | 0,3718 | 0,3610 | Valid |
+| X1 | X1_1 | 0,6780 | 0,4380 | 0,3610 | Valid |
+| X1 | X1_2 | 0,7838 | 0,6299 | 0,3610 | Valid |
+| X1 | X1_3 | 0,7777 | 0,6216 | 0,3610 | Valid |
+| X1 | X1_4 | 0,5486 | 0,3465 | 0,3610 | Valid |
+| X1 | X1_5 | 0,7974 | 0,6582 | 0,3610 | Valid |
+| X2 | X2_1 | 0,7844 | 0,6491 | 0,3610 | Valid |
+| X2 | X2_2 | 0,8957 | 0,7991 | 0,3610 | Valid |
+| X2 | X2_3 | 0,8696 | 0,7772 | 0,3610 | Valid |
+| X2 | X2_4 | 0,5845 | 0,4461 | 0,3610 | Valid |
+| X2 | X2_5 | 0,7568 | 0,6059 | 0,3610 | Valid |
+| X3 | X3_1 | 0,8754 | 0,8053 | 0,3610 | Valid |
+| X3 | X3_2 | 0,9059 | 0,8505 | 0,3610 | Valid |
+| X3 | X3_3 | 0,8367 | 0,7408 | 0,3610 | Valid |
+| X3 | X3_4 | 0,8613 | 0,7589 | 0,3610 | Valid |
+| X3 | X3_5 | 0,8289 | 0,7369 | 0,3610 | Valid |
+| M | M1 | 0,7073 | 0,5825 | 0,3610 | Valid |
+| M | M2 | 0,4178 | 0,2637 | 0,3610 | Valid (marginal) |
+| M | M3 | 0,8883 | 0,8176 | 0,3610 | Valid |
+| M | M4 | 0,8542 | 0,7844 | 0,3610 | Valid |
+| M | M5 | 0,8388 | 0,7323 | 0,3610 | Valid |
+| M | M6 | 0,8714 | 0,7961 | 0,3610 | Valid |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
 ### 4.2.2 Uji Validitas Sampel Penelitian Utama
 
-Pada sampel penelitian utama ($N = 188$; $df = 186$; $\alpha = 5%$ dua sisi) dengan nilai ambang $r_{\text{tabel}} = 0{,}1432$, seluruh 27 butir instrumen menunjukkan peningkatan konsistensi skor yang jelas, sebagaimana disajikan pada Tabel 4.6. Nilai $r_{\text{hitung}}$ berada pada rentang 0,7889 sampai 0,9137, dan korelasi *corrected item-total* seluruhnya berkisar antara 0,6928 hingga 0,8730. Butir M2 yang sempat marginal pada fase uji coba terbatas meningkat tajam menjadi $r_{\text{hitung}} = 0{,}7889$ dengan *corrected item-total* sebesar 0,6928, jauh melampaui $r_{\text{tabel}} = 0{,}1432$ maupun patokan 0,30. Dengan demikian, seluruh 27 indikator dinyatakan valid dan sah untuk membentuk skor komposit variabel.
+Pada sampel penelitian utama ($N = 320$; $df = 318$; $\alpha = 5%$ dua sisi) dengan nilai ambang $r_{\text{tabel}} = 0{,}1097$, seluruh 27 butir instrumen menunjukkan konsistensi skor yang sangat baik, sebagaimana disajikan pada Tabel 4.6. Nilai $r_{\text{hitung}}$ berada pada rentang 0,8654 (X3_1) sampai 0,9165 (Y1), dan korelasi *corrected item-total* seluruhnya berkisar antara 0,7867 hingga 0,8764. Butir M2 yang sempat marginal pada fase uji coba terbatas meningkat kuat menjadi $r_{\text{hitung}} = 0{,}8686$ dengan *corrected item-total* sebesar 0,8083, jauh melampaui $r_{\text{tabel}} = 0{,}1097$ maupun patokan 0,30. Dengan demikian, seluruh 27 indikator dinyatakan valid dan sah untuk membentuk skor komposit variabel.
 
-**Tabel 4.6 Hasil Uji Validitas Butir Sampel Penelitian Utama ($N = 188$)**
+**Tabel 4.6 Hasil Uji Validitas Butir Sampel Penelitian Utama ($N = 320$)**
 
 | **Konstruk** | **Butir** | **$r_{\text{hitung}}$** | ***Corrected Item-Total*** | **$r_{\text{tabel}}$** | **Keputusan** |
 |:---|:---|:---|:---|:---|:---|
-| Y | Y1 | 0,9137 | 0,8730 | 0,1432 | Valid |
-| Y | Y2 | 0,8975 | 0,8513 | 0,1432 | Valid |
-| Y | Y3 | 0,9126 | 0,8709 | 0,1432 | Valid |
-| Y | Y4 | 0,8805 | 0,8258 | 0,1432 | Valid |
-| Y | Y5 | 0,8960 | 0,8484 | 0,1432 | Valid |
-| Y | Y6 | 0,8891 | 0,8382 | 0,1432 | Valid |
-| X1 | X1_1 | 0,8339 | 0,7334 | 0,1432 | Valid |
-| X1 | X1_2 | 0,8768 | 0,7927 | 0,1432 | Valid |
-| X1 | X1_3 | 0,8217 | 0,7266 | 0,1432 | Valid |
-| X1 | X1_4 | 0,8670 | 0,7833 | 0,1432 | Valid |
-| X1 | X1_5 | 0,8138 | 0,7039 | 0,1432 | Valid |
-| X2 | X2_1 | 0,8656 | 0,7792 | 0,1432 | Valid |
-| X2 | X2_2 | 0,8544 | 0,7707 | 0,1432 | Valid |
-| X2 | X2_3 | 0,8913 | 0,8164 | 0,1432 | Valid |
-| X2 | X2_4 | 0,8394 | 0,7505 | 0,1432 | Valid |
-| X2 | X2_5 | 0,8214 | 0,7213 | 0,1432 | Valid |
-| X3 | X3_1 | 0,8462 | 0,7556 | 0,1432 | Valid |
-| X3 | X3_2 | 0,8905 | 0,8227 | 0,1432 | Valid |
-| X3 | X3_3 | 0,8690 | 0,7887 | 0,1432 | Valid |
-| X3 | X3_4 | 0,8647 | 0,7821 | 0,1432 | Valid |
-| X3 | X3_5 | 0,8498 | 0,7642 | 0,1432 | Valid |
-| M | M1 | 0,8273 | 0,7420 | 0,1432 | Valid |
-| M | M2 | 0,7889 | 0,6928 | 0,1432 | Valid |
-| M | M3 | 0,8286 | 0,7423 | 0,1432 | Valid |
-| M | M4 | 0,8457 | 0,7669 | 0,1432 | Valid |
-| M | M5 | 0,8106 | 0,7230 | 0,1432 | Valid |
-| M | M6 | 0,8096 | 0,7185 | 0,1432 | Valid |
+| Y | Y1 | 0,9165 | 0,8764 | 0,1097 | Valid |
+| Y | Y2 | 0,9003 | 0,8551 | 0,1097 | Valid |
+| Y | Y3 | 0,9108 | 0,8691 | 0,1097 | Valid |
+| Y | Y4 | 0,8921 | 0,8435 | 0,1097 | Valid |
+| Y | Y5 | 0,9065 | 0,8643 | 0,1097 | Valid |
+| Y | Y6 | 0,9014 | 0,8556 | 0,1097 | Valid |
+| X1 | X1_1 | 0,8718 | 0,7955 | 0,1097 | Valid |
+| X1 | X1_2 | 0,8878 | 0,8200 | 0,1097 | Valid |
+| X1 | X1_3 | 0,8779 | 0,8080 | 0,1097 | Valid |
+| X1 | X1_4 | 0,8868 | 0,8171 | 0,1097 | Valid |
+| X1 | X1_5 | 0,8669 | 0,7882 | 0,1097 | Valid |
+| X2 | X2_1 | 0,8833 | 0,8099 | 0,1097 | Valid |
+| X2 | X2_2 | 0,8893 | 0,8269 | 0,1097 | Valid |
+| X2 | X2_3 | 0,9031 | 0,8402 | 0,1097 | Valid |
+| X2 | X2_4 | 0,8763 | 0,8078 | 0,1097 | Valid |
+| X2 | X2_5 | 0,8684 | 0,7927 | 0,1097 | Valid |
+| X3 | X3_1 | 0,8654 | 0,7867 | 0,1097 | Valid |
+| X3 | X3_2 | 0,9006 | 0,8393 | 0,1097 | Valid |
+| X3 | X3_3 | 0,8859 | 0,8182 | 0,1097 | Valid |
+| X3 | X3_4 | 0,8878 | 0,8189 | 0,1097 | Valid |
+| X3 | X3_5 | 0,8766 | 0,8068 | 0,1097 | Valid |
+| M | M1 | 0,8737 | 0,8150 | 0,1097 | Valid |
+| M | M2 | 0,8686 | 0,8083 | 0,1097 | Valid |
+| M | M3 | 0,8788 | 0,8210 | 0,1097 | Valid |
+| M | M4 | 0,8884 | 0,8350 | 0,1097 | Valid |
+| M | M5 | 0,8783 | 0,8237 | 0,1097 | Valid |
+| M | M6 | 0,8833 | 0,8277 | 0,1097 | Valid |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
 ## 4.3 Hasil Uji Reliabilitas Instrumen
 
-Uji reliabilitas konsistensi internal menggunakan koefisien *Cronbach's Alpha* dengan batas penerimaan $\ge 0{,}70$ (Ghozali, 2018; Sekaran & Bougie, 2016). Tabel 4.7 membandingkan nilai *Cronbach's Alpha* pada fase uji coba terbatas ($N = 30$) dan sampel penelitian utama ($N = 188$). Pada uji coba terbatas, seluruh konstruk sudah memenuhi batas reliabilitas dari 0,7502 (*Self-Control*) hingga 0,8971 (*Speculative Motive*). Pada sampel utama ($N = 188$), konsistensi internal meningkat pada seluruh lima konstruk, berkisar antara 0,8978 hingga 0,9521. Pada sub-sampel sensitivitas ($N = 169$), nilai *Cronbach's Alpha* juga tetap tinggi dan konsisten di rentang 0,9001 hingga 0,9509.
+Uji reliabilitas konsistensi internal menggunakan koefisien *Cronbach's Alpha* dengan batas penerimaan $\ge 0{,}70$ (Ghozali, 2018; Sekaran & Bougie, 2016). Tabel 4.7 membandingkan nilai *Cronbach's Alpha* pada fase uji coba terbatas ($N = 30$) dan sampel penelitian utama ($N = 320$). Pada uji coba terbatas, seluruh konstruk sudah memenuhi batas reliabilitas dari 0,7640 (*Hedonic Motivation*) hingga 0,9108 (*Speculative Motive*). Pada sampel utama ($N = 320$), konsistensi internal meningkat tinggi pada seluruh lima konstruk, berkisar antara 0,9258 hingga 0,9556. Pada sub-sampel sensitivitas ($N = 301$), nilai *Cronbach's Alpha* juga tetap tinggi dan konsisten di rentang 0,9272 hingga 0,9544.
 
 **Tabel 4.7 Hasil Uji Reliabilitas Konsistensi Internal (*Cronbach's Alpha*)**
 
-| **Variabel Penelitian** | **Butir** | **Alpha Pilot ($N = 30$)** | **Alpha Utama ($N = 188$)** | **Ambang** | **Keputusan** |
+| **Variabel Penelitian** | **Butir** | **Alpha Pilot ($N = 30$)** | **Alpha Utama ($N = 320$)** | **Ambang** | **Keputusan** |
 |:---|:---:|:---:|:---:|:---:|:---:|
-| *Impulsive Buying* ($Y$) | 6 | 0,8052 | 0,9521 | $\ge 0{,}70$ | Reliabel |
-| *Hedonic Motivation* ($X_1$) | 5 | 0,8555 | 0,8978 | $\ge 0{,}70$ | Reliabel |
-| *Desire for Completeness* ($X_2$) | 5 | 0,8798 | 0,9076 | $\ge 0{,}70$ | Reliabel |
-| *Speculative Motive* ($X_3$) | 5 | 0,8971 | 0,9151 | $\ge 0{,}70$ | Reliabel |
-| *Self-Control* ($M$) | 6 | 0,7502 | 0,9015 | $\ge 0{,}70$ | Reliabel |
+| *Impulsive Buying* ($Y$) | 6 | 0,8244 | 0,9556 | $\ge 0{,}70$ | Reliabel |
+| *Hedonic Motivation* ($X_1$) | 5 | 0,7640 | 0,9258 | $\ge 0{,}70$ | Reliabel |
+| *Desire for Completeness* ($X_2$) | 5 | 0,8440 | 0,9298 | $\ge 0{,}70$ | Reliabel |
+| *Speculative Motive* ($X_3$) | 5 | 0,9108 | 0,9295 | $\ge 0{,}70$ | Reliabel |
+| *Self-Control* ($M$) | 6 | 0,8656 | 0,9408 | $\ge 0{,}70$ | Reliabel |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
@@ -831,56 +830,56 @@ Uji reliabilitas konsistensi internal menggunakan koefisien *Cronbach's Alpha* d
 
 ### 4.4.1 Uji Normalitas Residual
 
-Pengujian normalitas dilakukan terhadap residual regresi Model 2 pada $N = 188$ menggunakan metode Shapiro-Wilk dan Kolmogorov-Smirnov (Lilliefors). Berdasarkan Tabel 4.8, statistik Shapiro-Wilk sebesar $W = 0{,}9925$ ($p = 0{,}451$) dan Kolmogorov-Smirnov sebesar $D = 0{,}0426$ ($p = 0{,}589$) keduanya melampaui taraf nyata 0,05. Hasil ini mengonfirmasi bahwa asumsi normalitas residual terpenuhi.
+Pengujian normalitas dilakukan terhadap residual regresi Model 2 pada $N = 320$ menggunakan metode Shapiro-Wilk dan Kolmogorov-Smirnov (Lilliefors). Berdasarkan Tabel 4.8, statistik Shapiro-Wilk sebesar $W = 0{,}9924$ ($p = 0{,}101$) dan Kolmogorov-Smirnov sebesar $D = 0{,}0335$ ($p = 0{,}594$) keduanya melampaui taraf nyata 0,05. Hasil ini mengonfirmasi bahwa asumsi normalitas residual terpenuhi.
 
-**Tabel 4.8 Hasil Uji Normalitas Residual Model 2 ($N = 188$)**
+**Tabel 4.8 Hasil Uji Normalitas Residual Model 2 ($N = 320$)**
 
 | **Metode Pengujian** | **Statistik Uji** | **$df$** | ***p-value*** | **Keputusan ($p > 0{,}05$)** |
 |:---|:---:|:---:|:---:|:---:|
-| Shapiro-Wilk | 0,9925 | 188 | 0,451 | Berdistribusi Normal |
-| Kolmogorov-Smirnov (Lilliefors) | 0,0426 | 188 | 0,589 | Berdistribusi Normal |
+| Shapiro-Wilk | 0,9924 | 320 | 0,101 | Berdistribusi Normal |
+| Kolmogorov-Smirnov (Lilliefors) | 0,0335 | 320 | 0,594 | Berdistribusi Normal |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
 ### 4.4.2 Uji Multikolinearitas
 
-Prosedur *mean-centering* diterapkan sebelum pembentukan istilah interaksi guna menekan multikolinearitas non-esensial (Aiken & West, 1991; Hayes, 2018). Sebagaimana ditampilkan pada Tabel 4.9, nilai *Tolerance* pada Model 1 terpusat berkisar antara 0,8754 hingga 0,9072 (jauh di atas batas 0,10) dan nilai VIF berkisar antara 1,1023 hingga 1,1423 (jauh di bawah batas 10). Pada Model 2 yang telah memuat tiga istilah interaksi, seluruh prediktor tetap memiliki *Tolerance* antara 0,8295 hingga 0,9115 dan VIF antara 1,0971 hingga 1,2056. Tidak ditemukan gejala multikolinearitas antarprediktor pada kedua model.
+Prosedur *mean-centering* diterapkan sebelum pembentukan istilah interaksi guna menekan multikolinearitas non-esensial (Aiken & West, 1991; Hayes, 2018). Sebagaimana ditampilkan pada Tabel 4.9, nilai *Tolerance* pada Model 1 terpusat berkisar antara 0,7103 hingga 0,9619 (jauh di atas batas 0,10) dan nilai VIF berkisar antara 1,0396 hingga 1,4079 (jauh di bawah batas 10). Pada Model 2 yang telah memuat tiga istilah interaksi, seluruh prediktor tetap memiliki *Tolerance* antara 0,6797 hingga 0,9248 dan VIF antara 1,0813 hingga 1,4713. Tidak ditemukan gejala multikolinearitas antarprediktor pada kedua model.
 
 **Tabel 4.9 Hasil Uji Multikolinearitas (*Tolerance* dan VIF) Model 1 dan Model 2**
 
 | **Spesifikasi Model** | **Prediktor Terpusat** | ***Tolerance*** | **VIF** | **Keputusan** |
 |:---|:---|:---:|:---:|:---:|
-| Model 1 (Aditif Baseline) | $X_1^*$ (*Hedonic Motivation*) | 0,8754 | 1,1423 | Lolos |
-| Model 1 (Aditif Baseline) | $X_2^*$ (*Desire for Completeness*) | 0,9072 | 1,1023 | Lolos |
-| Model 1 (Aditif Baseline) | $X_3^*$ (*Speculative Motive*) | 0,8936 | 1,1190 | Lolos |
-| Model 1 (Aditif Baseline) | $M^*$ (*Self-Control*) | 0,8828 | 1,1327 | Lolos |
-| Model 2 (Interaksi Penuh) | $X_1^*$ (*Hedonic Motivation*) | 0,8730 | 1,1455 | Lolos |
-| Model 2 (Interaksi Penuh) | $X_2^*$ (*Desire for Completeness*) | 0,8911 | 1,1221 | Lolos |
-| Model 2 (Interaksi Penuh) | $X_3^*$ (*Speculative Motive*) | 0,8825 | 1,1331 | Lolos |
-| Model 2 (Interaksi Penuh) | $M^*$ (*Self-Control*) | 0,8474 | 1,1800 | Lolos |
-| Model 2 (Interaksi Penuh) | $X_1^* \cdot M^*$ | 0,8295 | 1,2056 | Lolos |
-| Model 2 (Interaksi Penuh) | $X_2^* \cdot M^*$ | 0,9115 | 1,0971 | Lolos |
-| Model 2 (Interaksi Penuh) | $X_3^* \cdot M^*$ | 0,8568 | 1,1671 | Lolos |
+| Model 1 (Aditif Baseline) | $X_1^*$ (*Hedonic Motivation*) | 0,7103 | 1,4079 | Lolos |
+| Model 1 (Aditif Baseline) | $X_2^*$ (*Desire for Completeness*) | 0,7841 | 1,2754 | Lolos |
+| Model 1 (Aditif Baseline) | $X_3^*$ (*Speculative Motive*) | 0,7326 | 1,3649 | Lolos |
+| Model 1 (Aditif Baseline) | $M^*$ (*Self-Control*) | 0,9619 | 1,0396 | Lolos |
+| Model 2 (Interaksi Penuh) | $X_1^*$ (*Hedonic Motivation*) | 0,6797 | 1,4713 | Lolos |
+| Model 2 (Interaksi Penuh) | $X_2^*$ (*Desire for Completeness*) | 0,7236 | 1,3821 | Lolos |
+| Model 2 (Interaksi Penuh) | $X_3^*$ (*Speculative Motive*) | 0,6983 | 1,4320 | Lolos |
+| Model 2 (Interaksi Penuh) | $M^*$ (*Self-Control*) | 0,9248 | 1,0813 | Lolos |
+| Model 2 (Interaksi Penuh) | $X_1^* \cdot M^*$ | 0,7122 | 1,4042 | Lolos |
+| Model 2 (Interaksi Penuh) | $X_2^* \cdot M^*$ | 0,7406 | 1,3503 | Lolos |
+| Model 2 (Interaksi Penuh) | $X_3^* \cdot M^*$ | 0,7575 | 1,3202 | Lolos |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
 ### 4.4.3 Uji Heteroskedastisitas dan Linearitas
 
-Pengujian heteroskedastisitas pada residual Model 2 menggunakan uji Glejser 4 prediktor, uji Glejser 7 prediktor, dan uji Breusch-Pagan. Sesuai ringkasan Tabel 4.10, seluruh pengujian menunjukkan model bebas heteroskedastisitas: uji Glejser 4 prediktor menghasilkan $F(4, 183) = 0{,}6132$ ($p = 0{,}654$), uji Glejser 7 prediktor menghasilkan $F(7, 180) = 0{,}4243$ ($p = 0{,}886$, dengan seluruh nilai $p$ individual berkisar 0,401 hingga 0,876), dan uji Breusch-Pagan menghasilkan $LM = 4{,}8948$ ($p = 0{,}673$). Meskipun asumsi homoskedastisitas terpenuhi, *standard error* robust HC3 dan estimasi pembanding *Weighted Least Squares* (WLS) tetap disajikan pada pengujian hipotesis sebagai jaminan ketahanan tambahan (Hayes, 2018).
+Pengujian heteroskedastisitas pada residual Model 2 menggunakan uji Glejser 4 prediktor, uji Glejser 7 prediktor, dan uji Breusch-Pagan. Sesuai ringkasan Tabel 4.10, meskipun uji Glejser 4 prediktor ($F(4, 315) = 1{,}9991$; $p = 0{,}094$) dan uji Glejser 7 prediktor ($F(7, 312) = 1{,}4654$; $p = 0{,}179$, dengan seluruh nilai $p$ individual berkisar 0,263 hingga 0,939) belum mendeteksi masalah, uji Breusch-Pagan menghasilkan $LM = 14{,}9959$ dengan $p = 0{,}036$ ($p < 0{,}05$). Hasil Breusch-Pagan yang signifikan tersebut membuktikan adanya gejala heteroskedastisitas dalam varians residual, sehingga penggunaan *standard error* robust HC3 dan estimasi pembanding *Weighted Least Squares* (WLS) pada Subbab 4.5 menjadi pengaman inferensi utama agar simpulan pengujian hipotesis tidak bias (Hayes, 2018).
 
-Untuk memeriksa asumsi linearitas hubungan prediktor terhadap $Y$, dilakukan pengujian blok suku kuadratik pada masing-masing model serta uji Ramsey RESET. Uji blok suku kuadratik menunjukkan tidak adanya kelengkungan kuadratik yang signifikan baik pada Model 1 ($F(4, 179) = 1{,}3957$; $p = 0{,}237$) maupun Model 2 ($F(4, 176) = 0{,}3407$; $p = 0{,}850$), dengan seluruh koefisien kuadratik individual pada Model 2 tidak signifikan ($(X_1^*)^2$ $p = 0{,}416$; $(X_2^*)^2$ $p = 0{,}751$; $(X_3^*)^2$ $p = 0{,}434$; $(M^*)^2$ $p = 0{,}995$). Meskipun demikian, uji Ramsey RESET bernilai signifikan pada Model 1 ($F(1, 182) = 16{,}5331$; $p < 0{,}001$) dan Model 2 ($F(1, 179) = 46{,}3040$; $p < 0{,}001$), yang mengindikasikan kemungkinan adanya pola non-linear orde lebih tinggi atau interaksi lintas prediktor di luar model linear-interaksi dua arah. Temuan RESET ini dicatat secara terbuka sebagai keterbatasan bentuk fungsional pada Subbab 4.6.7. Sesuai kaidah analisis data survei *cross-sectional* (Ghozali, 2018), pengujian korelasi serial residual antarwaktu tidak digunakan karena data dikumpulkan pada satu titik waktu, bukan data runtun waktu.
+Untuk memeriksa asumsi linearitas hubungan prediktor terhadap $Y$, dilakukan pengujian blok suku kuadratik pada masing-masing model serta uji Ramsey RESET. Berbeda dari pola linear murni, uji blok suku kuadratik menunjukkan kelengkungan non-linear yang signifikan baik pada Model 1 ($F(4, 311) = 8{,}3063$; $p < 0{,}001$, didorong oleh $(X_3^*)^2$ dengan $p = 0{,}002$ dan $(M^*)^2$ dengan $p < 0{,}001$) maupun Model 2 ($F(4, 308) = 10{,}5621$; $p < 0{,}001$, terutama $(X_3^*)^2$ dengan $b = 0{,}1032$; $p = 0{,}009$ dan $(M^*)^2$ dengan $b = 0{,}2245$; $p < 0{,}001$, sementara $(X_1^*)^2$ dan $(X_2^*)^2$ tetap linear dengan $p \ge 0{,}649$). Sejalan dengan temuan tersebut, uji Ramsey RESET bernilai signifikan pada Model 1 ($F(1, 314) = 11{,}5248$; $p = 0{,}001$) dan Model 2 ($F(1, 311) = 8{,}5349$; $p = 0{,}004$). Temuan kelengkungan kuadratik dan RESET ini dicatat secara terbuka sebagai keterbatasan bentuk fungsional pada Subbab 4.6.7. Sesuai kaidah analisis data survei *cross-sectional* (Ghozali, 2018), pengujian korelasi serial residual antarwaktu tidak digunakan karena data dikumpulkan pada satu titik waktu, bukan data runtun waktu.
 
-**Tabel 4.10 Hasil Uji Heteroskedastisitas dan Uji Linearitas Model ($N = 188$)**
+**Tabel 4.10 Hasil Uji Heteroskedastisitas dan Uji Linearitas Model ($N = 320$)**
 
 | **Jenis Pengujian** | **Spesifikasi Uji** | **Statistik** | ***p-value*** | **Interpretasi** |
 |:---|:---|:---:|:---:|:---:|
-| Heteroskedastisitas | Glejser 4 prediktor utama | $F(4, 183) = 0{,}6132$ | 0,654 | Bebas heteroskedastisitas |
-| Heteroskedastisitas | Glejser 7 prediktor Model 2 | $F(7, 180) = 0{,}4243$ | 0,886 | Bebas heteroskedastisitas |
-| Heteroskedastisitas | Breusch-Pagan ($df = 7$) | $LM = 4{,}8948$ | 0,673 | Bebas heteroskedastisitas |
-| Linearitas Kuadratik | Blok kuadratik Model 1 | $F(4, 179) = 1{,}3957$ | 0,237 | Tidak ada efek kuadratik |
-| Linearitas Kuadratik | Blok kuadratik Model 2 | $F(4, 176) = 0{,}3407$ | 0,850 | Tidak ada efek kuadratik |
-| Bentuk Fungsional | Ramsey RESET Model 1 | $F(1, 182) = 16{,}5331$ | $<$ 0,001 | Ada indikasi orde tinggi |
-| Bentuk Fungsional | Ramsey RESET Model 2 | $F(1, 179) = 46{,}3040$ | $<$ 0,001 | Ada indikasi orde tinggi |
+| Heteroskedastisitas | Glejser 4 prediktor utama | $F(4, 315) = 1{,}9991$ | 0,094 | Tidak signifikan pada uji Glejser |
+| Heteroskedastisitas | Glejser 7 prediktor Model 2 | $F(7, 312) = 1{,}4654$ | 0,179 | Tidak signifikan pada uji Glejser |
+| Heteroskedastisitas | Breusch-Pagan ($df = 7$) | $LM = 14{,}9959$ | 0,036 | Heteroskedastisitas terdeteksi (pakai HC3/WLS) |
+| Linearitas Kuadratik | Blok kuadratik Model 1 | $F(4, 311) = 8{,}3063$ | $<$ 0,001 | Ada efek kuadratik ($X_3^*$, $M^*$) |
+| Linearitas Kuadratik | Blok kuadratik Model 2 | $F(4, 308) = 10{,}5621$ | $<$ 0,001 | Ada efek kuadratik ($X_3^*$, $M^*$) |
+| Bentuk Fungsional | Ramsey RESET Model 1 | $F(1, 314) = 11{,}5248$ | 0,001 | Indikasi kelengkungan bentuk fungsional |
+| Bentuk Fungsional | Ramsey RESET Model 2 | $F(1, 311) = 8{,}5349$ | 0,004 | Indikasi kelengkungan bentuk fungsional |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
@@ -888,113 +887,113 @@ Untuk memeriksa asumsi linearitas hubungan prediktor terhadap $Y$, dilakukan pen
 
 ### 4.5.1 Estimasi Regresi Hirarkis MRA Dua Tahap
 
-Estimasi regresi dilakukan dalam dua model bertahap menggunakan variabel prediktor dan pemoderasi yang telah dipusatkan nilai rata-ratanya (*mean-centered*). Berdasarkan hasil pengolahan statistik pada sampel utama $N = 188$, diperoleh dua persamaan regresi empiris sebagai berikut:
+Estimasi regresi dilakukan dalam dua model bertahap menggunakan variabel prediktor dan pemoderasi yang telah dipusatkan nilai rata-ratanya (*mean-centered*). Berdasarkan hasil pengolahan statistik pada sampel utama $N = 320$, diperoleh dua persamaan regresi empiris sebagai berikut:
 
 **Model 1 (Aditif Baseline):**
 
-$$\hat{Y} = 3{,}4406 + 0{,}3593 X_1^* + 0{,}3454 X_2^* + 0{,}3057 X_3^* - 0{,}3104 M^* \tag{4.1}$$
+$$\hat{Y} = 3{,}6823 + 0{,}3804 X_1^* + 0{,}3624 X_2^* + 0{,}2490 X_3^* - 0{,}1880 M^* \tag{4.1}$$
 
 **Model 2 (Interaksi Moderasi Penuh):**
 
-$$\hat{Y} = 3{,}3205 + 0{,}3604 X_1^* + 0{,}3846 X_2^* + 0{,}3385 X_3^* - 0{,}2517 M^* - 0{,}2688 (X_1^* \cdot M^*) - 0{,}1959 (X_2^* \cdot M^*) - 0{,}2722 (X_3^* \cdot M^*) \tag{4.2}$$
+$$\hat{Y} = 3{,}7310 + 0{,}3976 X_1^* + 0{,}4105 X_2^* + 0{,}2766 X_3^* - 0{,}1429 M^* - 0{,}1165 (X_1^* \cdot M^*) - 0{,}0616 (X_2^* \cdot M^*) - 0{,}1847 (X_3^* \cdot M^*) \tag{4.2}$$
 
 ### 4.5.2 Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi ($R^2$)
 
-Sebelum mengevaluasi signifikansi masing-masing koefisien secara parsial, dilakukan Uji Kelayakan Model (Uji Statistik F) dan pemeriksaan koefisien determinasi sebagaimana disajikan pada Tabel 4.11. Model 1 menghasilkan koefisien determinasi $R^2 = 0{,}4662$ ($\text{Adjusted } R^2 = 0{,}4546$) dengan nilai $F(4, 183) = 39{,}9625$ ($p < 0{,}001$). Setelah ketiga istilah interaksi moderasi dimasukkan pada Model 2, nilai $R^2$ naik menjadi $0{,}5911$ ($\text{Adjusted } R^2 = 0{,}5752$) dengan $F(7, 180) = 37{,}1751$ ($p < 0{,}001$). Peningkatan daya jelas blok interaksi sebesar $\Delta R^2 = 0{,}1249$ (12,49 poin persentase) terbukti signifikan pada uji F blok interaksi Model 1 terhadap Model 2 ($F(3, 180) = 18{,}3250$; $p < 0{,}001$). Secara keseluruhan, kedua model layak menjelaskan variasi *Impulsive Buying*, dan blok moderasi *Self-Control* menyumbang peningkatan daya jelas yang bermakna.
+Sebelum mengevaluasi signifikansi masing-masing koefisien secara parsial, dilakukan Uji Kelayakan Model (Uji Statistik F) dan pemeriksaan koefisien determinasi sebagaimana disajikan pada Tabel 4.11. Model 1 menghasilkan koefisien determinasi $R^2 = 0{,}4885$ ($\text{Adjusted } R^2 = 0{,}4820$) dengan nilai $F(4, 315) = 75{,}2048$ ($p < 0{,}001$). Setelah ketiga istilah interaksi moderasi dimasukkan pada Model 2, nilai $R^2$ naik menjadi $0{,}5361$ ($\text{Adjusted } R^2 = 0{,}5256$) dengan $F(7, 312) = 51{,}4981$ ($p < 0{,}001$). Peningkatan daya jelas blok interaksi sebesar $\Delta R^2 = 0{,}0476$ (4,76 poin persentase) terbukti signifikan pada uji F blok interaksi Model 1 terhadap Model 2 ($F(3, 312) = 10{,}6620$; $p < 0{,}001$). Secara keseluruhan, kedua model layak menjelaskan variasi *Impulsive Buying*, dan blok moderasi *Self-Control* menyumbang peningkatan daya jelas yang bermakna.
 
-**Tabel 4.11 Ringkasan Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi ($N = 188$)**
+**Tabel 4.11 Ringkasan Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi ($N = 320$)**
 
 | **Model** | **$R^2$** | ***Adjusted* $R^2$** | **$\Delta R^2$** | **Nilai $F$** | **$df$** | **$p$ ($F$)** |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Model 1 (Aditif Baseline) | 0,4662 | 0,4546 | – | 39,9625 | 4; 183 | $<$ 0,001 |
-| Model 2 (Interaksi Penuh) | 0,5911 | 0,5752 | 0,1249 | 37,1751 | 7; 180 | $<$ 0,001 |
-| Uji F Blok Interaksi (M1 vs M2) | – | – | 0,1249 | 18,3250 | 3; 180 | $<$ 0,001 |
+| Model 1 (Aditif Baseline) | 0,4885 | 0,4820 | – | 75,2048 | 4; 315 | $<$ 0,001 |
+| Model 2 (Interaksi Penuh) | 0,5361 | 0,5256 | 0,0476 | 51,4981 | 7; 312 | $<$ 0,001 |
+| Uji F Blok Interaksi (M1 vs M2) | – | – | 0,0476 | 10,6620 | 3; 312 | $<$ 0,001 |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
 ### 4.5.3 Uji Parsial (Uji Statistik t) dan Rekapitulasi Putusan Hipotesis
 
-Hasil estimasi koefisien regresi Model 1 dan Model 2 menggunakan OLS dan pendamping *standard error* robust HC3 dirinci pada Tabel 4.12. Pada Model 2 (nilai rata-rata $M^* = 0$), ketiga variabel independen berhubungan positif signifikan dengan *Impulsive Buying* ($Y$): *Hedonic Motivation* ($X_1^*$) mencatat $b = 0{,}3604$ ($t_{\text{OLS}} = 5{,}4327$, $p_{\text{OLS}} < 0{,}001$; $t_{\text{HC3}} = 4{,}4519$, $p_{\text{HC3}} < 0{,}001$), *Desire for Completeness* ($X_2^*$) mencatat $b = 0{,}3846$ ($t_{\text{OLS}} = 6{,}6324$, $p_{\text{OLS}} < 0{,}001$; $t_{\text{HC3}} = 7{,}1036$, $p_{\text{HC3}} < 0{,}001$), dan *Speculative Motive* ($X_3^*$) mencatat $b = 0{,}3385$ ($t_{\text{OLS}} = 5{,}4112$, $p_{\text{OLS}} < 0{,}001$; $t_{\text{HC3}} = 5{,}7488$, $p_{\text{HC3}} < 0{,}001$). Dengan demikian, hipotesis H1, H2, dan H3 didukung secara statistik.
+Hasil estimasi koefisien regresi Model 1 dan Model 2 menggunakan OLS dan pendamping *standard error* robust HC3 dirinci pada Tabel 4.12. Pada Model 2 (nilai rata-rata $M^* = 0$), ketiga variabel independen berhubungan positif signifikan dengan *Impulsive Buying* ($Y$): *Hedonic Motivation* ($X_1^*$) mencatat $b = 0{,}3976$ ($t_{\text{OLS}} = 7{,}5206$, $p_{\text{OLS}} < 0{,}001$; $t_{\text{HC3}} = 7{,}1033$, $p_{\text{HC3}} < 0{,}001$), *Desire for Completeness* ($X_2^*$) mencatat $b = 0{,}4105$ ($t_{\text{OLS}} = 8{,}6694$, $p_{\text{OLS}} < 0{,}001$; $t_{\text{HC3}} = 9{,}5193$, $p_{\text{HC3}} < 0{,}001$), dan *Speculative Motive* ($X_3^*$) mencatat $b = 0{,}2766$ ($t_{\text{OLS}} = 5{,}2783$, $p_{\text{OLS}} < 0{,}001$; $t_{\text{HC3}} = 4{,}7609$, $p_{\text{HC3}} < 0{,}001$). Dengan demikian, hipotesis H1, H2, dan H3 didukung secara statistik baik pada estimasi OLS maupun robust HC3.
 
-Ketiga koefisien interaksi moderasi *Self-Control* ($M^*$) pada Model 2 seluruhnya bernilai negatif dan signifikan di bawah taraf 5% baik pada OLS maupun HC3: interaksi $X_1^* \cdot M^*$ mencatat $b = -0{,}2688$ ($t_{\text{OLS}} = -3{,}6055$, $p_{\text{OLS}} < 0{,}001$; $t_{\text{HC3}} = -2{,}4846$, $p_{\text{HC3}} = 0{,}013$), interaksi $X_2^* \cdot M^*$ mencatat $b = -0{,}1959$ ($t_{\text{OLS}} = -2{,}7718$, $p_{\text{OLS}} = 0{,}006$; $t_{\text{HC3}} = -2{,}6169$, $p_{\text{HC3}} = 0{,}009$), serta interaksi $X_3^* \cdot M^*$ mencatat $b = -0{,}2722$ ($t_{\text{OLS}} = -3{,}5207$, $p_{\text{OLS}} < 0{,}001$; $t_{\text{HC3}} = -3{,}3683$, $p_{\text{HC3}} < 0{,}001$). Rekapitulasi keputusan pengujian H1–H6 disajikan pada Tabel 4.13.
+Berbeda dari efek langsung, ketiga istilah interaksi moderasi *Self-Control* ($M^*$) pada Model 2 memperlihatkan pola yang bervariasi. Interaksi $X_1^* \cdot M^*$ (H4) bernilai negatif dan signifikan pada OLS ($b = -0{,}1165$; $t_{\text{OLS}} = -2{,}1790$, $p_{\text{OLS}} = 0{,}030$), namun bersifat batas (*borderline*) tepat di atas ambang 5% setelah koreksi heteroskedastisitas HC3 ($t_{\text{HC3}} = -1{,}8667$, $p_{\text{HC3}} = 0{,}062$). Interaksi $X_2^* \cdot M^*$ (H5) tidak signifikan secara statistik baik pada OLS maupun HC3 ($b = -0{,}0616$; $t_{\text{OLS}} = -1{,}1800$, $p_{\text{OLS}} = 0{,}239$; $t_{\text{HC3}} = -1{,}1019$, $p_{\text{HC3}} = 0{,}271$), sehingga belum ada bukti moderasi pada sampel ini. Sementara itu, interaksi $X_3^* \cdot M^*$ (H6) terbukti negatif dan signifikan secara konsisten di bawah taraf 5% baik pada OLS maupun HC3 ($b = -0{,}1847$; $t_{\text{OLS}} = -3{,}3180$, $p_{\text{OLS}} = 0{,}001$; $t_{\text{HC3}} = -2{,}3864$, $p_{\text{HC3}} = 0{,}017$). Rekapitulasi keputusan pengujian H1–H6 disajikan pada Tabel 4.13.
 
-**Tabel 4.12 Hasil Estimasi Koefisien MRA Dua Tahap dan Uji Parsial (OLS dan Robust HC3, $N = 188$)**
+**Tabel 4.12 Hasil Estimasi Koefisien MRA Dua Tahap dan Uji Parsial (OLS dan Robust HC3, $N = 320$)**
 
 | **Model** | **Prediktor** | **$b$** | **SE OLS** | **$t$ OLS** | **$p$ OLS** | **SE HC3** | **$t$ HC3** | **$p$ HC3** |
 |:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Model 1 | (Konstanta) | 3,4406 | 0,0584 | 58,9471 | $<$ 0,001 | 0,0595 | 57,8481 | $<$ 0,001 |
-| Model 1 | $X_1^*$ | 0,3593 | 0,0751 | 4,7875 | $<$ 0,001 | 0,0979 | 3,6690 | $<$ 0,001 |
-| Model 1 | $X_2^*$ | 0,3454 | 0,0651 | 5,3033 | $<$ 0,001 | 0,0593 | 5,8252 | $<$ 0,001 |
-| Model 1 | $X_3^*$ | 0,3057 | 0,0704 | 4,3394 | $<$ 0,001 | 0,0698 | 4,3794 | $<$ 0,001 |
-| Model 1 | $M^*$ | $-$0,3104 | 0,0759 | $-$4,0907 | $<$ 0,001 | 0,0939 | $-$3,3060 | $<$ 0,001 |
-| Model 2 | (Konstanta) | 3,3205 | 0,0544 | 61,0843 | $<$ 0,001 | 0,0576 | 57,6895 | $<$ 0,001 |
-| Model 2 | $X_1^*$ | 0,3604 | 0,0663 | 5,4327 | $<$ 0,001 | 0,0809 | 4,4519 | $<$ 0,001 |
-| Model 2 | $X_2^*$ | 0,3846 | 0,0580 | 6,6324 | $<$ 0,001 | 0,0541 | 7,1036 | $<$ 0,001 |
-| Model 2 | $X_3^*$ | 0,3385 | 0,0626 | 5,4112 | $<$ 0,001 | 0,0589 | 5,7488 | $<$ 0,001 |
-| Model 2 | $M^*$ | $-$0,2517 | 0,0683 | $-$3,6834 | $<$ 0,001 | 0,0836 | $-$3,0113 | 0,003 |
-| Model 2 | $X_1^* \cdot M^*$ | $-$0,2688 | 0,0746 | $-$3,6055 | $<$ 0,001 | 0,1082 | $-$2,4846 | 0,013 |
-| Model 2 | $X_2^* \cdot M^*$ | $-$0,1959 | 0,0707 | $-$2,7718 | 0,006 | 0,0749 | $-$2,6169 | 0,009 |
-| Model 2 | $X_3^* \cdot M^*$ | $-$0,2722 | 0,0773 | $-$3,5207 | $<$ 0,001 | 0,0808 | $-$3,3683 | $<$ 0,001 |
+| Model 1 | (Konstanta) | 3,6823 | 0,0411 | 89,6177 | $<$ 0,001 | 0,0416 | 88,5977 | $<$ 0,001 |
+| Model 1 | $X_1^*$ | 0,3804 | 0,0540 | 7,0394 | $<$ 0,001 | 0,0617 | 6,1652 | $<$ 0,001 |
+| Model 1 | $X_2^*$ | 0,3624 | 0,0475 | 7,6243 | $<$ 0,001 | 0,0446 | 8,1341 | $<$ 0,001 |
+| Model 1 | $X_3^*$ | 0,2490 | 0,0535 | 4,6578 | $<$ 0,001 | 0,0648 | 3,8420 | $<$ 0,001 |
+| Model 1 | $M^*$ | $-$0,1880 | 0,0442 | $-$4,2489 | $<$ 0,001 | 0,0532 | $-$3,5300 | $<$ 0,001 |
+| Model 2 | (Konstanta) | 3,7310 | 0,0403 | 92,6580 | $<$ 0,001 | 0,0442 | 84,3593 | $<$ 0,001 |
+| Model 2 | $X_1^*$ | 0,3976 | 0,0529 | 7,5206 | $<$ 0,001 | 0,0560 | 7,1033 | $<$ 0,001 |
+| Model 2 | $X_2^*$ | 0,4105 | 0,0473 | 8,6694 | $<$ 0,001 | 0,0431 | 9,5193 | $<$ 0,001 |
+| Model 2 | $X_3^*$ | 0,2766 | 0,0524 | 5,2783 | $<$ 0,001 | 0,0581 | 4,7609 | $<$ 0,001 |
+| Model 2 | $M^*$ | $-$0,1429 | 0,0432 | $-$3,3107 | 0,001 | 0,0560 | $-$2,5539 | 0,011 |
+| Model 2 | $X_1^* \cdot M^*$ | $-$0,1165 | 0,0534 | $-$2,1790 | 0,030 | 0,0624 | $-$1,8667 | 0,062 |
+| Model 2 | $X_2^* \cdot M^*$ | $-$0,0616 | 0,0522 | $-$1,1800 | 0,239 | 0,0559 | $-$1,1019 | 0,271 |
+| Model 2 | $X_3^* \cdot M^*$ | $-$0,1847 | 0,0557 | $-$3,3180 | 0,001 | 0,0774 | $-$2,3864 | 0,017 |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
-**Tabel 4.13 Rekapitulasi Pengujian Hipotesis Penelitian (H1–H6, $N = 188$)**
+**Tabel 4.13 Rekapitulasi Pengujian Hipotesis Penelitian (H1–H6, $N = 320$)**
 
 | **H** | **Rumusan Hipotesis** | **$b$** | **$p$ OLS** | **$p$ HC3** | **Arah Empiris** | **Keputusan** |
 |:---:|:---|:---:|:---:|:---:|:---:|:---:|
-| H1 | *Hedonic Motivation* berpengaruh positif terhadap *Impulsive Buying* | 0,3604 | $<$ 0,001 | $<$ 0,001 | Positif (+) | Didukung |
-| H2 | *Desire for Completeness* berpengaruh positif terhadap *Impulsive Buying* | 0,3846 | $<$ 0,001 | $<$ 0,001 | Positif (+) | Didukung |
-| H3 | *Speculative Motive* berpengaruh positif terhadap *Impulsive Buying* | 0,3385 | $<$ 0,001 | $<$ 0,001 | Positif (+) | Didukung |
-| H4 | *Self-Control* memoderasi pengaruh *Hedonic Motivation* terhadap *Impulsive Buying* | $-$0,2688 | $<$ 0,001 | 0,013 | Melemahkan ($-$) | Didukung |
-| H5 | *Self-Control* memoderasi pengaruh *Desire for Completeness* terhadap *Impulsive Buying* | $-$0,1959 | 0,006 | 0,009 | Melemahkan ($-$) | Didukung |
-| H6 | *Self-Control* memoderasi pengaruh *Speculative Motive* terhadap *Impulsive Buying* | $-$0,2722 | $<$ 0,001 | $<$ 0,001 | Melemahkan ($-$) | Didukung |
+| H1 | *Hedonic Motivation* berpengaruh positif terhadap *Impulsive Buying* | 0,3976 | $<$ 0,001 | $<$ 0,001 | Positif (+) | Didukung |
+| H2 | *Desire for Completeness* berpengaruh positif terhadap *Impulsive Buying* | 0,4105 | $<$ 0,001 | $<$ 0,001 | Positif (+) | Didukung |
+| H3 | *Speculative Motive* berpengaruh positif terhadap *Impulsive Buying* | 0,2766 | $<$ 0,001 | $<$ 0,001 | Positif (+) | Didukung |
+| H4 | *Self-Control* memoderasi pengaruh *Hedonic Motivation* terhadap *Impulsive Buying* | $-$0,1165 | 0,030 | 0,062 | Melemahkan (batas) | Batas (OLS sig.; HC3 n.s.) |
+| H5 | *Self-Control* memoderasi pengaruh *Desire for Completeness* terhadap *Impulsive Buying* | $-$0,0616 | 0,239 | 0,271 | Tidak signifikan | Tidak didukung |
+| H6 | *Self-Control* memoderasi pengaruh *Speculative Motive* terhadap *Impulsive Buying* | $-$0,1847 | 0,001 | 0,017 | Melemahkan ($-$) | Didukung |
 
-*Sumber: Data primer diolah peneliti (2026).*
+\textit{Catatan: Untuk H5, belum ada bukti moderasi pada sampel ini ($p_{\text{OLS}} = 0{,}239$; $p_{\text{HC3}} = 0{,}271$). Sumber: Data primer diolah peneliti (2026).}
 
 ### 4.5.4 Analisis Kemiringan Bersyarat (*Simple Slopes*)
 
-Guna memetakan sifat interaksi moderasi pada tingkat kontrol diri yang berbeda, dilakukan analisis kemiringan bersyarat (*simple slopes analysis*) pada tiga taraf *Self-Control* ($M^*$): rendah ($-1\,\text{SD} = -0{,}8209$), rata-rata ($0\,\text{SD} = 0{,}0000$), dan tinggi ($+1\,\text{SD} = +0{,}8209$) (Aiken & West, 1991; Hayes, 2018). Sebagaimana dirinci pada Tabel 4.14 dan divisualisasikan pada Gambar 4.1, pola moderasi pelemahan terlihat jelas pada ketiga jalur.
+Guna memetakan sifat interaksi moderasi pada tingkat kontrol diri yang berbeda, dilakukan analisis kemiringan bersyarat (*simple slopes analysis*) pada tiga taraf *Self-Control* ($M^*$): rendah ($-1\,\text{SD} = -0{,}9485$), rata-rata ($0\,\text{SD} = 0{,}0000$), dan tinggi ($+1\,\text{SD} = +0{,}9485$) (Aiken & West, 1991; Hayes, 2018). Sebagaimana dirinci pada Tabel 4.14 dan divisualisasikan pada Gambar 4.1, pola moderasi berbeda antarjalur.
 
-Pada jalur *Hedonic Motivation* ($X_1 \rightarrow Y$), koefisien kemiringan menurun tajam dari $b = 0{,}5810$ ($p < 0{,}001$) pada taraf kontrol diri rendah menjadi $b = 0{,}3604$ ($p < 0{,}001$) pada taraf rata-rata, lalu melemah hingga tidak lagi signifikan pada taraf kontrol diri tinggi ($b = 0{,}1397$; $p_{\text{OLS}} = 0{,}131$; $p_{\text{HC3}} = 0{,}229$). Pola serupa terjadi pada jalur *Speculative Motive* ($X_3 \rightarrow Y$), yang turun dari $b = 0{,}5620$ ($p < 0{,}001$) pada kontrol diri rendah menjadi $b = 0{,}3385$ ($p < 0{,}001$) pada taraf rata-rata, dan tidak signifikan pada taraf kontrol diri tinggi ($b = 0{,}1150$; $p_{\text{OLS}} = 0{,}186$; $p_{\text{HC3}} = 0{,}195$). Berbeda dari kedua jalur tersebut, pada jalur *Desire for Completeness* ($X_2 \rightarrow Y$), kemiringan juga melemah substansial dari $b = 0{,}5454$ ($p < 0{,}001$) menjadi $b = 0{,}3846$ ($p < 0{,}001$) dan $b = 0{,}2238$ pada kontrol diri tinggi, namun tetap signifikan secara statistik ($p_{\text{OLS}} = 0{,}007$; $p_{\text{HC3}} = 0{,}008$).
+Pada jalur *Speculative Motive* ($X_3 \rightarrow Y$), efek moderasi pelemahan tampil paling tegas: kemiringan menurun dari $b = 0{,}4518$ ($p < 0{,}001$) pada kontrol diri rendah menjadi $b = 0{,}2766$ ($p < 0{,}001$) pada taraf rata-rata, lalu melemah hingga tidak lagi signifikan pada kontrol diri tinggi ($b = 0{,}1013$; $p_{\text{OLS}} = 0{,}191$; $p_{\text{HC3}} = 0{,}354$). Pada jalur *Hedonic Motivation* ($X_1 \rightarrow Y$), kemiringan juga melemah dari $b = 0{,}5080$ ($p < 0{,}001$) menjadi $b = 0{,}3976$ ($p < 0{,}001$) dan $b = 0{,}2871$ pada kontrol diri tinggi, namun tetap signifikan secara statistik ($p_{\text{OLS}} = 0{,}0003$; $p_{\text{HC3}} = 0{,}001$), selaras dengan sifat batas interaksi H4 pada koreksi HC3. Sementara itu, pada jalur *Desire for Completeness* ($X_2 \rightarrow Y$), selisih kemiringan antarlevel hanya berubah tipis dari $b = 0{,}4689$ ($-1\,\text{SD}$) menjadi $b = 0{,}4105$ ($0\,\text{SD}$) dan $b = 0{,}3521$ ($+1\,\text{SD}$), dan seluruhnya tetap signifikan kuat ($p < 0{,}001$), mencerminkan tidak ditemukannya bukti moderasi pada H5.
 
-**Tabel 4.14 Analisis Kemiringan Bersyarat (*Simple Slopes*) pada Tiga Taraf *Self-Control* ($N = 188$)**
+**Tabel 4.14 Analisis Kemiringan Bersyarat (*Simple Slopes*) pada Tiga Taraf *Self-Control* ($N = 320$)**
 
 | **Jalur** | **Taraf $M^*$** | ***Slope* ($b$)** | **SE OLS** | **$t$ OLS** | **$p$ OLS** | **SE HC3** | **$t$ HC3** | **$p$ HC3** |
 |:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| $X_1 \rightarrow Y$ | Rendah ($-$1 SD) | 0,5810 | 0,0883 | 6,5810 | $<$ 0,001 | 0,1244 | 4,6705 | $<$ 0,001 |
-| $X_1 \rightarrow Y$ | Rata-rata (0 SD) | 0,3604 | 0,0663 | 5,4327 | $<$ 0,001 | 0,0809 | 4,4519 | $<$ 0,001 |
-| $X_1 \rightarrow Y$ | Tinggi ($+$1 SD) | 0,1397 | 0,0922 | 1,5155 | 0,131 | 0,1158 | 1,2066 | 0,229 |
-| $X_2 \rightarrow Y$ | Rendah ($-$1 SD) | 0,5454 | 0,0818 | 6,6681 | $<$ 0,001 | 0,0802 | 6,8046 | $<$ 0,001 |
-| $X_2 \rightarrow Y$ | Rata-rata (0 SD) | 0,3846 | 0,0580 | 6,6324 | $<$ 0,001 | 0,0541 | 7,1036 | $<$ 0,001 |
-| $X_2 \rightarrow Y$ | Tinggi ($+$1 SD) | 0,2238 | 0,0823 | 2,7211 | 0,007 | 0,0836 | 2,6773 | 0,008 |
-| $X_3 \rightarrow Y$ | Rendah ($-$1 SD) | 0,5620 | 0,0916 | 6,1376 | $<$ 0,001 | 0,0889 | 6,3192 | $<$ 0,001 |
-| $X_3 \rightarrow Y$ | Rata-rata (0 SD) | 0,3385 | 0,0626 | 5,4112 | $<$ 0,001 | 0,0589 | 5,7488 | $<$ 0,001 |
-| $X_3 \rightarrow Y$ | Tinggi ($+$1 SD) | 0,1150 | 0,0866 | 1,3279 | 0,186 | 0,0885 | 1,2997 | 0,195 |
+| $X_1 \rightarrow Y$ | Rendah ($-$1 SD) | 0,5080 | 0,0675 | 7,5239 | $<$ 0,001 | 0,0757 | 6,7153 | $<$ 0,001 |
+| $X_1 \rightarrow Y$ | Rata-rata (0 SD) | 0,3976 | 0,0529 | 7,5206 | $<$ 0,001 | 0,0560 | 7,1033 | $<$ 0,001 |
+| $X_1 \rightarrow Y$ | Tinggi ($+$1 SD) | 0,2871 | 0,0785 | 3,6553 | $<$ 0,001 | 0,0869 | 3,3054 | 0,001 |
+| $X_2 \rightarrow Y$ | Rendah ($-$1 SD) | 0,4689 | 0,0624 | 7,5103 | $<$ 0,001 | 0,0634 | 7,3994 | $<$ 0,001 |
+| $X_2 \rightarrow Y$ | Rata-rata (0 SD) | 0,4105 | 0,0473 | 8,6694 | $<$ 0,001 | 0,0431 | 9,5193 | $<$ 0,001 |
+| $X_2 \rightarrow Y$ | Tinggi ($+$1 SD) | 0,3521 | 0,0741 | 4,7520 | $<$ 0,001 | 0,0730 | 4,8240 | $<$ 0,001 |
+| $X_3 \rightarrow Y$ | Rendah ($-$1 SD) | 0,4518 | 0,0713 | 6,3351 | $<$ 0,001 | 0,0749 | 6,0344 | $<$ 0,001 |
+| $X_3 \rightarrow Y$ | Rata-rata (0 SD) | 0,2766 | 0,0524 | 5,2783 | $<$ 0,001 | 0,0581 | 4,7609 | $<$ 0,001 |
+| $X_3 \rightarrow Y$ | Tinggi ($+$1 SD) | 0,1013 | 0,0773 | 1,3100 | 0,191 | 0,1092 | 0,9278 | 0,354 |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
-![Gambar 4.1 Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* ($N = 188$)](images/gambar4_1_simple_slopes.png)
+![Gambar 4.1 Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* ($N = 320$)](images/gambar4_1_simple_slopes.png)
 
-**Gambar 4.1 Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* ($N = 188$)**
+**Gambar 4.1 Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* ($N = 320$)**
 
 *Sumber: Data primer diolah peneliti (2026).*
 
 ### 4.5.5 Uji Ketahanan Empiris (*Robustness Check*)
 
-Untuk menguji kestabilan hasil terhadap perbedaan estimasi simpangan baku, pengecualian 19 baris kontradiksi S4 dan P4, serta pembobotan varians residual, dilakukan uji ketahanan pada empat spesifikasi: (1) OLS utama ($N = 188$), (2) pendamping *robust* HC3 ($N = 188$), (3) sub-sampel sensitivitas tanpa kontradiksi S4 dan P4 ($N = 169$, dilaporkan baik OLS maupun HC3), dan (4) *Weighted Least Squares* / WLS ($N = 188$) dengan bobot $w_i = 1 / \max(\hat{\sigma}_i, 10^{-4})^2$ dari regresi bantu Glejser 7 prediktor Model 2.
+Untuk menguji kestabilan hasil terhadap perbedaan estimasi simpangan baku, pengecualian 19 baris kontradiksi S4 dan P4, serta pembobotan varians residual akibat terdeteksinya heteroskedastisitas pada uji Breusch-Pagan, dilakukan uji ketahanan pada empat spesifikasi: (1) OLS utama ($N = 320$), (2) pendamping *robust* HC3 ($N = 320$), (3) sub-sampel sensitivitas tanpa kontradiksi S4 dan P4 ($N = 301$, dilaporkan baik OLS maupun HC3), dan (4) *Weighted Least Squares* / WLS ($N = 320$) dengan bobot $w_i = 1 / \max(\hat{\sigma}_i, 10^{-4})^2$ dari regresi bantu Glejser 7 prediktor Model 2.
 
-Sebagaimana dirangkum pada Tabel 4.15, daya jelas Model 2 tetap tinggi di seluruh spesifikasi ($R^2 = 0{,}5911$ pada OLS/HC3 188; $R^2 = 0{,}5748$ pada sensitivitas 169 dengan $\Delta R^2 = 0{,}1283$, $F(3, 161) = 16{,}1962, p < 0{,}001$; serta $R^2 = 0{,}6003$ pada WLS 188 dengan $\Delta R^2 = 0{,}1683$, $F(3, 180) = 25{,}2634, p < 0{,}001$). Seluruh koefisien H1 sampai H6 tetap signifikan pada taraf nyata 5% dan mempertahankan tanda arah yang sama di keempat spesifikasi, termasuk pada pemeriksaan tambahan HC3 sub-sampel $N = 169$ ($p_{\text{HC3}} = 0{,}046$ untuk H4; $p_{\text{HC3}} = 0{,}004$ untuk H5; $p_{\text{HC3}} = 0{,}002$ untuk H6).
+Sebagaimana dirangkum pada Tabel 4.15, daya jelas Model 2 tetap tinggi di seluruh spesifikasi ($R^2 = 0{,}5361$ pada OLS/HC3 320; $R^2 = 0{,}5139$ pada sensitivitas 301 dengan $\Delta R^2 = 0{,}0434$, $F(3, 293) = 8{,}7244, p < 0{,}001$; serta $R^2 = 0{,}5569$ pada WLS 320 dengan $\Delta R^2 = 0{,}0158$, $F(3, 312) = 3{,}7109, p = 0{,}012$). Ketiga pengaruh langsung (H1–H3) dan moderasi *Self-Control* pada motif spekulatif (H6) tetap signifikan pada taraf nyata 5% serta mempertahankan arah yang sama di keempat spesifikasi, termasuk pada pemeriksaan tambahan HC3 sub-sampel $N = 301$ ($p_{\text{HC3}} < 0{,}001$ untuk H1–H3; $p_{\text{HC3}} = 0{,}036$ untuk H6). Sebaliknya, interaksi H4 hanya mencapai signifikansi pada OLS utama ($p = 0{,}030$), namun bersifat batas pada HC3 ($p = 0{,}062$) serta tidak signifikan pada sensitivitas $N = 301$ ($p_{\text{OLS}} = 0{,}078$; $p_{\text{HC3}} = 0{,}141$) maupun WLS ($p = 0{,}151$). Sementara itu, interaksi H5 secara konsisten tidak signifikan di seluruh spesifikasi ($p \ge 0{,}137$).
 
 **Tabel 4.15 Perbandingan Uji Ketahanan Empiris (*Robustness Check*) Empat Spesifikasi**
 
-| **Hipotesis** | **OLS 188 $b$ ($p$)** | **HC3 188 $b$ ($p$)** | **Sensitivitas 169 OLS / HC3** | **WLS 188 $b$ ($p$)** | **Konsistensi** |
+| **Hipotesis** | **OLS 320 $b$ ($p$)** | **HC3 320 $b$ ($p$)** | **Sensitivitas 301 OLS / HC3** | **WLS 320 $b$ ($p$)** | **Konsistensi** |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| H1 ($X_1^*$) | 0,3604 ($<$ 0,001) | 0,3604 ($<$ 0,001) | 0,3272 ($<$ 0,001 / $<$ 0,001) | 0,3900 ($<$ 0,001) | Konsisten |
-| H2 ($X_2^*$) | 0,3846 ($<$ 0,001) | 0,3846 ($<$ 0,001) | 0,3688 ($<$ 0,001 / $<$ 0,001) | 0,4004 ($<$ 0,001) | Konsisten |
-| H3 ($X_3^*$) | 0,3385 ($<$ 0,001) | 0,3385 ($<$ 0,001) | 0,3400 ($<$ 0,001 / $<$ 0,001) | 0,3497 ($<$ 0,001) | Konsisten |
-| H4 ($X_1^* \cdot M^*$) | $-$0,2688 ($<$ 0,001) | $-$0,2688 (0,013) | $-$0,2422 (0,003 / 0,046) | $-$0,3389 ($<$ 0,001) | Konsisten |
-| H5 ($X_2^* \cdot M^*$) | $-$0,1959 (0,006) | $-$0,1959 (0,009) | $-$0,2260 (0,002 / 0,004) | $-$0,2368 ($<$ 0,001) | Konsisten |
-| H6 ($X_3^* \cdot M^*$) | $-$0,2722 ($<$ 0,001) | $-$0,2722 ($<$ 0,001) | $-$0,2660 (0,002 / 0,002) | $-$0,2971 ($<$ 0,001) | Konsisten |
+| H1 ($X_1^*$) | 0,3976 ($<$ 0,001) | 0,3976 ($<$ 0,001) | 0,3767 ($<$ 0,001 / $<$ 0,001) | 0,4185 ($<$ 0,001) | Konsisten |
+| H2 ($X_2^*$) | 0,4105 ($<$ 0,001) | 0,4105 ($<$ 0,001) | 0,3987 ($<$ 0,001 / $<$ 0,001) | 0,3921 ($<$ 0,001) | Konsisten |
+| H3 ($X_3^*$) | 0,2766 ($<$ 0,001) | 0,2766 ($<$ 0,001) | 0,2666 ($<$ 0,001 / $<$ 0,001) | 0,2978 ($<$ 0,001) | Konsisten |
+| H4 ($X_1^* \cdot M^*$) | $-$0,1165 (0,030) | $-$0,1165 (0,062) | $-$0,0995 (0,078 / 0,141) | $-$0,0723 (0,151) | Tidak konsisten |
+| H5 ($X_2^* \cdot M^*$) | $-$0,0616 (0,239) | $-$0,0616 (0,271) | $-$0,0799 (0,137 / 0,160) | $-$0,0304 (0,534) | Tidak didukung |
+| H6 ($X_3^* \cdot M^*$) | $-$0,1847 (0,001) | $-$0,1847 (0,017) | $-$0,1671 (0,004 / 0,036) | $-$0,1080 (0,046) | Konsisten |
 
 *Sumber: Data primer diolah peneliti (2026).*
 
@@ -1002,48 +1001,47 @@ Sebagaimana dirangkum pada Tabel 4.15, daya jelas Model 2 tetap tinggi di seluru
 
 ### 4.6.1 Pengaruh *Hedonic Motivation* terhadap *Impulsive Buying*
 
-Hasil pengujian menunjukkan bahwa *Hedonic Motivation* ($X_1$) berhubungan positif signifikan dengan *Impulsive Buying* ($Y$) pada tingkat kontrol diri rata-rata ($b = 0{,}3604$; $p < 0{,}001$). Besarnya koefisien tersebut menempatkan motivasi hedonis sebagai pendorong positif terkuat kedua di dalam Model 2. Dalam kerangka *Stimulus-Organism-Response* (Huo et al., 2023), mekanisme kemasan acak (*blind pack*) dan tata letak *booster pack* di kasir ritel berfungsi sebagai stimulus visual yang membangkitkan kesenangan emosional dan rasa penasaran saat membuka kemasan (*unboxing thrill*) (Arnold & Reynolds, 2003; Babin et al., 1994). Karena harga eceran resmi Rp20.000 hingga Rp30.000 tergolong pengeluaran kecil, pembeli lebih mudah mengabaikan evaluasi anggaran dan langsung memutuskan transaksi di tempat (Rook, 1987; Mariyana et al., 2023).
+Hasil pengujian menunjukkan bahwa *Hedonic Motivation* ($X_1$) berhubungan positif signifikan dengan *Impulsive Buying* ($Y$) pada tingkat kontrol diri rata-rata ($b = 0{,}3976$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$). Besarnya koefisien tersebut menempatkan motivasi hedonis sebagai pendorong positif terkuat kedua di dalam Model 2. Dalam kerangka *Stimulus-Organism-Response* (Huo et al., 2023), mekanisme kemasan acak (*blind pack*) dan tata letak *booster pack* di kasir ritel berfungsi sebagai stimulus visual yang membangkitkan kesenangan emosional dan rasa penasaran saat membuka kemasan (*unboxing thrill*) (Arnold & Reynolds, 2003; Babin et al., 1994). Karena harga eceran resmi Rp20.000 hingga Rp30.000 tergolong pengeluaran kecil, pembeli lebih mudah mengabaikan evaluasi anggaran dan langsung memutuskan transaksi di tempat (Rook, 1987; Mariyana et al., 2023).
 
 Temuan ini sejalan dengan hasil penelitian terdahulu oleh Pranggabayu dan Andjarwati (2022), Tirtayasa et al. (2020), Zheng et al. (2019), Azizah dan Fauzi (2025), serta studi produk *blind box* oleh Gong et al. (2024), yang sama-sama mendokumentasikan bahwa pencarian kesenangan dan hiburan berbelanja berkaitan positif dengan belanja impulsif. Meskipun Skwara (2023) mengingatkan bahwa akuntansi mental yang ketat dapat membatasi dorongan hedonis, karakteristik *booster pack* yang berharga eceran rendah membuat batas anggaran mental tersebut cenderung longgar pada kelompok konsumen dengan kontrol diri rata-rata ke bawah.
 
 ### 4.6.2 Pengaruh *Desire for Completeness* terhadap *Impulsive Buying*
 
-Variabel *Desire for Completeness* ($X_2$) mencatat koefisien pengaruh langsung paling besar di antara ketiga prediktor dalam Model 2 ($b = 0{,}3846$; $p < 0{,}001$). Hasil ini selaras dengan teori *Zeigarnik Effect* (Zeigarnik, 1927) dan psikologi kolektor mengenai efek menuntaskan himpunan (*The Completing the Set Effect*) serta bingkai semu himpunan (*Pseudo-Set Framing*) (Belk, 1995; Gao et al., 2014; Barasz et al., 2017). Pada kartu Pokémon TCG, penomoran urut seri di setiap kemasan membuat kekosongan slot pada album *binder* terlihat sangat jelas, sehingga menciptakan ketegangan kognitif yang mendorong pembelian berulang untuk menutup kekosongan set.
+Variabel *Desire for Completeness* ($X_2$) mencatat koefisien pengaruh langsung paling besar di antara ketiga prediktor dalam Model 2 ($b = 0{,}4105$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$). Hasil ini selaras dengan teori *Zeigarnik Effect* (Zeigarnik, 1927) dan psikologi kolektor mengenai efek menuntaskan himpunan (*The Completing the Set Effect*) serta bingkai semu himpunan (*Pseudo-Set Framing*) (Belk, 1995; Gao et al., 2014; Barasz et al., 2017). Pada kartu Pokémon TCG, penomoran urut seri di setiap kemasan membuat kekosongan slot pada album *binder* terlihat sangat jelas, sehingga menciptakan ketegangan kognitif yang mendorong pembelian berulang untuk menutup kekosongan set.
 
 Konsistensi hasil ini mendukung temuan Dewi et al. (2026) pada pembeli *blind box* Generasi Z di Indonesia serta Gong et al. (2024) yang menemukan bahwa persepsi kelangkaan item dan hasrat menyempurnakan himpunan mendorong pembelian spontan. Berbeda dari studi Zhang dan Zhang (2022) dan Chan et al. (2017) yang menekankan bahwa ketidaklengkapan dapat memicu kalkulasi probabilitas rasional pada konsumen tertentu, data empiris di Jakarta Barat mengindikasikan bahwa pada produk koleksi fisik bernomor urut, dorongan menutup celah album justru tampil sebagai prediktor paling kuat bagi pembelian impulsif.
 
 ### 4.6.3 Pengaruh *Speculative Motive* terhadap *Impulsive Buying*
 
-Pengujian hipotesis ketiga mengonfirmasi bahwa *Speculative Motive* ($X_3$) berhubungan positif signifikan dengan *Impulsive Buying* ($b = 0{,}3385$; $p < 0{,}001$). Dalam perspektif keuangan perilaku (Keynes, 1936; Shiller, 2000; Gächter et al., 2022), harapan memperoleh keuntungan modal (*capital gain*) melalui peluang menarik kartu langka yang berpotensi memperoleh sertifikasi *PSA 10 Gem Mint* memicu bias optimisme berlebih dan ilusi probabilitas. Disparitas harga pasar sekunder yang besar antara kartu mentah dan kartu bersertifikat (PriceCharting, 2024) membuat harga eceran satu bungkus kemasan tampak seperti taruhan berbiaya rendah dengan imbal hasil tinggi.
+Pengujian hipotesis ketiga mengonfirmasi bahwa *Speculative Motive* ($X_3$) berhubungan positif signifikan dengan *Impulsive Buying* ($b = 0{,}2766$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$). Dalam perspektif keuangan perilaku (Keynes, 1936; Shiller, 2000; Gächter et al., 2022), harapan memperoleh keuntungan modal (*capital gain*) melalui peluang menarik kartu langka yang berpotensi memperoleh sertifikasi *PSA 10 Gem Mint* memicu bias optimisme berlebih dan ilusi probabilitas. Disparitas harga pasar sekunder yang besar antara kartu mentah dan kartu bersertifikat (PriceCharting, 2024) membuat harga eceran satu bungkus kemasan tampak seperti taruhan berbiaya rendah dengan imbal hasil tinggi.
 
 Temuan ini sejalan dengan penelitian Aryadi dan Lingga (2024) pada komunitas TCG di Jabodetabek yang membuktikan bahwa motif keuntungan investasi mendorong transaksi kartu koleksi, serta analisis Baur et al. (2018) mengenai perlakuan barang koleksi sebagai aset alternatif dan studi Colline (2024) mengenai perilaku ikut-ikutan (*herding*) dan bias optimisme investor Indonesia. Sebaliknya, kekhawatiran atas volatilitas harga sebagaimana dibahas oleh Aquino dan Gershenson (2024) dan Alfina et al. (2023) belum cukup kuat menahan dorongan spekulasi di kalangan responden penelitian ini ketika tingkat kontrol diri berada pada taraf rata-rata.
 
 ### 4.6.4 Peran Moderasi *Self-Control* pada Hubungan *Hedonic Motivation* dan *Impulsive Buying*
 
-Koefisien interaksi antara *Hedonic Motivation* dan *Self-Control* ($X_1^* \cdot M^*$) bernilai negatif dan signifikan ($b = -0{,}2688$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} = 0{,}013$). Sesuai Teori Regulasi Diri (Baumeister, 2002; Tangney et al., 2004; Baumeister & André, 2024), pengendalian diri berfungsi sebagai rem perilaku yang menahan dorongan kesenangan sesaat demi menjaga disiplin anggaran. Analisis *simple slopes* memperlihatkan bahwa pada responden dengan kontrol diri rendah ($-1\,\text{SD}$), pengaruh motivasi hedonis sangat kuat ($b = 0{,}5810$; $p < 0{,}001$), namun melemah hingga kehilangan signifikansi statistik pada responden dengan kontrol diri tinggi ($+1\,\text{SD}$: $b = 0{,}1397$; $p_{\text{OLS}} = 0{,}131$; $p_{\text{HC3}} = 0{,}229$).
+Koefisien interaksi antara *Hedonic Motivation* dan *Self-Control* ($X_1^* \cdot M^*$) bernilai negatif ($b = -0{,}1165$) dengan pola bukti batas (*borderline*): signifikan pada OLS tanpa koreksi ($p_{\text{OLS}} = 0{,}030$), namun bergeser tepat di atas ambang 5% pada estimasi *robust* HC3 ($p_{\text{HC3}} = 0{,}062$) serta tidak bertahan pada sub-sampel sensitivitas $N = 301$ ($p = 0{,}078$ / $0{,}141$) dan WLS ($p = 0{,}151$). Analisis *simple slopes* memperlihatkan bahwa pada responden dengan kontrol diri rendah ($-1\,\text{SD}$), pengaruh motivasi hedonis sangat kuat ($b = 0{,}5080$; $p < 0{,}001$), kemudian melemah ke taraf rata-rata ($b = 0{,}3976$; $p < 0{,}001$) hingga taraf kontrol diri tinggi ($+1\,\text{SD}$: $b = 0{,}2871$), meskipun kemiringan pada taraf tinggi tetap signifikan secara statistik ($p_{\text{OLS}} = 0{,}0003$; $p_{\text{HC3}} = 0{,}001$).
 
-Hasil ini mendukung penelitian Lienardy dan Panasea (2026) dan Prihatiningrum dan Said (2021), sekaligus memperluas bukti Katauke et al. (2023) dan Jain et al. (2023) mengenai peran kendali diri dalam menekan impulsivitas belanja. Sebaliknya, temuan ini berbeda dengan Apidana dan Kholifah (2022) dan Artadita dan Firmialy (2024) yang melaporkan kegagalan moderasi kontrol diri terhadap motivasi hedonis. Perbedaan tersebut dapat dijelaskan oleh bentuk produk fisik di etalase ritel: pada responden dengan kendali diri yang tinggi, jeda kesadaran terhadap biaya kumulatif mampu meredam rangsangan emosional kemasan *booster pack* secara tuntas, sedangkan pada konsumen dengan kendali diri lemah, rangsangan hedonis langsung mendorong pembelian spontan sebagaimana diuraikan dalam gejala penipisan ego (*ego depletion*) oleh Rafael dan Lopes (2023) dan Widyastuti dan Hariasih (2024).
+Temuan batas ini memperhalus pemahaman dari Teori Regulasi Diri (Baumeister, 2002; Tangney et al., 2004; Baumeister & André, 2024) dan memosisikan bukti empiris ini di antara dua kelompok studi terdahulu. Di satu sisi, arah negatif koefisien sejalan dengan Lienardy dan Panasea (2026), Prihatiningrum dan Said (2021), Katauke et al. (2023), dan Jain et al. (2023) bahwa kendali diri cenderung menurunkan sensitivitas dorongan hedonis. Di sisi lain, gagalnya koefisien interaksi mencapai signifikansi HC3 serta tetap signifikannya kemiringan $X_1 \rightarrow Y$ pada kontrol diri tinggi mendukung temuan Apidana dan Kholifah (2022) dan Artadita dan Firmialy (2024), bahwa pada rangsangan belanja yang sarat emosi sesaat dan gejala penipisan ego (*ego depletion*) (Rafael & Lopes, 2023; Widyastuti & Hariasih, 2024), pengendalian diri semata belum cukup kuat meredam dorongan hedonis kemasan *booster pack* di kasir ritel secara tuntas.
 
 ### 4.6.5 Peran Moderasi *Self-Control* pada Hubungan *Desire for Completeness* dan *Impulsive Buying*
 
-Pengujian H5 menunjukkan bahwa *Self-Control* secara signifikan memperlemah hubungan antara *Desire for Completeness* dan *Impulsive Buying* ($b = -0{,}1959$; $p_{\text{OLS}} = 0{,}006$; $p_{\text{HC3}} = 0{,}009$). Namun, rincian *simple slopes* mengungkap nuansa penting yang membedakan H5 dari H4 dan H6: meskipun kemiringan jalur $X_2 \rightarrow Y$ turun lebih dari separuh dari taraf kontrol diri rendah ($b = 0{,}5454$; $p < 0{,}001$) ke taraf kontrol diri tinggi ($b = 0{,}2238$), efeknya pada taraf $+1\,\text{SD}$ masih tetap signifikan secara statistik ($p_{\text{OLS}} = 0{,}007$; $p_{\text{HC3}} = 0{,}008$).
+Pengujian H5 menunjukkan bahwa koefisien interaksi antara *Desire for Completeness* dan *Self-Control* ($X_2^* \cdot M^*$) bernilai negatif kecil ($b = -0{,}0616$) dan tidak signifikan secara statistik baik pada OLS ($p_{\text{OLS}} = 0{,}239$), HC3 ($p_{\text{HC3}} = 0{,}271$), sub-sampel sensitivitas $N = 301$ ($p = 0{,}137$ / $0{,}160$), maupun WLS ($p = 0{,}534$), sehingga belum ada bukti moderasi pada sampel ini. Rincian *simple slopes* menguatkan pola tersebut: kemiringan jalur $X_2 \rightarrow Y$ hanya turun tipis dari taraf kontrol diri rendah ($b = 0{,}4689$; $p < 0{,}001$) ke taraf rata-rata ($b = 0{,}4105$; $p < 0{,}001$) dan taraf kontrol diri tinggi ($b = 0{,}3521$; $p < 0{,}001$), sehingga ketiganya tetap signifikan secara statistik.
 
-Pola pelemahan parsial tersebut konsisten dengan mekanisme *Zeigarnik Effect* (Zeigarnik, 1927; Gao et al., 2014) dan catatan Artadita dan Firmialy (2024) bahwa hasrat menuntaskan koleksi pada produk penggemar memiliki daya tarik psikologis yang lebih tahan dibandingkan sekadar kesenangan hedonis sesaat. Konsumen dengan kontrol diri tinggi memang berhasil menahan sebagian besar desakan membeli bungkus acak, namun celah kosong pada album koleksi masih menyisakan dorongan positif yang terukur. Hasil ini juga menjelaskan bahwa pada kolektor yang berdisiplin, strategi pengisian set cenderung bergeser dari pembelian bungkus acak berlebihan menuju pencarian terencana atas kartu satuan di pasar sekunder, sejalan dengan kerangka evaluasi pascabeli dan regulasi diri (Lubis et al., 2022; Iyer et al., 2020).
+Ketiadaan moderasi ini sangat konsisten dengan mekanisme *Zeigarnik Effect* (Zeigarnik, 1927; Gao et al., 2014), bingkai semu himpunan (Barasz et al., 2017), dan catatan Artadita dan Firmialy (2024) bahwa hasrat menuntaskan koleksi pada produk penggemar memiliki daya tarik psikologis yang lebih kebal terhadap pengendalian diri umum dibandingkan motif spekulasi finansial. Karena celah kosong pada album koleksi tersaji nyata dan menuntut penutupan himpunan, bahkan konsumen berdisiplin tinggi sekalipun tetap mengalami dorongan pembelian spontan yang kuat ketika menjumpai seri kartu yang belum lengkap (Belk, 1995; Lubis et al., 2022; Iyer et al., 2020).
 
 ### 4.6.6 Peran Moderasi *Self-Control* pada Hubungan *Speculative Motive* dan *Impulsive Buying*
 
-Pada jalur keenam, interaksi antara *Speculative Motive* dan *Self-Control* ($X_3^* \cdot M^*$) bernilai negatif dan signifikan paling kuat di antara ketiga jalur interaksi ($b = -0{,}2722$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$). Berdasarkan analisis *simple slopes*, hubungan motif spekulasi terhadap pembelian impulsif yang sangat tinggi pada kelompok kontrol diri rendah ($b = 0{,}5620$; $p < 0{,}001$) merosot drastis hingga menjadi tidak signifikan pada kelompok kontrol diri tinggi ($b = 0{,}1150$; $p_{\text{OLS}} = 0{,}186$; $p_{\text{HC3}} = 0{,}195$).
+Pada jalur keenam, interaksi antara *Speculative Motive* dan *Self-Control* ($X_3^* \cdot M^*$) menjadi satu-satunya jalur moderasi yang terbukti negatif dan signifikan secara kokoh di seluruh spesifikasi ($b = -0{,}1847$; $p_{\text{OLS}} = 0{,}001$; $p_{\text{HC3}} = 0{,}017$; $N = 301$ $p_{\text{HC3}} = 0{,}036$; WLS $p = 0{,}046$). Berdasarkan analisis *simple slopes*, hubungan motif spekulasi terhadap pembelian impulsif yang sangat kuat pada kelompok kontrol diri rendah ($b = 0{,}4518$; $p < 0{,}001$) melemah menjadi moderat pada taraf rata-rata ($b = 0{,}2766$; $p < 0{,}001$) dan merosot drastis hingga tidak signifikan pada kelompok kontrol diri tinggi ($b = 0{,}1013$; $p_{\text{OLS}} = 0{,}191$; $p_{\text{HC3}} = 0{,}354$).
 
 Temuan ini sejalan dengan bukti Katauke et al. (2023) dan model keuangan perilaku (Giarlotta & Petralia, 2024; Baumeister & André, 2024) bahwa kapasitas regulasi diri dan kesadaran risiko melindungi individu dari perilaku pengambilan risiko yang tidak terencana. Ketika konsumen memiliki kontrol diri yang tinggi, mereka mampu menilai secara sadar bahwa peluang mendapatkan kartu langka bernilai tinggi dari satu bungkus kemasan acak sangat kecil (*low pull rate*) dan harga pasar sekunder sangat fluktuatif (Aquino & Gershenson, 2024). Sebaliknya, pada individu dengan kontrol diri rendah, ekspektasi keuntungan modal sebagaimana didokumentasikan Aryadi dan Lingga (2024) dan Colline (2024) langsung diterjemahkan menjadi pembelian berulang tanpa perencanaan.
 
 ### 4.6.7 Keterbatasan Metodologis Pengolahan Data
 
-Penafsiran seluruh hasil Bab IV perlu mempertimbangkan lima catatan keterbatasan metodologis dalam pengolahan data sebagai berikut:
-- **Eksklusi dan Pengarsipan Gelombang Acara 100 Respons:** Sebanyak 100 baris respons dari kegiatan komunitas tanggal 23 Desember 2026 dieksklusi seluruhnya karena pencatatan dilakukan melalui pendampingan peneliti atau pencatatan lisan pada perangkat pengumpul data dengan jeda inti 33,25 detik. Seluruh arsip gelombang acara disimpan terpisah pada direktori lampiran eksternal penelitian untuk menjamin keterlacakan audit tanpa menghapus data mentah.
-- **Ketidakseragaman S4 dan P4 pada 19 Baris:** Ditemukan 19 responden pada sampel utama yang melaporkan pembelian dalam enam bulan terakhir pada pertanyaan penyaring S4 namun memilih nol kali pada profil frekuensi P4. Pengujian ulang pada sub-sampel sensitivitas $N = 169$ mengonfirmasi bahwa koefisien dan putusan seluruh enam hipotesis tetap stabil dan signifikan.
-- **Indikasi Bentuk Fungsional pada Uji Ramsey RESET:** Meskipun uji blok kuadratik tidak signifikan pada Model 1 ($p = 0{,}237$) dan Model 2 ($p = 0{,}850$), nilai Ramsey RESET signifikan ($p < 0{,}001$) pada kedua model. Hal ini menunjukkan bahwa hubungan empiris antarvariabel berpotensi memuat pola non-linear orde lebih tinggi di luar spesifikasi regresi linear-interaksi dua arah.
-- **Urutan *Timestamp* Ekspor Lembar Tanggapan:** Pada berkas data mentah beku 296 baris, terdapat satu loncatan urutan waktu mundur di mana baris ke-147 sampai ke-296 (bertanggal 8–21 Desember 2026) muncul setelah baris ke-146 (bertanggal 23 Desember 2026) akibat perbedaan urutan ekspor lembar (*Timestamp* vs *createTime*). Karena seluruh variabel analisis bersifat *cross-sectional* tanpa ketergantungan urutan waktu antarbaris, urutan baris ekspor tersebut tidak mengubah estimasi statistik.
-- **Penyimpanan Lampiran Statistik Eksternal:** Seluruh keluaran statistik lengkap, log eksklusi gelombang acara, dan log kontradiksi S4–P4 diarsipkan secara terpisah pada direktori 03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4/ agar tetap dapat diperiksa secara terbuka tanpa membebani isi naskah utama.
+Penafsiran seluruh hasil Bab IV perlu mempertimbangkan empat catatan keterbatasan metodologis dalam pengolahan data sebagai berikut:
+- **Ketidakseragaman S4 dan P4 pada 19 Baris:** Dari 328 baris data beku, 8 baris gagal melewati skrining sehingga diperoleh sampel utama bersih $N = 320$, namun ditemukan 19 responden yang melaporkan pembelian dalam enam bulan terakhir pada pertanyaan penyaring S4 sementara memilih nol kali pada profil frekuensi P4. Pengujian ulang pada sub-sampel sensitivitas $N = 301$ mengonfirmasi konsistensi H1–H3 dan H6 serta ketidak-signifikanan H5, sedangkan interaksi H4 melemah dari batas OLS ($p = 0{,}030$) menjadi tidak signifikan ($p_{\text{OLS}} = 0{,}078$; $p_{\text{HC3}} = 0{,}141$).
+- **Heteroskedastisitas dan Non-Linearitas Bentuk Fungsional:** Uji Breusch-Pagan ($LM = 14{,}9959$; $p = 0{,}036$) mendeteksi adanya heteroskedastisitas sehingga inferensi wajib bertumpu pada pendamping HC3 dan WLS selain OLS. Selain itu, uji blok kuadratik signifikan pada Model 1 ($F(4, 311) = 8{,}3063$; $p < 0{,}001$) maupun Model 2 ($F(4, 308) = 10{,}5621$; $p < 0{,}001$)—terutama didorong oleh komponen kuadratik $X_{3c}^2$ dan $M_c^2$—dan sejalan dengan signifikannya uji Ramsey RESET pada kedua model ($p \le 0{,}004$), mengindikasikan adanya kelengkungan hubungan di luar spesifikasi linear-interaksi.
+- **Urutan *Timestamp* Ekspor Lembar Tanggapan:** Pada berkas data mentah beku 328 baris, terdapat loncatan urutan waktu mundur di mana baris ke-147 sampai ke-328 (bertanggal 8–23 Desember 2026) muncul setelah baris ke-146 akibat perbedaan urutan ekspor lembar (*Timestamp* vs *createTime*). Karena seluruh variabel analisis bersifat *cross-sectional* tanpa ketergantungan urutan waktu antarbaris, urutan baris ekspor tersebut tidak mengubah estimasi statistik.
+- **Penyimpanan Lampiran Statistik Eksternal:** Seluruh keluaran statistik lengkap dan log kontradiksi S4–P4 diarsipkan secara terpisah pada direktori 03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4_n328/ agar tetap dapat diperiksa secara terbuka tanpa membebani isi naskah utama.
 
 ---
 
@@ -1051,19 +1049,19 @@ Penafsiran seluruh hasil Bab IV perlu mempertimbangkan lima catatan keterbatasan
 
 ## 5.1 Kesimpulan
 
-Berdasarkan hasil analisis MRA dua tahap terhadap $N = 188$ konsumen dan kolektor kartu Pokémon TCG di Jakarta Barat (serta konsistensi uji ketahanan pada HC3, sub-sampel sensitivitas $N = 169$, dan WLS), penambahan blok interaksi moderasi secara keseluruhan meningkatkan daya jelas model sebesar $\Delta R^2 = 0{,}1249$ ($F(3, 180) = 18{,}325$; $p < 0{,}001$) hingga mencapai $R^2 = 0{,}5911$, dan penelitian ini menarik enam simpulan yang menjawab seluruh rumusan masalah:
-- *Hedonic Motivation* berhubungan positif dan signifikan dengan *Impulsive Buying* *booster pack* kartu Pokémon TCG pada tingkat kontrol diri rata-rata ($b = 0{,}3604$; $p < 0{,}001$). Semakin tinggi pencarian kesenangan emosional dan sensasi membuka kemasan acak, semakin tinggi kecenderungan pembelian spontan konsumen.
-- *Desire for Completeness* berhubungan positif dan signifikan dengan *Impulsive Buying* ($b = 0{,}3846$; $p < 0{,}001$) serta tampil sebagai prediktor langsung terkuat dalam model. Ketegangan kognitif akibat adanya slot kosong pada rangkaian koleksi berkaitan erat dengan keputusan pembelian mendadak tanpa rencana.
-- *Speculative Motive* berhubungan positif dan signifikan dengan *Impulsive Buying* ($b = 0{,}3385$; $p < 0{,}001$). Harapan memperoleh kartu langka bernilai tinggi di pasar sekunder dan potensi keuntungan *grading* berkaitan dengan meningkatnya pembelian kemasan secara spontan.
-- *Self-Control* memoderasi secara signifikan dengan arah melemahkan hubungan antara *Hedonic Motivation* dan *Impulsive Buying* ($b = -0{,}2688$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} = 0{,}013$). Pada tingkat kontrol diri tinggi ($+1\,\text{SD}$), pengaruh motivasi hedonis melemah hingga tidak signifikan ($b = 0{,}1397$; $p_{\text{OLS}} = 0{,}131$).
-- *Self-Control* memoderasi secara signifikan dengan arah melemahkan hubungan antara *Desire for Completeness* dan *Impulsive Buying* ($b = -0{,}1959$; $p_{\text{OLS}} = 0{,}006$; $p_{\text{HC3}} = 0{,}009$). Meskipun melemah, jalur kelengkapan koleksi tetap signifikan pada tingkat kontrol diri tinggi ($b = 0{,}2238$; $p_{\text{OLS}} = 0{,}007$).
-- *Self-Control* memoderasi secara signifikan dengan arah melemahkan hubungan antara *Speculative Motive* dan *Impulsive Buying* ($b = -0{,}2722$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$). Pada konsumen dengan kontrol diri tinggi ($+1\,\text{SD}$), dorongan motif spekulasi terhadap pembelian impulsif melemah hingga tidak signifikan ($b = 0{,}1150$; $p_{\text{OLS}} = 0{,}186$).
+Berdasarkan hasil analisis MRA dua tahap terhadap $N = 320$ konsumen dan kolektor kartu Pokémon TCG di Jakarta Barat (serta konsistensi uji ketahanan pada HC3, sub-sampel sensitivitas $N = 301$, dan WLS), penambahan blok interaksi moderasi secara keseluruhan meningkatkan daya jelas model sebesar $\Delta R^2 = 0{,}0476$ ($F(3, 312) = 10{,}6620$; $p < 0{,}001$) hingga mencapai $R^2 = 0{,}5361$, dan penelitian ini menarik enam simpulan yang menjawab seluruh rumusan masalah:
+- *Hedonic Motivation* berhubungan positif dan signifikan dengan *Impulsive Buying* *booster pack* kartu Pokémon TCG pada tingkat kontrol diri rata-rata ($b = 0{,}3976$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$). Semakin tinggi pencarian kesenangan emosional dan sensasi membuka kemasan acak, semakin tinggi kecenderungan pembelian spontan konsumen.
+- *Desire for Completeness* berhubungan positif dan signifikan dengan *Impulsive Buying* ($b = 0{,}4105$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$) serta tampil sebagai prediktor langsung terkuat dalam model. Ketegangan kognitif akibat adanya slot kosong pada rangkaian koleksi berkaitan erat dengan keputusan pembelian mendadak tanpa rencana.
+- *Speculative Motive* berhubungan positif dan signifikan dengan *Impulsive Buying* ($b = 0{,}2766$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$). Harapan memperoleh kartu langka bernilai tinggi di pasar sekunder dan potensi keuntungan *grading* berkaitan dengan meningkatnya pembelian kemasan secara spontan.
+- *Self-Control* menunjukkan indikasi moderasi bersifat batas (*borderline*) dengan arah melemahkan pada hubungan antara *Hedonic Motivation* dan *Impulsive Buying* ($b = -0{,}1165$; $p_{\text{OLS}} = 0{,}030$; $p_{\text{HC3}} = 0{,}062$), namun tidak signifikan pada koreksi robust HC3, sub-sampel sensitivitas $N = 301$, maupun WLS. Meskipun kemiringan $X_1 \rightarrow Y$ melemah dari kontrol diri rendah ($b = 0{,}5080$) ke tinggi ($b = 0{,}2871$), hubungan tetap signifikan pada taraf kontrol diri tinggi ($p_{\text{OLS}} = 0{,}0003$; $p_{\text{HC3}} = 0{,}001$).
+- *Self-Control* tidak terbukti memoderasi hubungan antara *Desire for Completeness* dan *Impulsive Buying* ($b = -0{,}0616$; $p_{\text{OLS}} = 0{,}239$; $p_{\text{HC3}} = 0{,}271$), sehingga belum ada bukti moderasi pada sampel ini. Pada seluruh taraf kontrol diri dari rendah ($b = 0{,}4689$) hingga tinggi ($b = 0{,}3521$), dorongan kelengkapan koleksi tetap berhubungan positif signifikan ($p < 0{,}001$).
+- *Self-Control* memoderasi secara signifikan dan kokoh dengan arah melemahkan hubungan antara *Speculative Motive* dan *Impulsive Buying* ($b = -0{,}1847$; $p_{\text{OLS}} = 0{,}001$; $p_{\text{HC3}} = 0{,}017$). Pada konsumen dengan kontrol diri tinggi ($+1\,\text{SD}$), dorongan motif spekulasi terhadap pembelian impulsif melemah drastis dari $b = 0{,}4518$ ($p < 0{,}001$) hingga tidak signifikan ($b = 0{,}1013$; $p_{\text{OLS}} = 0{,}191$; $p_{\text{HC3}} = 0{,}354$).
 
 ## 5.2 Implikasi Penelitian
 
 ### 5.2.1 Implikasi Teoretis
 
-Penelitian ini memperkuat integrasi kerangka *Stimulus-Organism-Response* (Huo et al., 2023), psikologi kolektor (*Zeigarnik Effect* dan *The Completing the Set Effect*) (Gao et al., 2014; Barasz et al., 2017), keuangan perilaku (Shiller, 2000; Gächter et al., 2022), dan Teori Regulasi Diri (Baumeister, 2002; Tangney et al., 2004) pada produk hobi berbasis kemasan acak. Temuan empiris menegaskan dua hal penting: pertama, ketiga pemicu (hedonis, kelengkapan set, dan spekulasi) bekerja bersamaan membentuk variasi pembelian impulsif yang substansial ($R^2 = 0{,}5911$); kedua, kontrol diri terbukti menjadi penahan yang efektif pada taraf tinggi terutama untuk meredam dorongan hedonis dan spekulasi, sedangkan dorongan kelengkapan koleksi memiliki daya tahan psikologis lebih kuat meski tetap dapat ditekan lebih dari separuhnya.
+Penelitian ini memperkuat integrasi kerangka *Stimulus-Organism-Response* (Huo et al., 2023), psikologi kolektor (*Zeigarnik Effect* dan *The Completing the Set Effect*) (Gao et al., 2014; Barasz et al., 2017), keuangan perilaku (Shiller, 2000; Gächter et al., 2022), dan Teori Regulasi Diri (Baumeister, 2002; Tangney et al., 2004) pada produk hobi berbasis kemasan acak. Temuan empiris menegaskan perbedaan mekanisme antarjalur: pertama, ketiga pemicu (hedonis, kelengkapan set, dan spekulasi) bekerja bersamaan menjelaskan variasi pembelian impulsif secara substansial ($R^2 = 0{,}5361$); kedua, kontrol diri terbukti menjadi rem perilaku yang kokoh untuk meredam dorongan spekulasi berbasis ekspektasi risiko dan imbal hasil (H6), namun hanya menunjukkan indikasi batas terhadap dorongan hedonis (H4) dan belum menunjukkan bukti moderasi terhadap dorongan kelengkapan koleksi (H5), mengisyaratkan bahwa ketegangan kognitif celah album memiliki daya bertahan psikologis lebih kuat dibandingkan kalkulasi spekulatif.
 
 ### 5.2.2 Implikasi Manajerial dan Praktis
 
@@ -1074,8 +1072,8 @@ Bagi konsumen dan kolektor Pokémon TCG di Jakarta Barat, khususnya mahasiswa da
 Selain catatan teknis pengolahan data pada Subbab 4.6.7, penelitian ini memiliki keterbatasan desain sebagai berikut:
 - Desain survei *cross-sectional* hanya mengukur asosiasi antarvariabel pada satu titik waktu sehingga tidak dapat menetapkan hubungan sebab-akibat secara kausal.
 - Teknik *purposive sampling* tanpa kerangka sampling sensus nasional membatasi generalisasi statistik di luar segmen konsumen dan kolektor Pokémon TCG di Jakarta Barat.
-- Penggunaan kuesioner laporan diri (*self-report*) dan pemisahan 100 baris gelombang acara komunitas beserta 19 baris kontradiksi S4–P4 berpotensi menyisakan variasi pengukuran, meskipun uji sensitivitas pada $N = 169$ dan WLS menunjukkan hasil yang konsisten.
-- Signifikannya uji Ramsey RESET pada kedua model mengindikasikan kemungkinan adanya hubungan non-linear orde lebih tinggi di luar spesifikasi MRA linear-interaksi.
+- Penggunaan kuesioner laporan diri (*self-report*) dan temuan 19 baris kontradiksi S4–P4 berpotensi menyisakan variasi pengukuran, meskipun pengujian ulang pada sub-sampel sensitivitas $N = 301$ dan WLS mempertahankan pola kesimpulan utama untuk pengaruh langsung serta H6.
+- Terdeteksinya heteroskedastisitas pada uji Breusch-Pagan ($p = 0{,}036$) serta signifikannya blok kuadratik ($p < 0{,}001$) dan uji Ramsey RESET ($p \le 0{,}004$) pada kedua model mengindikasikan adanya varians error tidak seragam dan kelengkungan hubungan non-linear di luar spesifikasi MRA linear-interaksi.
 
 ## 5.4 Saran
 

@@ -1,0 +1,4136 @@
+{
+  "meta": {
+    "input": "/home/arthurreezan/Documents/Kuliah/Skripsi/SKRIPSI-arthur/.tmp/sheet_responses.csv",
+    "n_rows_frozen": 328,
+    "split_by": "none",
+    "statsmodels": true,
+    "timestamp_order_frozen": {
+      "checked": true,
+      "is_monotonic_non_decreasing": false,
+      "n_negative_jumps": 1,
+      "jumps": [
+        {
+          "row_1based": 147,
+          "prev_row_1based": 146,
+          "prev_timestamp": "12/23/2026 21:55:44",
+          "timestamp": "12/8/2026 7:35:45"
+        }
+      ],
+      "tail_out_of_order_min_ts": "2026-12-08 07:35:45",
+      "tail_out_of_order_max_ts": "2026-12-23 19:25:32"
+    },
+    "batch_info": {
+      "n_batch": 0
+    },
+    "n_non_batch": 328,
+    "timestamp_order_non_batch": {
+      "checked": true,
+      "is_monotonic_non_decreasing": false,
+      "n_negative_jumps": 1,
+      "jumps": [
+        {
+          "row_1based": 147,
+          "prev_row_1based": 146,
+          "prev_timestamp": "12/23/2026 21:55:44",
+          "timestamp": "12/8/2026 7:35:45"
+        }
+      ],
+      "tail_out_of_order_min_ts": "2026-12-08 07:35:45",
+      "tail_out_of_order_max_ts": "2026-12-23 19:25:32"
+    },
+    "n_refused_c0": 0,
+    "n_excluded_screening": 8,
+    "n_eligible": 320,
+    "n_pilot": 30,
+    "n_pilot_pre_batch": 6,
+    "n_pilot_post_batch": 0,
+    "n_main": 320,
+    "min_main_sample": 111,
+    "main_sample_cukup": true,
+    "n_kontradiksi_s4_p4": 19,
+    "n_sensitivity": 301
+  },
+  "tables": {
+    "alur_penyaringan": [
+      {
+        "tahap": "Baris mentah beku (cut-off 296)",
+        "jumlah": 328,
+        "eksklusi": 0,
+        "sisa": 328
+      },
+      {
+        "tahap": "Eksklusi gelombang acara komunitas (14:44-15:51 WIB)",
+        "jumlah": 328,
+        "eksklusi": 0,
+        "sisa": 328
+      },
+      {
+        "tahap": "Eksklusi penolakan C0 & gagal screening S1-S4",
+        "jumlah": 328,
+        "eksklusi": 8,
+        "sisa": 320
+      },
+      {
+        "tahap": "Sampel penelitian utama (inklusi pilot N=30)",
+        "jumlah": 320,
+        "eksklusi": 0,
+        "sisa": 320
+      },
+      {
+        "tahap": "Sampel uji sensitivitas (minus kontradiksi S4-P4)",
+        "jumlah": 320,
+        "eksklusi": 19,
+        "sisa": 301
+      }
+    ],
+    "kualitas_data_utama": {
+      "n_total": 320,
+      "n_likert_lengkap": 320,
+      "n_straightlining": 0,
+      "pct_straightlining": 0.0,
+      "n_baris_duplikat": 0
+    },
+    "kualitas_data_sensitivitas": {
+      "n_total": 301,
+      "n_likert_lengkap": 301,
+      "n_straightlining": 0,
+      "pct_straightlining": 0.0,
+      "n_baris_duplikat": 0
+    },
+    "demografi": [
+      {
+        "variabel": "P1_JK",
+        "kode": 1,
+        "label": "Laki-laki",
+        "n": 198,
+        "persen": 61.88
+      },
+      {
+        "variabel": "P1_JK",
+        "kode": 2,
+        "label": "Perempuan",
+        "n": 122,
+        "persen": 38.12
+      },
+      {
+        "variabel": "P2_Usia",
+        "kode": 1,
+        "label": "17–20 tahun",
+        "n": 85,
+        "persen": 26.56
+      },
+      {
+        "variabel": "P2_Usia",
+        "kode": 2,
+        "label": "21–25 tahun",
+        "n": 107,
+        "persen": 33.44
+      },
+      {
+        "variabel": "P2_Usia",
+        "kode": 3,
+        "label": "26–30 tahun",
+        "n": 73,
+        "persen": 22.81
+      },
+      {
+        "variabel": "P2_Usia",
+        "kode": 4,
+        "label": "Lebih dari 30 tahun",
+        "n": 55,
+        "persen": 17.19
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 1,
+        "label": "Cengkareng",
+        "n": 39,
+        "persen": 12.19
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 2,
+        "label": "Grogol Petamburan",
+        "n": 41,
+        "persen": 12.81
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 3,
+        "label": "Kalideres",
+        "n": 32,
+        "persen": 10.0
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 4,
+        "label": "Kebon Jeruk",
+        "n": 54,
+        "persen": 16.88
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 5,
+        "label": "Kembangan",
+        "n": 48,
+        "persen": 15.0
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 6,
+        "label": "Palmerah",
+        "n": 40,
+        "persen": 12.5
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 7,
+        "label": "Taman Sari",
+        "n": 33,
+        "persen": 10.31
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 8,
+        "label": "Tambora",
+        "n": 33,
+        "persen": 10.31
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": 1,
+        "label": "Domisili / tempat tinggal / kost",
+        "n": 112,
+        "persen": 35.0
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": 2,
+        "label": "Tempat kuliah di Jakarta Barat",
+        "n": 90,
+        "persen": 28.12
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": 3,
+        "label": "Tempat bekerja / berkantor",
+        "n": 35,
+        "persen": 10.94
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": 4,
+        "label": "Lokasi bermain / belanja (LGS / Mall)",
+        "n": 46,
+        "persen": 14.38
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": 5,
+        "label": "Beberapa sekaligus (komuter)",
+        "n": 36,
+        "persen": 11.25
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": null,
+        "label": "Tidak menjawab / kosong (opsional D45)",
+        "n": 1,
+        "persen": 0.31
+      },
+      {
+        "variabel": "P4_Frek",
+        "kode": 1,
+        "label": "1 kali",
+        "n": 50,
+        "persen": 15.62
+      },
+      {
+        "variabel": "P4_Frek",
+        "kode": 2,
+        "label": "2–3 kali",
+        "n": 61,
+        "persen": 19.06
+      },
+      {
+        "variabel": "P4_Frek",
+        "kode": 3,
+        "label": "4–6 kali",
+        "n": 67,
+        "persen": 20.94
+      },
+      {
+        "variabel": "P4_Frek",
+        "kode": 4,
+        "label": "Lebih dari 6 kali",
+        "n": 89,
+        "persen": 27.81
+      },
+      {
+        "variabel": "P4_Frek",
+        "kode": 5,
+        "label": "0 kali",
+        "n": 53,
+        "persen": 16.56
+      },
+      {
+        "variabel": "P5_Kanal",
+        "kode": 1,
+        "label": "Marketplace daring / E-commerce",
+        "n": 87,
+        "persen": 27.19
+      },
+      {
+        "variabel": "P5_Kanal",
+        "kode": 2,
+        "label": "Local Game Store (LGS) resmi",
+        "n": 73,
+        "persen": 22.81
+      },
+      {
+        "variabel": "P5_Kanal",
+        "kode": 3,
+        "label": "Minimarket / toko buku",
+        "n": 57,
+        "persen": 17.81
+      },
+      {
+        "variabel": "P5_Kanal",
+        "kode": 4,
+        "label": "Transaksi langsung / COD komunitas",
+        "n": 55,
+        "persen": 17.19
+      },
+      {
+        "variabel": "P5_Kanal",
+        "kode": 5,
+        "label": "Lainnya",
+        "n": 48,
+        "persen": 15.0
+      }
+    ],
+    "demografi_169": [
+      {
+        "variabel": "P1_JK",
+        "kode": 1,
+        "label": "Laki-laki",
+        "n": 188,
+        "persen": 62.46
+      },
+      {
+        "variabel": "P1_JK",
+        "kode": 2,
+        "label": "Perempuan",
+        "n": 113,
+        "persen": 37.54
+      },
+      {
+        "variabel": "P2_Usia",
+        "kode": 1,
+        "label": "17–20 tahun",
+        "n": 79,
+        "persen": 26.25
+      },
+      {
+        "variabel": "P2_Usia",
+        "kode": 2,
+        "label": "21–25 tahun",
+        "n": 104,
+        "persen": 34.55
+      },
+      {
+        "variabel": "P2_Usia",
+        "kode": 3,
+        "label": "26–30 tahun",
+        "n": 66,
+        "persen": 21.93
+      },
+      {
+        "variabel": "P2_Usia",
+        "kode": 4,
+        "label": "Lebih dari 30 tahun",
+        "n": 52,
+        "persen": 17.28
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 1,
+        "label": "Cengkareng",
+        "n": 38,
+        "persen": 12.62
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 2,
+        "label": "Grogol Petamburan",
+        "n": 37,
+        "persen": 12.29
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 3,
+        "label": "Kalideres",
+        "n": 29,
+        "persen": 9.63
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 4,
+        "label": "Kebon Jeruk",
+        "n": 52,
+        "persen": 17.28
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 5,
+        "label": "Kembangan",
+        "n": 45,
+        "persen": 14.95
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 6,
+        "label": "Palmerah",
+        "n": 37,
+        "persen": 12.29
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 7,
+        "label": "Taman Sari",
+        "n": 32,
+        "persen": 10.63
+      },
+      {
+        "variabel": "P3_Kec",
+        "kode": 8,
+        "label": "Tambora",
+        "n": 31,
+        "persen": 10.3
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": 1,
+        "label": "Domisili / tempat tinggal / kost",
+        "n": 107,
+        "persen": 35.55
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": 2,
+        "label": "Tempat kuliah di Jakarta Barat",
+        "n": 88,
+        "persen": 29.24
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": 3,
+        "label": "Tempat bekerja / berkantor",
+        "n": 32,
+        "persen": 10.63
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": 4,
+        "label": "Lokasi bermain / belanja (LGS / Mall)",
+        "n": 43,
+        "persen": 14.29
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": 5,
+        "label": "Beberapa sekaligus (komuter)",
+        "n": 30,
+        "persen": 9.97
+      },
+      {
+        "variabel": "P3a_Keterkaitan",
+        "kode": null,
+        "label": "Tidak menjawab / kosong (opsional D45)",
+        "n": 1,
+        "persen": 0.33
+      },
+      {
+        "variabel": "P4_Frek",
+        "kode": 1,
+        "label": "1 kali",
+        "n": 50,
+        "persen": 16.61
+      },
+      {
+        "variabel": "P4_Frek",
+        "kode": 2,
+        "label": "2–3 kali",
+        "n": 61,
+        "persen": 20.27
+      },
+      {
+        "variabel": "P4_Frek",
+        "kode": 3,
+        "label": "4–6 kali",
+        "n": 67,
+        "persen": 22.26
+      },
+      {
+        "variabel": "P4_Frek",
+        "kode": 4,
+        "label": "Lebih dari 6 kali",
+        "n": 89,
+        "persen": 29.57
+      },
+      {
+        "variabel": "P4_Frek",
+        "kode": 5,
+        "label": "0 kali",
+        "n": 34,
+        "persen": 11.3
+      },
+      {
+        "variabel": "P5_Kanal",
+        "kode": 1,
+        "label": "Marketplace daring / E-commerce",
+        "n": 85,
+        "persen": 28.24
+      },
+      {
+        "variabel": "P5_Kanal",
+        "kode": 2,
+        "label": "Local Game Store (LGS) resmi",
+        "n": 70,
+        "persen": 23.26
+      },
+      {
+        "variabel": "P5_Kanal",
+        "kode": 3,
+        "label": "Minimarket / toko buku",
+        "n": 51,
+        "persen": 16.94
+      },
+      {
+        "variabel": "P5_Kanal",
+        "kode": 4,
+        "label": "Transaksi langsung / COD komunitas",
+        "n": 50,
+        "persen": 16.61
+      },
+      {
+        "variabel": "P5_Kanal",
+        "kode": 5,
+        "label": "Lainnya",
+        "n": 45,
+        "persen": 14.95
+      }
+    ],
+    "deskriptif_butir": [
+      {
+        "konstruk": "Y",
+        "butir": "Y1",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.6281,
+        "sd": 1.1539,
+        "freq": {
+          "1": 11,
+          "2": 51,
+          "3": 75,
+          "4": 92,
+          "5": 91
+        }
+      },
+      {
+        "konstruk": "Y",
+        "butir": "Y2",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.6688,
+        "sd": 1.1182,
+        "freq": {
+          "1": 9,
+          "2": 46,
+          "3": 78,
+          "4": 96,
+          "5": 91
+        }
+      },
+      {
+        "konstruk": "Y",
+        "butir": "Y3",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.6625,
+        "sd": 1.1358,
+        "freq": {
+          "1": 10,
+          "2": 45,
+          "3": 83,
+          "4": 87,
+          "5": 95
+        }
+      },
+      {
+        "konstruk": "Y",
+        "butir": "Y4",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.7156,
+        "sd": 1.1186,
+        "freq": {
+          "1": 12,
+          "2": 31,
+          "3": 93,
+          "4": 84,
+          "5": 100
+        }
+      },
+      {
+        "konstruk": "Y",
+        "butir": "Y5",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.7437,
+        "sd": 1.1099,
+        "freq": {
+          "1": 9,
+          "2": 37,
+          "3": 83,
+          "4": 89,
+          "5": 102
+        }
+      },
+      {
+        "konstruk": "Y",
+        "butir": "Y6",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.675,
+        "sd": 1.1367,
+        "freq": {
+          "1": 11,
+          "2": 41,
+          "3": 86,
+          "4": 85,
+          "5": 97
+        }
+      },
+      {
+        "konstruk": "X1",
+        "butir": "X1_1",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.45,
+        "sd": 1.0342,
+        "freq": {
+          "1": 10,
+          "2": 49,
+          "3": 100,
+          "4": 109,
+          "5": 52
+        }
+      },
+      {
+        "konstruk": "X1",
+        "butir": "X1_2",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.5,
+        "sd": 1.0324,
+        "freq": {
+          "1": 10,
+          "2": 42,
+          "3": 104,
+          "4": 106,
+          "5": 58
+        }
+      },
+      {
+        "konstruk": "X1",
+        "butir": "X1_3",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4844,
+        "sd": 0.9983,
+        "freq": {
+          "1": 8,
+          "2": 41,
+          "3": 113,
+          "4": 104,
+          "5": 54
+        }
+      },
+      {
+        "konstruk": "X1",
+        "butir": "X1_4",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4625,
+        "sd": 1.0468,
+        "freq": {
+          "1": 14,
+          "2": 44,
+          "3": 91,
+          "4": 122,
+          "5": 49
+        }
+      },
+      {
+        "konstruk": "X1",
+        "butir": "X1_5",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.5094,
+        "sd": 1.0323,
+        "freq": {
+          "1": 9,
+          "2": 48,
+          "3": 89,
+          "4": 119,
+          "5": 55
+        }
+      },
+      {
+        "konstruk": "X2",
+        "butir": "X2_1",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.35,
+        "sd": 1.154,
+        "freq": {
+          "1": 19,
+          "2": 61,
+          "3": 87,
+          "4": 95,
+          "5": 58
+        }
+      },
+      {
+        "konstruk": "X2",
+        "butir": "X2_2",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4,
+        "sd": 1.0605,
+        "freq": {
+          "1": 12,
+          "2": 55,
+          "3": 96,
+          "4": 107,
+          "5": 50
+        }
+      },
+      {
+        "konstruk": "X2",
+        "butir": "X2_3",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.3563,
+        "sd": 1.1629,
+        "freq": {
+          "1": 19,
+          "2": 65,
+          "3": 76,
+          "4": 103,
+          "5": 57
+        }
+      },
+      {
+        "konstruk": "X2",
+        "butir": "X2_4",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4312,
+        "sd": 1.0571,
+        "freq": {
+          "1": 13,
+          "2": 49,
+          "3": 96,
+          "4": 111,
+          "5": 51
+        }
+      },
+      {
+        "konstruk": "X2",
+        "butir": "X2_5",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.3844,
+        "sd": 1.0939,
+        "freq": {
+          "1": 13,
+          "2": 60,
+          "3": 92,
+          "4": 101,
+          "5": 54
+        }
+      },
+      {
+        "konstruk": "X3",
+        "butir": "X3_1",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.5156,
+        "sd": 1.0201,
+        "freq": {
+          "1": 5,
+          "2": 52,
+          "3": 95,
+          "4": 109,
+          "5": 59
+        }
+      },
+      {
+        "konstruk": "X3",
+        "butir": "X3_2",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4688,
+        "sd": 1.0319,
+        "freq": {
+          "1": 9,
+          "2": 50,
+          "3": 96,
+          "4": 112,
+          "5": 53
+        }
+      },
+      {
+        "konstruk": "X3",
+        "butir": "X3_3",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4281,
+        "sd": 1.0145,
+        "freq": {
+          "1": 13,
+          "2": 41,
+          "3": 107,
+          "4": 114,
+          "5": 45
+        }
+      },
+      {
+        "konstruk": "X3",
+        "butir": "X3_4",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4781,
+        "sd": 1.0382,
+        "freq": {
+          "1": 10,
+          "2": 47,
+          "3": 98,
+          "4": 110,
+          "5": 55
+        }
+      },
+      {
+        "konstruk": "X3",
+        "butir": "X3_5",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4281,
+        "sd": 0.9863,
+        "freq": {
+          "1": 9,
+          "2": 45,
+          "3": 110,
+          "4": 112,
+          "5": 44
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M1",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.2687,
+        "sd": 1.0783,
+        "freq": {
+          "1": 16,
+          "2": 66,
+          "3": 94,
+          "4": 104,
+          "5": 40
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M2",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.2969,
+        "sd": 1.0723,
+        "freq": {
+          "1": 13,
+          "2": 66,
+          "3": 99,
+          "4": 97,
+          "5": 45
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M3",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.2469,
+        "sd": 1.0964,
+        "freq": {
+          "1": 19,
+          "2": 60,
+          "3": 109,
+          "4": 87,
+          "5": 45
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M4",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.2594,
+        "sd": 1.0907,
+        "freq": {
+          "1": 15,
+          "2": 71,
+          "3": 93,
+          "4": 98,
+          "5": 43
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M5",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.2375,
+        "sd": 1.0474,
+        "freq": {
+          "1": 12,
+          "2": 69,
+          "3": 111,
+          "4": 87,
+          "5": 41
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M6",
+        "n": 320,
+        "min": 1,
+        "max": 5,
+        "mean": 3.2812,
+        "sd": 1.0924,
+        "freq": {
+          "1": 17,
+          "2": 62,
+          "3": 100,
+          "4": 96,
+          "5": 45
+        }
+      }
+    ],
+    "deskriptif_konstruk": [
+      {
+        "konstruk": "Y",
+        "label": "Impulsive Buying",
+        "k_butir": 6,
+        "n": 320,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.6823,
+        "sd": 1.0212
+      },
+      {
+        "konstruk": "X1",
+        "label": "Hedonic Motivation",
+        "k_butir": 5,
+        "n": 320,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.4813,
+        "sd": 0.9036
+      },
+      {
+        "konstruk": "X2",
+        "label": "Desire for Completeness",
+        "k_butir": 5,
+        "n": 320,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.3844,
+        "sd": 0.9778
+      },
+      {
+        "konstruk": "X3",
+        "label": "Speculative Motive",
+        "k_butir": 5,
+        "n": 320,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.4638,
+        "sd": 0.8994
+      },
+      {
+        "konstruk": "M",
+        "label": "Self-Control",
+        "k_butir": 6,
+        "n": 320,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.2651,
+        "sd": 0.9485
+      }
+    ],
+    "deskriptif_butir_169": [
+      {
+        "konstruk": "Y",
+        "butir": "Y1",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.6744,
+        "sd": 1.1374,
+        "freq": {
+          "1": 11,
+          "2": 40,
+          "3": 73,
+          "4": 89,
+          "5": 88
+        }
+      },
+      {
+        "konstruk": "Y",
+        "butir": "Y2",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.711,
+        "sd": 1.0952,
+        "freq": {
+          "1": 8,
+          "2": 37,
+          "3": 77,
+          "4": 91,
+          "5": 88
+        }
+      },
+      {
+        "konstruk": "Y",
+        "butir": "Y3",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.7176,
+        "sd": 1.097,
+        "freq": {
+          "1": 7,
+          "2": 37,
+          "3": 82,
+          "4": 83,
+          "5": 92
+        }
+      },
+      {
+        "konstruk": "Y",
+        "butir": "Y4",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.7542,
+        "sd": 1.0952,
+        "freq": {
+          "1": 10,
+          "2": 26,
+          "3": 88,
+          "4": 81,
+          "5": 96
+        }
+      },
+      {
+        "konstruk": "Y",
+        "butir": "Y5",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.7774,
+        "sd": 1.0986,
+        "freq": {
+          "1": 8,
+          "2": 32,
+          "3": 78,
+          "4": 84,
+          "5": 99
+        }
+      },
+      {
+        "konstruk": "Y",
+        "butir": "Y6",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.7043,
+        "sd": 1.1294,
+        "freq": {
+          "1": 10,
+          "2": 36,
+          "3": 81,
+          "4": 80,
+          "5": 94
+        }
+      },
+      {
+        "konstruk": "X1",
+        "butir": "X1_1",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4751,
+        "sd": 1.0183,
+        "freq": {
+          "1": 8,
+          "2": 44,
+          "3": 96,
+          "4": 103,
+          "5": 50
+        }
+      },
+      {
+        "konstruk": "X1",
+        "butir": "X1_2",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.5382,
+        "sd": 1.0244,
+        "freq": {
+          "1": 8,
+          "2": 39,
+          "3": 94,
+          "4": 103,
+          "5": 57
+        }
+      },
+      {
+        "konstruk": "X1",
+        "butir": "X1_3",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.5249,
+        "sd": 0.9884,
+        "freq": {
+          "1": 6,
+          "2": 37,
+          "3": 105,
+          "4": 99,
+          "5": 54
+        }
+      },
+      {
+        "konstruk": "X1",
+        "butir": "X1_4",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.495,
+        "sd": 1.0412,
+        "freq": {
+          "1": 12,
+          "2": 40,
+          "3": 85,
+          "4": 115,
+          "5": 49
+        }
+      },
+      {
+        "konstruk": "X1",
+        "butir": "X1_5",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.5415,
+        "sd": 1.0243,
+        "freq": {
+          "1": 7,
+          "2": 44,
+          "3": 84,
+          "4": 111,
+          "5": 55
+        }
+      },
+      {
+        "konstruk": "X2",
+        "butir": "X2_1",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.3854,
+        "sd": 1.1479,
+        "freq": {
+          "1": 18,
+          "2": 52,
+          "3": 83,
+          "4": 92,
+          "5": 56
+        }
+      },
+      {
+        "konstruk": "X2",
+        "butir": "X2_2",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4286,
+        "sd": 1.0579,
+        "freq": {
+          "1": 11,
+          "2": 49,
+          "3": 90,
+          "4": 102,
+          "5": 49
+        }
+      },
+      {
+        "konstruk": "X2",
+        "butir": "X2_3",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.3787,
+        "sd": 1.1588,
+        "freq": {
+          "1": 18,
+          "2": 59,
+          "3": 68,
+          "4": 103,
+          "5": 53
+        }
+      },
+      {
+        "konstruk": "X2",
+        "butir": "X2_4",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4518,
+        "sd": 1.0465,
+        "freq": {
+          "1": 11,
+          "2": 45,
+          "3": 91,
+          "4": 105,
+          "5": 49
+        }
+      },
+      {
+        "konstruk": "X2",
+        "butir": "X2_5",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4153,
+        "sd": 1.0879,
+        "freq": {
+          "1": 12,
+          "2": 52,
+          "3": 89,
+          "4": 95,
+          "5": 53
+        }
+      },
+      {
+        "konstruk": "X3",
+        "butir": "X3_1",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.5382,
+        "sd": 1.0276,
+        "freq": {
+          "1": 5,
+          "2": 48,
+          "3": 86,
+          "4": 104,
+          "5": 58
+        }
+      },
+      {
+        "konstruk": "X3",
+        "butir": "X3_2",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4917,
+        "sd": 1.0348,
+        "freq": {
+          "1": 9,
+          "2": 45,
+          "3": 87,
+          "4": 109,
+          "5": 51
+        }
+      },
+      {
+        "konstruk": "X3",
+        "butir": "X3_3",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4419,
+        "sd": 1.007,
+        "freq": {
+          "1": 12,
+          "2": 37,
+          "3": 100,
+          "4": 110,
+          "5": 42
+        }
+      },
+      {
+        "konstruk": "X3",
+        "butir": "X3_4",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.5083,
+        "sd": 1.0251,
+        "freq": {
+          "1": 9,
+          "2": 41,
+          "3": 91,
+          "4": 108,
+          "5": 52
+        }
+      },
+      {
+        "konstruk": "X3",
+        "butir": "X3_5",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.4518,
+        "sd": 0.9942,
+        "freq": {
+          "1": 9,
+          "2": 41,
+          "3": 99,
+          "4": 109,
+          "5": 43
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M1",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.2924,
+        "sd": 1.0805,
+        "freq": {
+          "1": 14,
+          "2": 63,
+          "3": 84,
+          "4": 101,
+          "5": 39
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M2",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.3256,
+        "sd": 1.0833,
+        "freq": {
+          "1": 13,
+          "2": 59,
+          "3": 91,
+          "4": 93,
+          "5": 45
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M3",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.2757,
+        "sd": 1.0987,
+        "freq": {
+          "1": 16,
+          "2": 58,
+          "3": 99,
+          "4": 83,
+          "5": 45
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M4",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.3056,
+        "sd": 1.083,
+        "freq": {
+          "1": 12,
+          "2": 65,
+          "3": 86,
+          "4": 95,
+          "5": 43
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M5",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.2658,
+        "sd": 1.0563,
+        "freq": {
+          "1": 12,
+          "2": 62,
+          "3": 101,
+          "4": 86,
+          "5": 40
+        }
+      },
+      {
+        "konstruk": "M",
+        "butir": "M6",
+        "n": 301,
+        "min": 1,
+        "max": 5,
+        "mean": 3.2924,
+        "sd": 1.1049,
+        "freq": {
+          "1": 16,
+          "2": 59,
+          "3": 92,
+          "4": 89,
+          "5": 45
+        }
+      }
+    ],
+    "deskriptif_konstruk_169": [
+      {
+        "konstruk": "Y",
+        "label": "Impulsive Buying",
+        "k_butir": 6,
+        "n": 301,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.7231,
+        "sd": 1.0007
+      },
+      {
+        "konstruk": "X1",
+        "label": "Hedonic Motivation",
+        "k_butir": 5,
+        "n": 301,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.515,
+        "sd": 0.8972
+      },
+      {
+        "konstruk": "X2",
+        "label": "Desire for Completeness",
+        "k_butir": 5,
+        "n": 301,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.412,
+        "sd": 0.9775
+      },
+      {
+        "konstruk": "X3",
+        "label": "Speculative Motive",
+        "k_butir": 5,
+        "n": 301,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.4864,
+        "sd": 0.9014
+      },
+      {
+        "konstruk": "M",
+        "label": "Self-Control",
+        "k_butir": 6,
+        "n": 301,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.2929,
+        "sd": 0.956
+      }
+    ],
+    "validitas_pilot": {
+      "sample": "Uji Coba Terbatas (Pilot)",
+      "n": 30,
+      "df": 28,
+      "r_tabel": 0.361,
+      "rows": [
+        {
+          "konstruk": "Y",
+          "butir": "Y1",
+          "r_hitung": 0.8581,
+          "r_corrected": 0.7535,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y2",
+          "r_hitung": 0.8136,
+          "r_corrected": 0.6893,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y3",
+          "r_hitung": 0.8098,
+          "r_corrected": 0.7021,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y4",
+          "r_hitung": 0.7922,
+          "r_corrected": 0.6788,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y5",
+          "r_hitung": 0.4905,
+          "r_corrected": 0.3631,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y6",
+          "r_hitung": 0.5459,
+          "r_corrected": 0.3718,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_1",
+          "r_hitung": 0.678,
+          "r_corrected": 0.438,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_2",
+          "r_hitung": 0.7838,
+          "r_corrected": 0.6299,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_3",
+          "r_hitung": 0.7777,
+          "r_corrected": 0.6216,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_4",
+          "r_hitung": 0.5486,
+          "r_corrected": 0.3465,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_5",
+          "r_hitung": 0.7974,
+          "r_corrected": 0.6582,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_1",
+          "r_hitung": 0.7844,
+          "r_corrected": 0.6491,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_2",
+          "r_hitung": 0.8957,
+          "r_corrected": 0.7991,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_3",
+          "r_hitung": 0.8696,
+          "r_corrected": 0.7772,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_4",
+          "r_hitung": 0.5845,
+          "r_corrected": 0.4461,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_5",
+          "r_hitung": 0.7568,
+          "r_corrected": 0.6059,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_1",
+          "r_hitung": 0.8754,
+          "r_corrected": 0.8053,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_2",
+          "r_hitung": 0.9059,
+          "r_corrected": 0.8505,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_3",
+          "r_hitung": 0.8367,
+          "r_corrected": 0.7408,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_4",
+          "r_hitung": 0.8613,
+          "r_corrected": 0.7589,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_5",
+          "r_hitung": 0.8289,
+          "r_corrected": 0.7369,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M1",
+          "r_hitung": 0.7073,
+          "r_corrected": 0.5825,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M2",
+          "r_hitung": 0.4178,
+          "r_corrected": 0.2637,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": false
+        },
+        {
+          "konstruk": "M",
+          "butir": "M3",
+          "r_hitung": 0.8883,
+          "r_corrected": 0.8176,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M4",
+          "r_hitung": 0.8542,
+          "r_corrected": 0.7844,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M5",
+          "r_hitung": 0.8388,
+          "r_corrected": 0.7323,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M6",
+          "r_hitung": 0.8714,
+          "r_corrected": 0.7961,
+          "r_tabel": 0.361,
+          "valid": true,
+          "corrected_ok": true
+        }
+      ]
+    },
+    "reliabilitas_pilot": {
+      "sample": "Uji Coba Terbatas (Pilot)",
+      "n": 30,
+      "rows": [
+        {
+          "konstruk": "Y",
+          "label": "Impulsive Buying",
+          "k_butir": 6,
+          "alpha": 0.8244,
+          "reliabel": true
+        },
+        {
+          "konstruk": "X1",
+          "label": "Hedonic Motivation",
+          "k_butir": 5,
+          "alpha": 0.764,
+          "reliabel": true
+        },
+        {
+          "konstruk": "X2",
+          "label": "Desire for Completeness",
+          "k_butir": 5,
+          "alpha": 0.844,
+          "reliabel": true
+        },
+        {
+          "konstruk": "X3",
+          "label": "Speculative Motive",
+          "k_butir": 5,
+          "alpha": 0.9108,
+          "reliabel": true
+        },
+        {
+          "konstruk": "M",
+          "label": "Self-Control",
+          "k_butir": 6,
+          "alpha": 0.8656,
+          "reliabel": true
+        }
+      ]
+    },
+    "validitas_utama": {
+      "sample": "Sampel Penelitian Utama",
+      "n": 320,
+      "df": 318,
+      "r_tabel": 0.1097,
+      "rows": [
+        {
+          "konstruk": "Y",
+          "butir": "Y1",
+          "r_hitung": 0.9165,
+          "r_corrected": 0.8764,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y2",
+          "r_hitung": 0.9003,
+          "r_corrected": 0.8551,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y3",
+          "r_hitung": 0.9108,
+          "r_corrected": 0.8691,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y4",
+          "r_hitung": 0.8921,
+          "r_corrected": 0.8435,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y5",
+          "r_hitung": 0.9065,
+          "r_corrected": 0.8643,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y6",
+          "r_hitung": 0.9014,
+          "r_corrected": 0.8556,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_1",
+          "r_hitung": 0.8718,
+          "r_corrected": 0.7955,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_2",
+          "r_hitung": 0.8878,
+          "r_corrected": 0.82,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_3",
+          "r_hitung": 0.8779,
+          "r_corrected": 0.808,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_4",
+          "r_hitung": 0.8868,
+          "r_corrected": 0.8171,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_5",
+          "r_hitung": 0.8669,
+          "r_corrected": 0.7882,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_1",
+          "r_hitung": 0.8833,
+          "r_corrected": 0.8099,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_2",
+          "r_hitung": 0.8893,
+          "r_corrected": 0.8269,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_3",
+          "r_hitung": 0.9031,
+          "r_corrected": 0.8402,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_4",
+          "r_hitung": 0.8763,
+          "r_corrected": 0.8078,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_5",
+          "r_hitung": 0.8684,
+          "r_corrected": 0.7927,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_1",
+          "r_hitung": 0.8654,
+          "r_corrected": 0.7867,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_2",
+          "r_hitung": 0.9006,
+          "r_corrected": 0.8393,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_3",
+          "r_hitung": 0.8859,
+          "r_corrected": 0.8182,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_4",
+          "r_hitung": 0.8878,
+          "r_corrected": 0.8189,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_5",
+          "r_hitung": 0.8766,
+          "r_corrected": 0.8068,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M1",
+          "r_hitung": 0.8737,
+          "r_corrected": 0.815,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M2",
+          "r_hitung": 0.8686,
+          "r_corrected": 0.8083,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M3",
+          "r_hitung": 0.8788,
+          "r_corrected": 0.821,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M4",
+          "r_hitung": 0.8884,
+          "r_corrected": 0.835,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M5",
+          "r_hitung": 0.8783,
+          "r_corrected": 0.8237,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M6",
+          "r_hitung": 0.8833,
+          "r_corrected": 0.8277,
+          "r_tabel": 0.1097,
+          "valid": true,
+          "corrected_ok": true
+        }
+      ]
+    },
+    "reliabilitas_utama": {
+      "sample": "Sampel Penelitian Utama",
+      "n": 320,
+      "rows": [
+        {
+          "konstruk": "Y",
+          "label": "Impulsive Buying",
+          "k_butir": 6,
+          "alpha": 0.9556,
+          "reliabel": true
+        },
+        {
+          "konstruk": "X1",
+          "label": "Hedonic Motivation",
+          "k_butir": 5,
+          "alpha": 0.9258,
+          "reliabel": true
+        },
+        {
+          "konstruk": "X2",
+          "label": "Desire for Completeness",
+          "k_butir": 5,
+          "alpha": 0.9298,
+          "reliabel": true
+        },
+        {
+          "konstruk": "X3",
+          "label": "Speculative Motive",
+          "k_butir": 5,
+          "alpha": 0.9295,
+          "reliabel": true
+        },
+        {
+          "konstruk": "M",
+          "label": "Self-Control",
+          "k_butir": 6,
+          "alpha": 0.9408,
+          "reliabel": true
+        }
+      ]
+    },
+    "validitas_169": {
+      "sample": "Sampel Sensitivitas (Tanpa Kontradiksi S4-P4)",
+      "n": 301,
+      "df": 299,
+      "r_tabel": 0.1131,
+      "rows": [
+        {
+          "konstruk": "Y",
+          "butir": "Y1",
+          "r_hitung": 0.9119,
+          "r_corrected": 0.8695,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y2",
+          "r_hitung": 0.8944,
+          "r_corrected": 0.8468,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y3",
+          "r_hitung": 0.9053,
+          "r_corrected": 0.8621,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y4",
+          "r_hitung": 0.8917,
+          "r_corrected": 0.843,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y5",
+          "r_hitung": 0.9074,
+          "r_corrected": 0.865,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "Y",
+          "butir": "Y6",
+          "r_hitung": 0.904,
+          "r_corrected": 0.8586,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_1",
+          "r_hitung": 0.8777,
+          "r_corrected": 0.8052,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_2",
+          "r_hitung": 0.8877,
+          "r_corrected": 0.82,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_3",
+          "r_hitung": 0.8805,
+          "r_corrected": 0.8122,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_4",
+          "r_hitung": 0.8887,
+          "r_corrected": 0.8199,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X1",
+          "butir": "X1_5",
+          "r_hitung": 0.8664,
+          "r_corrected": 0.7875,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_1",
+          "r_hitung": 0.8847,
+          "r_corrected": 0.8125,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_2",
+          "r_hitung": 0.8957,
+          "r_corrected": 0.8366,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_3",
+          "r_hitung": 0.9041,
+          "r_corrected": 0.842,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_4",
+          "r_hitung": 0.8862,
+          "r_corrected": 0.8233,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X2",
+          "butir": "X2_5",
+          "r_hitung": 0.8729,
+          "r_corrected": 0.7999,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_1",
+          "r_hitung": 0.8673,
+          "r_corrected": 0.789,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_2",
+          "r_hitung": 0.9013,
+          "r_corrected": 0.8405,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_3",
+          "r_hitung": 0.8876,
+          "r_corrected": 0.8217,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_4",
+          "r_hitung": 0.8924,
+          "r_corrected": 0.8275,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "X3",
+          "butir": "X3_5",
+          "r_hitung": 0.8795,
+          "r_corrected": 0.8106,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M1",
+          "r_hitung": 0.8784,
+          "r_corrected": 0.8221,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M2",
+          "r_hitung": 0.8742,
+          "r_corrected": 0.816,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M3",
+          "r_hitung": 0.8791,
+          "r_corrected": 0.8219,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M4",
+          "r_hitung": 0.8882,
+          "r_corrected": 0.8357,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M5",
+          "r_hitung": 0.8821,
+          "r_corrected": 0.8288,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        },
+        {
+          "konstruk": "M",
+          "butir": "M6",
+          "r_hitung": 0.8874,
+          "r_corrected": 0.8332,
+          "r_tabel": 0.1131,
+          "valid": true,
+          "corrected_ok": true
+        }
+      ]
+    },
+    "reliabilitas_169": {
+      "sample": "Sampel Sensitivitas (Tanpa Kontradiksi S4-P4)",
+      "n": 301,
+      "rows": [
+        {
+          "konstruk": "Y",
+          "label": "Impulsive Buying",
+          "k_butir": 6,
+          "alpha": 0.9544,
+          "reliabel": true
+        },
+        {
+          "konstruk": "X1",
+          "label": "Hedonic Motivation",
+          "k_butir": 5,
+          "alpha": 0.9272,
+          "reliabel": true
+        },
+        {
+          "konstruk": "X2",
+          "label": "Desire for Completeness",
+          "k_butir": 5,
+          "alpha": 0.933,
+          "reliabel": true
+        },
+        {
+          "konstruk": "X3",
+          "label": "Speculative Motive",
+          "k_butir": 5,
+          "alpha": 0.9312,
+          "reliabel": true
+        },
+        {
+          "konstruk": "M",
+          "label": "Self-Control",
+          "k_butir": 6,
+          "alpha": 0.9426,
+          "reliabel": true
+        }
+      ]
+    },
+    "mra": {
+      "n": 320,
+      "centering_stats": {
+        "means": {
+          "Y": 3.6823,
+          "X1": 3.4813,
+          "X2": 3.3844,
+          "X3": 3.4638,
+          "M": 3.2651
+        },
+        "sds": {
+          "Y": 1.0212,
+          "X1": 0.9036,
+          "X2": 0.9778,
+          "X3": 0.8994,
+          "M": 0.9485
+        }
+      },
+      "model1": {
+        "R2": 0.4885,
+        "adjR2": 0.482,
+        "F": 75.2048,
+        "pF": 0.0,
+        "df1": 4,
+        "df2": 315,
+        "coef": [
+          {
+            "prediktor": "(Konstanta)",
+            "b": 3.6823,
+            "se_ols": 0.0411,
+            "t_ols": 89.6177,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0416,
+            "t_hc3": 88.5977,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X1c",
+            "b": 0.3804,
+            "se_ols": 0.054,
+            "t_ols": 7.0394,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0617,
+            "t_hc3": 6.1652,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X2c",
+            "b": 0.3624,
+            "se_ols": 0.0475,
+            "t_ols": 7.6243,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0446,
+            "t_hc3": 8.1341,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X3c",
+            "b": 0.249,
+            "se_ols": 0.0535,
+            "t_ols": 4.6578,
+            "p_ols": 5e-06,
+            "sig_ols": true,
+            "se_hc3": 0.0648,
+            "t_hc3": 3.842,
+            "p_hc3": 0.000122,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "Mc",
+            "b": -0.188,
+            "se_ols": 0.0442,
+            "t_ols": -4.2489,
+            "p_ols": 2.8e-05,
+            "sig_ols": true,
+            "se_hc3": 0.0532,
+            "t_hc3": -3.53,
+            "p_hc3": 0.000416,
+            "sig_hc3": true
+          }
+        ]
+      },
+      "model2": {
+        "R2": 0.5361,
+        "adjR2": 0.5256,
+        "F": 51.4981,
+        "pF": 0.0,
+        "df1": 7,
+        "df2": 312,
+        "coef": [
+          {
+            "prediktor": "(Konstanta)",
+            "b": 3.731,
+            "se_ols": 0.0403,
+            "t_ols": 92.658,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0442,
+            "t_hc3": 84.3593,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X1c",
+            "b": 0.3976,
+            "se_ols": 0.0529,
+            "t_ols": 7.5206,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.056,
+            "t_hc3": 7.1033,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X2c",
+            "b": 0.4105,
+            "se_ols": 0.0473,
+            "t_ols": 8.6694,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0431,
+            "t_hc3": 9.5193,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X3c",
+            "b": 0.2766,
+            "se_ols": 0.0524,
+            "t_ols": 5.2783,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0581,
+            "t_hc3": 4.7609,
+            "p_hc3": 2e-06,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "Mc",
+            "b": -0.1429,
+            "se_ols": 0.0432,
+            "t_ols": -3.3107,
+            "p_ols": 0.00104,
+            "sig_ols": true,
+            "se_hc3": 0.056,
+            "t_hc3": -2.5539,
+            "p_hc3": 0.010652,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X1c*Mc",
+            "b": -0.1165,
+            "se_ols": 0.0534,
+            "t_ols": -2.179,
+            "p_ols": 0.030083,
+            "sig_ols": true,
+            "se_hc3": 0.0624,
+            "t_hc3": -1.8667,
+            "p_hc3": 0.061943,
+            "sig_hc3": false
+          },
+          {
+            "prediktor": "X2c*Mc",
+            "b": -0.0616,
+            "se_ols": 0.0522,
+            "t_ols": -1.18,
+            "p_ols": 0.238897,
+            "sig_ols": false,
+            "se_hc3": 0.0559,
+            "t_hc3": -1.1019,
+            "p_hc3": 0.270512,
+            "sig_hc3": false
+          },
+          {
+            "prediktor": "X3c*Mc",
+            "b": -0.1847,
+            "se_ols": 0.0557,
+            "t_ols": -3.318,
+            "p_ols": 0.001014,
+            "sig_ols": true,
+            "se_hc3": 0.0774,
+            "t_hc3": -2.3864,
+            "p_hc3": 0.017013,
+            "sig_hc3": true
+          }
+        ]
+      },
+      "moderation_step": {
+        "deltaR2": 0.0476,
+        "F_blok_interaksi": 10.662,
+        "p_blok_interaksi": 1e-06,
+        "df1": 3,
+        "df2": 312,
+        "signifikan": true
+      },
+      "assumptions": {
+        "normalitas_shapiro_wilk": {
+          "stat": 0.9924,
+          "df": 320,
+          "p": 0.101127,
+          "normal": true
+        },
+        "normalitas_ks_lilliefors": {
+          "stat": 0.0335,
+          "df": 320,
+          "p": 0.593909,
+          "normal": true
+        },
+        "multikolinearitas_model1": [
+          {
+            "prediktor": "X1c",
+            "tolerance": 0.7103,
+            "vif": 1.4079,
+            "lulus": true
+          },
+          {
+            "prediktor": "X2c",
+            "tolerance": 0.7841,
+            "vif": 1.2754,
+            "lulus": true
+          },
+          {
+            "prediktor": "X3c",
+            "tolerance": 0.7326,
+            "vif": 1.3649,
+            "lulus": true
+          },
+          {
+            "prediktor": "Mc",
+            "tolerance": 0.9619,
+            "vif": 1.0396,
+            "lulus": true
+          }
+        ],
+        "multikolinearitas_model2": [
+          {
+            "prediktor": "X1c",
+            "tolerance": 0.6797,
+            "vif": 1.4713,
+            "lulus": true
+          },
+          {
+            "prediktor": "X2c",
+            "tolerance": 0.7236,
+            "vif": 1.3821,
+            "lulus": true
+          },
+          {
+            "prediktor": "X3c",
+            "tolerance": 0.6983,
+            "vif": 1.432,
+            "lulus": true
+          },
+          {
+            "prediktor": "Mc",
+            "tolerance": 0.9248,
+            "vif": 1.0813,
+            "lulus": true
+          },
+          {
+            "prediktor": "X1c*Mc",
+            "tolerance": 0.7122,
+            "vif": 1.4042,
+            "lulus": true
+          },
+          {
+            "prediktor": "X2c*Mc",
+            "tolerance": 0.7406,
+            "vif": 1.3503,
+            "lulus": true
+          },
+          {
+            "prediktor": "X3c*Mc",
+            "tolerance": 0.7575,
+            "vif": 1.3202,
+            "lulus": true
+          }
+        ],
+        "hetero_glejser_model1_4pred": {
+          "F": 1.9991,
+          "df1": 4,
+          "df2": 315,
+          "p": 0.09449,
+          "bebas_hetero_f": true,
+          "predictors": [
+            {
+              "prediktor": "X1c",
+              "b": -0.0346,
+              "t": -1.0761,
+              "p": 0.282728,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X2c",
+              "b": -0.0097,
+              "t": -0.3449,
+              "p": 0.730432,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X3c",
+              "b": -0.0421,
+              "t": -1.3242,
+              "p": 0.186391,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "Mc",
+              "b": -0.0169,
+              "t": -0.6438,
+              "p": 0.520166,
+              "bebas_hetero": true
+            }
+          ]
+        },
+        "hetero_glejser_model2_7pred": {
+          "F": 1.4654,
+          "df1": 7,
+          "df2": 312,
+          "p": 0.178978,
+          "bebas_hetero_f": true,
+          "predictors": [
+            {
+              "prediktor": "X1c",
+              "b": -0.0322,
+              "t": -0.9784,
+              "p": 0.328614,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X2c",
+              "b": -0.0023,
+              "t": -0.0764,
+              "p": 0.939129,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X3c",
+              "b": -0.0366,
+              "t": -1.1217,
+              "p": 0.262872,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "Mc",
+              "b": -0.0095,
+              "t": -0.3552,
+              "p": 0.72265,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X1c*Mc",
+              "b": -0.0228,
+              "t": -0.6872,
+              "p": 0.492493,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X2c*Mc",
+              "b": -0.0121,
+              "t": -0.3737,
+              "p": 0.708906,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X3c*Mc",
+              "b": -0.0256,
+              "t": -0.7377,
+              "p": 0.461259,
+              "bebas_hetero": true
+            }
+          ]
+        },
+        "hetero_breusch_pagan": {
+          "stat": 14.9959,
+          "df": 7,
+          "p": 0.036052,
+          "bebas_hetero": false
+        },
+        "linearitas_reset_model1": {
+          "F": 11.5248,
+          "df1": 1,
+          "df2": 314,
+          "p": 0.000775,
+          "linear": false
+        },
+        "linearitas_reset_model2": {
+          "F": 8.5349,
+          "df1": 1,
+          "df2": 311,
+          "p": 0.003739,
+          "linear": false
+        },
+        "kelengkungan_kuadratik_model1": {
+          "F_blok_kuadratik": 8.3063,
+          "df1": 4,
+          "df2": 311,
+          "p_blok_kuadratik": 2e-06,
+          "terms": [
+            {
+              "prediktor": "X1c^2",
+              "b": -0.0128,
+              "t": -0.3084,
+              "p": 0.757989,
+              "linear": true
+            },
+            {
+              "prediktor": "X2c^2",
+              "b": 0.0079,
+              "t": 0.2005,
+              "p": 0.841205,
+              "linear": true
+            },
+            {
+              "prediktor": "X3c^2",
+              "b": 0.1303,
+              "t": 3.1673,
+              "p": 0.001691,
+              "linear": false
+            },
+            {
+              "prediktor": "Mc^2",
+              "b": 0.1953,
+              "t": 4.8084,
+              "p": 2e-06,
+              "linear": false
+            }
+          ]
+        },
+        "kelengkungan_kuadratik_model2": {
+          "F_blok_kuadratik": 10.5621,
+          "df1": 4,
+          "df2": 308,
+          "p_blok_kuadratik": 0.0,
+          "terms": [
+            {
+              "prediktor": "X1c^2",
+              "b": 0.0136,
+              "t": 0.3384,
+              "p": 0.735297,
+              "linear": true
+            },
+            {
+              "prediktor": "X2c^2",
+              "b": 0.0169,
+              "t": 0.4556,
+              "p": 0.648985,
+              "linear": true
+            },
+            {
+              "prediktor": "X3c^2",
+              "b": 0.1032,
+              "t": 2.6273,
+              "p": 0.009036,
+              "linear": false
+            },
+            {
+              "prediktor": "Mc^2",
+              "b": 0.2245,
+              "t": 5.8107,
+              "p": 0.0,
+              "linear": false
+            }
+          ]
+        }
+      },
+      "simple_slopes": {
+        "X1": {
+          "X_mean": 3.4813,
+          "X_sd": 0.9036,
+          "levels": {
+            "rendah_m1sd": {
+              "label": "-1 SD",
+              "Mc_value": -0.9485,
+              "slope": 0.508,
+              "se_ols": 0.0675,
+              "t_ols": 7.5239,
+              "p_ols": 0.0,
+              "se_hc3": 0.0757,
+              "t_hc3": 6.7153,
+              "p_hc3": 0.0,
+              "pred_Y_at_X_minus_1SD": 3.4076,
+              "pred_Y_at_X_0SD": 3.8666,
+              "pred_Y_at_X_plus_1SD": 4.3257
+            },
+            "rata_rata_0sd": {
+              "label": "0 SD",
+              "Mc_value": 0.0,
+              "slope": 0.3976,
+              "se_ols": 0.0529,
+              "t_ols": 7.5206,
+              "p_ols": 0.0,
+              "se_hc3": 0.056,
+              "t_hc3": 7.1033,
+              "p_hc3": 0.0,
+              "pred_Y_at_X_minus_1SD": 3.3718,
+              "pred_Y_at_X_0SD": 3.731,
+              "pred_Y_at_X_plus_1SD": 4.0903
+            },
+            "tinggi_p1sd": {
+              "label": "+1 SD",
+              "Mc_value": 0.9485,
+              "slope": 0.2871,
+              "se_ols": 0.0785,
+              "t_ols": 3.6553,
+              "p_ols": 0.000301,
+              "se_hc3": 0.0869,
+              "t_hc3": 3.3054,
+              "p_hc3": 0.001059,
+              "pred_Y_at_X_minus_1SD": 3.336,
+              "pred_Y_at_X_0SD": 3.5955,
+              "pred_Y_at_X_plus_1SD": 3.8549
+            }
+          }
+        },
+        "X2": {
+          "X_mean": 3.3844,
+          "X_sd": 0.9778,
+          "levels": {
+            "rendah_m1sd": {
+              "label": "-1 SD",
+              "Mc_value": -0.9485,
+              "slope": 0.4689,
+              "se_ols": 0.0624,
+              "t_ols": 7.5103,
+              "p_ols": 0.0,
+              "se_hc3": 0.0634,
+              "t_hc3": 7.3994,
+              "p_hc3": 0.0,
+              "pred_Y_at_X_minus_1SD": 3.4081,
+              "pred_Y_at_X_0SD": 3.8666,
+              "pred_Y_at_X_plus_1SD": 4.3251
+            },
+            "rata_rata_0sd": {
+              "label": "0 SD",
+              "Mc_value": 0.0,
+              "slope": 0.4105,
+              "se_ols": 0.0473,
+              "t_ols": 8.6694,
+              "p_ols": 0.0,
+              "se_hc3": 0.0431,
+              "t_hc3": 9.5193,
+              "p_hc3": 0.0,
+              "pred_Y_at_X_minus_1SD": 3.3297,
+              "pred_Y_at_X_0SD": 3.731,
+              "pred_Y_at_X_plus_1SD": 4.1324
+            },
+            "tinggi_p1sd": {
+              "label": "+1 SD",
+              "Mc_value": 0.9485,
+              "slope": 0.3521,
+              "se_ols": 0.0741,
+              "t_ols": 4.752,
+              "p_ols": 3e-06,
+              "se_hc3": 0.073,
+              "t_hc3": 4.824,
+              "p_hc3": 2e-06,
+              "pred_Y_at_X_minus_1SD": 3.2512,
+              "pred_Y_at_X_0SD": 3.5955,
+              "pred_Y_at_X_plus_1SD": 3.9397
+            }
+          }
+        },
+        "X3": {
+          "X_mean": 3.4638,
+          "X_sd": 0.8994,
+          "levels": {
+            "rendah_m1sd": {
+              "label": "-1 SD",
+              "Mc_value": -0.9485,
+              "slope": 0.4518,
+              "se_ols": 0.0713,
+              "t_ols": 6.3351,
+              "p_ols": 0.0,
+              "se_hc3": 0.0749,
+              "t_hc3": 6.0344,
+              "p_hc3": 0.0,
+              "pred_Y_at_X_minus_1SD": 3.4603,
+              "pred_Y_at_X_0SD": 3.8666,
+              "pred_Y_at_X_plus_1SD": 4.273
+            },
+            "rata_rata_0sd": {
+              "label": "0 SD",
+              "Mc_value": 0.0,
+              "slope": 0.2766,
+              "se_ols": 0.0524,
+              "t_ols": 5.2783,
+              "p_ols": 0.0,
+              "se_hc3": 0.0581,
+              "t_hc3": 4.7609,
+              "p_hc3": 3e-06,
+              "pred_Y_at_X_minus_1SD": 3.4823,
+              "pred_Y_at_X_0SD": 3.731,
+              "pred_Y_at_X_plus_1SD": 3.9798
+            },
+            "tinggi_p1sd": {
+              "label": "+1 SD",
+              "Mc_value": 0.9485,
+              "slope": 0.1013,
+              "se_ols": 0.0773,
+              "t_ols": 1.31,
+              "p_ols": 0.191143,
+              "se_hc3": 0.1092,
+              "t_hc3": 0.9278,
+              "p_hc3": 0.354205,
+              "pred_Y_at_X_minus_1SD": 3.5043,
+              "pred_Y_at_X_0SD": 3.5955,
+              "pred_Y_at_X_plus_1SD": 3.6866
+            }
+          }
+        }
+      }
+    },
+    "mra_169": {
+      "n": 301,
+      "centering_stats": {
+        "means": {
+          "Y": 3.7231,
+          "X1": 3.515,
+          "X2": 3.412,
+          "X3": 3.4864,
+          "M": 3.2929
+        },
+        "sds": {
+          "Y": 1.0007,
+          "X1": 0.8972,
+          "X2": 0.9775,
+          "X3": 0.9014,
+          "M": 0.956
+        }
+      },
+      "model1": {
+        "R2": 0.4705,
+        "adjR2": 0.4633,
+        "F": 65.7467,
+        "pF": 0.0,
+        "df1": 4,
+        "df2": 296,
+        "coef": [
+          {
+            "prediktor": "(Konstanta)",
+            "b": 3.7231,
+            "se_ols": 0.0423,
+            "t_ols": 88.1096,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0428,
+            "t_hc3": 87.0494,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X1c",
+            "b": 0.3503,
+            "se_ols": 0.0561,
+            "t_ols": 6.2485,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0635,
+            "t_hc3": 5.5139,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X2c",
+            "b": 0.3625,
+            "se_ols": 0.0493,
+            "t_ols": 7.3597,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0468,
+            "t_hc3": 7.7486,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X3c",
+            "b": 0.2374,
+            "se_ols": 0.0552,
+            "t_ols": 4.3033,
+            "p_ols": 2.3e-05,
+            "sig_ols": true,
+            "se_hc3": 0.0669,
+            "t_hc3": 3.5479,
+            "p_hc3": 0.000388,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "Mc",
+            "b": -0.1824,
+            "se_ols": 0.0452,
+            "t_ols": -4.0378,
+            "p_ols": 6.9e-05,
+            "sig_ols": true,
+            "se_hc3": 0.0539,
+            "t_hc3": -3.3863,
+            "p_hc3": 0.000708,
+            "sig_hc3": true
+          }
+        ]
+      },
+      "model2": {
+        "R2": 0.5139,
+        "adjR2": 0.5023,
+        "F": 44.2498,
+        "pF": 0.0,
+        "df1": 7,
+        "df2": 293,
+        "coef": [
+          {
+            "prediktor": "(Konstanta)",
+            "b": 3.7712,
+            "se_ols": 0.0418,
+            "t_ols": 90.2956,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0461,
+            "t_hc3": 81.801,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X1c",
+            "b": 0.3767,
+            "se_ols": 0.0551,
+            "t_ols": 6.8325,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.059,
+            "t_hc3": 6.3853,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X2c",
+            "b": 0.3987,
+            "se_ols": 0.0493,
+            "t_ols": 8.0869,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0454,
+            "t_hc3": 8.7912,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X3c",
+            "b": 0.2666,
+            "se_ols": 0.0543,
+            "t_ols": 4.9127,
+            "p_ols": 1e-06,
+            "sig_ols": true,
+            "se_hc3": 0.0604,
+            "t_hc3": 4.4099,
+            "p_hc3": 1e-05,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "Mc",
+            "b": -0.1494,
+            "se_ols": 0.044,
+            "t_ols": -3.3908,
+            "p_ols": 0.000793,
+            "sig_ols": true,
+            "se_hc3": 0.0557,
+            "t_hc3": -2.6838,
+            "p_hc3": 0.00728,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X1c*Mc",
+            "b": -0.0995,
+            "se_ols": 0.0563,
+            "t_ols": -1.7672,
+            "p_ols": 0.078232,
+            "sig_ols": false,
+            "se_hc3": 0.0676,
+            "t_hc3": -1.4712,
+            "p_hc3": 0.141233,
+            "sig_hc3": false
+          },
+          {
+            "prediktor": "X2c*Mc",
+            "b": -0.0799,
+            "se_ols": 0.0535,
+            "t_ols": -1.492,
+            "p_ols": 0.136766,
+            "sig_ols": false,
+            "se_hc3": 0.0568,
+            "t_hc3": -1.4056,
+            "p_hc3": 0.159835,
+            "sig_hc3": false
+          },
+          {
+            "prediktor": "X3c*Mc",
+            "b": -0.1671,
+            "se_ols": 0.0581,
+            "t_ols": -2.8777,
+            "p_ols": 0.0043,
+            "sig_ols": true,
+            "se_hc3": 0.0797,
+            "t_hc3": -2.0965,
+            "p_hc3": 0.036039,
+            "sig_hc3": true
+          }
+        ]
+      },
+      "moderation_step": {
+        "deltaR2": 0.0434,
+        "F_blok_interaksi": 8.7244,
+        "p_blok_interaksi": 1.5e-05,
+        "df1": 3,
+        "df2": 293,
+        "signifikan": true
+      },
+      "assumptions": {
+        "normalitas_shapiro_wilk": {
+          "stat": 0.9915,
+          "df": 301,
+          "p": 0.079744,
+          "normal": true
+        },
+        "normalitas_ks_lilliefors": {
+          "stat": 0.0368,
+          "df": 301,
+          "p": 0.490996,
+          "normal": true
+        },
+        "multikolinearitas_model1": [
+          {
+            "prediktor": "X1c",
+            "tolerance": 0.7082,
+            "vif": 1.412,
+            "lulus": true
+          },
+          {
+            "prediktor": "X2c",
+            "tolerance": 0.7727,
+            "vif": 1.2941,
+            "lulus": true
+          },
+          {
+            "prediktor": "X3c",
+            "tolerance": 0.7246,
+            "vif": 1.38,
+            "lulus": true
+          },
+          {
+            "prediktor": "Mc",
+            "tolerance": 0.96,
+            "vif": 1.0416,
+            "lulus": true
+          }
+        ],
+        "multikolinearitas_model2": [
+          {
+            "prediktor": "X1c",
+            "tolerance": 0.679,
+            "vif": 1.4728,
+            "lulus": true
+          },
+          {
+            "prediktor": "X2c",
+            "tolerance": 0.7153,
+            "vif": 1.3979,
+            "lulus": true
+          },
+          {
+            "prediktor": "X3c",
+            "tolerance": 0.6945,
+            "vif": 1.4398,
+            "lulus": true
+          },
+          {
+            "prediktor": "Mc",
+            "tolerance": 0.9369,
+            "vif": 1.0673,
+            "lulus": true
+          },
+          {
+            "prediktor": "X1c*Mc",
+            "tolerance": 0.7196,
+            "vif": 1.3896,
+            "lulus": true
+          },
+          {
+            "prediktor": "X2c*Mc",
+            "tolerance": 0.7431,
+            "vif": 1.3457,
+            "lulus": true
+          },
+          {
+            "prediktor": "X3c*Mc",
+            "tolerance": 0.7672,
+            "vif": 1.3035,
+            "lulus": true
+          }
+        ],
+        "hetero_glejser_model1_4pred": {
+          "F": 1.959,
+          "df1": 4,
+          "df2": 296,
+          "p": 0.100766,
+          "bebas_hetero_f": true,
+          "predictors": [
+            {
+              "prediktor": "X1c",
+              "b": -0.0366,
+              "t": -1.0826,
+              "p": 0.279861,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X2c",
+              "b": -0.0103,
+              "t": -0.3464,
+              "p": 0.729298,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X3c",
+              "b": -0.0453,
+              "t": -1.3612,
+              "p": 0.174475,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "Mc",
+              "b": -0.011,
+              "t": -0.4022,
+              "p": 0.687837,
+              "bebas_hetero": true
+            }
+          ]
+        },
+        "hetero_glejser_model2_7pred": {
+          "F": 1.4596,
+          "df1": 7,
+          "df2": 293,
+          "p": 0.181421,
+          "bebas_hetero_f": true,
+          "predictors": [
+            {
+              "prediktor": "X1c",
+              "b": -0.0343,
+              "t": -0.9919,
+              "p": 0.322067,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X2c",
+              "b": -0.0022,
+              "t": -0.0702,
+              "p": 0.944091,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X3c",
+              "b": -0.0395,
+              "t": -1.159,
+              "p": 0.247417,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "Mc",
+              "b": -0.0052,
+              "t": -0.1872,
+              "p": 0.851632,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X1c*Mc",
+              "b": -0.0319,
+              "t": -0.9043,
+              "p": 0.366563,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X2c*Mc",
+              "b": -0.0076,
+              "t": -0.2263,
+              "p": 0.821161,
+              "bebas_hetero": true
+            },
+            {
+              "prediktor": "X3c*Mc",
+              "b": -0.0234,
+              "t": -0.6424,
+              "p": 0.521083,
+              "bebas_hetero": true
+            }
+          ]
+        },
+        "hetero_breusch_pagan": {
+          "stat": 14.3935,
+          "df": 7,
+          "p": 0.044609,
+          "bebas_hetero": false
+        },
+        "linearitas_reset_model1": {
+          "F": 12.2927,
+          "df1": 1,
+          "df2": 295,
+          "p": 0.000525,
+          "linear": false
+        },
+        "linearitas_reset_model2": {
+          "F": 5.9786,
+          "df1": 1,
+          "df2": 292,
+          "p": 0.015072,
+          "linear": false
+        },
+        "kelengkungan_kuadratik_model1": {
+          "F_blok_kuadratik": 7.8489,
+          "df1": 4,
+          "df2": 292,
+          "p_blok_kuadratik": 5e-06,
+          "terms": [
+            {
+              "prediktor": "X1c^2",
+              "b": 0.0173,
+              "t": 0.4015,
+              "p": 0.68832,
+              "linear": true
+            },
+            {
+              "prediktor": "X2c^2",
+              "b": 0.0,
+              "t": 0.0005,
+              "p": 0.999618,
+              "linear": true
+            },
+            {
+              "prediktor": "X3c^2",
+              "b": 0.1215,
+              "t": 2.8837,
+              "p": 0.004222,
+              "linear": false
+            },
+            {
+              "prediktor": "Mc^2",
+              "b": 0.2002,
+              "t": 4.7905,
+              "p": 3e-06,
+              "linear": false
+            }
+          ]
+        },
+        "kelengkungan_kuadratik_model2": {
+          "F_blok_kuadratik": 10.3283,
+          "df1": 4,
+          "df2": 289,
+          "p_blok_kuadratik": 0.0,
+          "terms": [
+            {
+              "prediktor": "X1c^2",
+              "b": 0.0309,
+              "t": 0.7419,
+              "p": 0.458751,
+              "linear": true
+            },
+            {
+              "prediktor": "X2c^2",
+              "b": 0.0098,
+              "t": 0.2575,
+              "p": 0.796946,
+              "linear": true
+            },
+            {
+              "prediktor": "X3c^2",
+              "b": 0.0999,
+              "t": 2.4811,
+              "p": 0.013665,
+              "linear": false
+            },
+            {
+              "prediktor": "Mc^2",
+              "b": 0.2327,
+              "t": 5.8012,
+              "p": 0.0,
+              "linear": false
+            }
+          ]
+        }
+      },
+      "simple_slopes": {
+        "X1": {
+          "X_mean": 3.515,
+          "X_sd": 0.8972,
+          "levels": {
+            "rendah_m1sd": {
+              "label": "-1 SD",
+              "Mc_value": -0.956,
+              "slope": 0.4718,
+              "se_ols": 0.0719,
+              "t_ols": 6.5609,
+              "p_ols": 0.0,
+              "se_hc3": 0.0836,
+              "t_hc3": 5.6455,
+              "p_hc3": 0.0,
+              "pred_Y_at_X_minus_1SD": 3.4907,
+              "pred_Y_at_X_0SD": 3.914,
+              "pred_Y_at_X_plus_1SD": 4.3373
+            },
+            "rata_rata_0sd": {
+              "label": "0 SD",
+              "Mc_value": 0.0,
+              "slope": 0.3767,
+              "se_ols": 0.0551,
+              "t_ols": 6.8325,
+              "p_ols": 0.0,
+              "se_hc3": 0.059,
+              "t_hc3": 6.3853,
+              "p_hc3": 0.0,
+              "pred_Y_at_X_minus_1SD": 3.4332,
+              "pred_Y_at_X_0SD": 3.7712,
+              "pred_Y_at_X_plus_1SD": 4.1092
+            },
+            "tinggi_p1sd": {
+              "label": "+1 SD",
+              "Mc_value": 0.956,
+              "slope": 0.2816,
+              "se_ols": 0.0819,
+              "t_ols": 3.4401,
+              "p_ols": 0.000666,
+              "se_hc3": 0.0913,
+              "t_hc3": 3.0845,
+              "p_hc3": 0.002233,
+              "pred_Y_at_X_minus_1SD": 3.3758,
+              "pred_Y_at_X_0SD": 3.6284,
+              "pred_Y_at_X_plus_1SD": 3.8811
+            }
+          }
+        },
+        "X2": {
+          "X_mean": 3.412,
+          "X_sd": 0.9775,
+          "levels": {
+            "rendah_m1sd": {
+              "label": "-1 SD",
+              "Mc_value": -0.956,
+              "slope": 0.475,
+              "se_ols": 0.0644,
+              "t_ols": 7.3808,
+              "p_ols": 0.0,
+              "se_hc3": 0.0652,
+              "t_hc3": 7.2865,
+              "p_hc3": 0.0,
+              "pred_Y_at_X_minus_1SD": 3.4496,
+              "pred_Y_at_X_0SD": 3.914,
+              "pred_Y_at_X_plus_1SD": 4.3784
+            },
+            "rata_rata_0sd": {
+              "label": "0 SD",
+              "Mc_value": 0.0,
+              "slope": 0.3987,
+              "se_ols": 0.0493,
+              "t_ols": 8.0869,
+              "p_ols": 0.0,
+              "se_hc3": 0.0454,
+              "t_hc3": 8.7912,
+              "p_hc3": 0.0,
+              "pred_Y_at_X_minus_1SD": 3.3815,
+              "pred_Y_at_X_0SD": 3.7712,
+              "pred_Y_at_X_plus_1SD": 4.1609
+            },
+            "tinggi_p1sd": {
+              "label": "+1 SD",
+              "Mc_value": 0.956,
+              "slope": 0.3223,
+              "se_ols": 0.0772,
+              "t_ols": 4.1765,
+              "p_ols": 3.9e-05,
+              "se_hc3": 0.0759,
+              "t_hc3": 4.2454,
+              "p_hc3": 2.9e-05,
+              "pred_Y_at_X_minus_1SD": 3.3133,
+              "pred_Y_at_X_0SD": 3.6284,
+              "pred_Y_at_X_plus_1SD": 3.9435
+            }
+          }
+        },
+        "X3": {
+          "X_mean": 3.4864,
+          "X_sd": 0.9014,
+          "levels": {
+            "rendah_m1sd": {
+              "label": "-1 SD",
+              "Mc_value": -0.956,
+              "slope": 0.4264,
+              "se_ols": 0.0747,
+              "t_ols": 5.7075,
+              "p_ols": 0.0,
+              "se_hc3": 0.0772,
+              "t_hc3": 5.5228,
+              "p_hc3": 0.0,
+              "pred_Y_at_X_minus_1SD": 3.5297,
+              "pred_Y_at_X_0SD": 3.914,
+              "pred_Y_at_X_plus_1SD": 4.2983
+            },
+            "rata_rata_0sd": {
+              "label": "0 SD",
+              "Mc_value": 0.0,
+              "slope": 0.2666,
+              "se_ols": 0.0543,
+              "t_ols": 4.9127,
+              "p_ols": 1e-06,
+              "se_hc3": 0.0604,
+              "t_hc3": 4.4099,
+              "p_hc3": 1.5e-05,
+              "pred_Y_at_X_minus_1SD": 3.5309,
+              "pred_Y_at_X_0SD": 3.7712,
+              "pred_Y_at_X_plus_1SD": 4.0115
+            },
+            "tinggi_p1sd": {
+              "label": "+1 SD",
+              "Mc_value": 0.956,
+              "slope": 0.1068,
+              "se_ols": 0.0805,
+              "t_ols": 1.327,
+              "p_ols": 0.185545,
+              "se_hc3": 0.1139,
+              "t_hc3": 0.9377,
+              "p_hc3": 0.349164,
+              "pred_Y_at_X_minus_1SD": 3.5322,
+              "pred_Y_at_X_0SD": 3.6284,
+              "pred_Y_at_X_plus_1SD": 3.7247
+            }
+          }
+        }
+      }
+    },
+    "wls_188": {
+      "n": 320,
+      "weighting_formula": "w_i = 1 / max(fitted(|e_M2|)_i, 1e-4)^2 dari regresi bantu Glejser 7-prediktor Model 2",
+      "sigma_hat_min": 0.2931,
+      "sigma_hat_max": 0.8121,
+      "model1_R2": 0.5411,
+      "model2": {
+        "R2": 0.5569,
+        "adjR2": 0.5469,
+        "F": 56.0118,
+        "pF": 0.0,
+        "df1": 7,
+        "df2": 312,
+        "coef": [
+          {
+            "prediktor": "(Konstanta)",
+            "b": 3.7045,
+            "se": 0.041,
+            "t": 90.3747,
+            "p": 0.0,
+            "sig": true
+          },
+          {
+            "prediktor": "X1c",
+            "b": 0.4185,
+            "se": 0.0518,
+            "t": 8.0823,
+            "p": 0.0,
+            "sig": true
+          },
+          {
+            "prediktor": "X2c",
+            "b": 0.3921,
+            "se": 0.0465,
+            "t": 8.4378,
+            "p": 0.0,
+            "sig": true
+          },
+          {
+            "prediktor": "X3c",
+            "b": 0.2978,
+            "se": 0.0522,
+            "t": 5.7052,
+            "p": 0.0,
+            "sig": true
+          },
+          {
+            "prediktor": "Mc",
+            "b": -0.1545,
+            "se": 0.044,
+            "t": -3.5121,
+            "p": 0.00051,
+            "sig": true
+          },
+          {
+            "prediktor": "X1c*Mc",
+            "b": -0.0723,
+            "se": 0.0502,
+            "t": -1.4395,
+            "p": 0.150999,
+            "sig": false
+          },
+          {
+            "prediktor": "X2c*Mc",
+            "b": -0.0304,
+            "se": 0.0489,
+            "t": -0.6222,
+            "p": 0.534281,
+            "sig": false
+          },
+          {
+            "prediktor": "X3c*Mc",
+            "b": -0.108,
+            "se": 0.0539,
+            "t": -2.003,
+            "p": 0.046046,
+            "sig": true
+          }
+        ]
+      },
+      "moderation_step": {
+        "deltaR2": 0.0158,
+        "F_blok_interaksi": 3.7109,
+        "p_blok_interaksi": 0.011965,
+        "df1": 3,
+        "df2": 312
+      }
+    },
+    "hipotesis": {
+      "H1": {
+        "hipotesis": "Hedonic Motivation berhubungan positif dengan Impulsive Buying",
+        "prediktor": "X1c",
+        "b": 0.3976,
+        "se_ols": 0.0529,
+        "t_ols": 7.5206,
+        "p_ols": 0.0,
+        "se_hc3": 0.056,
+        "t_hc3": 7.1033,
+        "p_hc3": 0.0,
+        "arah_empiris": "Positif (+)",
+        "didukung_ols": true,
+        "didukung_hc3": true,
+        "didukung_konsisten": true
+      },
+      "H2": {
+        "hipotesis": "Desire for Completeness berhubungan positif dengan Impulsive Buying",
+        "prediktor": "X2c",
+        "b": 0.4105,
+        "se_ols": 0.0473,
+        "t_ols": 8.6694,
+        "p_ols": 0.0,
+        "se_hc3": 0.0431,
+        "t_hc3": 9.5193,
+        "p_hc3": 0.0,
+        "arah_empiris": "Positif (+)",
+        "didukung_ols": true,
+        "didukung_hc3": true,
+        "didukung_konsisten": true
+      },
+      "H3": {
+        "hipotesis": "Speculative Motive berhubungan positif dengan Impulsive Buying",
+        "prediktor": "X3c",
+        "b": 0.2766,
+        "se_ols": 0.0524,
+        "t_ols": 5.2783,
+        "p_ols": 0.0,
+        "se_hc3": 0.0581,
+        "t_hc3": 4.7609,
+        "p_hc3": 2e-06,
+        "arah_empiris": "Positif (+)",
+        "didukung_ols": true,
+        "didukung_hc3": true,
+        "didukung_konsisten": true
+      },
+      "H4": {
+        "hipotesis": "Self-Control memoderasi hubungan Hedonic Motivation dengan Impulsive Buying",
+        "prediktor": "X1c*Mc",
+        "b": -0.1165,
+        "se_ols": 0.0534,
+        "t_ols": -2.179,
+        "p_ols": 0.030083,
+        "se_hc3": 0.0624,
+        "t_hc3": -1.8667,
+        "p_hc3": 0.061943,
+        "arah_empiris": "Melemahkan (-)",
+        "didukung_ols": true,
+        "didukung_hc3": false,
+        "didukung_konsisten": false
+      },
+      "H5": {
+        "hipotesis": "Self-Control memoderasi hubungan Desire for Completeness dengan Impulsive Buying",
+        "prediktor": "X2c*Mc",
+        "b": -0.0616,
+        "se_ols": 0.0522,
+        "t_ols": -1.18,
+        "p_ols": 0.238897,
+        "se_hc3": 0.0559,
+        "t_hc3": -1.1019,
+        "p_hc3": 0.270512,
+        "arah_empiris": "Melemahkan (-)",
+        "didukung_ols": false,
+        "didukung_hc3": false,
+        "didukung_konsisten": false
+      },
+      "H6": {
+        "hipotesis": "Self-Control memoderasi hubungan Speculative Motive dengan Impulsive Buying",
+        "prediktor": "X3c*Mc",
+        "b": -0.1847,
+        "se_ols": 0.0557,
+        "t_ols": -3.318,
+        "p_ols": 0.001014,
+        "se_hc3": 0.0774,
+        "t_hc3": -2.3864,
+        "p_hc3": 0.017013,
+        "arah_empiris": "Melemahkan (-)",
+        "didukung_ols": true,
+        "didukung_hc3": true,
+        "didukung_konsisten": true
+      }
+    },
+    "hipotesis_169": {
+      "H1": {
+        "hipotesis": "Hedonic Motivation berhubungan positif dengan Impulsive Buying",
+        "prediktor": "X1c",
+        "b": 0.3767,
+        "se_ols": 0.0551,
+        "t_ols": 6.8325,
+        "p_ols": 0.0,
+        "se_hc3": 0.059,
+        "t_hc3": 6.3853,
+        "p_hc3": 0.0,
+        "arah_empiris": "Positif (+)",
+        "didukung_ols": true,
+        "didukung_hc3": true,
+        "didukung_konsisten": true
+      },
+      "H2": {
+        "hipotesis": "Desire for Completeness berhubungan positif dengan Impulsive Buying",
+        "prediktor": "X2c",
+        "b": 0.3987,
+        "se_ols": 0.0493,
+        "t_ols": 8.0869,
+        "p_ols": 0.0,
+        "se_hc3": 0.0454,
+        "t_hc3": 8.7912,
+        "p_hc3": 0.0,
+        "arah_empiris": "Positif (+)",
+        "didukung_ols": true,
+        "didukung_hc3": true,
+        "didukung_konsisten": true
+      },
+      "H3": {
+        "hipotesis": "Speculative Motive berhubungan positif dengan Impulsive Buying",
+        "prediktor": "X3c",
+        "b": 0.2666,
+        "se_ols": 0.0543,
+        "t_ols": 4.9127,
+        "p_ols": 1e-06,
+        "se_hc3": 0.0604,
+        "t_hc3": 4.4099,
+        "p_hc3": 1e-05,
+        "arah_empiris": "Positif (+)",
+        "didukung_ols": true,
+        "didukung_hc3": true,
+        "didukung_konsisten": true
+      },
+      "H4": {
+        "hipotesis": "Self-Control memoderasi hubungan Hedonic Motivation dengan Impulsive Buying",
+        "prediktor": "X1c*Mc",
+        "b": -0.0995,
+        "se_ols": 0.0563,
+        "t_ols": -1.7672,
+        "p_ols": 0.078232,
+        "se_hc3": 0.0676,
+        "t_hc3": -1.4712,
+        "p_hc3": 0.141233,
+        "arah_empiris": "Melemahkan (-)",
+        "didukung_ols": false,
+        "didukung_hc3": false,
+        "didukung_konsisten": false
+      },
+      "H5": {
+        "hipotesis": "Self-Control memoderasi hubungan Desire for Completeness dengan Impulsive Buying",
+        "prediktor": "X2c*Mc",
+        "b": -0.0799,
+        "se_ols": 0.0535,
+        "t_ols": -1.492,
+        "p_ols": 0.136766,
+        "se_hc3": 0.0568,
+        "t_hc3": -1.4056,
+        "p_hc3": 0.159835,
+        "arah_empiris": "Melemahkan (-)",
+        "didukung_ols": false,
+        "didukung_hc3": false,
+        "didukung_konsisten": false
+      },
+      "H6": {
+        "hipotesis": "Self-Control memoderasi hubungan Speculative Motive dengan Impulsive Buying",
+        "prediktor": "X3c*Mc",
+        "b": -0.1671,
+        "se_ols": 0.0581,
+        "t_ols": -2.8777,
+        "p_ols": 0.0043,
+        "se_hc3": 0.0797,
+        "t_hc3": -2.0965,
+        "p_hc3": 0.036039,
+        "arah_empiris": "Melemahkan (-)",
+        "didukung_ols": true,
+        "didukung_hc3": true,
+        "didukung_konsisten": true
+      }
+    },
+    "robustness": {
+      "model_fit": {
+        "ols_188": {
+          "n": 320,
+          "R2": 0.5361,
+          "adjR2": 0.5256,
+          "F": 51.4981,
+          "pF": 0.0,
+          "deltaR2": 0.0476,
+          "F_blok_interaksi": 10.662,
+          "p_blok_interaksi": 1e-06
+        },
+        "ols_169": {
+          "n": 301,
+          "R2": 0.5139,
+          "adjR2": 0.5023,
+          "F": 44.2498,
+          "pF": 0.0,
+          "deltaR2": 0.0434,
+          "F_blok_interaksi": 8.7244,
+          "p_blok_interaksi": 1.5e-05
+        },
+        "wls_188": {
+          "n": 320,
+          "R2": 0.5569,
+          "adjR2": 0.5469,
+          "F": 56.0118,
+          "pF": 0.0,
+          "deltaR2": 0.0158,
+          "F_blok_interaksi": 3.7109,
+          "p_blok_interaksi": 0.011965
+        }
+      },
+      "wls_weighting_formula": "w_i = 1 / max(fitted(|e_M2|)_i, 1e-4)^2 dari regresi bantu Glejser 7-prediktor Model 2",
+      "rows": [
+        {
+          "hipotesis": "H1",
+          "prediktor": "X1c",
+          "ols_188": {
+            "b": 0.3976,
+            "se": 0.0529,
+            "t": 7.5206,
+            "p": 0.0
+          },
+          "hc3_188": {
+            "b": 0.3976,
+            "se": 0.056,
+            "t": 7.1033,
+            "p": 0.0
+          },
+          "ols_169": {
+            "b": 0.3767,
+            "se": 0.0551,
+            "t": 6.8325,
+            "p": 0.0
+          },
+          "hc3_169": {
+            "b": 0.3767,
+            "se": 0.059,
+            "t": 6.3853,
+            "p": 0.0
+          },
+          "wls_188": {
+            "b": 0.4185,
+            "se": 0.0518,
+            "t": 8.0823,
+            "p": 0.0
+          },
+          "konsisten_sig_5pct": true
+        },
+        {
+          "hipotesis": "H2",
+          "prediktor": "X2c",
+          "ols_188": {
+            "b": 0.4105,
+            "se": 0.0473,
+            "t": 8.6694,
+            "p": 0.0
+          },
+          "hc3_188": {
+            "b": 0.4105,
+            "se": 0.0431,
+            "t": 9.5193,
+            "p": 0.0
+          },
+          "ols_169": {
+            "b": 0.3987,
+            "se": 0.0493,
+            "t": 8.0869,
+            "p": 0.0
+          },
+          "hc3_169": {
+            "b": 0.3987,
+            "se": 0.0454,
+            "t": 8.7912,
+            "p": 0.0
+          },
+          "wls_188": {
+            "b": 0.3921,
+            "se": 0.0465,
+            "t": 8.4378,
+            "p": 0.0
+          },
+          "konsisten_sig_5pct": true
+        },
+        {
+          "hipotesis": "H3",
+          "prediktor": "X3c",
+          "ols_188": {
+            "b": 0.2766,
+            "se": 0.0524,
+            "t": 5.2783,
+            "p": 0.0
+          },
+          "hc3_188": {
+            "b": 0.2766,
+            "se": 0.0581,
+            "t": 4.7609,
+            "p": 2e-06
+          },
+          "ols_169": {
+            "b": 0.2666,
+            "se": 0.0543,
+            "t": 4.9127,
+            "p": 1e-06
+          },
+          "hc3_169": {
+            "b": 0.2666,
+            "se": 0.0604,
+            "t": 4.4099,
+            "p": 1e-05
+          },
+          "wls_188": {
+            "b": 0.2978,
+            "se": 0.0522,
+            "t": 5.7052,
+            "p": 0.0
+          },
+          "konsisten_sig_5pct": true
+        },
+        {
+          "hipotesis": "H4",
+          "prediktor": "X1c*Mc",
+          "ols_188": {
+            "b": -0.1165,
+            "se": 0.0534,
+            "t": -2.179,
+            "p": 0.030083
+          },
+          "hc3_188": {
+            "b": -0.1165,
+            "se": 0.0624,
+            "t": -1.8667,
+            "p": 0.061943
+          },
+          "ols_169": {
+            "b": -0.0995,
+            "se": 0.0563,
+            "t": -1.7672,
+            "p": 0.078232
+          },
+          "hc3_169": {
+            "b": -0.0995,
+            "se": 0.0676,
+            "t": -1.4712,
+            "p": 0.141233
+          },
+          "wls_188": {
+            "b": -0.0723,
+            "se": 0.0502,
+            "t": -1.4395,
+            "p": 0.150999
+          },
+          "konsisten_sig_5pct": false
+        },
+        {
+          "hipotesis": "H5",
+          "prediktor": "X2c*Mc",
+          "ols_188": {
+            "b": -0.0616,
+            "se": 0.0522,
+            "t": -1.18,
+            "p": 0.238897
+          },
+          "hc3_188": {
+            "b": -0.0616,
+            "se": 0.0559,
+            "t": -1.1019,
+            "p": 0.270512
+          },
+          "ols_169": {
+            "b": -0.0799,
+            "se": 0.0535,
+            "t": -1.492,
+            "p": 0.136766
+          },
+          "hc3_169": {
+            "b": -0.0799,
+            "se": 0.0568,
+            "t": -1.4056,
+            "p": 0.159835
+          },
+          "wls_188": {
+            "b": -0.0304,
+            "se": 0.0489,
+            "t": -0.6222,
+            "p": 0.534281
+          },
+          "konsisten_sig_5pct": false
+        },
+        {
+          "hipotesis": "H6",
+          "prediktor": "X3c*Mc",
+          "ols_188": {
+            "b": -0.1847,
+            "se": 0.0557,
+            "t": -3.318,
+            "p": 0.001014
+          },
+          "hc3_188": {
+            "b": -0.1847,
+            "se": 0.0774,
+            "t": -2.3864,
+            "p": 0.017013
+          },
+          "ols_169": {
+            "b": -0.1671,
+            "se": 0.0581,
+            "t": -2.8777,
+            "p": 0.0043
+          },
+          "hc3_169": {
+            "b": -0.1671,
+            "se": 0.0797,
+            "t": -2.0965,
+            "p": 0.036039
+          },
+          "wls_188": {
+            "b": -0.108,
+            "se": 0.0539,
+            "t": -2.003,
+            "p": 0.046046
+          },
+          "konsisten_sig_5pct": true
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Terdapat 1 loncatan timestamp mundur (baris 147-328 muncul setelah baris 146 dengan rentang 2026-12-08 07:35:45 s.d. 2026-12-23 19:25:32).",
+    "Terdapat 19 baris pada sampel utama (N=320) yang menyatakan S4 'Dalam 6 bulan terakhir' namun P4 '0 kali'; diarsipkan ke log_kontradiksi_s4_p4.csv dan diuji pada sampel sensitivitas N=301."
+  ]
+}

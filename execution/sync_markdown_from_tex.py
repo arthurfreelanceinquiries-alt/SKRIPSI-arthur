@@ -149,7 +149,7 @@ def main():
     md_lines.append("  - [3.7 Jadwal Pelaksanaan Penelitian](#37-jadwal-pelaksanaan-penelitian)")
     md_lines.append("- [BAB IV HASIL PENELITIAN DAN PEMBAHASAN](#bab-iv-hasil-penelitian-dan-pembahasan)")
     md_lines.append("  - [4.1 Gambaran Umum Responden dan Statistik Deskriptif](#41-gambaran-umum-responden-dan-statistik-deskriptif)")
-    md_lines.append("    - [4.1.1 Alur Penyaringan Sampel dan Penanganan Gelombang Acara](#411-alur-penyaringan-sampel-dan-penanganan-gelombang-acara)")
+    md_lines.append("    - [4.1.1 Alur Penyaringan Sampel](#411-alur-penyaringan-sampel)")
     md_lines.append("    - [4.1.2 Profil Demografi dan Karakteristik Transaksi Responden](#412-profil-demografi-dan-karakteristik-transaksi-responden)")
     md_lines.append("    - [4.1.3 Statistik Deskriptif Butir Pernyataan dan Skor Komposit Variabel](#413-statistik-deskriptif-butir-pernyataan-dan-skor-komposit-variabel)")
     md_lines.append("  - [4.2 Hasil Uji Validitas Instrumen](#42-hasil-uji-validitas-instrumen)")
@@ -760,7 +760,7 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
 | 4 | Bimbingan intensif dan revisi naskah penelitian | | • | • | | | |
 | 5 | Pelaksanaan Seminar Proposal Skripsi | | | • | | | |
 | 6 | Uji coba instrumen kuesioner (*pilot test* $n = 30$) | | | | • | | |
-| 7 | Pengumpulan data lapangan survei utama ($N = 188$) | | | | • | • | |
+| 7 | Pengumpulan data lapangan survei utama ($N = 320$) | | | | • | • | |
 | 8 | Tabulasi data dan pengolahan statistik (OLS, HC3, WLS) | | | | | • | |
 | 9 | Penyusunan laporan Bab IV (Analisis) dan Bab V (Penutup) | | | | | • | • |
 | 10 | Ujian Sidang Tugas Akhir dan Komprehensif | | | | | | • |
@@ -782,7 +782,7 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
             def _conv_fig41(m):
                 blk = m.group(0)
                 m_c = re.search(r'\\caption\{', blk)
-                cap_t = 'Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* ($N = 188$)'
+                cap_t = 'Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* ($N = 320$)'
                 if m_c:
                     cap_t, _ = _extract_balanced_arg(blk, m_c.end() - 1)
                     cap_t = _strip_tex_braces_and_inline(cap_t).strip()

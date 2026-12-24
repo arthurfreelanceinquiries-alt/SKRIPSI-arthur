@@ -1519,33 +1519,33 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
 
         # 5. Abstrak Bahasa Indonesia
         h_abs = add_frontmatter_heading(doc, "ABSTRAK", page_break=True)
-        h_abs.paragraph_format.space_after = Pt(8)
+        h_abs.paragraph_format.space_after = Pt(4)
 
         p_j4 = doc.add_paragraph()
         p_j4.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_j4.paragraph_format.space_before = Pt(0)
-        p_j4.paragraph_format.space_after = Pt(6)
-        p_j4.paragraph_format.line_spacing = 1.05
-        rj4 = p_j4.add_run("PENGARUH HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, DAN SPECULATIVE MOTIVE TERHADAP IMPULSIVE BUYING BOOSTER PACK KARTU POKÉMON TCG DENGAN SELF-CONTROL SEBAGAI VARIABEL MODERASI (STUDI PADA KONSUMEN DI JAKARTA BARAT)\n\nArthur Reezan (312023002)\nProgram Studi S1 Manajemen, Fakultas Ekonomi dan Bisnis, Universitas Kristen Krida Wacana\nDosen Pembimbing: Dr. Fredella Colline, S.E., M.M., CFP®, PFM, CHCP-A")
+        p_j4.paragraph_format.space_after = Pt(2)
+        p_j4.paragraph_format.line_spacing = 1.0
+        rj4 = p_j4.add_run("PENGARUH HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, DAN SPECULATIVE MOTIVE TERHADAP IMPULSIVE BUYING BOOSTER PACK KARTU POKÉMON TCG DENGAN SELF-CONTROL SEBAGAI VARIABEL MODERASI (STUDI PADA KONSUMEN DI JAKARTA BARAT)\nArthur Reezan (312023002)\nProgram Studi S1 Manajemen, Fakultas Ekonomi dan Bisnis, Universitas Kristen Krida Wacana\nDosen Pembimbing: Dr. Fredella Colline, S.E., M.M., CFP®, PFM, CHCP-A")
         make_run_pure_black(rj4, "Times New Roman", Pt(12), bold=True)
 
         for p_abs_text in [
             "Penelitian ini menguji secara empiris pengaruh *hedonic motivation*, *desire for completeness*, dan *speculative motive* terhadap *impulsive buying* *booster pack* kartu Pokémon *Trading Card Game* (Pokémon TCG) fisik resmi berbahasa Indonesia pada konsumen di Jakarta Barat, serta mengevaluasi peran *self-control* dalam memoderasi ketiga hubungan tersebut.",
-            "Penelitian menggunakan pendekatan kuantitatif asosiatif dengan desain survei *cross-sectional* dan teknik *purposive sampling* terhadap WNI berusia minimal 17 tahun yang berdomisili atau beraktivitas di Jakarta Barat serta pernah membeli *booster pack* resmi dalam 12 bulan terakhir. Dari 296 baris respons mentah yang terkumpul, 100 respons gelombang acara komunitas berjeda pencatatan seragam dan 8 respons gagal penyaringan dikecualikan sehingga diperoleh sampel utama bersih sebanyak *N* = 188 responden (melampaui ambang desain minimal 111 responden menurut Green, 1991 dan Cohen, 1988), disertai sub-sampel uji sensitivitas *N* = 169 responden. Data dianalisis menggunakan *Moderated Regression Analysis* (MRA) dua tahap berbasis *mean-centering* (Aiken & West, 1991; Hayes, 2018) dengan pendamping *standard error* robust HC3 serta uji ketahanan *Weighted Least Squares* (WLS).",
-            "Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama (α ≥ 0,898), bebas multikolinearitas dan heteroskedastisitas, serta berdistribusi residual normal. Pada Model 1 aditif, *R*² = 0,4662; penambahan blok interaksi pada Model 2 meningkatkan *R*² menjadi 0,5911 (*Adjusted R*² = 0,5752; Δ*R*² = 0,1249; *F*(3, 180) = 18,325; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,360), *desire for completeness* (*b* = 0,385), dan *speculative motive* (*b* = 0,339) berhubungan positif signifikan dengan *impulsive buying* (*p* < 0,001). *Self-control* terbukti memoderasi dengan arah melemahkan ketiga hubungan tersebut (masing-masing *b* = −0,269, *p* HC3 = 0,013; *b* = −0,196, *p* HC3 = 0,009; dan *b* = −0,272, *p* HC3 < 0,001), konsisten pada sampel sensitivitas *N* = 169 dan WLS. Temuan ini menegaskan bahwa penguatan kendali diri dan literasi anggaran sangat berperan menahan dorongan belanja spontan pada produk hobi berbasis kemasan acak."
+            "Penelitian menggunakan pendekatan kuantitatif asosiatif dengan desain survei *cross-sectional* dan teknik *purposive sampling* terhadap WNI berusia minimal 17 tahun yang berdomisili atau beraktivitas di Jakarta Barat serta pernah membeli *booster pack* resmi dalam 12 bulan terakhir. Dari 328 baris respons mentah yang terkumpul, 8 respons tidak lolos penyaringan standar sehingga diperoleh sampel utama bersih sebanyak *N* = 320 responden (melampaui ambang desain minimal 111 responden menurut Green, 1991 dan Cohen, 1988), disertai sub-sampel uji sensitivitas *N* = 301 responden. Data dianalisis menggunakan *Moderated Regression Analysis* (MRA) dua tahap berbasis *mean-centering* (Aiken & West, 1991; Hayes, 2018) dengan pendamping *standard error* robust HC3 serta uji ketahanan *Weighted Least Squares* (WLS).",
+            "Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama (α ≥ 0,926), bebas multikolinearitas, serta berdistribusi residual normal; uji Breusch-Pagan mengindikasikan heteroskedastisitas sehingga *standard error* robust HC3 dan estimasi WLS digunakan sebagai pelindung inferensi. Pada Model 1 aditif, *R*² = 0,4885; penambahan blok interaksi pada Model 2 meningkatkan *R*² menjadi 0,5361 (*Adjusted R*² = 0,5256; Δ*R*² = 0,0476; *F*(3, 312) = 10,662; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,398), *desire for completeness* (*b* = 0,411), dan *speculative motive* (*b* = 0,277) berhubungan positif signifikan dengan *impulsive buying* (*p* < 0,001). Dari tiga jalur moderasi, *self-control* didukung sebagai moderator yang efektif melemahkan pengaruh *speculative motive* (*b* = −0,185; *p* OLS = 0,001; *p* HC3 = 0,017); moderasi pada jalur *hedonic motivation* bersifat borderline (*b* = −0,117; *p* OLS = 0,030; *p* HC3 = 0,062), sedangkan pada jalur *desire for completeness* belum terdapat bukti moderasi pada sampel ini (*b* = −0,062; *p* OLS = 0,239; *p* HC3 = 0,271). Temuan ini menegaskan bahwa penguatan kendali diri dan literasi anggaran berperan menahan dorongan spekulatif dan hedonis, sementara dorongan menutup celah koleksi bekerja konsisten lintas tingkat kontrol diri."
         ]:
             p_abs = doc.add_paragraph()
             p_abs.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             p_abs.paragraph_format.line_spacing = 1.0
-            p_abs.paragraph_format.space_before = Pt(2)
-            p_abs.paragraph_format.space_after = Pt(2)
+            p_abs.paragraph_format.space_before = Pt(0)
+            p_abs.paragraph_format.space_after = Pt(1)
             p_abs.paragraph_format.first_line_indent = Cm(1.25)
             parse_markdown_runs(p_abs, p_abs_text, base_size=Pt(12))
 
         p_kw = doc.add_paragraph()
         p_kw.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p_kw.paragraph_format.line_spacing = 1.0
-        p_kw.paragraph_format.space_before = Pt(2)
+        p_kw.paragraph_format.space_before = Pt(0)
         p_kw.paragraph_format.first_line_indent = Cm(0)
         r_kw_pre = p_kw.add_run("Kata Kunci: ")
         make_run_pure_black(r_kw_pre, "Times New Roman", Pt(12), bold=True)
@@ -1557,12 +1557,13 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
 
         # 6. Abstract English
         h_abs_en = add_frontmatter_heading(doc, "ABSTRACT", page_break=True)
-        h_abs_en.paragraph_format.space_after = Pt(4)
+        h_abs_en.paragraph_format.space_after = Pt(0)
+        h_abs_en.paragraph_format.line_spacing = 1.0
 
         p_j5 = doc.add_paragraph()
         p_j5.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_j5.paragraph_format.space_before = Pt(0)
-        p_j5.paragraph_format.space_after = Pt(4)
+        p_j5.paragraph_format.space_after = Pt(1)
         p_j5.paragraph_format.line_spacing = 1.0
         rj5 = p_j5.add_run(
             "THE EFFECT OF HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, AND SPECULATIVE MOTIVE "
@@ -1576,14 +1577,14 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
 
         for p_abs_en_text in [
             "This study empirically examines the associations of hedonic motivation, desire for completeness, and speculative motive with impulsive buying of official Indonesian physical Pokémon Trading Card Game (Pokémon TCG) booster packs among consumers in West Jakarta, and evaluates the moderating role of self-control.",
-            "Using an associative quantitative cross-sectional survey with purposive sampling, primary data were gathered from Indonesian citizens aged 17 and above residing or transacting in West Jakarta who purchased official booster packs within the past 12 months. From 296 frozen raw entries, 100 community-event batch entries and 8 screening failures were excluded, yielding a clean primary sample of N = 188 respondents (exceeding the minimum design threshold of 111 respondents per Green, 1991 and Cohen, 1988) alongside an N = 169 sensitivity subsample. Data were analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) (Aiken & West, 1991; Hayes, 2018) with HC3 robust standard errors and Weighted Least Squares (WLS) checks.",
-            "All 27 items met validity and reliability criteria in the primary sample (α ≥ 0.898), with normal residuals and no multicollinearity or heteroscedasticity. Model 1 achieved R² = 0.4662, and adding the interaction block in Model 2 raised R² to 0.5911 (Adjusted R² = 0.5752; ΔR² = 0.1249; F(3, 180) = 18.325; p < 0.001). Hedonic motivation (b = 0.360), desire for completeness (b = 0.385), and speculative motive (b = 0.339) were positively associated with impulsive buying (p < 0.001). Self-control significantly weakened all three relationships (b = −0.269, p HC3 = 0.013; b = −0.196, p HC3 = 0.009; b = −0.272, p HC3 < 0.001), holding consistently across HC3, N = 169, and WLS specifications. These results highlight the role of personal budgeting discipline in curbing spontaneous spending on blind-pack collectibles."
+            "Using an associative quantitative cross-sectional survey with purposive sampling, primary data were gathered from Indonesian citizens aged 17 and above residing or transacting in West Jakarta who purchased official booster packs within the past 12 months. From 328 frozen raw entries, 8 entries failed the standard screening, yielding a clean primary sample of N = 320 respondents (exceeding the minimum design threshold of 111 respondents per Green, 1991 and Cohen, 1988) alongside an N = 301 sensitivity subsample. Data were analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) (Aiken & West, 1991; Hayes, 2018) with HC3 robust standard errors and Weighted Least Squares (WLS) checks.",
+            "All 27 items met validity and reliability criteria in the primary sample (α ≥ 0.926), with normal residuals and no multicollinearity; the Breusch-Pagan test indicated heteroscedasticity, so HC3 robust standard errors and WLS estimates served as the inferential safeguards. Model 1 achieved R² = 0.4885, and adding the interaction block in Model 2 raised R² to 0.5361 (Adjusted R² = 0.5256; ΔR² = 0.0476; F(3, 312) = 10.662; p < 0.001). Hedonic motivation (b = 0.398), desire for completeness (b = 0.411), and speculative motive (b = 0.277) were positively associated with impulsive buying (p < 0.001). Among the three moderation paths, self-control was supported as an effective moderator weakening the speculative-motive path (b = −0.185, p OLS = 0.001, p HC3 = 0.017); moderation on the hedonic-motivation path was borderline (b = −0.117, p OLS = 0.030, p HC3 = 0.062), while no moderation evidence was found for the desire-for-completeness path in this sample (b = −0.062, p OLS = 0.239, p HC3 = 0.271). These results highlight the role of personal budgeting discipline in curbing speculative and hedonic impulses, while the drive to close collection gaps operates consistently across self-control levels."
         ]:
             p_abs_en = doc.add_paragraph()
             p_abs_en.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             p_abs_en.paragraph_format.line_spacing = 1.0
-            p_abs_en.paragraph_format.space_before = Pt(2)
-            p_abs_en.paragraph_format.space_after = Pt(2)
+            p_abs_en.paragraph_format.space_before = Pt(0)
+            p_abs_en.paragraph_format.space_after = Pt(0)
             p_abs_en.paragraph_format.first_line_indent = Cm(1.25)
             r_abs_en = p_abs_en.add_run(p_abs_en_text)
             make_run_pure_black(r_abs_en, "Times New Roman", Pt(12), italic=True)
@@ -1591,8 +1592,8 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         p_kw_en = doc.add_paragraph()
         p_kw_en.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p_kw_en.paragraph_format.line_spacing = 1.0
-        p_kw_en.paragraph_format.space_before = Pt(2)
-        p_kw_en.paragraph_format.space_after = Pt(2)
+        p_kw_en.paragraph_format.space_before = Pt(0)
+        p_kw_en.paragraph_format.space_after = Pt(0)
         p_kw_en.paragraph_format.first_line_indent = Cm(0)
         r_kw_en_pre = p_kw_en.add_run("Keywords: ")
         make_run_pure_black(r_kw_en_pre, "Times New Roman", Pt(12), bold=True, italic=True)
@@ -1602,21 +1603,21 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         # UKRIDA §2.1.i Wet-Signature Block on ABSTRACT
         tbl_abs_sig = doc.add_table(rows=1, cols=2)
         tbl_abs_sig.alignment = WD_TABLE_ALIGNMENT.CENTER
-        set_col_widths_fixed(tbl_abs_sig, [Cm(6.0), Cm(8.0)])
+        set_col_widths_fixed(tbl_abs_sig, [Cm(3.2), Cm(10.8)])
         remove_table_borders(tbl_abs_sig)
         for c_idx, (role_lbl, name_lbl, id_lbl) in enumerate([
             ("Mahasiswa", "(Arthur Reezan)", "NIM: 312023002"),
             ("Dosen Pembimbing", "(Dr. Fredella Colline, S.E., M.M., CFP®, PFM, CHCP-A)", "NIDN: [NIDN_DOSEN]"),
         ]):
             cell = tbl_abs_sig.rows[0].cells[c_idx]
-            set_cell_margins(cell, top=0, bottom=0, left=0 if c_idx == 0 else 40, right=40)
+            set_cell_margins(cell, top=0, bottom=0, left=0, right=0)
             p_s = cell.paragraphs[0]
             p_s.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            p_s.paragraph_format.space_before = Pt(2)
+            p_s.paragraph_format.space_before = Pt(0)
             p_s.paragraph_format.space_after = Pt(0)
-            p_s.paragraph_format.line_spacing = 1.05
+            p_s.paragraph_format.line_spacing = 1.0
             p_s.paragraph_format.first_line_indent = Cm(0)
-            make_run_pure_black(p_s.add_run(f"{role_lbl}\n\n\n"), "Times New Roman", Pt(12))
+            make_run_pure_black(p_s.add_run(f"{role_lbl}\n\n"), "Times New Roman", Pt(12))
             make_run_pure_black(p_s.add_run(f"{name_lbl}\n"), "Times New Roman", Pt(12), bold=True)
             make_run_pure_black(p_s.add_run(id_lbl), "Times New Roman", Pt(12))
 
@@ -1700,8 +1701,8 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("BAB III METODE PENELITIAN", "29"),
         ("  3.1 Jenis dan Sumber Data", "29"),
         ("      3.1.1 Batasan Penelitian dan Ruang Lingkup Operasional", "30"),
-        ("  3.2 Populasi dan Sampel", "31"),
-        ("      3.2.1 Populasi dan Identifikasi Sumber Komunitas", "31"),
+        ("  3.2 Populasi dan Sampel", "30"),
+        ("      3.2.1 Populasi dan Identifikasi Sumber Komunitas", "30"),
         ("      3.2.2 Sampel dan Justifikasi Kriteria Inklusi", "31"),
         ("      3.2.3 Prosedur Distribusi Kuesioner: Pendekatan Gabungan Dua Jalur (Daring dan Luring)", "34"),
         ("      3.2.4 Penentuan Ukuran Sampel", "35"),
@@ -1710,43 +1711,43 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("  3.4 Operasionalisasi Variabel", "38"),
         ("  3.5 Metode Analisis Data", "40"),
         ("      3.5.1 Justifikasi Komparatif Pemilihan Metode Analisis", "40"),
-        ("  3.6 Diagram Alur Penelitian", "44"),
+        ("  3.6 Diagram Alur Penelitian", "43"),
         ("  3.7 Jadwal Pelaksanaan Penelitian", "45"),
-        ("BAB IV HASIL PENELITIAN DAN PEMBAHASAN", "47"),
-        ("  4.1 Gambaran Umum Responden dan Statistik Deskriptif", "47"),
-        ("      4.1.1 Alur Penyaringan Sampel dan Penanganan Gelombang Acara", "47"),
-        ("      4.1.2 Profil Demografi dan Karakteristik Transaksi Responden", "48"),
-        ("      4.1.3 Statistik Deskriptif Butir Pernyataan dan Skor Komposit Variabel", "50"),
-        ("  4.2 Hasil Uji Validitas Instrumen", "52"),
-        ("      4.2.1 Uji Coba Terbatas (Pilot Test)", "52"),
-        ("      4.2.2 Uji Validitas Sampel Penelitian Utama", "53"),
-        ("  4.3 Hasil Uji Reliabilitas Instrumen", "54"),
-        ("  4.4 Hasil Uji Asumsi Klasik", "55"),
-        ("      4.4.1 Uji Normalitas Residual", "55"),
-        ("      4.4.2 Uji Multikolinearitas", "55"),
-        ("      4.4.3 Uji Heteroskedastisitas dan Linearitas", "56"),
-        ("  4.5 Hasil Pengujian Hipotesis", "58"),
-        ("      4.5.1 Estimasi Regresi Hirarkis MRA Dua Tahap", "58"),
-        ("      4.5.2 Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi (R²)", "58"),
-        ("      4.5.3 Uji Parsial (Uji Statistik t) dan Rekapitulasi Putusan Hipotesis", "59"),
+        ("BAB IV HASIL PENELITIAN DAN PEMBAHASAN", "46"),
+        ("  4.1 Gambaran Umum Responden dan Statistik Deskriptif", "46"),
+        ("      4.1.1 Alur Penyaringan Sampel", "46"),
+        ("      4.1.2 Profil Demografi dan Karakteristik Transaksi Responden", "47"),
+        ("      4.1.3 Statistik Deskriptif Butir Pernyataan dan Skor Komposit Variabel", "49"),
+        ("  4.2 Hasil Uji Validitas Instrumen", "51"),
+        ("      4.2.1 Uji Coba Terbatas (Pilot Test)", "51"),
+        ("      4.2.2 Uji Validitas Sampel Penelitian Utama", "52"),
+        ("  4.3 Hasil Uji Reliabilitas Instrumen", "53"),
+        ("  4.4 Hasil Uji Asumsi Klasik", "54"),
+        ("      4.4.1 Uji Normalitas Residual", "54"),
+        ("      4.4.2 Uji Multikolinearitas", "54"),
+        ("      4.4.3 Uji Heteroskedastisitas dan Linearitas", "55"),
+        ("  4.5 Hasil Pengujian Hipotesis", "57"),
+        ("      4.5.1 Estimasi Regresi Hirarkis MRA Dua Tahap", "57"),
+        ("      4.5.2 Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi (R²)", "57"),
+        ("      4.5.3 Uji Parsial (Uji Statistik t) dan Rekapitulasi Putusan Hipotesis", "58"),
         ("      4.5.4 Analisis Kemiringan Bersyarat (Simple Slopes)", "60"),
-        ("      4.5.5 Uji Ketahanan Empiris (Robustness Check)", "62"),
-        ("  4.6 Pembahasan Hasil Penelitian", "63"),
-        ("      4.6.1 Pengaruh Hedonic Motivation terhadap Impulsive Buying", "63"),
-        ("      4.6.2 Pengaruh Desire for Completeness terhadap Impulsive Buying", "64"),
+        ("      4.5.5 Uji Ketahanan Empiris (Robustness Check)", "61"),
+        ("  4.6 Pembahasan Hasil Penelitian", "62"),
+        ("      4.6.1 Pengaruh Hedonic Motivation terhadap Impulsive Buying", "62"),
+        ("      4.6.2 Pengaruh Desire for Completeness terhadap Impulsive Buying", "63"),
         ("      4.6.3 Pengaruh Speculative Motive terhadap Impulsive Buying", "64"),
-        ("      4.6.4 Peran Moderasi Self-Control pada Hubungan Hedonic Motivation dan Impulsive Buying", "65"),
-        ("      4.6.5 Peran Moderasi Self-Control pada Hubungan Desire for Completeness dan Impulsive Buying", "66"),
+        ("      4.6.4 Peran Moderasi Self-Control pada Hubungan Hedonic Motivation dan Impulsive Buying", "64"),
+        ("      4.6.5 Peran Moderasi Self-Control pada Hubungan Desire for Completeness dan Impulsive Buying", "65"),
         ("      4.6.6 Peran Moderasi Self-Control pada Hubungan Speculative Motive dan Impulsive Buying", "66"),
-        ("      4.6.7 Keterbatasan Metodologis Pengolahan Data", "67"),
-        ("BAB V PENUTUP", "69"),
-        ("  5.1 Kesimpulan", "69"),
-        ("  5.2 Implikasi Penelitian", "70"),
-        ("      5.2.1 Implikasi Teoretis", "70"),
-        ("      5.2.2 Implikasi Manajerial dan Praktis", "70"),
-        ("  5.3 Keterbatasan Penelitian", "71"),
+        ("      4.6.7 Keterbatasan Metodologis Pengolahan Data", "66"),
+        ("BAB V PENUTUP", "68"),
+        ("  5.1 Kesimpulan", "68"),
+        ("  5.2 Implikasi Penelitian", "69"),
+        ("      5.2.1 Implikasi Teoretis", "69"),
+        ("      5.2.2 Implikasi Manajerial dan Praktis", "69"),
+        ("  5.3 Keterbatasan Penelitian", "70"),
         ("  5.4 Saran", "71"),
-        ("DAFTAR PUSTAKA", "73")
+        ("DAFTAR PUSTAKA", "72")
     ]
 
     toc_items = toc_items_nobab3 if skip_chapter3 else toc_items_full
@@ -1797,21 +1798,21 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("Tabel 3.1", "Skala Pengukuran Likert 5 Poin", "29"),
         ("Tabel 3.2", "Operasionalisasi Variabel Penelitian", "38"),
         ("Tabel 3.3", "Jadwal Pelaksanaan Kegiatan Penelitian (Tahun 2026)", "45"),
-        ("Tabel 4.1", "Rekapitulasi Alur Penyaringan dan Kecukupan Sampel Penelitian", "48"),
-        ("Tabel 4.2", "Profil Demografi dan Karakteristik Transaksi Responden (N = 188)", "49"),
-        ("Tabel 4.3", "Statistik Deskriptif Sebaran Jawaban per Butir Pernyataan (N = 188)", "51"),
-        ("Tabel 4.4", "Statistik Deskriptif Variabel Penelitian (Skor Komposit, N = 188)", "52"),
-        ("Tabel 4.5", "Hasil Uji Validitas Butir Uji Coba Terbatas (Pilot Test, N = 30)", "52"),
-        ("Tabel 4.6", "Hasil Uji Validitas Butir Sampel Penelitian Utama (N = 188)", "54"),
-        ("Tabel 4.7", "Hasil Uji Reliabilitas Konsistensi Internal (Cronbach's Alpha)", "55"),
-        ("Tabel 4.8", "Hasil Uji Normalitas Residual Model 2 (N = 188)", "55"),
-        ("Tabel 4.9", "Hasil Uji Multikolinearitas (Tolerance dan VIF) Model 1 dan Model 2", "56"),
-        ("Tabel 4.10", "Hasil Uji Heteroskedastisitas dan Uji Linearitas Model (N = 188)", "57"),
-        ("Tabel 4.11", "Ringkasan Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi (N = 188)", "59"),
-        ("Tabel 4.12", "Hasil Estimasi Koefisien MRA Dua Tahap dan Uji Parsial (OLS dan Robust HC3, N = 188)", "59"),
-        ("Tabel 4.13", "Rekapitulasi Pengujian Hipotesis Penelitian (H1–H6, N = 188)", "60"),
-        ("Tabel 4.14", "Analisis Kemiringan Bersyarat (Simple Slopes) pada Tiga Taraf Self-Control (N = 188)", "61"),
-        ("Tabel 4.15", "Perbandingan Uji Ketahanan Empiris (Robustness Check)\nEmpat Spesifikasi", "63")
+        ("Tabel 4.1", "Rekapitulasi Alur Penyaringan dan Kecukupan Sampel Penelitian", "47"),
+        ("Tabel 4.2", "Profil Demografi dan Karakteristik Transaksi Responden (N = 320)", "48"),
+        ("Tabel 4.3", "Statistik Deskriptif Sebaran Jawaban per Butir Pernyataan (N = 320)", "49"),
+        ("Tabel 4.4", "Statistik Deskriptif Variabel Penelitian (Skor Komposit, N = 320)", "51"),
+        ("Tabel 4.5", "Hasil Uji Validitas Butir Uji Coba Terbatas (Pilot Test, N = 30)", "51"),
+        ("Tabel 4.6", "Hasil Uji Validitas Butir Sampel Penelitian Utama (N = 320)", "53"),
+        ("Tabel 4.7", "Hasil Uji Reliabilitas Konsistensi Internal (Cronbach's Alpha)", "54"),
+        ("Tabel 4.8", "Hasil Uji Normalitas Residual Model 2 (N = 320)", "54"),
+        ("Tabel 4.9", "Hasil Uji Multikolinearitas (Tolerance dan VIF) Model 1 dan Model 2", "55"),
+        ("Tabel 4.10", "Hasil Uji Heteroskedastisitas dan Uji Linearitas Model (N = 320)", "56"),
+        ("Tabel 4.11", "Ringkasan Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi (N = 320)", "58"),
+        ("Tabel 4.12", "Hasil Estimasi Koefisien MRA Dua Tahap dan Uji Parsial (OLS dan Robust HC3, N = 320)", "59"),
+        ("Tabel 4.13", "Rekapitulasi Pengujian Hipotesis Penelitian (H1–H6, N = 320)", "59"),
+        ("Tabel 4.14", "Analisis Kemiringan Bersyarat (Simple Slopes) pada Tiga Taraf Self-Control (N = 320)", "60"),
+        ("Tabel 4.15", "Perbandingan Uji Ketahanan Empiris (Robustness Check)\nEmpat Spesifikasi", "62")
     ]
     lot_items = lot_items_nobab3 if skip_chapter3 else lot_items_full
     for tab_num, tab_title, tab_page in lot_items:
@@ -1849,7 +1850,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("Gambar 1.3", "Disparitas Harga Pasar Sekunder Kartu Pokémon Mentah (Ungraded) vs. Bersertifikasi PSA 10 Gem Mint Seri Shining Fates", "5"),
         ("Gambar 2.1", "Model Rerangka Konseptual Penelitian", "28"),
         ("Gambar 3.1", "Diagram Alur Pelaksanaan Penelitian", "44"),
-        ("Gambar 4.1", "Analisis Kemiringan Bersyarat (Simple Slopes) Moderasi Self-Control (N = 188)", "62")
+        ("Gambar 4.1", "Analisis Kemiringan Bersyarat (Simple Slopes) Moderasi Self-Control (N = 320)", "61")
     ]
     lof_items = lof_items_nobab3 if skip_chapter3 else lof_items_full
     for fig_num, fig_title, fig_page in lof_items:
@@ -2164,7 +2165,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                         p_cap.paragraph_format.keep_together = True
                         parse_markdown_runs(
                             p_cap,
-                            "Gambar 4.1. Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* (*N* = 188)",
+                            "Gambar 4.1. Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* (*N* = 320)",
                             base_size=Pt(12),
                             base_bold=True,
                         )
@@ -3152,7 +3153,7 @@ def build_tabel_jadwal(doc):
         ("4", "Bimbingan intensif dan revisi naskah penelitian", "", "•", "•", "", "", ""),
         ("5", "Pelaksanaan Seminar Proposal Skripsi", "", "", "•", "", "", ""),
         ("6", "Uji coba instrumen kuesioner (pilot test n = 30)", "", "", "", "•", "", ""),
-        ("7", "Pengumpulan data lapangan survei utama (N = 188)", "", "", "", "•", "•", ""),
+        ("7", "Pengumpulan data lapangan survei utama (N = 320)", "", "", "", "•", "•", ""),
         ("8", "Tabulasi data dan pengolahan statistik (OLS, HC3, WLS)", "", "", "", "", "•", ""),
         ("9", "Penyusunan laporan Bab IV (Analisis) dan Bab V (Penutup)", "", "", "", "", "•", "•"),
         ("10", "Ujian Sidang Tugas Akhir dan Komprehensif", "", "", "", "", "", "•")

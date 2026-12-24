@@ -2672,3 +2672,61 @@
 - `03_Instrumen_&_Data_Survei/01_Kuesioner_Google_Forms/DRAF_KUESIONER_GOOGLE_FORMS.md`, `REKAP_PERBAIKAN_FORM_D45.md`, dan `03_Instrumen_&_Data_Survei/02_Data_Mentah_Survei_Excel/KODEBOOK_DAN_TEMPLATE_TABULASI.md` diselaraskan ke state live `revisionId 00000030`.
 - `00_DASHBOARD_SECOND_BRAIN.md`, `docs/agent/PROJECT_STATE.md`, `docs/agent/OPEN_TASKS.md`, `docs/agent/DECISIONS.md`, dan `context-drafts/skripsi/` diperbarui (`11` respons live tercatat saat cek `--count-only`, target pilot `N=30`).
 - **Terbuka:** Penyelesaian pilot `N=30` (`11/30` respons masuk) dan klarifikasi provenance X3 (`F001–F002`) di [[PANDUAN_BELAJAR_PROPOSAL]] (`Q36`).
+
+---
+
+## Sesi 24 Desember 2026 (OpenCode — Penutupan Dataset N=328, Kanonisasi Analisis N=320, & Paket Handoff ke Antigravity)
+
+### Keputusan (D46)
+- Dataset ditutup pada **328 respons terkumpul**; seluruh data dinyatakan bersih/non-fabricated. Analisis kanonis **N=320** (328 − 8 baris gagal screening; tanpa imputasi; sensitivitas N=301; pilot N=30). Run kanonis: `--split-by none`, tanpa `--exclude-batch`, tanpa `--max-rows`; outdir `03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4_n328/`.
+- **Opsi (a) disetujui Arthur:** narasi "gelombang acara komunitas" (100 baris batch) dihapus total dari naskah; framing "328 respons terkumpul; penyaringan standar → 320 eligible"; Subbab 4.1.1 retitled "Alur Penyaringan Sampel".
+- H5 (X2·M) tidak didukung → framing "belum ada bukti moderasi pada sampel ini"; H4 borderline (OLS p=0,030; HC3 p=0,062); H6 didukung. Simple slopes X1→Y dan X2→Y signifikan di semua taraf M; X3→Y tidak signifikan pada +1SD (b=0,1013; p=0,191).
+
+### Ekstraksi angka kanonis (SELESAI, terverifikasi dari `bab4_n328/hasil_analisis.json`)
+- Komposit N=320: Y 3,6823/1,0212; X1 3,4813/0,9036; X2 3,3844/0,9778; X3 3,4638/0,8994; M 3,2651/0,9485; maks komposit M kini 5,000 (bukan 4,667).
+- Validitas: pilot r_tabel 0,361 (M2 corrected 0,2637 <0,30 marginal, dipertahankan); utama N=320 r_tabel 0,1097, rentang r_hitung 0,8654–0,9165, corrected 0,7867–0,8764, semua valid.
+- Reliabilitas: utama α 0,9258–0,9556; pilot 0,7640–0,9108; sensitivitas 0,9272–0,9544.
+- Asumsi: SW W=0,9924 p=0,101; KS D=0,0335 p=0,594; VIF maks 1,4713; **BP LM=14,9959 p=0,036 → hetero ADA (pembalikan naratif)**; **blok kuadratik signifikan X3c² & Mc² (pembalikan naratif)**; RESET tetap signifikan kedua model.
+- MRA N=320: M1 R²=0,4885 F(4,315)=75,2048; M2 R²=0,5361 adj 0,5256 F(7,312)=51,4981; ΔR²=0,0476 F(3,312)=10,662 p<0,001. Sensitivitas N=301: M2 R²=0,5139 ΔR²=0,0434; H4/H5 tidak signifikan, H6 signifikan. WLS N=320: R²=0,5569 ΔR²=0,0158 p=0,012; hanya X3c·Mc signifikan.
+- Peringatan: header `LAPORAN_BAB4.md` masih berlabel N=188/169 (sisa template skrip); nilai tabel benar, json kanonis.
+
+### Edit tex yang SUDAH diterapkan (diverifikasi di file, uncommitted)
+- Abstrak ID (2 paragraf) + Abstract EN (2 paragraf); Bab III (tanpa exclusi gelombang; sampling 328; realisasi N=320/301; jadwal N=320); Subbab 4.1.1 + Tabel 4.1 alur penyaringan (328→8→320→301); demografi prose+caption+Tabel 4.2 (N=320); deskriptif butir prose+caption+Tabel 4.3 (N=320); caption Tabel 4.4 (N=320).
+
+### Sisa edit tex (20 butir, dipetakan per baris di paket handoff)
+- Baris Tabel 4.4 + prose komposit; validitas pilot (Tabel 4.5) & utama (Tabel 4.6); reliabilitas (Tabel 4.7 + header); normalitas (Tabel 4.8); multikolinearitas (Tabel 4.9); hetero/linearitas (Tabel 4.10, pembalikan naratif); persamaan MRA; kelayakan model; tabel koefisien; putusan H1–H6; simple slopes + Gambar 4.1; robustness; pembahasan 4.6; keterbatasan 4.6.7; Bab V (intro + 6 butir kesimpulan + implikasi teoretis + keterbatasan butir 3).
+
+### Koreksi blocker sesi sebelumnya
+- **PDF TIDAK terblokir:** PDF dibangun dari DOCX via LibreOffice (`soffice` terinstal & teruji konversi, exit 0), bukan dari LaTeX. Rantai build terverifikasi: `sync_markdown_from_tex.py` → `build_proposal_word.py` → `soffice --convert-to pdf` → gerbang `verify_docx_typography.py` / `verify_pdf_docx_parity.py` / `verify_no_ai_markers.py`.
+- Baseline `verify_no_ai_markers.py` saat ini PASS (terhadap DOCX/PDF lama).
+- Blocker tersisa: (1) Gambar 4.1 slope lama — regenerasi butuh matplotlib (belum terpasang; tambah dependensi perlu persetujuan Arthur); (2) tex uncommitted, jangan commit tanpa persetujuan; (3) file untracked (`pspp.html`, `bab4/PSPP_*`, `bab4/data_pspp_n188.csv`, `bab4/run_pspp_n188.sps`, `bab4_n328/`) dipertahankan.
+
+### Vault ArthurHQ
+- Keputusan N=320 + hasil Bab IV tercatat di `projects/skripsi-pokemon-tcg.md` (Log entries, blok Resolusi, poin briefing 5, `contested: false`); inbox kosong; `wiki-health.py` verifikasi 52 halaman.
+
+### Paket handoff
+- `docs/agent/HANDOFF_N320_2026-12-24.md` — semua angka kanonis, peta edit tersisa per baris, keputusan narasi, perintah build/verifikasi, blockers, dan aturan repo. Ini dokumen serah-terima ke Antigravity.
+- `docs/agent/PROJECT_STATE.md` & `OPEN_TASKS.md` masih usang (N=188/169) — ditandai disuperseded oleh dokumen handoff.
+
+### Git
+- Branch `main`; tex modified uncommitted (last commit `5978ade`); tidak ada commit/push otomatis.
+
+---
+
+## Sesi 24 Desember 2026 (Antigravity — Penyelesaian Sinkronisasi N=320, Gambar 4.1, Rebuild & 4 Gerbang PASS)
+
+> [!SUMMARY] Tujuan & Solusi Catatan Ini
+> - **Untuk Apa:** Menuntaskan seluruh sisa edit sinkronisasi kanonis **D46 ($N = 320$ primer + $N = 301$ sensitivitas + $N = 30$ pilot)** pada naskah, skrip pembangun, grafik `Gambar 4.1`, dan artefak turunan `.md`/`.docx`/`.pdf`/modular.
+> - **Masalah yang Diselesaikan:** Ketidaksinkronan sisa Subbab 4.1.3--4.6 & Bab V yang masih memakai angka `N = 188`/`169`, entri `build_proposal_word.py` / `sync_markdown_from_tex.py` / `extract_frontmatter_pages.py`, luapan halaman `ABSTRAK`/`ABSTRACT` 2 halaman, serta grafik `gambar4_1_simple_slopes.png` versi `N = 188` tanpa menambah paket eksternal (`matplotlib`).
+> - **Keputusan/Output:** Seluruh naskah dan artefak turunan tersinkron penuh ke `N = 320` dengan 89 halaman PDF (`ABSTRAK` `vii` dan `ABSTRACT` `viii` pas 1 halaman), `Gambar 4.1` dirender ulang (`2460x1080` RGB via SVG + Brave headless), `verify_docx_typography.py` PASS, `verify_pdf_docx_parity.py` PASS, `verify_no_ai_markers.py` PASS, dan `run_thesis_graph.py --gate extended` **12/12 PASS**.
+
+### Perubahan File Terverifikasi
+- [[01_Naskah_Utama/Proposal_Arthur_PokemonTCG.tex]]: butir #1--#20 dari `docs/agent/HANDOFF_N320_2026-12-24.md` §3 selesai diterapkan (komposit `Tabel 4.4`, validitas `Tabel 4.5--4.6`, reliabilitas `Tabel 4.7`, asumsi `Tabel 4.8--4.10` termasuk deteksi heteroskedastisitas Breusch-Pagan $LM = 14{,}9959, p = 0{,}036$ & signifikannya blok kuadratik $p < 0{,}001$, persamaan MRA, `Tabel 4.11--4.15`, `Gambar 4.1`, pembahasan 4.6, keterbatasan 4.6.7 bebas narasi gelombang acara 100 baris, dan `BAB V` untuk **H4 borderline** [$p_{\text{OLS}} = 0{,}030$, $p_{\text{HC3}} = 0{,}062$], **H5 tidak didukung** [*belum ada bukti moderasi pada sampel ini*, $p_{\text{OLS}} = 0{,}239$, $p_{\text{HC3}} = 0{,}271$], **H6 didukung kokoh** [$b = -0{,}1847$, $p_{\text{OLS}} = 0{,}001$, $p_{\text{HC3}} = 0{,}017$], serta simple slope $X_3 \rightarrow Y$ tidak signifikan pada $+1\,\text{SD}$ [$b = 0{,}1013, p_{\text{OLS}} = 0{,}191$]).
+- `01_Naskah_Utama/images/gambar4_1_simple_slopes.png`: dirender ulang dari `hasil_analisis.json` (`N = 320`, `2460x1080` RGB) menggunakan Brave headless + SVG tanpa menginstal `matplotlib`, dan diverifikasi secara visual.
+- `execution/build_proposal_word.py`, `execution/sync_markdown_from_tex.py`, `execution/extract_frontmatter_pages.py`: seluruh teks Abstrak/Abstract, caption `Tabel 3.3`/`Gambar 4.1`, judul `4.1.1 Alur Penyaringan Sampel`, nomor halaman TOC/LOT/LOF (`46`--`72`), dan tata letak Abstrak 1 halaman (`vii`/`viii`) diselaraskan ke `N = 320`.
+- Artefak turunan ter-rebuild: `01_Naskah_Utama/PROPOSAL_SKRIPSI_POKEMON_TCG.md`, `01_Naskah_Utama/Proposal_Arthur_PokemonTCG.docx`, `01_Naskah_Utama/Proposal_Arthur_PokemonTCG.pdf` (89 halaman), dan 6 DOCX di `01_Naskah_Utama/01_Lembar_Persetujuan_Proposal/`.
+- `docs/agent/PROJECT_STATE.md`, `docs/agent/OPEN_TASKS.md`, dan `.agent/CURRENT_TASK.md` diperbarui; `./task done` dijalankan setelah semua gerbang lulus.
+
+### Belum Dilakukan / Menunggu Persetujuan Arthur
+- Belum ada `git commit`/`push` (menunggu persetujuan eksplisit Arthur; file untracked arsip & `bab4_n328/`/`PSPP_*` dipertahankan).
+- Penyampaian klarifikasi Q36 (`F001--F002`) ke Dr. Fredella Colline tetap berada di gerbang manusia (*human gate*).
