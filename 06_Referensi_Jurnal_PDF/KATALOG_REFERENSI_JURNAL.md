@@ -17,13 +17,13 @@ Sesuai standar mutu akademik skripsi manajemen dan persyaratan pustaka mutakhir 
 - **File PDF:** [`2024_Gong_et_al_Unveiling_Enigma_Blind_Box_Heliyon_Q1.pdf`](file:///D:/Perkuliahan/Skripsi/SKRIPSI-arthur/06_Referensi_Jurnal_PDF/01_Empiris_Utama_2021-2025/2024_Gong_et_al_Unveiling_Enigma_Blind_Box_Heliyon_Q1.pdf) (2.30 MB, 14 halaman)
 - **Keterkaitan dalam Skripsi:** Rujukan Empiris Inti H1 & Kerangka S-O-R: Membuktikan mekanisme misteri kemasan tertutup memicu rasa ingin tahu afektif konsumen yang berujung pada pembelian impulsif agresif.
 
-### 2. Natsuko Katauke, Masao Nakagawa, Kenichi Tanaka (2023)
-- **Judul:** *Blind Box Consumption: Extravagant or Rational? Exploring the Influencing Factors of Consumers' Impulse Buying of Blind Boxes*
+### 2. Takuya Katauke, Sayaka Fukuda, Mostafa Saidur Rahim Khan, Yoshihiko Kadoya (2023)
+- **Judul:** *Financial Literacy and Impulsivity: Evidence from Japan*
 - **Publikasi:** Sustainability (MDPI), Vol. 15, No. 9, 7267
 - **Indeksasi:** Scopus Q1 (MDPI), Web of Science (SSCI/SCIE), DOAJ
 - **DOI:** [10.3390/su15097267](https://doi.org/10.3390/su15097267)
 - **File PDF:** [`2023_Katauke_et_al_Blind_Box_Consumption_Sustainability_MDPI_Q1.pdf`](file:///D:/Perkuliahan/Skripsi/SKRIPSI-arthur/06_Referensi_Jurnal_PDF/01_Empiris_Utama_2021-2025/2023_Katauke_et_al_Blind_Box_Consumption_Sustainability_MDPI_Q1.pdf) (282.9 KB, 14 halaman)
-- **Keterkaitan dalam Skripsi:** Rujukan Empiris H1 & Bukti Regulator Umum: Literasi finansial berhubungan negatif dengan impulsivitas diskonto hiperbolik (Jepang, probit + IV) — proksi regulasi rasional, bukan uji self-control.
+- **Keterkaitan dalam Skripsi:** Analogi perilaku ekonomi regulasi rasional: literasi finansial berhubungan negatif dengan impulsivitas diskonto hiperbolik pada data survei Jepang (probit + IV); bukan uji moderasi *self-control* ataupun studi *blind box*.
 
 ### 3. Nurifa Laksmitasari Azizah, Muhammad Fauzi (2025)
 - **Judul:** *Exploring the drivers of impulsive buying in e-commerce: the role of hedonic motivation, shopping lifestyle, and positive emotions*
@@ -125,11 +125,11 @@ Berisi literatur teori fundamental (grand theory, middle-range theory) dan skala
 
 | Simbol | Variabel Penelitian | Jurnal Rujukan Utama Empiris (2021-2026) | Rujukan Teori Klasik / Seminal |
 |---|---|---|---|
-| **$X_1$** | Blind-Box Product Characteristics | Gong et al. (2024), Katauke et al. (2023), Azizah & Fauzi (2025), Dewi et al. (2026) | Mehrabian & Russell (1974) S-O-R Framework |
-| **$X_2$** | Desire for Completeness | Dewi et al. (2026) | Barasz et al. (2017) Pseudo-Set Framing, Gao et al. (2014) |
-| **$X_3$** | Speculative Motive | Aryadi & Lingga (2024), Colline (2024) | Shiller (2000) Irrational Exuberance, Baur et al. (2018) |
-| **$Z$** | Self-Control (Moderasi) | Artadita & Firmialy (2024), Lienardy & Panasea (2026), Apidana & Kholifah (2022), Colline (2024) | Tangney et al. (2004) BSCS, Baumeister (2002), Vohs & Faber (2007) |
-| **$Y$** | Impulsive Buying | Gong et al. (2024), Katauke et al. (2023), Dewi et al. (2026), Pranggabayu & Andjarwati (2022) | Rook (1987), Verplanken & Herabadi (2001) IBTS, Amos et al. (2014) |
+| **$X_1$** | *Hedonic Motivation* | Pranggabayu & Andjarwati (2022), Mariyana et al. (2023), Azizah & Fauzi (2025), Widyastuti & Hariasih (2024), Artadita & Firmialy (2024), Gong et al. (2024) | Mehrabian & Russell (1974) S-O-R Framework, Arnold & Reynolds (2003), Babin et al. (1994) |
+| **$X_2$** | *Desire for Completeness* | Dewi et al. (2026) [konteks *blind box*], Gong et al. (2024) [konteks *blind box*], Zhang & Zhang (2022) | Zeigarnik (1927), Belk (1995), Gao et al. (2014), Barasz et al. (2017) |
+| **$X_3$** | *Speculative Motive* | Aryadi & Lingga (2024), Colline (2024), Aquino & Gershenson (2024) | Keynes (1936), Shiller (2000), Baur et al. (2018) |
+| **$M$** | *Self-Control* (Moderasi) | Apidana & Kholifah (2022), Lienardy & Panasea (2026), Artadita & Firmialy (2024), Prihatiningrum & Said (2021) | Tangney et al. (2004), Baumeister (2002), Baumeister et al. (2024) |
+| **$Y$** | *Impulsive Buying* | Azizah & Fauzi (2025), Dewi et al. (2026), Gong et al. (2024), Nyrhinen et al. (2024) | Rook (1987), Verplanken & Herabadi (2001) |
 
 ---
 

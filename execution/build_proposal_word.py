@@ -380,12 +380,16 @@ def _convert_inline_math_expr(expr: str) -> str:
     """Generic converter for any remaining $...$ inline math expression into clean Word-safe text."""
     m = expr.strip()
     m = re.sub(r'(\d)\{,\}(\d)', r'\1,\2', m)
+    m = re.sub(r'\\sqrt\{\\text\{([^}]*)\}\}', r'√\1', m)
+    m = re.sub(r'\\sqrt\{([^}]*)\}', r'√\1', m)
     m = m.replace(r'\widehat{Y}', '*Ŷ*').replace(r'\hat{Y}', '*Ŷ*')
     m = m.replace(r'\hat{\sigma}_i', '*σ̂*ᵢ').replace(r'\hat{\sigma}', '*σ̂*')
     m = m.replace(r'\bar{X}_i', '*X̄*ᵢ').replace(r'\bar{X}', '*X̄*').replace(r'\bar{M}', '*M̄*')
     m = m.replace(r'\text{Adjusted } R^2', '*Adjusted R*²')
+    m = m.replace(r'\Delta R^2_{\text{kuad}}', 'Δ*R*² kuad')
     m = m.replace(r'\Delta R^2', 'Δ*R*²')
     m = m.replace(r'R^2', '*R*²')
+    m = re.sub(r'X_\{(\d+)c\}', r'*X*\1c', m)
     m = re.sub(r'\\text\{([^}]*)\}', r'\1', m)
     m = re.sub(r'\\mathrm\{([^}]*)\}', r'\1', m)
     m = m.replace(r'\max', 'max')
@@ -702,7 +706,7 @@ def make_run_pure_black(run, font_name="Times New Roman", font_size=Pt(12), bold
 _CENTERED_SUB = {'1': '₁', '2': '₂', '3': '₃',
                    '₁': '₁', '₂': '₂', '₃': '₃'}
 _CENTERED_RE = re.compile(
-    r'\*?X\*?([123₁₂₃])\*+|\*?Xᵢ\*+|\*M\*{2,}|(?<![A-Za-z*])M\*(?![A-Za-z*])')
+    r'(?<!\*)(?:\*?X\*?([123₁₂₃])\*(?!\*)|\*?Xᵢ\*(?!\*)|(?<![A-Za-z*])M\*(?!\*))')
 _CENTERED_TOKENS = {
     '___C_X1___': 'X₁*',
     '___C_X2___': 'X₂*',
@@ -712,7 +716,7 @@ _CENTERED_TOKENS = {
 }
 
 
-def parse_markdown_runs(paragraph, text, base_size=Pt(12), base_bold=False):
+def parse_markdown_runs(paragraph, text, base_size=Pt(12), base_bold=False, base_italic=False):
     """Parse inline bold/italic (***text***, **text**, *text*) into proper Word runs with guaranteed pure black color.
 
     Notasi terpusat (X1*/M*/X₁*/Xᵢ* — bintang = makna statistik mean-centered,
@@ -778,7 +782,7 @@ def parse_markdown_runs(paragraph, text, base_size=Pt(12), base_bold=False):
                 if st.startswith('*') and st.endswith('*') and len(st) >= 2:
                     _emit(st[1:-1], bold=True, italic=True)
                 else:
-                    _emit(st, bold=True, italic=False)
+                    _emit(st, bold=True, italic=True if base_italic else False)
         elif token.startswith('*') and token.endswith('*') and len(token) >= 2:
             content = token[1:-1]
             sub_tokens = re.split(r'(\*\*.*?\*\*)', content)
@@ -790,7 +794,7 @@ def parse_markdown_runs(paragraph, text, base_size=Pt(12), base_bold=False):
                 else:
                     _emit(st, bold=True if base_bold else False, italic=True)
         else:
-            _emit(token, bold=True if base_bold else False, italic=False)
+            _emit(token, bold=True if base_bold else False, italic=True if base_italic else False)
 
 
 
@@ -1032,7 +1036,7 @@ def build_formal_approval_sheets(doc, id_data):
     p_l.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_l.paragraph_format.space_before = Pt(24)
     p_l.paragraph_format.first_line_indent = Cm(0)
-    rl = p_l.add_run("\n\n[ Materai Rp10.000 ]\n\n")
+    rl = p_l.add_run("\n\nMeterai\nRp10.000\n\n")
     make_run_pure_black(rl, "Times New Roman", Pt(10), italic=True)
 
     p_r = c_right.paragraphs[0]
@@ -1137,7 +1141,7 @@ def build_formal_approval_sheets(doc, id_data):
     p2_l.paragraph_format.first_line_indent = Cm(0)
     r2_l_name = p2_l.add_run("Dr. Fredella Colline, S.E., M.M., CFP®, PFM, CHCP-A\n")
     make_run_pure_black(r2_l_name, "Times New Roman", Pt(12), bold=True)
-    r2_l_nidn = p2_l.add_run("NIDN: [NIDN_DOSEN]")
+    r2_l_nidn = p2_l.add_run("NIDN: _________________")
     make_run_pure_black(r2_l_nidn, "Times New Roman", Pt(12))
 
     ca2_right = tbl_apv.rows[2].cells[1]
@@ -1150,7 +1154,7 @@ def build_formal_approval_sheets(doc, id_data):
     p2_r.paragraph_format.first_line_indent = Cm(0)
     r2_r_name = p2_r.add_run("Rita Amelinda, S.E., M.M.\n")
     make_run_pure_black(r2_r_name, "Times New Roman", Pt(12), bold=True)
-    r2_r_nidn = p2_r.add_run("NIDN: [NIDN_KAPRODI]")
+    r2_r_nidn = p2_r.add_run("NIDN: _________________")
     make_run_pure_black(r2_r_nidn, "Times New Roman", Pt(12))
 
     # 3. Halaman Pengesahan Tim Penguji (hal. iv)
@@ -1205,7 +1209,7 @@ def build_formal_approval_sheets(doc, id_data):
     p_p3.paragraph_format.space_before = Pt(12)
     r = p_p3.add_run("Anggota Penguji 2 / Pembimbing\n\n\n\n\nDr. Fredella Colline, S.E., M.M.\n")
     make_run_pure_black(r, "Times New Roman", Pt(12), bold=True)
-    r_nidn = p_p3.add_run("NIDN: [NIDN_DOSEN]")
+    r_nidn = p_p3.add_run("NIDN: _________________")
     make_run_pure_black(r_nidn, "Times New Roman", Pt(12))
 
     p_p4 = c_p4.paragraphs[0]
@@ -1215,7 +1219,7 @@ def build_formal_approval_sheets(doc, id_data):
     p_p4.paragraph_format.space_before = Pt(12)
     r = p_p4.add_run("Mengetahui,\nKetua Program Studi S1 Manajemen\n\n\n\n\nRita Amelinda, S.E., M.M.\n")
     make_run_pure_black(r, "Times New Roman", Pt(12), bold=True)
-    r_nidn = p_p4.add_run("NIDN: [NIDN_KAPRODI]")
+    r_nidn = p_p4.add_run("NIDN: _________________")
     make_run_pure_black(r_nidn, "Times New Roman", Pt(12))
 
 
@@ -1531,8 +1535,8 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
 
         for p_abs_text in [
             "Penelitian ini menguji secara empiris pengaruh *hedonic motivation*, *desire for completeness*, dan *speculative motive* terhadap *impulsive buying* *booster pack* kartu Pokémon *Trading Card Game* (Pokémon TCG) fisik resmi berbahasa Indonesia pada konsumen di Jakarta Barat, serta mengevaluasi peran *self-control* dalam memoderasi ketiga hubungan tersebut.",
-            "Penelitian menggunakan pendekatan kuantitatif asosiatif dengan desain survei *cross-sectional* dan teknik *purposive sampling* terhadap WNI berusia minimal 17 tahun yang berdomisili atau beraktivitas di Jakarta Barat serta pernah membeli *booster pack* resmi dalam 12 bulan terakhir. Dari 328 baris respons mentah yang terkumpul, 8 respons tidak lolos penyaringan standar sehingga diperoleh sampel utama bersih sebanyak *N* = 320 responden (melampaui ambang desain minimal 111 responden menurut Green, 1991 dan Cohen, 1988), disertai sub-sampel uji sensitivitas *N* = 301 responden. Data dianalisis menggunakan *Moderated Regression Analysis* (MRA) dua tahap berbasis *mean-centering* (Aiken & West, 1991; Hayes, 2018) dengan pendamping *standard error* robust HC3 serta uji ketahanan *Weighted Least Squares* (WLS).",
-            "Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama (α ≥ 0,926), bebas multikolinearitas, serta berdistribusi residual normal; uji Breusch-Pagan mengindikasikan heteroskedastisitas sehingga *standard error* robust HC3 dan estimasi WLS digunakan sebagai pelindung inferensi. Pada Model 1 aditif, *R*² = 0,4885; penambahan blok interaksi pada Model 2 meningkatkan *R*² menjadi 0,5361 (*Adjusted R*² = 0,5256; Δ*R*² = 0,0476; *F*(3, 312) = 10,662; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,398), *desire for completeness* (*b* = 0,411), dan *speculative motive* (*b* = 0,277) berhubungan positif signifikan dengan *impulsive buying* (*p* < 0,001). Dari tiga jalur moderasi, *self-control* didukung sebagai moderator yang efektif melemahkan pengaruh *speculative motive* (*b* = −0,185; *p* OLS = 0,001; *p* HC3 = 0,017); moderasi pada jalur *hedonic motivation* bersifat borderline (*b* = −0,117; *p* OLS = 0,030; *p* HC3 = 0,062), sedangkan pada jalur *desire for completeness* belum terdapat bukti moderasi pada sampel ini (*b* = −0,062; *p* OLS = 0,239; *p* HC3 = 0,271). Temuan ini menegaskan bahwa penguatan kendali diri dan literasi anggaran berperan menahan dorongan spekulatif dan hedonis, sementara dorongan menutup celah koleksi bekerja konsisten lintas tingkat kontrol diri."
+            "Penelitian menggunakan pendekatan kuantitatif asosiatif dengan desain survei *cross-sectional* dan teknik *purposive sampling* terhadap WNI berusia minimal 17 tahun yang berdomisili atau beraktivitas di Jakarta Barat serta pernah membeli *booster pack* resmi dalam 12 bulan terakhir. Dari 341 baris respons mentah yang terkumpul pada 8–23 Desember 2026, 8 respons tidak lolos penyaringan standar sehingga diperoleh sampel utama bersih sebanyak *N* = 333 responden (melampaui ambang desain minimal 111 responden menurut Green, 1991 dan Cohen, 1988), disertai sub-sampel uji sensitivitas *N* = 303 responden tanpa 30 kontradiksi S4–P4. Data dianalisis menggunakan *Moderated Regression Analysis* (MRA) dua tahap berbasis *mean-centering* (Aiken & West, 1991; Hayes, 2018) dengan pendamping *standard error* robust HC3 serta uji ketahanan *Weighted Least Squares* (WLS).",
+            "Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama (α ≥ 0,899), bebas multikolinearitas (VIF ≤ 1,092), berdistribusi residual normal (Shapiro-Wilk *p* = 0,113), dan homoskedastis (Breusch-Pagan *p* = 0,656; Glejser *p* = 0,716); meski blok suku kuadratik tidak signifikan (*p* = 0,236), uji RESET mengindikasikan kelengkungan fungsional (*p* < 0,001) sehingga kontrol kuadratik HC3 dan WLS tetap digunakan sebagai pelindung inferensi. Pada Model 1 aditif, *R*² = 0,5539; penambahan blok interaksi pada Model 2 meningkatkan *R*² menjadi 0,6589 (*Adjusted R*² = 0,6515; Δ*R*² = 0,1049; *F*(3, 325) = 33,323; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,467; *p* < 0,001) dan *speculative motive* (*b* = 0,315; *p* < 0,001) berhubungan positif signifikan dengan *impulsive buying*, sedangkan *desire for completeness* tidak menunjukkan hubungan langsung signifikan (*b* = −0,013; *p* = 0,708). Pada jalur moderasi, *self-control* terbukti kokoh melemahkan kaitan *hedonic motivation* (*b* = −0,159; *p* OLS = 0,0001; *p* HC3 < 0,001) maupun *speculative motive* (*b* = −0,342; *p* < 0,001) terhadap *impulsive buying*, sementara belum terdapat bukti moderasi pada jalur *desire for completeness* (*b* = −0,032; *p* OLS = 0,463; *p* HC3 = 0,406)."
         ]:
             p_abs = doc.add_paragraph()
             p_abs.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -1576,15 +1580,15 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         make_run_pure_black(rj5, "Times New Roman", Pt(12), bold=True)
 
         for p_abs_en_text in [
-            "This study empirically examines the associations of hedonic motivation, desire for completeness, and speculative motive with impulsive buying of official Indonesian physical Pokémon Trading Card Game (Pokémon TCG) booster packs among consumers in West Jakarta, and evaluates the moderating role of self-control.",
-            "Using an associative quantitative cross-sectional survey with purposive sampling, primary data were gathered from Indonesian citizens aged 17 and above residing or transacting in West Jakarta who purchased official booster packs within the past 12 months. From 328 frozen raw entries, 8 entries failed the standard screening, yielding a clean primary sample of N = 320 respondents (exceeding the minimum design threshold of 111 respondents per Green, 1991 and Cohen, 1988) alongside an N = 301 sensitivity subsample. Data were analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) (Aiken & West, 1991; Hayes, 2018) with HC3 robust standard errors and Weighted Least Squares (WLS) checks.",
-            "All 27 items met validity and reliability criteria in the primary sample (α ≥ 0.926), with normal residuals and no multicollinearity; the Breusch-Pagan test indicated heteroscedasticity, so HC3 robust standard errors and WLS estimates served as the inferential safeguards. Model 1 achieved R² = 0.4885, and adding the interaction block in Model 2 raised R² to 0.5361 (Adjusted R² = 0.5256; ΔR² = 0.0476; F(3, 312) = 10.662; p < 0.001). Hedonic motivation (b = 0.398), desire for completeness (b = 0.411), and speculative motive (b = 0.277) were positively associated with impulsive buying (p < 0.001). Among the three moderation paths, self-control was supported as an effective moderator weakening the speculative-motive path (b = −0.185, p OLS = 0.001, p HC3 = 0.017); moderation on the hedonic-motivation path was borderline (b = −0.117, p OLS = 0.030, p HC3 = 0.062), while no moderation evidence was found for the desire-for-completeness path in this sample (b = −0.062, p OLS = 0.239, p HC3 = 0.271). These results highlight the role of personal budgeting discipline in curbing speculative and hedonic impulses, while the drive to close collection gaps operates consistently across self-control levels."
+            "This study examines the associations of hedonic motivation, desire for completeness, and speculative motive with impulsive buying of official Indonesian physical Pokémon Trading Card Game (Pokémon TCG) booster packs in West Jakarta, and evaluates the moderating role of self-control.",
+            "Using an associative quantitative cross-sectional survey (purposive sampling), primary data were collected from Indonesian citizens aged 17+ residing or transacting in West Jakarta who bought official booster packs within 12 months. From 341 raw entries (Dec 8–23, 2026), screening removed 8 non-eligible rows, leaving N = 333 primary respondents (exceeding the minimum 111-respondent threshold; Green, 1991; Cohen, 1988) plus an N = 303 sensitivity subsample excluding 30 S4–P4 contradictions, analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) with HC3 robust standard errors and WLS.",
+            "All 27 items passed validity and reliability (α ≥ 0.899), normality (Shapiro-Wilk p = 0.113), VIF (≤ 1.092), and homoscedasticity checks (Breusch-Pagan p = 0.656); quadratic blocks were non-significant (p = 0.236), while RESET (p < 0.001) was guarded with HC3 quadratic controls and WLS. Model 1 R² = 0.5539 rose in Model 2 to R² = 0.6589 (Adj. R² = 0.6515; ΔR² = 0.1049; F(3, 325) = 33.323; p < 0.001). Hedonic motivation (b = 0.467, p < 0.001) and speculative motive (b = 0.315, p < 0.001) related positively to impulsive buying, while desire for completeness was non-significant (b = −0.013, p = 0.708). Self-control robustly weakened hedonic motivation (b = −0.159, p OLS = 0.0001, p HC3 < 0.001) and speculative motive (b = −0.342, p < 0.001), with no moderation evidence for completeness (b = −0.032, p OLS = 0.463, p HC3 = 0.406)."
         ]:
             p_abs_en = doc.add_paragraph()
             p_abs_en.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             p_abs_en.paragraph_format.line_spacing = 1.0
             p_abs_en.paragraph_format.space_before = Pt(0)
-            p_abs_en.paragraph_format.space_after = Pt(0)
+            p_abs_en.paragraph_format.space_after = Pt(1)
             p_abs_en.paragraph_format.first_line_indent = Cm(1.25)
             r_abs_en = p_abs_en.add_run(p_abs_en_text)
             make_run_pure_black(r_abs_en, "Times New Roman", Pt(12), italic=True)
@@ -1592,8 +1596,8 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         p_kw_en = doc.add_paragraph()
         p_kw_en.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p_kw_en.paragraph_format.line_spacing = 1.0
-        p_kw_en.paragraph_format.space_before = Pt(0)
-        p_kw_en.paragraph_format.space_after = Pt(0)
+        p_kw_en.paragraph_format.space_before = Pt(2)
+        p_kw_en.paragraph_format.space_after = Pt(2)
         p_kw_en.paragraph_format.first_line_indent = Cm(0)
         r_kw_en_pre = p_kw_en.add_run("Keywords: ")
         make_run_pure_black(r_kw_en_pre, "Times New Roman", Pt(12), bold=True, italic=True)
@@ -1607,17 +1611,17 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         remove_table_borders(tbl_abs_sig)
         for c_idx, (role_lbl, name_lbl, id_lbl) in enumerate([
             ("Mahasiswa", "(Arthur Reezan)", "NIM: 312023002"),
-            ("Dosen Pembimbing", "(Dr. Fredella Colline, S.E., M.M., CFP®, PFM, CHCP-A)", "NIDN: [NIDN_DOSEN]"),
+            ("Dosen Pembimbing", "(Dr. Fredella Colline, S.E., M.M., CFP®, PFM, CHCP-A)", "NIDN: _________________"),
         ]):
             cell = tbl_abs_sig.rows[0].cells[c_idx]
             set_cell_margins(cell, top=0, bottom=0, left=0, right=0)
             p_s = cell.paragraphs[0]
             p_s.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            p_s.paragraph_format.space_before = Pt(0)
+            p_s.paragraph_format.space_before = Pt(4)
             p_s.paragraph_format.space_after = Pt(0)
             p_s.paragraph_format.line_spacing = 1.0
             p_s.paragraph_format.first_line_indent = Cm(0)
-            make_run_pure_black(p_s.add_run(f"{role_lbl}\n\n"), "Times New Roman", Pt(12))
+            make_run_pure_black(p_s.add_run(f"{role_lbl}\n"), "Times New Roman", Pt(12))
             make_run_pure_black(p_s.add_run(f"{name_lbl}\n"), "Times New Roman", Pt(12), bold=True)
             make_run_pure_black(p_s.add_run(id_lbl), "Times New Roman", Pt(12))
 
@@ -1688,14 +1692,14 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("      2.2.2 Variabel Independen (X1): Motivasi Hedonis (Hedonic Motivation)", "18"),
         ("      2.2.3 Variabel Independen (X2): Hasrat Kelengkapan Koleksi (Desire for Completeness)", "19"),
         ("      2.2.4 Variabel Independen (X3): Motif Spekulasi Finansial (Speculative Motive)", "19"),
-        ("      2.2.5 Variabel Moderasi (M): Kontrol Diri (Self-Control)", "19"),
+        ("      2.2.5 Variabel Moderasi (M): Kontrol Diri (Self-Control)", "20"),
         ("  2.3 Penelitian Sebelumnya", "20"),
         ("  2.4 Pengembangan Hipotesis", "22"),
         ("      2.4.1 Pengaruh Hedonic Motivation terhadap Impulsive Buying", "22"),
         ("      2.4.2 Pengaruh Desire for Completeness terhadap Impulsive Buying", "23"),
         ("      2.4.3 Pengaruh Speculative Motive terhadap Impulsive Buying", "24"),
         ("      2.4.4 Pengaruh Moderasi Self-Control terhadap Hubungan Hedonic Motivation dan Impulsive Buying", "25"),
-        ("      2.4.5 Pengaruh Moderasi Self-Control terhadap Hubungan Desire for Completeness dan Impulsive Buying", "25"),
+        ("      2.4.5 Pengaruh Moderasi Self-Control terhadap Hubungan Desire for Completeness dan Impulsive Buying", "26"),
         ("      2.4.6 Pengaruh Moderasi Self-Control terhadap Hubungan Speculative Motive dan Impulsive Buying", "26"),
         ("  2.5 Rerangka Penelitian", "27"),
         ("BAB III METODE PENELITIAN", "29"),
@@ -1704,15 +1708,15 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("  3.2 Populasi dan Sampel", "30"),
         ("      3.2.1 Populasi dan Identifikasi Sumber Komunitas", "30"),
         ("      3.2.2 Sampel dan Justifikasi Kriteria Inklusi", "31"),
-        ("      3.2.3 Prosedur Distribusi Kuesioner: Pendekatan Gabungan Dua Jalur (Daring dan Luring)", "34"),
-        ("      3.2.4 Penentuan Ukuran Sampel", "35"),
-        ("      3.2.5 Justifikasi Komparatif Pemilihan Teknik Sampling", "36"),
+        ("      3.2.3 Prosedur Distribusi Kuesioner: Pendekatan Gabungan Dua Jalur (Daring dan Luring)", "33"),
+        ("      3.2.4 Penentuan Ukuran Sampel", "34"),
+        ("      3.2.5 Justifikasi Komparatif Pemilihan Teknik Sampling", "35"),
         ("  3.3 Model Penelitian", "36"),
-        ("  3.4 Operasionalisasi Variabel", "38"),
+        ("  3.4 Operasionalisasi Variabel", "37"),
         ("  3.5 Metode Analisis Data", "40"),
         ("      3.5.1 Justifikasi Komparatif Pemilihan Metode Analisis", "40"),
         ("  3.6 Diagram Alur Penelitian", "43"),
-        ("  3.7 Jadwal Pelaksanaan Penelitian", "45"),
+        ("  3.7 Jadwal Pelaksanaan Penelitian", "44"),
         ("BAB IV HASIL PENELITIAN DAN PEMBAHASAN", "46"),
         ("  4.1 Gambaran Umum Responden dan Statistik Deskriptif", "46"),
         ("      4.1.1 Alur Penyaringan Sampel", "46"),
@@ -1722,32 +1726,34 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("      4.2.1 Uji Coba Terbatas (Pilot Test)", "51"),
         ("      4.2.2 Uji Validitas Sampel Penelitian Utama", "52"),
         ("  4.3 Hasil Uji Reliabilitas Instrumen", "53"),
-        ("  4.4 Hasil Uji Asumsi Klasik", "54"),
-        ("      4.4.1 Uji Normalitas Residual", "54"),
-        ("      4.4.2 Uji Multikolinearitas", "54"),
-        ("      4.4.3 Uji Heteroskedastisitas dan Linearitas", "55"),
-        ("  4.5 Hasil Pengujian Hipotesis", "57"),
-        ("      4.5.1 Estimasi Regresi Hirarkis MRA Dua Tahap", "57"),
-        ("      4.5.2 Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi (R²)", "57"),
-        ("      4.5.3 Uji Parsial (Uji Statistik t) dan Rekapitulasi Putusan Hipotesis", "58"),
-        ("      4.5.4 Analisis Kemiringan Bersyarat (Simple Slopes)", "60"),
-        ("      4.5.5 Uji Ketahanan Empiris (Robustness Check)", "61"),
-        ("  4.6 Pembahasan Hasil Penelitian", "62"),
-        ("      4.6.1 Pengaruh Hedonic Motivation terhadap Impulsive Buying", "62"),
-        ("      4.6.2 Pengaruh Desire for Completeness terhadap Impulsive Buying", "63"),
-        ("      4.6.3 Pengaruh Speculative Motive terhadap Impulsive Buying", "64"),
-        ("      4.6.4 Peran Moderasi Self-Control pada Hubungan Hedonic Motivation dan Impulsive Buying", "64"),
-        ("      4.6.5 Peran Moderasi Self-Control pada Hubungan Desire for Completeness dan Impulsive Buying", "65"),
-        ("      4.6.6 Peran Moderasi Self-Control pada Hubungan Speculative Motive dan Impulsive Buying", "66"),
-        ("      4.6.7 Keterbatasan Metodologis Pengolahan Data", "66"),
-        ("BAB V PENUTUP", "68"),
-        ("  5.1 Kesimpulan", "68"),
-        ("  5.2 Implikasi Penelitian", "69"),
-        ("      5.2.1 Implikasi Teoretis", "69"),
-        ("      5.2.2 Implikasi Manajerial dan Praktis", "69"),
-        ("  5.3 Keterbatasan Penelitian", "70"),
-        ("  5.4 Saran", "71"),
-        ("DAFTAR PUSTAKA", "72")
+        ("      4.3.1 Uji Validitas Diskriminan, Validitas Konvergen, dan Common Method Bias", "54"),
+        ("  4.4 Hasil Uji Asumsi Klasik", "55"),
+        ("      4.4.1 Uji Normalitas Residual", "55"),
+        ("      4.4.2 Uji Multikolinearitas", "56"),
+        ("      4.4.3 Uji Heteroskedastisitas dan Linearitas", "57"),
+        ("  4.5 Hasil Pengujian Hipotesis", "58"),
+        ("      4.5.1 Estimasi Regresi Hirarkis MRA Dua Tahap", "58"),
+        ("      4.5.2 Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi (R²)", "58"),
+        ("      4.5.3 Uji Parsial (Uji Statistik t) dan Rekapitulasi Putusan Hipotesis", "59"),
+        ("      4.5.4 Analisis Kemiringan Bersyarat (Simple Slopes)", "61"),
+        ("      4.5.5 Uji Ketahanan Empiris (Robustness Check)", "62"),
+        ("  4.6 Pembahasan Hasil Penelitian", "65"),
+        ("      4.6.1 Pengaruh Hedonic Motivation terhadap Impulsive Buying", "65"),
+        ("      4.6.2 Pengaruh Desire for Completeness terhadap Impulsive Buying", "66"),
+        ("      4.6.3 Pengaruh Speculative Motive terhadap Impulsive Buying", "67"),
+        ("      4.6.4 Peran Moderasi Self-Control pada Hubungan Hedonic Motivation dan Impulsive Buying", "67"),
+        ("      4.6.5 Peran Moderasi Self-Control pada Hubungan Desire for Completeness dan Impulsive Buying", "68"),
+        ("      4.6.6 Peran Moderasi Self-Control pada Hubungan Speculative Motive dan Impulsive Buying", "69"),
+        ("      4.6.7 Keterbatasan Metodologis Pengolahan Data", "69"),
+        ("BAB V PENUTUP", "71"),
+        ("  5.1 Kesimpulan", "71"),
+        ("  5.2 Implikasi Penelitian", "72"),
+        ("      5.2.1 Implikasi Teoretis", "72"),
+        ("      5.2.2 Implikasi Manajerial dan Praktis", "73"),
+        ("  5.3 Keterbatasan Penelitian", "73"),
+        ("  5.4 Saran", "73"),
+        ("DAFTAR PUSTAKA", "75"),
+        ("LAMPIRAN", "81")
     ]
 
     toc_items = toc_items_nobab3 if skip_chapter3 else toc_items_full
@@ -1796,23 +1802,26 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
     lot_items_full = [
         ("Tabel 2.1", "Ringkasan Penelitian Sebelumnya", "20"),
         ("Tabel 3.1", "Skala Pengukuran Likert 5 Poin", "29"),
-        ("Tabel 3.2", "Operasionalisasi Variabel Penelitian", "38"),
-        ("Tabel 3.3", "Jadwal Pelaksanaan Kegiatan Penelitian (Tahun 2026)", "45"),
+        ("Tabel 3.2", "Operasionalisasi Variabel Penelitian", "37"),
+        ("Tabel 3.3", "Jadwal Pelaksanaan Kegiatan Penelitian (Tahun 2026)", "44"),
         ("Tabel 4.1", "Rekapitulasi Alur Penyaringan dan Kecukupan Sampel Penelitian", "47"),
-        ("Tabel 4.2", "Profil Demografi dan Karakteristik Transaksi Responden (N = 320)", "48"),
-        ("Tabel 4.3", "Statistik Deskriptif Sebaran Jawaban per Butir Pernyataan (N = 320)", "49"),
-        ("Tabel 4.4", "Statistik Deskriptif Variabel Penelitian (Skor Komposit, N = 320)", "51"),
+        ("Tabel 4.2", "Profil Demografi dan Karakteristik Transaksi Responden (N = 333)", "48"),
+        ("Tabel 4.3", "Statistik Deskriptif Sebaran Jawaban per Butir Pernyataan (N = 333)", "49"),
+        ("Tabel 4.4", "Statistik Deskriptif Variabel Penelitian (Skor Komposit, N = 333)", "51"),
         ("Tabel 4.5", "Hasil Uji Validitas Butir Uji Coba Terbatas (Pilot Test, N = 30)", "51"),
-        ("Tabel 4.6", "Hasil Uji Validitas Butir Sampel Penelitian Utama (N = 320)", "53"),
+        ("Tabel 4.6", "Hasil Uji Validitas Butir Sampel Penelitian Utama (N = 333)", "52"),
         ("Tabel 4.7", "Hasil Uji Reliabilitas Konsistensi Internal (Cronbach's Alpha)", "54"),
-        ("Tabel 4.8", "Hasil Uji Normalitas Residual Model 2 (N = 320)", "54"),
-        ("Tabel 4.9", "Hasil Uji Multikolinearitas (Tolerance dan VIF) Model 1 dan Model 2", "55"),
-        ("Tabel 4.10", "Hasil Uji Heteroskedastisitas dan Uji Linearitas Model (N = 320)", "56"),
-        ("Tabel 4.11", "Ringkasan Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi (N = 320)", "58"),
-        ("Tabel 4.12", "Hasil Estimasi Koefisien MRA Dua Tahap dan Uji Parsial (OLS dan Robust HC3, N = 320)", "59"),
-        ("Tabel 4.13", "Rekapitulasi Pengujian Hipotesis Penelitian (H1–H6, N = 320)", "59"),
-        ("Tabel 4.14", "Analisis Kemiringan Bersyarat (Simple Slopes) pada Tiga Taraf Self-Control (N = 320)", "60"),
-        ("Tabel 4.15", "Perbandingan Uji Ketahanan Empiris (Robustness Check)\nEmpat Spesifikasi", "62")
+        ("Tabel 4.8", "Matriks Korelasi Konstruk, Fornell-Larcker (√AVE), dan Rasio HTMT (N = 333)", "55"),
+        ("Tabel 4.9", "Hasil Uji Normalitas Residual Model 2 (N = 333)", "55"),
+        ("Tabel 4.10", "Hasil Uji Multikolinearitas (Tolerance dan VIF) Model 1 dan Model 2", "56"),
+        ("Tabel 4.11", "Hasil Uji Heteroskedastisitas dan Uji Linearitas Model (N = 333)", "57"),
+        ("Tabel 4.12", "Ringkasan Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi (N = 333)", "59"),
+        ("Tabel 4.13", "Hasil Estimasi Koefisien MRA Dua Tahap dan Uji Parsial (OLS dan Robust HC3, N = 333)", "60"),
+        ("Tabel 4.14", "Rekapitulasi Pengujian Hipotesis Penelitian (H1–H6, N = 333)", "60"),
+        ("Tabel 4.15", "Analisis Kemiringan Bersyarat (Simple Slopes) pada Tiga Taraf Self-Control (N = 333)", "62"),
+        ("Tabel 4.16", "Perbandingan Uji Ketahanan Empiris (Robustness Check) Empat Spesifikasi", "63"),
+        ("Tabel 4.17", "Uji Ketahanan Model Kuadratik Beserta Interaksi Moderasi (HC3, N = 333 dan N = 303)", "64"),
+        ("Tabel 4.18", "Uji Sensitivitas Sub-Sampel Konsisten S4–P4 (N = 303) vs. Sampel Utama (N = 333)", "65")
     ]
     lot_items = lot_items_nobab3 if skip_chapter3 else lot_items_full
     for tab_num, tab_title, tab_page in lot_items:
@@ -1849,8 +1858,8 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("Gambar 1.2", "Pertumbuhan Kumulatif Produksi Kartu Pokémon TCG Global Tahun 2019–2024", "3"),
         ("Gambar 1.3", "Disparitas Harga Pasar Sekunder Kartu Pokémon Mentah (Ungraded) vs. Bersertifikasi PSA 10 Gem Mint Seri Shining Fates", "5"),
         ("Gambar 2.1", "Model Rerangka Konseptual Penelitian", "28"),
-        ("Gambar 3.1", "Diagram Alur Pelaksanaan Penelitian", "44"),
-        ("Gambar 4.1", "Analisis Kemiringan Bersyarat (Simple Slopes) Moderasi Self-Control (N = 320)", "61")
+        ("Gambar 3.1", "Diagram Alur Pelaksanaan Penelitian", "43"),
+        ("Gambar 4.1", "Analisis Kemiringan Bersyarat (Simple Slopes) Moderasi Self-Control (N = 333)", "62")
     ]
     lof_items = lof_items_nobab3 if skip_chapter3 else lof_items_full
     for fig_num, fig_title, fig_page in lof_items:
@@ -1894,8 +1903,8 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
     with open(md_file, "r", encoding="utf-8") as f:
         md_text = f.read()
 
-    # Split markdown into BAB I/1, BAB II/2, BAB III/3, and DAFTAR PUSTAKA
-    parts = re.split(r'\n#+\s+(BAB\s+(?:\d+|[IVXLCDM]+).*?|DAFTAR PUSTAKA.*?)\n', md_text)
+    # Split markdown into BAB I/1..V/5, DAFTAR PUSTAKA, and LAMPIRAN
+    parts = re.split(r'\n#+\s+(BAB\s+(?:\d+|[IVXLCDM]+).*?|DAFTAR PUSTAKA.*?|LAMPIRAN.*?)\n', md_text)
     
     has_inserted_fig11 = False
     has_inserted_fig12 = False
@@ -1918,6 +1927,8 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         print(f"    -> Building: {sec_header}")
         if sec_header.startswith("BAB"):
             add_heading_1(doc, sec_header, page_break=False if idx == 1 else True)
+        elif "LAMPIRAN" in sec_header:
+            add_heading_1(doc, "LAMPIRAN", page_break=True)
         elif "DAFTAR PUSTAKA" in sec_header:
             add_heading_1(doc, "DAFTAR PUSTAKA", page_break=True)
             dp_paras = build_daftar_pustaka(doc, sec_content) or []
@@ -2010,7 +2021,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                         p_src.paragraph_format.space_before = Pt(0)
                         p_src.paragraph_format.space_after = Pt(12)
                         p_src.paragraph_format.first_line_indent = Cm(0)
-                        r_s = p_src.add_run("Sumber: Statista Research dan Laporan Keuangan Tahunan Korporat (2024).")
+                        r_s = p_src.add_run("Sumber: Statista Research (terbit Februari 2021; diakses 18 September 2026) dan laporan keuangan tahunan korporat.")
                         r_s.font.size = Pt(10)
                         r_s.font.italic = True
 
@@ -2078,7 +2089,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                         p_src.paragraph_format.space_after = Pt(12)
                         p_src.paragraph_format.first_line_indent = Cm(0)
                         p_src.paragraph_format.keep_with_next = False
-                        r_s = p_src.add_run("Sumber: PriceCharting Market Database – Pokémon Shining Fates Price Guide (2024).")
+                        r_s = p_src.add_run("Sumber: PriceCharting (2024; snapshot edisi Inggris, N = 5 kartu contoh, diakses 18 September 2026). Ungraded = harga pasar kartu mentah; PSA 10 = bersertifikasi Gem Mint; data ilustratif dan volatil.")
                         make_run_pure_black(r_s, "Times New Roman", Pt(10), italic=True)
 
                 # 4. Gambar 2.1 (Kerangka Pemikiran)
@@ -2108,7 +2119,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                         p_src.paragraph_format.space_before = Pt(0)
                         p_src.paragraph_format.space_after = Pt(12)
                         p_src.paragraph_format.first_line_indent = Cm(0)
-                        r_s = p_src.add_run("Keterangan: Garis lurus menunjukkan pengaruh langsung (H1, H2, H3); Garis putus-putus menunjukkan efek moderasi kontrol diri (H4, H5, H6).")
+                        r_s = p_src.add_run("Keterangan: Garis lurus menunjukkan pengaruh langsung (H1, H2, H3); garis putus-putus menunjukkan jalur moderasi Self-Control (H4, H5, H6) yang diuji dua arah secara netral tanpa mengunci tanda arah sebelumnya.")
                         r_s.font.size = Pt(10)
                         r_s.font.italic = True
 
@@ -2165,7 +2176,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                         p_cap.paragraph_format.keep_together = True
                         parse_markdown_runs(
                             p_cap,
-                            "Gambar 4.1. Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* (*N* = 320)",
+                            "Gambar 4.1. Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* (*N* = 333)",
                             base_size=Pt(12),
                             base_bold=True,
                         )
@@ -2241,7 +2252,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                     p_src.paragraph_format.space_before = Pt(0)
                     p_src.paragraph_format.space_after = Pt(12)
                     p_src.paragraph_format.first_line_indent = Cm(0)
-                    r_s = p_src.add_run("Sumber: Statista Research dan Laporan Keuangan Tahunan Korporat (2024).")
+                    r_s = p_src.add_run("Sumber: Statista Research (terbit Februari 2021; diakses 18 September 2026) dan laporan keuangan tahunan korporat.")
                     r_s.font.size = Pt(10)
                     r_s.font.italic = True
                 line_idx += 1
@@ -2325,7 +2336,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                     p_src.paragraph_format.space_after = Pt(12)
                     p_src.paragraph_format.first_line_indent = Cm(0)
                     p_src.paragraph_format.keep_with_next = False
-                    r_s = p_src.add_run("Sumber: PriceCharting Market Database – Pokémon Shining Fates Price Guide (2024).")
+                    r_s = p_src.add_run("Sumber: PriceCharting (2024; snapshot edisi Inggris, N = 5 kartu contoh, diakses 18 September 2026). Ungraded = harga pasar kartu mentah; PSA 10 = bersertifikasi Gem Mint; data ilustratif dan volatil.")
                     make_run_pure_black(r_s, "Times New Roman", Pt(10), italic=True)
                 line_idx += 1
                 while line_idx < len(lines):
@@ -2363,7 +2374,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                     p_src.paragraph_format.space_before = Pt(0)
                     p_src.paragraph_format.space_after = Pt(12)
                     p_src.paragraph_format.first_line_indent = Cm(0)
-                    r_s = p_src.add_run("Keterangan: Garis lurus menunjukkan pengaruh langsung (H1, H2, H3); Garis putus-putus menunjukkan efek moderasi kontrol diri (H4, H5, H6).")
+                    r_s = p_src.add_run("Keterangan: Garis lurus menunjukkan pengaruh langsung (H1, H2, H3); garis putus-putus menunjukkan jalur moderasi Self-Control (H4, H5, H6) yang diuji dua arah secara netral tanpa mengunci tanda arah sebelumnya.")
                     r_s.font.size = Pt(10)
                     r_s.font.italic = True
 
@@ -2371,7 +2382,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                 line_idx += 1
                 while line_idx < len(lines):
                     nxt = lines[line_idx].strip()
-                    if nxt.startswith('*Keterangan') or nxt.startswith('Keterangan') or nxt.startswith('---') or not nxt:
+                    if nxt.startswith('*Keterangan') or nxt.startswith('Keterangan') or nxt.startswith('**Gambar 2.1') or nxt.startswith('Gambar 2.1') or nxt.startswith('---') or not nxt:
                         line_idx += 1
                     else:
                         break
@@ -2440,7 +2451,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                     p_cap.paragraph_format.keep_together = True
                     parse_markdown_runs(
                         p_cap,
-                        "Gambar 4.1. Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* (*N* = 188)",
+                        "Gambar 4.1. Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* (*N* = 333)",
                         base_size=Pt(12),
                         base_bold=True,
                     )
@@ -2473,12 +2484,12 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                 peek = line_idx
                 while peek < len(lines) and not lines[peek].strip():
                     peek += 1
-                has_src = peek < len(lines) and (lines[peek].strip().startswith('*Sumber') or lines[peek].strip().startswith('Sumber') or lines[peek].strip().startswith('*Keterangan'))
+                has_src = peek < len(lines) and (lines[peek].strip().startswith('*Sumber') or lines[peek].strip().startswith('Sumber') or lines[peek].strip().startswith('*Keterangan') or lines[peek].strip().startswith('*Catatan') or lines[peek].strip().startswith('Catatan:'))
                 build_apa7_table(doc, table_lines, has_source_following=has_src)
                 continue
 
-            # Table / Figure Source Note Detection (*Sumber: ...* or *Keterangan: ...*)
-            if line_str.startswith('*Sumber:') or line_str.startswith('Sumber:') or line_str.startswith('*Keterangan:'):
+            # Table / Figure Source Note Detection (*Sumber: ...*, *Keterangan: ...*, *Catatan: ...*)
+            if line_str.startswith('*Sumber:') or line_str.startswith('Sumber:') or line_str.startswith('*Keterangan:') or line_str.startswith('*Catatan:') or line_str.startswith('Catatan:'):
                 p_src = doc.add_paragraph()
                 p_src.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 p_src.paragraph_format.space_before = Pt(2)
@@ -2486,8 +2497,13 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                 p_src.paragraph_format.line_spacing = 1.15
                 p_src.paragraph_format.first_line_indent = Cm(0)
                 p_src.paragraph_format.keep_with_next = False
-                clean_src = clean_academic_text(line_str)
-                parse_markdown_runs(p_src, clean_src, base_size=Pt(10))
+                src_raw = line_str
+                src_italic = False
+                if src_raw.startswith('*') and src_raw.endswith('*') and not src_raw.startswith('**'):
+                    src_raw = src_raw[1:-1]
+                    src_italic = True
+                clean_src = clean_academic_text(src_raw)
+                parse_markdown_runs(p_src, clean_src, base_size=Pt(10), base_italic=src_italic)
                 line_idx += 1
                 continue
 
@@ -2631,9 +2647,9 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
                     build_tabel_jadwal(doc)
                     continue
 
-            # Table Caption Detection in Markdown (**Tabel X.Y ...**)
-            if re.match(r'^\*{0,2}Tabel\s+\d+\.\d+', line_str):
-                cap_norm = re.sub(r'^(\*{0,2}Tabel\s+\d+\.\d+)(?!\.)\s+', r'\1. ', line_str)
+            # Table / Appendix Caption Detection in Markdown (**Tabel X.Y ...** or **Lampiran 1A ...**)
+            if re.match(r'^\*{0,2}(?:Tabel\s+\d+\.\d+|Lampiran\s+\d+[A-Za-z]?)', line_str):
+                cap_norm = re.sub(r'^(\*{0,2}(?:Tabel\s+\d+\.\d+|Lampiran\s+\d+[A-Za-z]?))(?!\.)\s+', r'\1. ', line_str)
                 p_tcap = add_body_paragraph(doc, cap_norm, indent=False)
                 p_tcap.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 p_tcap.paragraph_format.space_before = Pt(12)
@@ -2985,6 +3001,16 @@ def _get_table_col_widths_and_align(data_rows, num_cols):
             widths_cm = [3.8, 5.8, 2.2, 2.2]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER]
             return widths_cm, aligns
+        elif h0 == 'kode' and 'aspek' in h1:
+            # Lampiran 1A
+            widths_cm = [1.3, 3.0, 6.2, 3.5]
+            aligns = [WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT]
+            return widths_cm, aligns
+        elif h0 == 'kode' and 'variabel' in h1:
+            # Lampiran 1B
+            widths_cm = [1.3, 2.5, 6.5, 3.7]
+            aligns = [WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT]
+            return widths_cm, aligns
         else:
             widths_cm = [2.5, 4.0, 6.0, 1.5]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER]
@@ -2996,17 +3022,17 @@ def _get_table_col_widths_and_align(data_rows, num_cols):
             aligns = [WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT]
             return widths_cm, aligns
         elif 'metode pengujian' in h0:
-            # Tabel 4.8
+            # Tabel 4.9
             widths_cm = [3.6, 2.2, 1.2, 2.2, 4.8]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.LEFT]
             return widths_cm, aligns
         elif 'spesifikasi model' in h0:
-            # Tabel 4.9
+            # Tabel 4.10
             widths_cm = [3.2, 4.6, 2.1, 1.9, 2.2]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER]
             return widths_cm, aligns
         elif 'jenis pengujian' in h0:
-            # Tabel 4.10
+            # Tabel 4.11
             widths_cm = [2.8, 3.6, 2.7, 1.7, 3.2]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.LEFT]
             return widths_cm, aligns
@@ -3016,15 +3042,25 @@ def _get_table_col_widths_and_align(data_rows, num_cols):
             widths_cm = [1.7, 1.7, 2.3, 3.3, 2.2, 2.8]
             aligns = [WD_ALIGN_PARAGRAPH.CENTER] * 6
             return widths_cm, aligns
+        elif 'konstruk' in h0 and 'ave' in h0:
+            # Tabel 4.8
+            widths_cm = [4.5, 1.9, 1.9, 1.9, 1.9, 1.9]
+            aligns = [WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 5
+            return widths_cm, aligns
         elif 'variabel penelitian' in h0:
             # Tabel 4.7
             widths_cm = [3.9, 1.3, 2.2, 2.3, 1.9, 2.4]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 5
             return widths_cm, aligns
         elif h0 == 'hipotesis':
-            # Tabel 4.15
+            # Tabel 4.16
             widths_cm = [2.0, 2.2, 2.2, 3.3, 2.2, 2.1]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 5
+            return widths_cm, aligns
+        elif 'indikator' in h0:
+            # Tabel 4.18
+            widths_cm = [2.6, 2.0, 2.0, 2.2, 2.2, 3.0]
+            aligns = [WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 4 + [WD_ALIGN_PARAGRAPH.LEFT]
             return widths_cm, aligns
     elif num_cols == 7:
         if h0 == 'konstruk':
@@ -3038,23 +3074,28 @@ def _get_table_col_widths_and_align(data_rows, num_cols):
             aligns = [WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 6
             return widths_cm, aligns
         elif h0 == 'model':
-            # Tabel 4.11
+            # Tabel 4.12
             widths_cm = [4.1, 1.5, 2.0, 1.5, 1.8, 1.4, 1.7]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 6
             return widths_cm, aligns
         elif h0 == 'h':
-            # Tabel 4.13
+            # Tabel 4.14
             widths_cm = [0.8, 5.0, 1.4, 1.5, 1.5, 2.0, 1.8]
             aligns = [WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 5
             return widths_cm, aligns
+        elif h0 == 'prediktor':
+            # Tabel 4.17
+            widths_cm = [2.6, 1.8, 2.0, 2.0, 1.8, 1.9, 1.9]
+            aligns = [WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 6
+            return widths_cm, aligns
     elif num_cols == 9:
         if h0 == 'model':
-            # Tabel 4.12
+            # Tabel 4.13
             widths_cm = [1.45, 2.15, 1.45, 1.45, 1.55, 1.50, 1.45, 1.55, 1.45]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 7
             return widths_cm, aligns
         elif h0 == 'jalur':
-            # Tabel 4.14
+            # Tabel 4.15
             widths_cm = [1.55, 2.25, 1.45, 1.40, 1.50, 1.45, 1.40, 1.50, 1.50]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 7
             return widths_cm, aligns
@@ -3104,9 +3145,15 @@ def build_apa7_table(doc, table_lines, has_source_following=False):
         hdr_size, body_size = Pt(9.5), Pt(9.0)
         pad_lr = 100
 
+    last_row_idx = len(data_rows) - 1
     for r_idx, row in enumerate(data_rows):
         tbl_row = tbl.rows[r_idx]
+        trPr = tbl_row._tr.get_or_add_trPr()
+        if trPr.find(qn('w:cantSplit')) is None:
+            trPr.append(OxmlElement('w:cantSplit'))
         is_header = (r_idx == 0)
+        if is_header and trPr.find(qn('w:tblHeader')) is None:
+            trPr.append(OxmlElement('w:tblHeader'))
         for c_idx, cell_text in enumerate(row[:num_cols]):
             cell = tbl_row.cells[c_idx]
             set_cell_margins(cell, top=70 if num_cols >= 6 else 80, bottom=70 if num_cols >= 6 else 80, left=pad_lr, right=pad_lr)
@@ -3122,10 +3169,14 @@ def build_apa7_table(doc, table_lines, has_source_following=False):
             p.paragraph_format.space_after = Pt(0)
             p.paragraph_format.line_spacing = 1.15
             p.paragraph_format.first_line_indent = Cm(0)
+            if is_header or (r_idx == last_row_idx and has_source_following):
+                p.paragraph_format.keep_with_next = True
 
             # Parse bold / italics with complete markdown tokenizer & pure black enforcement
             clean_cell = clean_academic_text(cell_text)
             clean_cell = re.sub(r'<\s+0,001', '<\u00A00,001', clean_cell)
+            if is_header and clean_cell.startswith('**') and clean_cell.endswith('**') and '**' not in clean_cell[2:-2]:
+                clean_cell = clean_cell[2:-2]
             parse_markdown_runs(p, clean_cell, base_size=hdr_size if is_header else body_size, base_bold=is_header)
 
     apply_apa7_table_borders(tbl)
@@ -3153,7 +3204,7 @@ def build_tabel_jadwal(doc):
         ("4", "Bimbingan intensif dan revisi naskah penelitian", "", "•", "•", "", "", ""),
         ("5", "Pelaksanaan Seminar Proposal Skripsi", "", "", "•", "", "", ""),
         ("6", "Uji coba instrumen kuesioner (pilot test n = 30)", "", "", "", "•", "", ""),
-        ("7", "Pengumpulan data lapangan survei utama (N = 320)", "", "", "", "•", "•", ""),
+        ("7", "Pengumpulan data lapangan survei utama (N = 333)", "", "", "", "•", "•", ""),
         ("8", "Tabulasi data dan pengolahan statistik (OLS, HC3, WLS)", "", "", "", "", "•", ""),
         ("9", "Penyusunan laporan Bab IV (Analisis) dan Bab V (Penutup)", "", "", "", "", "•", "•"),
         ("10", "Ujian Sidang Tugas Akhir dan Komprehensif", "", "", "", "", "", "•")
@@ -3254,22 +3305,22 @@ def build_tabel_research_gap(doc):
         (
             "5",
             "Moderasi Kontrol Diri pada Motivasi Hedonis",
-            "Lienardy dan Setiawan (2026) (MRA H4 diterima); Katauke *et al.* (2023) (tak langsung).",
-            "Gagal-moderasi Apidana dan Kholifah (2022) (p=0,597) dan Artadita dan Firmialy (2024) (β=0,092, tidak signifikan) + *regulatory failure*.",
+            "Lienardy dan Panasea (2026) (MRA H4 diterima).",
+            "Gagal-moderasi Apidana dan Kholifah (2022) (p=0,597) dan Artadita dan Firmialy (2024) (β=0,092; p=0,113; moderasi ditolak; kontrol kognitif langsung b=-0,347 pada p<0,10).",
             "Ambang intensitas hedonis vs kapasitas pengendalian diri."
         ),
         (
             "6",
             "Moderasi Kontrol Diri pada Hasrat Kelengkapan",
-            "Parsial: Artadita dan Firmialy (2024) (kontrol kognitif; moderasi keseluruhan ditolak); Apidana dan Kholifah (2022) (adjacent).",
-            "Teori Belk (1995); Barasz *et al.* (2017) + Artadita dan Firmialy (2024) H3 ditolak.",
+            "Dukungan tidak langsung/parsial kontrol diri dan regulasi anggaran: Katauke *et al.* (2023) (negatif pada diskonto hiperbolik); Apidana dan Kholifah (2022).",
+            "Teori Belk (1995); Barasz *et al.* (2017) + Artadita dan Firmialy (2024) moderasi keseluruhan ditolak.",
             "Keterikatan koleksi: kasual vs fanatik."
         ),
         (
             "7",
             "Moderasi Kontrol Diri pada Motif Spekulasi",
-            "Tak langsung: Katauke *et al.* (2023) + *Planner-Doer*.",
-            "Teoretis: Shiller (2000); Aryadi dan Lingga (2024) (bukan uji interaksi).",
+            "Analogi regulasi rasional: Katauke *et al.* (2023) (literasi finansial menekan diskonto hiperbolik) + Teori Regulasi Diri Baumeister (2002).",
+            "Teoretis/analogi pasar: Shiller (2000); Aryadi dan Lingga (2024); Colline (2024) (belum menguji interaksi MRA).",
             "*Herding* dan FOMO saat euforia."
         )
     ]
@@ -3889,7 +3940,7 @@ def build_daftar_pustaka(doc, content):
     lines = content.split('\n')
     for line in lines:
         line_str = line.strip()
-        if not line_str or line_str.startswith('#'):
+        if not line_str or line_str.startswith('#') or line_str in ('---', '***'):
             continue
 
         # Strip any leading numbers or bullets (e.g. "1. ", "12. ", "- ", "• ")

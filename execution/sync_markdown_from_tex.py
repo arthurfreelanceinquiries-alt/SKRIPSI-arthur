@@ -92,7 +92,7 @@ def main():
     md_lines.append("**Fakultas Ekonomi dan Bisnis | Program Studi S1 Manajemen**  ")
     md_lines.append("**Konsentrasi:** Manajemen Keuangan  ")
     md_lines.append("**Penulis:** Arthur Reezan (NIM: 312023002)  ")
-    md_lines.append("**Dosen Pembimbing:** Dr. Fredella Colline, S.E., M.M., CFP®, PFM, CHCP-A (NIDN: [NIDN_DOSEN])  ")
+    md_lines.append("**Dosen Pembimbing:** Dr. Fredella Colline, S.E., M.M., CFP®, PFM, CHCP-A  ")
     md_lines.append("")
     md_lines.append("> **Judul Tugas Akhir:**  ")
     md_lines.append("> **PENGARUH *HEDONIC MOTIVATION*, *DESIRE FOR COMPLETENESS*, DAN *SPECULATIVE MOTIVE* TERHADAP *IMPULSIVE BUYING* BOOSTER PACK KARTU POKÉMON TCG DENGAN *SELF-CONTROL* SEBAGAI VARIABEL MODERASI (STUDI PADA KONSUMEN DI JAKARTA BARAT)**  ")
@@ -156,6 +156,7 @@ def main():
     md_lines.append("    - [4.2.1 Uji Coba Terbatas (Pilot Test)](#421-uji-coba-terbatas-pilot-test)")
     md_lines.append("    - [4.2.2 Uji Validitas Sampel Penelitian Utama](#422-uji-validitas-sampel-penelitian-utama)")
     md_lines.append("  - [4.3 Hasil Uji Reliabilitas Instrumen](#43-hasil-uji-reliabilitas-instrumen)")
+    md_lines.append("    - [4.3.1 Uji Validitas Diskriminan, Validitas Konvergen, dan Common Method Bias](#431-uji-validitas-diskriminan-validitas-konvergen-dan-common-method-bias)")
     md_lines.append("  - [4.4 Hasil Uji Asumsi Klasik](#44-hasil-uji-asumsi-klasik)")
     md_lines.append("    - [4.4.1 Uji Normalitas Residual](#441-uji-normalitas-residual)")
     md_lines.append("    - [4.4.2 Uji Multikolinearitas](#442-uji-multikolinearitas)")
@@ -182,6 +183,8 @@ def main():
     md_lines.append("  - [5.3 Keterbatasan Penelitian](#53-keterbatasan-penelitian)")
     md_lines.append("  - [5.4 Saran](#54-saran)")
     md_lines.append("- [DAFTAR PUSTAKA](#daftar-pustaka)")
+    md_lines.append("- [LAMPIRAN](#lampiran)")
+    md_lines.append("  - [Lampiran 1. Kuesioner Penelitian Lengkap dan Keterangan Asal-Usul Butir](#lampiran-1-kuesioner-penelitian-lengkap-dan-keterangan-asal-usul-butir)")
     md_lines.append("")
     md_lines.append("---")
     md_lines.append("")
@@ -269,44 +272,215 @@ def main():
         md_lines.append("---")
         md_lines.append("")
 
-    # DAFTAR PUSTAKA
+    # DAFTAR PUSTAKA (prefer full .bbl entries; otherwise format APA 7th from references.bib in .bbl order)
     md_lines.append("# DAFTAR PUSTAKA")
     md_lines.append("")
+    bib_path = os.path.join(naskah_dir, "references.bib")
+    bbl_keys = []
+    if os.path.exists(bbl_path):
+        with open(bbl_path, 'r', encoding='utf-8') as f:
+            bbl_keys = re.findall(r'\\bibitem\[[^\]]*\]\{([^}]+)\}', f.read())
+
     has_valid_bbl = any(e.strip() for e in bbl_entries)
     if has_valid_bbl:
         for i, entry in enumerate(bbl_entries, 1):
             if entry.strip():
                 md_lines.append(f"{i}. {entry}")
                 md_lines.append("")
+    elif os.path.exists(bib_path) and bbl_keys:
+        bib_entries = _parse_bibtex_file(bib_path)
+        for i, k in enumerate(bbl_keys, 1):
+            if k in bib_entries:
+                md_lines.append(f"{i}. {_format_apa7_bib_entry(bib_entries[k])}")
+                md_lines.append("")
+            elif k in cite_dict:
+                md_lines.append(f"{i}. {cite_dict[k][0]} ({cite_dict[k][1]}).")
+                md_lines.append("")
     else:
-        # bbl tidak mengandung teks entri — preserve DP yang sudah ada di file
-        existing_dp = ""
-        if os.path.exists(md_path):
-            with open(md_path, 'r', encoding='utf-8') as f:
-                existing_md = f.read()
-            dp_marker = "\n# DAFTAR PUSTAKA\n"
-            if dp_marker in existing_md:
-                existing_dp = existing_md[existing_md.find(dp_marker) + len(dp_marker):]
-                # Normalisasi: buang newline pembuka agar regenerasi bersifat idempoten
-                existing_dp = existing_dp.lstrip("\n")
-        if existing_dp.strip():
-            existing_dp = re.sub(r'\\url\{([^}]+)\}', r'\1', existing_dp)
-            existing_dp = re.sub(r'\\url(https?://\S+)', r'\1', existing_dp)
-            existing_dp = existing_dp.replace(r'.\ ', '. ')
-            # Gunakan DP lama yang masih valid (tanpa menambah newline kumulatif)
-            output_text = "\n".join(md_lines) + "\n" + existing_dp
-            with open(md_path, 'w', encoding='utf-8') as f:
-                f.write(output_text)
-            print(f"Successfully generated {md_path} ({len(output_text.splitlines())} lines) [DP preserved from existing file]")
-            return
-        else:
-            md_lines.append("*Lihat file `references.bib` untuk data bibliografi lengkap.*")
+        md_lines.append("*Lihat file `references.bib` untuk data bibliografi lengkap.*")
+        md_lines.append("")
+
+    # LAMPIRAN
+    lamp_match = re.search(r'\\section\*\{LAMPIRAN\}(.*?)(?=\\end\{document\}|\Z)', tex, re.DOTALL)
+    if lamp_match:
+        lamp_text = lamp_match.group(1)
+        md_lines.append("---")
+        md_lines.append("")
+        md_lines.append("# LAMPIRAN")
+        md_lines.append("")
+        md_lines.append(convert_tex_section(lamp_text, 6, cite_dict))
+        md_lines.append("")
 
     output_text = "\n".join(md_lines)
     with open(md_path, 'w', encoding='utf-8') as f:
         f.write(output_text)
 
     print(f"Successfully generated {md_path} ({len(output_text.splitlines())} lines)")
+
+
+def _parse_bibtex_file(bib_path: str) -> dict:
+    """Parse references.bib with balanced braces into {key: {'type': ..., ...}}."""
+    with open(bib_path, 'r', encoding='utf-8') as f:
+        raw = f.read()
+    entries = {}
+    i, n = 0, len(raw)
+    while i < n:
+        m = re.search(r'@(\w+)\s*\{', raw[i:])
+        if not m:
+            break
+        etype = m.group(1).lower()
+        pos = i + m.end()
+        depth = 1
+        j = pos
+        while j < n and depth > 0:
+            if raw[j] == '{':
+                depth += 1
+            elif raw[j] == '}':
+                depth -= 1
+            j += 1
+        body = raw[pos:j - 1] if depth == 0 else raw[pos:]
+        i = j
+        comma_idx = body.find(',')
+        if comma_idx == -1:
+            continue
+        key = body[:comma_idx].strip()
+        fstr = body[comma_idx + 1:]
+        fields = {'type': etype, 'key': key}
+        p, mlen = 0, len(fstr)
+        while p < mlen:
+            fm = re.search(r'(\w+)\s*=\s*', fstr[p:])
+            if not fm:
+                break
+            fname = fm.group(1).lower()
+            vp = p + fm.end()
+            while vp < mlen and fstr[vp].isspace():
+                vp += 1
+            if vp >= mlen:
+                break
+            if fstr[vp] == '{':
+                fd = 1
+                q = vp + 1
+                while q < mlen and fd > 0:
+                    if fstr[q] == '{':
+                        fd += 1
+                    elif fstr[q] == '}':
+                        fd -= 1
+                    q += 1
+                raw_val = fstr[vp + 1:q - 1]
+                p = q
+            elif fstr[vp] == '"':
+                q = vp + 1
+                while q < mlen and not (fstr[q] == '"' and fstr[q - 1] != '\\'):
+                    q += 1
+                raw_val = fstr[vp + 1:q]
+                p = q + 1
+            else:
+                q = vp
+                while q < mlen and fstr[q] not in ',\n':
+                    q += 1
+                raw_val = fstr[vp:q].strip()
+                p = q
+            fields[fname] = raw_val.strip()
+        entries[key] = fields
+    return entries
+
+
+def _clean_bib_val(val: str) -> str:
+    """Clean LaTeX escapes and outer braces from a BibTeX field value."""
+    if not val:
+        return ''
+    s = re.sub(r'\\url\{([^}]+)\}', r'\1', val)
+    s = s.replace(r'.\ ', '. ').replace(r'\&', '&').replace(r'\%', '%').replace(r'\_', '_')
+    s = clean_latex_accents(s)
+    s = s.replace('---', '—').replace('--', '–')
+    s = s.replace('{', '').replace('}', '')
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def _format_apa7_authors(raw_author: str) -> str:
+    """Format BibTeX author field into APA 7th style using '&'."""
+    if not raw_author:
+        return ''
+    stripped = raw_author.strip()
+    if stripped.startswith('{') and stripped.endswith('}') and ' and ' not in stripped:
+        corp = _clean_bib_val(stripped)
+        return corp if corp.endswith('.') else f"{corp}."
+    parts = [p.strip() for p in re.split(r'\s+and\s+', stripped) if p.strip()]
+    formatted = []
+    for p in parts:
+        p_clean = _clean_bib_val(p)
+        if ',' in p_clean:
+            last, first = [x.strip() for x in p_clean.split(',', 1)]
+            inits = ' '.join(f"{tok[0]}." for tok in re.split(r'[\s\-]+', first) if tok)
+            formatted.append(f"{last}, {inits}" if inits else last)
+        else:
+            toks = p_clean.split()
+            if len(toks) == 1:
+                formatted.append(toks[0])
+            else:
+                last = toks[-1]
+                inits = ' '.join(f"{t[0]}." for t in toks[:-1] if t)
+                formatted.append(f"{last}, {inits}")
+    if len(formatted) == 1:
+        return formatted[0]
+    if len(formatted) == 2:
+        return f"{formatted[0]}, & {formatted[1]}"
+    if len(formatted) <= 20:
+        return f"{', '.join(formatted[:-1])}, & {formatted[-1]}"
+    return f"{', '.join(formatted[:19])}, ... {formatted[-1]}"
+
+
+def _format_apa7_bib_entry(e: dict) -> str:
+    """Render a parsed BibTeX entry in clean APA 7th Markdown."""
+    etype = e.get('type', 'misc')
+    auth = _format_apa7_authors(e.get('author', ''))
+    year = _clean_bib_val(e.get('year', 'n.d.'))
+    title = _clean_bib_val(e.get('title', '')).rstrip('.')
+    title_dot = title if title.endswith(('?', '!')) else f"{title}."
+    doi = _clean_bib_val(e.get('doi', ''))
+    url = _clean_bib_val(e.get('url', ''))
+
+    if etype == 'book':
+        ed = _clean_bib_val(e.get('edition', ''))
+        pub = _clean_bib_val(e.get('publisher', ''))
+        ed_str = f" ({ed} ed.)" if ed else ''
+        out = f"{auth} ({year}). *{title}*{ed_str}. {pub}."
+    elif etype == 'inproceedings':
+        bk = _clean_bib_val(e.get('booktitle', ''))
+        pages = _clean_bib_val(e.get('pages', ''))
+        pub = _clean_bib_val(e.get('publisher', ''))
+        pg_str = f" (hlm. {pages})" if pages else ''
+        out = f"{auth} ({year}). {title_dot} Dalam *{bk}*{pg_str}. {pub}."
+    elif etype == 'article':
+        jrn = _clean_bib_val(e.get('journal', ''))
+        vol = _clean_bib_val(e.get('volume', ''))
+        num = _clean_bib_val(e.get('number', ''))
+        pages = _clean_bib_val(e.get('pages', ''))
+        loc = f"*{jrn}*"
+        if vol:
+            loc += f", *{vol}*"
+            if num:
+                loc += f"({num})"
+        if pages:
+            loc += f", {pages}"
+        out = f"{auth} ({year}). {title_dot} {loc}."
+    else:
+        how = _clean_bib_val(e.get('howpublished', ''))
+        pub = _clean_bib_val(e.get('publisher', ''))
+        note = _clean_bib_val(e.get('note', ''))
+        acc = ''
+        m_acc = re.search(r'\((Diakses[^)]+)\)', note)
+        if m_acc:
+            acc = f" ({m_acc.group(1)})"
+        src_part = f" {how or pub}." if (how or pub) else ''
+        out = f"{auth} ({year}). *{title}*.{src_part}{acc}"
+
+    if doi:
+        out += f" https://doi.org/{doi}"
+    elif url:
+        out += f" {url}"
+    return re.sub(r'\.\s*\.', '.', out).strip()
+
 
 _TAB_LABEL_NUM = {
     'tab:penelitian_terdahulu': 'Tabel 2.1',
@@ -321,25 +495,49 @@ _TAB_LABEL_NUM = {
     'tab:validitas_pilot': 'Tabel 4.5',
     'tab:validitas_utama': 'Tabel 4.6',
     'tab:reliabilitas': 'Tabel 4.7',
-    'tab:asumsi_normalitas': 'Tabel 4.8',
-    'tab:asumsi_multikolinearitas': 'Tabel 4.9',
-    'tab:asumsi_hetero_linear': 'Tabel 4.10',
-    'tab:mra_kelayakan': 'Tabel 4.11',
-    'tab:mra_koefisien': 'Tabel 4.12',
-    'tab:putusan_hipotesis': 'Tabel 4.13',
-    'tab:simple_slopes': 'Tabel 4.14',
-    'tab:robustness_4spek': 'Tabel 4.15',
+    'tab:validitas_diskriminan': 'Tabel 4.8',
+    'tab:asumsi_normalitas': 'Tabel 4.9',
+    'tab:asumsi_multikolinearitas': 'Tabel 4.10',
+    'tab:asumsi_hetero_linear': 'Tabel 4.11',
+    'tab:mra_kelayakan': 'Tabel 4.12',
+    'tab:mra_koefisien': 'Tabel 4.13',
+    'tab:putusan_hipotesis': 'Tabel 4.14',
+    'tab:simple_slopes': 'Tabel 4.15',
+    'tab:robustness_4spek': 'Tabel 4.16',
+    'tab:robustness_kuadratik': 'Tabel 4.17',
+    'tab:sensitivitas_n220': 'Tabel 4.18',
+    'tab:sensitivitas_n303': 'Tabel 4.18',
+    'tab:lampiran1_skrining': 'Lampiran 1A',
+    'tab:lampiran1_likert': 'Lampiran 1B',
 }
 
 
+def _replace_cmd_balanced(text: str, cmds: tuple, prefix: str, suffix: str) -> str:
+    """Replace \\cmd{...} with prefix+inner+suffix using balanced-brace extraction."""
+    pat = re.compile(r'\\(?:' + '|'.join(cmds) + r')\{')
+    out = []
+    pos = 0
+    while pos < len(text):
+        m = pat.search(text, pos)
+        if not m:
+            out.append(text[pos:])
+            break
+        out.append(text[pos:m.start()])
+        inner, end_idx = _extract_balanced_arg(text, m.end() - 1)
+        out.append(prefix + inner + suffix)
+        pos = end_idx
+    return ''.join(out)
+
+
 def _strip_tex_braces_and_inline(text: str) -> str:
-    """Convert inline formatting inside captions/cells/titles with nested brace support."""
-    # 1. \emph and \textit (up to 1 nested brace level)
-    for _ in range(2):
-        text = re.sub(r'\\(?:emph|textit)\{((?:[^{}]|\{[^{}]*\})*)\}', r'*\1*', text)
-    # 2. \textbf (up to 2 nested brace levels, e.g. \textbf{$r_{\text{hitung}}$})
-    for _ in range(2):
-        text = re.sub(r'\\textbf\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}', r'**\1**', text)
+    """Convert inline formatting inside captions/cells/titles with arbitrary nested brace support."""
+    text = _replace_cmd_balanced(text, ('texttt',), '', '')
+    for _ in range(4):
+        new_text = _replace_cmd_balanced(text, ('emph', 'textit'), '*', '*')
+        new_text = _replace_cmd_balanced(new_text, ('textbf',), '**', '**')
+        if new_text == text:
+            break
+        text = new_text
     text = re.sub(r'\\textsuperscript\{([^}]+)\}', r'^\1^', text)
     return text
 
@@ -503,8 +701,8 @@ def _convert_latex_table_block(block: str, auto_counter: list) -> str:
         rr = rr.strip()
         if not rr:
             continue
-        # Split cells on &
-        raw_cells = rr.split('&')
+        # Split cells on unescaped &
+        raw_cells = re.split(r'(?<!\\)&', rr)
         row_cells = []
         for c in raw_cells:
             c = c.strip()
@@ -597,13 +795,13 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
 | 1 | Pranggabayu dan Andjarwati (2022) | Pengaruh *Hedonic Shopping Motivation* dan *Store Atmosphere* terhadap *Impulsive Buying* | X1: *Hedonic shopping motivation*, X2: *Store atmosphere*; Y: *Impulsive buying*; Regresi linear berganda (200 responden) | Motivasi belanja hedonis terbukti mendorong *impulsive buying*; kesenangan berbelanja menurunkan deliberasi rasional konsumen. |
 | 2 | Apidana dan Kholifah (2022) | Peran *Self-Control* dalam Memoderasi Pengaruh *Hedonic Motives* dan *Shopping Lifestyle* terhadap *Impulse Buying* | X1: *Hedonic motives*, X2: *Shopping lifestyle*; Y: *Impulse buying*; Mod: *Self-control*; MRA | Motif hedonis positif signifikan; kontrol diri memoderasi *shopping lifestyle* (H4 diterima, $\\beta<0$) tetapi GAGAL memoderasi *hedonic motives* (H3 ditolak, p=0,597). |
 | 3 | Lienardy dan Panasea (2026) | *The Role of Self-Control in Moderating the Influence of Shopping Lifestyle and Hedonistic Behavior on Impulsive Buying* | X1: *Shopping lifestyle*, X2: *Hedonistic behavior*; Y: *Impulsive buying*; Mod: *Self-control*; MRA (160 responden) | Perilaku hedonis menunjukkan hubungan positif yang signifikan dengan pembelian impulsif; kontrol diri terbukti memoderasi dan memperlemah pengaruh perilaku hedonis terhadap *impulsive buying*. |
-| 4 | Gong et al. (2024) | *Unveiling the Enigma of Blind Box Impulse Buying Curiosity: The Moderating Role of Price Consciousness* | X: Karakteristik kemasan *blind box*; Med: Rasa ingin tahu; Y: *Impulse buying*; Kerangka S-O-R; PLS-SEM (306 responden) | Mekanisme kejutan kemasan tertutup (*blind box/booster pack*) memicu rasa ingin tahu afektif yang secara langsung mendorong pembelian impulsif; kesadaran harga memoderasi hubungan tersebut. |
+| 4 | Gong et al. (2024) | *Unveiling the Enigma of Blind Box Impulse Buying Curiosity: The Moderating Role of Price Consciousness* | X: Lingkungan toko, kejutan, kebaruan kemasan *blind box*; Med: Rasa ingin tahu; Mod: Kesadaran harga; Y: *Impulse buying*; S-O-R, PLS-SEM (306 responden) | Kebaruan dan kejutan produk *blind box* serta suasana toko memicu rasa ingin tahu afektif yang mendorong *impulse buying*; kesadaran harga memoderasi negatif hubungan tersebut. |
 | 5 | Azizah dan Fauzi (2025) | Pengaruh *Hedonic Motivation*, *Shopping Lifestyle*, dan *Positive Emotions* terhadap *Impulse Buying* | X1: *Hedonic motivation*, X2: *Shopping lifestyle*; Med: *Positive emotions*; Y: *Impulse buying*; PLS-SEM, survei e-commerce fashion Indonesia (n=140 purposive) | Motivasi hedonis tercatat berpengaruh positif dan signifikan terhadap pembelian impulsif; emosi positif memediasi parsial dan menjadi jalur terkuat. Bukti domestik terkini untuk H1. |
-| 6 | Dewi et al. (2026) | *Understanding Impulse Buying Behavior: The Case of Blind Box Purchases in Indonesia* | X1: *Perceived scarcity*, X2: *Perceived uncertainty*; Med: FOMO; Y: *Impulse buying*; PLS-SEM (211 Gen Z Indonesia) | Persepsi kelangkaan item dan ketidakpastian memicu FOMO dan hasrat memiliki set koleksi utuh, yang secara langsung dan signifikan memicu *impulse buying* pada Generasi Z di Indonesia. |
-| 7 | Aryadi dan Lingga (2024) | *Personal Traits and Motivation Impact on Collectibles as an Alternative Investment: A Case Study of Trading Card Game Community in Greater Jakarta* | X: Motivasi kolektor & ciri kepribadian; Y: Keputusan investasi TCG; Regresi logistik biner (158 anggota komunitas TCG) | Membuktikan bahwa motivasi kolektor dan motif spekulasi finansial secara positif mendorong partisipasi dalam transaksi kartu TCG (Pokémon, dkk.) sebagai aset alternatif investasi di Jabodetabek. |
-| 8 | Colline (2024) | *Biases in Indonesian Stock Investor Behavior* | X: Bias perilaku (*herding*, *loss aversion*); Y: Keputusan investasi; Kualitatif wawancara mendalam (n=5 investor Indonesia) | Mendokumentasikan kuatnya *herding* (ikut-ikutan), *loss aversion*, dan *disposition effect* pada investor Indonesia, dipakai sebagai analogi bias pasar aset. |
-| 9 | Artadita dan Firmialy (2024) | *How Does Self-Control Moderate Shopping Enjoyment and Impulse Buying Among Generation Z Online Gamers?* | X: Kenikmatan belanja (*shopping enjoyment*); Y: *Impulse buying*; Mod: *Self-control*; PLS-SEM + regresi dimensional (220 Gen Z Gamers; bukan MRA) | Kenikmatan belanja berpengaruh positif kuat ($\\beta=0,581$); efek moderasi kontrol diri DITOLAK ($\\beta=0,092$) kecuali dimensi kontrol kognitif yang signifikan pada taraf 10% (p<0,10). |
-| 10 | Katauke et al. (2023) | *Financial Literacy and Impulsivity: Evidence from Japan* | X: Literasi finansial; Y: *Impulsivity (hyperbolic discounting)*; Probit + *instrumental variables* | Literasi finansial berhubungan negatif dengan diskonto hiperbolik (proksi impulsivitas); bukti regulasi-rasional dari Jepang. |
+| 6 | Dewi et al. (2026) | *Understanding Impulse Buying Behavior: The Case of Blind Box Purchases in Indonesia* | X1: *Perceived scarcity*, X2: *Perceived uncertainty*; Med: FOMO; Y: *Impulse buying*; PLS-SEM (211 Gen Z Indonesia) | Persepsi kelangkaan item dan ketidakpastian kemasan acak memicu FOMO dan berhubungan positif signifikan dengan *impulse buying* pada Generasi Z di Indonesia (konteks produk *blind box*). |
+| 7 | Aryadi dan Lingga (2024) | *Personal Traits and Motivation Impact on Collectibles as an Alternative Investment: A Case Study of Trading Card Game Community in Greater Jakarta* | X: Motivasi kolektor & ciri kepribadian; Y: Keputusan investasi TCG; Regresi logistik biner (158 anggota komunitas TCG) | Motivasi kolektor berasosiasi positif signifikan dengan peluang memandang kartu TCG sebagai aset investasi alternatif di Jabodetabek (analogi objek untuk X3). |
+| 8 | Colline (2024) | *Biases in Indonesian Stock Investor Behavior* | Bias perilaku investor (*herding*, *loss aversion*, *disposition effect*); Kualitatif wawancara mendalam (n=5 investor Indonesia) | Mendokumentasikan perilaku *herding*, *loss aversion*, dan bias ekspektasi pada investor Indonesia, dipakai sebagai analogi konteks *Behavioral Finance* untuk X3. |
+| 9 | Artadita dan Firmialy (2024) | *How Does Self-Control Moderate Shopping Enjoyment and Impulse Buying Among Generation Z Online Gamers?* | X: Kenikmatan belanja (*shopping enjoyment*); Y: *Impulse buying*; Mod: *Self-control*; PLS-SEM + regresi dimensional (220 Gen Z Gamers) | Kenikmatan belanja berpengaruh positif kuat ($\\beta=0,581$); interaksi moderasi *self-control* ditolak ($\\beta=0,092$; $p=0,113$), sementara regresi dimensional menunjukkan pengaruh langsung kontrol kognitif pada taraf 10% ($b=-0,347$; $p=0,098$). |
+| 10 | Katauke et al. (2023) | *Financial Literacy and Impulsivity: Evidence from Japan* | X: Literasi finansial; Y: *Impulsivity (hyperbolic discounting)*; Probit + *instrumental variables* | Literasi finansial berhubungan negatif dengan diskonto hiperbolik (proksi impulsivitas) di Jepang; rujukan analogi regulasi rasional, bukan uji moderasi *self-control*. |
 
 *Sumber: Data diolah dari publikasi jurnal ilmiah bereputasi 2021–2026 (2026).*"""
         s = tab21_pattern.sub(lambda m: tab21_md, s)
@@ -642,27 +840,11 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
     # Convert Figure 2.1
     if r"\caption{Model Rerangka Konseptual Penelitian}" in s:
         fig21_pattern = re.compile(r'\\begin\{figure\}\[H\].*?\\caption\{Model Rerangka Konseptual Penelitian\}.*?\\end\{figure\}', re.DOTALL)
-        fig21_md = """```
-                     Pengaruh Langsung (H1, H2, H3)
-    ┌─────────────────────────────────────────────────────────────┐
-    │                                                             │
-    │   [ X1: Hedonic Motivation     ] ──── H1 (+) ────┐          │
-    │                                                  │          │
-    │   [ X2: Desire for Completeness] ──── H2 (+) ────┼────►  [ Y: Impulsive Buying ]
-    │                                                  │          │
-    │   [ X3: Speculative Motive     ] ──── H3 (+) ────┘          │
-    │                                                             │
-    └─────────────────────────────────────────────────────────────┘
-                                                       ▲
-                                                       │
-                            H4, H5, H6 (Memperlemah / -)
-                                                       │
-                                            [ M: Self-Control ]
-                                            (Variabel Moderasi)
-```
+        fig21_md = """![Gambar 2.1 Model Rerangka Konseptual Penelitian](images/gambar_rerangka_penelitian.png)
+
 **Gambar 2.1 Model Rerangka Konseptual Penelitian**
 
-*Keterangan: Garis lurus menunjukkan pengaruh langsung (H1, H2, H3); Garis putus-putus menunjukkan efek moderasi kontrol diri (H4, H5, H6).*"""
+*Keterangan: Garis lurus menunjukkan pengaruh langsung (H1, H2, H3); garis putus-putus menunjukkan jalur moderasi Self-Control (H4, H5, H6) yang diuji dua arah secara netral tanpa mengunci tanda arah sebelumnya.*"""
         s = fig21_pattern.sub(fig21_md, s)
 
     # Convert Table 3.1
@@ -714,19 +896,19 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
 | | | 4. Kepuasan batin saat berhasil menuntaskan satu set lengkap. | Interval |
 | | | 5. Peningkatan desakan berbelanja saat jumlah unit yang tersisa semakin sedikit. | Interval |
 | | | *Sumber Indikator: \\citet{barasz2017pseudo} dan \\citet{gao2014completing}.* | |
-| **Speculative Motive ($X_3$)** | Ekspektasi memperoleh keuntungan finansial di masa depan melalui apresiasi kenaikan harga aset di pasar sekunder \\citep{shiller2000irrational, baur2018bitcoin, colline2024biases}. | 1. Ekspektasi memperoleh unit langka bernilai jual tinggi di masa depan. | Interval |
+| **Speculative Motive ($X_3$)** | Ekspektasi memperoleh keuntungan finansial di masa depan melalui apresiasi kenaikan harga aset di pasar sekunder \\citep{shiller2000irrational, colline2024biases, aryadi2024personal}. | 1. Ekspektasi memperoleh unit langka bernilai jual tinggi di masa depan. | Interval |
 | | | 2. Penilaian kelayakan biaya pembelian dibanding potensi keuntungan di masa depan. | Interval |
 | | | 3. Pandangan terhadap produk sebagai aset alternatif yang nilainya dapat terapresiasi. | Interval |
 | | | 4. Persepsi tingginya likuiditas dan kemudahan penjualan kembali di pasar sekunder. | Interval |
 | | | 5. Ketertarikan pada kartu bersertifikasi resmi untuk meningkatkan harga jual kembali. | Interval |
-| | | *Sumber Indikator: \\citet{colline2024biases} dan \\citet{aryadi2024personal}.* | |
-| **Self-Control ($M$)** | Kapasitas pengendalian diri individu untuk menolak godaan belanja impulsif, menunda kepuasan sesaat, dan menaati batas rencana anggaran \\citep{tangney2004high, rafael2023intellectual, prihatiningrum2021effect, apidana2022peran, lienardy2026role}. | 1. Kemampuan menolak godaan berbelanja di luar rencana anggaran belanja. | Interval |
+| | | *Sumber Indikator: Dikembangkan kontekstual berlandaskan \\citealp{colline2024biases} dan \\citealp{aryadi2024personal}; lihat Lampiran 1.* | |
+| **Self-Control ($M$)** | Kapasitas pengendalian diri individu untuk menolak godaan belanja impulsif, menunda kepuasan sesaat, dan menaati batas rencana anggaran \\citep{tangney2004high, baumeister2002yield, apidana2022peran, lienardy2026role}. | 1. Kemampuan menolak godaan berbelanja di luar rencana anggaran belanja. | Interval |
 | | | 2. Kebiasaan mempertimbangkan konsekuensi keuangan sebelum bertransaksi. | Interval |
 | | | 3. Disiplin diri untuk menahan dorongan belanja spontan saat melihat barang menarik. | Interval |
 | | | 4. Kemampuan menunda kesenangan belanja saat ini demi tujuan jangka panjang. | Interval |
 | | | 5. Kemampuan menahan diri agar tidak mudah terpengaruh oleh suasana di toko. | Interval |
 | | | 6. Konsistensi dalam mematuhi batasan anggaran pengeluaran yang telah ditetapkan. | Interval |
-| | | *Sumber Indikator: \\citet{tangney2004high}.* | |"""
+| | | *Sumber Indikator: Diadaptasi dari \\citealp{tangney2004high}.* | |"""
         # Lambda replacement wajib: template memuat \citep/\citet, dan re.sub
         # menafsirkan escape pada string replacement (bad escape \c).
         s = tab32_pattern.sub(lambda m: tab32_md, s)
@@ -760,7 +942,7 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
 | 4 | Bimbingan intensif dan revisi naskah penelitian | | • | • | | | |
 | 5 | Pelaksanaan Seminar Proposal Skripsi | | | • | | | |
 | 6 | Uji coba instrumen kuesioner (*pilot test* $n = 30$) | | | | • | | |
-| 7 | Pengumpulan data lapangan survei utama ($N = 320$) | | | | • | • | |
+| 7 | Pengumpulan data lapangan survei utama ($N = 333$) | | | | • | • | |
 | 8 | Tabulasi data dan pengolahan statistik (OLS, HC3, WLS) | | | | | • | |
 | 9 | Penyusunan laporan Bab IV (Analisis) dan Bab V (Penutup) | | | | | • | • |
 | 10 | Ujian Sidang Tugas Akhir dan Komprehensif | | | | | | • |
@@ -782,7 +964,7 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
             def _conv_fig41(m):
                 blk = m.group(0)
                 m_c = re.search(r'\\caption\{', blk)
-                cap_t = 'Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* ($N = 320$)'
+                cap_t = 'Analisis Kemiringan Bersyarat (*Simple Slopes*) Moderasi *Self-Control* ($N = 333$)'
                 if m_c:
                     cap_t, _ = _extract_balanced_arg(blk, m_c.end() - 1)
                     cap_t = _strip_tex_braces_and_inline(cap_t).strip()
@@ -799,7 +981,7 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
             s = fig41_pattern.sub(_conv_fig41, s)
 
     # Hierarchical section and subsection numbering via split
-    parts = re.split(r'\\subsection\{(.+)\}', s)
+    parts = re.split(r'\\subsection\*?\{(.+)\}', s)
     new_text = parts[0]
     subsec_idx = 1
     for i in range(1, len(parts), 2):
@@ -818,8 +1000,11 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
             return res
         
         sub_body = re.sub(r'\\subsubsection\{(.+)\}', replace_subsub, sub_body)
-        new_text += f"\n## {chapter_num}.{subsec_idx} {sub_title}\n" + sub_body
-        subsec_idx += 1
+        if chapter_num >= 6:
+            new_text += f"\n## {sub_title}\n" + sub_body
+        else:
+            new_text += f"\n## {chapter_num}.{subsec_idx} {sub_title}\n" + sub_body
+            subsec_idx += 1
     
     s = new_text
     s = re.sub(r'\\paragraph\{([^}]+)\}', r'\n**\1**\n', s)
@@ -935,14 +1120,20 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
         'tab:validitas_pilot': 'Tabel 4.5',
         'tab:validitas_utama': 'Tabel 4.6',
         'tab:reliabilitas': 'Tabel 4.7',
-        'tab:asumsi_normalitas': 'Tabel 4.8',
-        'tab:asumsi_multikolinearitas': 'Tabel 4.9',
-        'tab:asumsi_hetero_linear': 'Tabel 4.10',
-        'tab:mra_kelayakan': 'Tabel 4.11',
-        'tab:mra_koefisien': 'Tabel 4.12',
-        'tab:putusan_hipotesis': 'Tabel 4.13',
-        'tab:simple_slopes': 'Tabel 4.14',
-        'tab:robustness_4spek': 'Tabel 4.15',
+        'tab:validitas_diskriminan': 'Tabel 4.8',
+        'tab:asumsi_normalitas': 'Tabel 4.9',
+        'tab:asumsi_multikolinearitas': 'Tabel 4.10',
+        'tab:asumsi_hetero_linear': 'Tabel 4.11',
+        'tab:mra_kelayakan': 'Tabel 4.12',
+        'tab:mra_koefisien': 'Tabel 4.13',
+        'tab:putusan_hipotesis': 'Tabel 4.14',
+        'tab:simple_slopes': 'Tabel 4.15',
+        'tab:robustness_4spek': 'Tabel 4.16',
+        'tab:robustness_kuadratik': 'Tabel 4.17',
+        'tab:sensitivitas_n220': 'Tabel 4.18',
+    'tab:sensitivitas_n303': 'Tabel 4.18',
+        'tab:lampiran1_skrining': 'Lampiran 1A',
+        'tab:lampiran1_likert': 'Lampiran 1B',
         'fig:media_franchise_ranking': 'Gambar 1.1',
         'fig:pokemon_card_growth': 'Gambar 1.2',
         'fig:pricecharting_disparity': 'Gambar 1.3',

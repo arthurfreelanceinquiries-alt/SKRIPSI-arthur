@@ -46,7 +46,7 @@ ER  -
 
 TY  - JOUR
 TI  - Expecting the Expected? Documenting Nostalgia Effects on Baseball Card Prices
-AU  - Aquino, Michael J.
+AU  - Aquino, Michele J.
 AU  - Gershenson, Seth
 PY  - 2024
 Y1  - 2024
@@ -184,7 +184,7 @@ ER  -
 TY  - JOUR
 TI  - Self-Control and Limited Willpower: Current Status of Ego Depletion Theory and Research
 AU  - Baumeister, Roy F.
-AU  - André, Nicolas
+AU  - André, Nathalie
 AU  - Southwick, Daniel A.
 AU  - Tice, Dianne M.
 PY  - 2024
@@ -241,7 +241,6 @@ SP  - 204
 EP  - 217
 DO  - 10.1016/j.im.2016.06.001
 UR  - https://doi.org/10.1016/j.im.2016.06.001
-N1  - Analisis literatur komprehensif impulse buying online kerangka SOR; pengganti spero2004approach
 ID  - chan2017state
 ER  - 
 
@@ -291,24 +290,6 @@ ID  - dewi2026understanding
 ER  - 
 
 TY  - JOUR
-TI  - Individual-Level Loss Aversion in Riskless and Risky Choices
-AU  - G\"achter, Simon
-AU  - Johnson, Eric J.
-AU  - Herrmann, Andreas
-PY  - 2022
-Y1  - 2022
-JO  - Theory and Decision
-JF  - Theory and Decision
-VL  - 92
-IS  - 3–4
-SP  - 599
-EP  - 624
-DO  - 10.1007/s11238-021-09839-8
-UR  - https://doi.org/10.1007/s11238-021-09839-8
-ID  - gachter2022individual
-ER  - 
-
-TY  - JOUR
 TI  - The Influence of Initial Possession Level on Consumers' Adoption of a Collection Goal: A Tipping Point Effect
 AU  - Gao, Leilei
 AU  - Huang, Yanliu
@@ -339,7 +320,7 @@ ER  -
 TY  - JOUR
 TI  - Simon's Bounded Rationality
 AU  - Giarlotta, Alfio
-AU  - Petralia, Andrea
+AU  - Petralia, Angelo
 PY  - 2024
 Y1  - 2024
 JO  - Decisions in Economics and Finance
@@ -389,6 +370,24 @@ UR  - https://doi.org/10.1207/s15327906mbr2603_7
 ID  - green1991subjects
 ER  - 
 
+TY  - JOUR
+TI  - Individual-Level Loss Aversion in Riskless and Risky Choices
+AU  - Gächter, Simon
+AU  - Johnson, Eric J.
+AU  - Herrmann, Andreas
+PY  - 2022
+Y1  - 2022
+JO  - Theory and Decision
+JF  - Theory and Decision
+VL  - 92
+IS  - 3–4
+SP  - 599
+EP  - 624
+DO  - 10.1007/s11238-021-09839-8
+UR  - https://doi.org/10.1007/s11238-021-09839-8
+ID  - gachter2022individual
+ER  - 
+
 TY  - BOOK
 TI  - Multivariate Data Analysis
 AU  - Hair, Joseph F.
@@ -417,9 +416,9 @@ ER  -
 TY  - JOUR
 TI  - Exploring Factors Affecting Consumer's Impulse Buying Behavior in Live-Streaming Shopping: An Interactive Research Based upon SOR Model
 AU  - Huo, Chunhui
-AU  - Wang, Xiaoyi
+AU  - Wang, Xiaorui
 AU  - Sadiq, Muhammad Waqas
-AU  - Pang, Meng
+AU  - Pang, Ming
 PY  - 2023
 Y1  - 2023
 JO  - SAGE Open
@@ -449,7 +448,6 @@ SP  - 384
 EP  - 404
 DO  - 10.1007/s11747-019-00670-w
 UR  - https://doi.org/10.1007/s11747-019-00670-w
-N1  - Meta-analisis 231 sampel, 75.000+ konsumen dari 186 artikel; pengganti chen1998financial
 ID  - iyer2020impulse
 ER  - 
 
@@ -500,7 +498,7 @@ ID  - keynes1936general
 ER  - 
 
 TY  - JOUR
-TI  - The Role of Self-Control in Moderating the Influence of Shopping Lifestyle and Hedonistic Behavior on Impulsive Buying
+TI  - The Role of Self-Control in Moderating the Influence of Shopping Lifestyle and Hedonistic Behavior on Impulsive Buying (A Study on Gurlbucket Consumers in Shopee E-Commerce, Denpasar City)
 AU  - Lienardy, Geoffrey Vigo
 AU  - Panasea, I Gede Nandya Oktora
 PY  - 2026
@@ -549,6 +547,18 @@ UR  - https://doi.org/10.24123/jmb.v22i2.691
 ID  - mariyana2023influence
 ER  - 
 
+TY  - BOOK
+TI  - An Approach to Environmental Psychology
+AU  - Mehrabian, Albert
+AU  - Russell, James A.
+PY  - 1974
+Y1  - 1974
+PB  - The MIT Press
+CY  - Cambridge, MA
+UR  - https://openlibrary.org/works/OL13333149W
+ID  - mehrabian1974approach
+ER  - 
+
 TY  - JOUR
 TI  - Online Antecedents for Young Consumers' Impulse Buying Behavior
 AU  - Nyrhinen, Jussi
@@ -567,10 +577,21 @@ UR  - https://doi.org/10.1016/j.chb.2023.108129
 ID  - nyrhinen2024online
 ER  - 
 
+TY  - RPRT
+TI  - Undang-Undang Republik Indonesia Nomor 24 Tahun 2013 tentang Perubahan atas Undang-Undang Nomor 23 Tahun 2006 tentang Administrasi Kependudukan
+AU  - Pemerintah Republik Indonesia
+PY  - 2013
+Y1  - 2013
+PB  - Sekretariat Negara Republik Indonesia
+CY  - Jakarta
+N1  - Lembaran Negara Republik Indonesia Tahun 2013 Nomor 232, Tambahan Lembaran Negara Republik Indonesia Nomor 5475
+ID  - uu2013adminduk
+ER  - 
+
 TY  - JOUR
-TI  - Pengaruh Hedonic Shopping Motivation dan Store Atmosphere terhadap Impulsive Buying
+TI  - Pengaruh Hedonic Shopping Motivation dan Store Atmosphere terhadap Impulsive Buying (Studi pada Pengunjung Miniso Tunjungan Plaza)
 AU  - Pranggabayu, Bargas
-AU  - Andjarwati, A. Lestari
+AU  - Andjarwati, Anik Lestari
 PY  - 2022
 Y1  - 2022
 JO  - Sibatik Journal
@@ -627,12 +648,11 @@ VL  - 75
 SP  - 103534
 DO  - 10.1016/j.jretconser.2023.103534
 UR  - https://doi.org/10.1016/j.jretconser.2023.103534
-N1  - Faktor situasional kelangkaan dan stimulus emosional terhadap impulse buying; pengganti peck2006if
 ID  - qu2023impulse
 ER  - 
 
 TY  - JOUR
-TI  - A Estrutura Intelectual da Depleç\~ao do Ego: T\'opicos Emergentes, Tend\^encias e Oportunidades de Pesquisas Futuras
+TI  - A Estrutura Intelectual da Depleção do Ego: Tópicos Emergentes, Tend\^encias e Oportunidades de Pesquisas Futuras
 AU  - Rafael, Diego Nogueira
 AU  - Lopes, Evandro Luiz
 PY  - 2023
@@ -832,7 +852,6 @@ VL  - 13
 SP  - 946527
 DO  - 10.3389/fpsyg.2022.946527
 UR  - https://doi.org/10.3389/fpsyg.2022.946527
-N1  - Ketidakpastian produk blind-box dan evaluasi nilai konsumen; pengganti long2000consuming
 ID  - zhang2022uncertainty
 ER  - 
 

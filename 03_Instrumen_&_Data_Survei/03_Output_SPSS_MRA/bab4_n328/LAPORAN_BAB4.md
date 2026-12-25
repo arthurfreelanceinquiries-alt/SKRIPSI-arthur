@@ -1,26 +1,26 @@
 # HASIL ANALISIS OTOMATIS BAB IV
 
-> Dihasilkan deterministik oleh `execution/analyze_bab4.py` dari irisan beku 296 baris pertama `.tmp/sheet_responses.csv`. Tanpa data sintetis, mengikuti kaidah desain cross-sectional (D38) dan tata istilah MRA kanonis (D43).
+> Dihasilkan deterministik oleh `execution/analyze_bab4.py` dari 328 baris `.tmp/sheet_responses.csv` (N utama = 320, N sensitivitas = 301). Tanpa data sintetis, mengikuti kaidah desain cross-sectional (D38) dan tata istilah MRA kanonis (D43).
 
 ## 1. Alur Penyaringan dan Kecukupan Sampel
 
 | Tahap Penyaringan | Jumlah Awal | Eksklusi | Sisa Layak |
 |---|---:|---:|---:|
-| Baris mentah beku (cut-off 296) | 328 | 0 | 328 |
+| Total baris mentah survei (N = 328) | 328 | 0 | 328 |
 | Eksklusi gelombang acara komunitas (14:44-15:51 WIB) | 328 | 0 | 328 |
 | Eksklusi penolakan C0 & gagal screening S1-S4 | 328 | 8 | 320 |
 | Sampel penelitian utama (inklusi pilot N=30) | 320 | 0 | 320 |
 | Sampel uji sensitivitas (minus kontradiksi S4-P4) | 320 | 19 | 301 |
 
-- Pilot (N = 30): 6 baris pra-batch + 0 baris pasca-batch.
-- Batch acara (N = 0): None s.d. None (jeda inti 33 dtk: rerata - dtk, SD - dtk).
+- Pilot (N = 30): 6 baris pra-batch + 24 baris dalam blok batch acara komunitas.
+- Pengaturan batch acara: mode --split-by none (seluruh 328 baris diproses ke alur penyaringan S1–S4 tanpa eksklusi blok 14:44–15:51 WIB; sensitivitas N = 220 tetap dilaporkan pada diagnostik subkelompok).
 - Minimum sampel utama (D41): 111 -> Memenuhi (320 >= 111).
 
 ## 2. Kualitas Data
 
 - Sampel utama N = 320; Likert lengkap 27 butir: 320; duplikat: 0; straight-lining: 0 (0,00%).
 
-## 3. Demografi Responden (N = 188)
+## 3. Demografi Responden (N = 320)
 
 | Karakteristik | Kategori | n | % |
 |---|---|---:|---:|
@@ -57,7 +57,7 @@
 
 Total responden pada spesifikasi ini: N = 320.
 
-## 3b. Demografi Sampel Sensitivitas (N = 169)
+## 3b. Demografi Sampel Sensitivitas (N = 301)
 
 | Karakteristik | Kategori | n | % |
 |---|---|---:|---:|
@@ -94,7 +94,7 @@ Total responden pada spesifikasi ini: N = 320.
 
 Total responden pada spesifikasi ini: N = 301.
 
-## 4. Statistik Deskriptif Konstruk dan 27 Butir (N = 188)
+## 4. Statistik Deskriptif Konstruk dan 27 Butir (N = 320)
 
 ### 4.1 Skor Komposit Konstruk
 
@@ -174,7 +174,7 @@ Uji Coba Terbatas (Pilot) (N = 30; df = 28; r-tabel = 0,361; alfa = 5%, dua sisi
 | M | M5 | 0,8388 | 0,7323 | 0,3610 | Valid |
 | M | M6 | 0,8714 | 0,7961 | 0,3610 | Valid |
 
-### 5.2 Sampel Utama (N = 188)
+### 5.2 Sampel Utama (N = 320)
 
 Sampel Penelitian Utama (N = 320; df = 318; r-tabel = 0,110; alfa = 5%, dua sisi)
 
@@ -222,7 +222,7 @@ Uji Coba Terbatas (Pilot) (N = 30)
 | Speculative Motive (X3) | 5 | 0,9108 | Reliabel |
 | Self-Control (M) | 6 | 0,8656 | Reliabel |
 
-### 6.2 Sampel Utama (N = 188)
+### 6.2 Sampel Utama (N = 320)
 
 Sampel Penelitian Utama (N = 320)
 
@@ -234,7 +234,7 @@ Sampel Penelitian Utama (N = 320)
 | Speculative Motive (X3) | 5 | 0,9295 | Reliabel |
 | Self-Control (M) | 6 | 0,9408 | Reliabel |
 
-## 7. Uji Asumsi Klasik (N = 188, Model 2)
+## 7. Uji Asumsi Klasik (N = 320, Model 2)
 
 **Normalitas residual Model 2**
 - Shapiro-Wilk: W = 0,9924, df = 320, p = 0,101 -> Normal (p > 0,05)
@@ -288,7 +288,7 @@ Sampel Penelitian Utama (N = 320)
 | Model 2 | (X3*)^2 | 0,1032 | 2,6273 | 0,009 | Tidak |
 | Model 2 | (M*)^2 | 0,2245 | 5,8107 | < 0,001 | Tidak |
 
-## 8. Hasil MRA Dua Tahap dan Simple Slopes (N = 188)
+## 8. Hasil MRA Dua Tahap dan Simple Slopes (N = 320)
 
 N analisis = 320
 
@@ -340,7 +340,7 @@ SD M* = 0,9485
 | X3 -> Y | 0 SD | 0,2766 | 0,0524 | 5,2783 | < 0,001 | 0,0581 | 4,7609 | < 0,001 |
 | X3 -> Y | +1 SD | 0,1013 | 0,0773 | 1,3100 | 0,191 | 0,1092 | 0,9278 | 0,354 |
 
-## 9. Rekapitulasi Putusan Hipotesis (N = 188, OLS & HC3)
+## 9. Rekapitulasi Putusan Hipotesis (N = 320, OLS & HC3)
 
 | H | Pernyataan | b | SE OLS | t OLS | p OLS | SE HC3 | t HC3 | p HC3 | Arah Empiris | Keputusan |
 |---|---|---:|---:|---:|---|---:|---:|---|---|---|
@@ -351,17 +351,17 @@ SD M* = 0,9485
 | H5 | Self-Control memoderasi hubungan Desire for Completeness dengan Impulsive Buying | -0,0616 | 0,0522 | -1,1800 | 0,239 | 0,0559 | -1,1019 | 0,271 | Melemahkan (-) | Tidak konsisten |
 | H6 | Self-Control memoderasi hubungan Speculative Motive dengan Impulsive Buying | -0,1847 | 0,0557 | -3,3180 | 0,001 | 0,0774 | -2,3864 | 0,017 | Melemahkan (-) | Didukung |
 
-## 10. Uji Ketahanan Empiris (Robustness Check 4 Spesifikasi)
+## 10. Uji Ketahanan Empiris (Robustness Check Spesifikasi Linear & WLS)
 
 Rumus bobot WLS: w_i = 1 / max(fitted(|e_M2|)_i, 1e-4)^2 dari regresi bantu Glejser 7-prediktor Model 2
 
 | Spesifikasi | N | R2 | Adjusted R2 | Delta R2 | F Model 2 | F blok interaksi |
 |---|---:|---:|---:|---:|---:|---:|
-| 188 OLS / HC3 | 320 | 0,5361 | 0,5256 | 0,0476 | 51,4981 | 10,6620 |
-| 169 OLS / HC3 | 301 | 0,5139 | 0,5023 | 0,0434 | 44,2498 | 8,7244 |
-| WLS 188 | 320 | 0,5569 | 0,5469 | 0,0158 | 56,0118 | 3,7109 |
+| 320 OLS / HC3 | 320 | 0,5361 | 0,5256 | 0,0476 | 51,4981 | 10,6620 |
+| 301 OLS / HC3 | 301 | 0,5139 | 0,5023 | 0,0434 | 44,2498 | 8,7244 |
+| WLS 320 | 320 | 0,5569 | 0,5469 | 0,0158 | 56,0118 | 3,7109 |
 
-| H | 188 OLS b (p) | 188 HC3 b (p) | 169 OLS b (p) | 169 HC3 b (p) | WLS 188 b (p) | Konsisten |
+| H | 320 OLS b (p) | 320 HC3 b (p) | 301 OLS b (p) | 301 HC3 b (p) | WLS 320 b (p) | Konsisten |
 |---|---|---|---|---|---|---|
 | H1 | 0,3976 (< 0,001) | 0,3976 (< 0,001) | 0,3767 (< 0,001) | 0,3767 (< 0,001) | 0,4185 (< 0,001) | Ya |
 | H2 | 0,4105 (< 0,001) | 0,4105 (< 0,001) | 0,3987 (< 0,001) | 0,3987 (< 0,001) | 0,3921 (< 0,001) | Ya |
@@ -369,6 +369,37 @@ Rumus bobot WLS: w_i = 1 / max(fitted(|e_M2|)_i, 1e-4)^2 dari regresi bantu Glej
 | H4 | -0,1165 (0,030) | -0,1165 (0,062) | -0,0995 (0,078) | -0,0995 (0,141) | -0,0723 (0,151) | Tidak |
 | H5 | -0,0616 (0,239) | -0,0616 (0,271) | -0,0799 (0,137) | -0,0799 (0,160) | -0,0304 (0,534) | Tidak |
 | H6 | -0,1847 (0,001) | -0,1847 (0,017) | -0,1671 (0,004) | -0,1671 (0,036) | -0,1080 (0,046) | Ya |
+
+## 10b. Ketahanan Non-Linear Penuh: Model 2 + Kuadratik (N = 320 dan N = 301)
+
+- N = 320: R2 = 0,5920, Adjusted R2 = 0,5774, F(11, 308) = 40,6298, p = < 0,001; Delta R2 blok kuadratik = 0,0560, F_OLS(4, 308) = 10,5621 (p = < 0,001), Wald HC3 F = 8,0590 (p = < 0,001).
+- N = 301: R2 = 0,5747, Adjusted R2 = 0,5585, F(11, 289) = 35,5008, p = < 0,001; Delta R2 blok kuadratik = 0,0608, F_OLS(4, 289) = 10,3283 (p = < 0,001), Wald HC3 F = 7,0264 (p = < 0,001).
+
+| Prediktor | b (N=320) | SE HC3 (320) | t HC3 (320) | p OLS (320) | p HC3 (320) | b (N=301) | p HC3 (301) |
+|---|---:|---:|---:|---|---|---:|---|
+| (Konstanta) | 3,4239 | 0,0850 | 40,3017 | < 0,001 | < 0,001 | 3,4500 | < 0,001 |
+| X1* | 0,3868 | 0,0560 | 6,9086 | < 0,001 | < 0,001 | 0,3723 | < 0,001 |
+| X2* | 0,3859 | 0,0373 | 10,3408 | < 0,001 | < 0,001 | 0,3701 | < 0,001 |
+| X3* | 0,2808 | 0,0492 | 5,7115 | < 0,001 | < 0,001 | 0,2857 | < 0,001 |
+| M* | -0,1290 | 0,0500 | -2,5816 | 0,002 | 0,010 | -0,1344 | 0,009 |
+| X1* x M* | -0,1269 | 0,0739 | -1,7184 | 0,015 | 0,086 | -0,1001 | 0,208 |
+| X2* x M* | -0,0791 | 0,0483 | -1,6359 | 0,111 | 0,102 | -0,0934 | 0,070 |
+| X3* x M* | -0,1918 | 0,0581 | -3,3015 | < 0,001 | < 0,001 | -0,1944 | 0,002 |
+| (X1*)^2 | 0,0136 | 0,0528 | 0,2572 | 0,735 | 0,797 | 0,0309 | 0,589 |
+| (X2*)^2 | 0,0169 | 0,0354 | 0,4775 | 0,649 | 0,633 | 0,0098 | 0,790 |
+| (X3*)^2 | 0,1032 | 0,0432 | 2,3903 | 0,009 | 0,017 | 0,0999 | 0,026 |
+| (M*)^2 | 0,2245 | 0,0436 | 5,1523 | < 0,001 | < 0,001 | 0,2327 | < 0,001 |
+
+## 10c. Validitas Diskriminan, CMB Harman, EFA 5-Faktor, AVE & HTMT (N = 320)
+
+- Harman 1-faktor: PCA = 38,14%, PAF = 36,16% (< 50%).
+- EFA 5-faktor PCA + Varimax: total varians = 78,94%, muatan primer = 0,7682 s.d. 0,8907, muatan silang maksimum = 0,3041.
+- Fornell-Larcker: sqrt(AVE) min = 0,8783 > |r| antar-konstruk maks = 0,5531; HTMT maksimum = 0,5878 (Y-X1) < 0,85.
+
+## 10d. Sensitivitas Sub-Sampel Komunitas (N = 220) dan Restriksi Rentang Pilot
+
+- Komposisi Pilot N = 30: 6 pra-batch + 24 dalam batch acara komunitas.
+- Di luar Batch-100 (N = 220): Model 2 R2 = 0,5924, Delta R2 = 0,1672, Breusch-Pagan p = 0,305, Blok Kuadratik HC3 F = 0,7074 (p = 0,588).
 
 ## 11. Catatan Audit dan Integritas Data
 

@@ -85,7 +85,7 @@ def verify_italic_parity():
         if len(clean) < 3 or clean.startswith('fig:') or clean.startswith('tab:'):
             ignored += 1
             continue
-        if any(ex in clean for ex in ['lanjutan tabel', 'bersambung ke halaman']):
+        if any(ex in clean for ex in ['lanjutan tabel', 'lanjutan lampiran', 'bersambung ke halaman']):
             ignored += 1
             continue
 

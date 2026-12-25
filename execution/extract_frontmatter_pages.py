@@ -150,7 +150,7 @@ def build_01_pernyataan():
     p_l.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_l.paragraph_format.space_before = Pt(24)
     p_l.paragraph_format.first_line_indent = Cm(0)
-    make_run_pure_black(p_l.add_run("\n\n[ Materai Rp10.000 ]\n\n"), "Times New Roman", Pt(10), italic=True)
+    make_run_pure_black(p_l.add_run("\n\nMeterai\nRp10.000\n\n"), "Times New Roman", Pt(10), italic=True)
 
     p_r = tbl_sig.rows[0].cells[1].paragraphs[0]
     p_r.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -228,8 +228,8 @@ def build_02_persetujuan():
         p.paragraph_format.line_spacing = 1.0
 
     for cell, name, nidn in [
-        (tbl_apv.rows[2].cells[0], "Dr. Fredella Colline, S.E., M.M., CFP\u00ae, PFM, CHCP-A\n", "NIDN: [NIDN_DOSEN]"),
-        (tbl_apv.rows[2].cells[1], "Rita Amelinda, S.E., M.M.\n", "NIDN: [NIDN_KAPRODI]"),
+        (tbl_apv.rows[2].cells[0], "Dr. Fredella Colline, S.E., M.M., CFP\u00ae, PFM, CHCP-A\n", "NIDN: _________________"),
+        (tbl_apv.rows[2].cells[1], "Rita Amelinda, S.E., M.M.\n", "NIDN: _________________"),
     ]:
         set_cell_margins(cell, top=0, bottom=0, left=20, right=20)
         p = cell.paragraphs[0]
@@ -273,8 +273,8 @@ def build_03_pengesahan():
     entries = [
         (tbl_penguji.rows[0].cells[0], "Ketua Tim Penguji\n\n\n\n\n_________________________\n", "NIDN: _________________"),
         (tbl_penguji.rows[0].cells[1], "Anggota Penguji 1\n\n\n\n\n_________________________\n", "NIDN: _________________"),
-        (tbl_penguji.rows[1].cells[0], "Anggota Penguji 2 / Pembimbing\n\n\n\n\nDr. Fredella Colline, S.E., M.M.\n", "NIDN: [NIDN_DOSEN]"),
-        (tbl_penguji.rows[1].cells[1], "Mengetahui,\nKetua Program Studi S1 Manajemen\n\n\n\n\nRita Amelinda, S.E., M.M.\n", "NIDN: [NIDN_KAPRODI]"),
+        (tbl_penguji.rows[1].cells[0], "Anggota Penguji 2 / Pembimbing\n\n\n\n\nDr. Fredella Colline, S.E., M.M.\n", "NIDN: _________________"),
+        (tbl_penguji.rows[1].cells[1], "Mengetahui,\nKetua Program Studi S1 Manajemen\n\n\n\n\nRita Amelinda, S.E., M.M.\n", "NIDN: _________________"),
     ]
     for cell, title_text, nidn_text in entries:
         p = cell.paragraphs[0]
@@ -362,8 +362,8 @@ def build_05_abstrak():
 
     for p_abs_text in [
         "Penelitian ini menguji secara empiris pengaruh *hedonic motivation*, *desire for completeness*, dan *speculative motive* terhadap *impulsive buying* *booster pack* kartu Pok\u00e9mon *Trading Card Game* (Pok\u00e9mon TCG) fisik resmi berbahasa Indonesia pada konsumen di Jakarta Barat, serta mengevaluasi peran *self-control* dalam memoderasi ketiga hubungan tersebut.",
-        "Penelitian menggunakan pendekatan kuantitatif asosiatif dengan desain survei *cross-sectional* dan teknik *purposive sampling* terhadap WNI berusia minimal 17 tahun yang berdomisili atau beraktivitas di Jakarta Barat serta pernah membeli *booster pack* resmi dalam 12 bulan terakhir. Dari 328 baris respons mentah yang terkumpul, 8 respons tidak lolos penyaringan standar sehingga diperoleh sampel utama bersih sebanyak *N* = 320 responden (melampaui ambang desain minimal 111 responden menurut Green, 1991 dan Cohen, 1988), disertai sub-sampel uji sensitivitas *N* = 301 responden. Data dianalisis menggunakan *Moderated Regression Analysis* (MRA) dua tahap berbasis *mean-centering* (Aiken & West, 1991; Hayes, 2018) dengan pendamping *standard error* robust HC3 serta uji ketahanan *Weighted Least Squares* (WLS).",
-        "Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama (α ≥ 0,926), bebas multikolinearitas, serta berdistribusi residual normal; uji Breusch-Pagan mengindikasikan heteroskedastisitas sehingga *standard error* robust HC3 dan estimasi WLS digunakan sebagai pelindung inferensi. Pada Model 1 aditif, *R*² = 0,4885; penambahan blok interaksi pada Model 2 meningkatkan *R*² menjadi 0,5361 (*Adjusted R*² = 0,5256; Δ*R*² = 0,0476; *F*(3, 312) = 10,662; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,398), *desire for completeness* (*b* = 0,411), dan *speculative motive* (*b* = 0,277) berhubungan positif signifikan dengan *impulsive buying* (*p* < 0,001). Dari tiga jalur moderasi, *self-control* didukung sebagai moderator yang efektif melemahkan pengaruh *speculative motive* (*b* = −0,185; *p* OLS = 0,001; *p* HC3 = 0,017); moderasi pada jalur *hedonic motivation* bersifat borderline (*b* = −0,117; *p* OLS = 0,030; *p* HC3 = 0,062), sedangkan pada jalur *desire for completeness* belum terdapat bukti moderasi pada sampel ini (*b* = −0,062; *p* OLS = 0,239; *p* HC3 = 0,271). Temuan ini menegaskan bahwa penguatan kendali diri dan literasi anggaran berperan menahan dorongan spekulatif dan hedonis, sementara dorongan menutup celah koleksi bekerja konsisten lintas tingkat kontrol diri.",
+        "Penelitian menggunakan pendekatan kuantitatif asosiatif dengan desain survei *cross-sectional* dan teknik *purposive sampling* terhadap WNI berusia minimal 17 tahun yang berdomisili atau beraktivitas di Jakarta Barat serta pernah membeli *booster pack* resmi dalam 12 bulan terakhir. Dari 341 baris respons mentah yang terkumpul pada 8–23 Desember 2026, 8 respons tidak lolos penyaringan standar sehingga diperoleh sampel utama bersih sebanyak *N* = 333 responden (melampaui ambang desain minimal 111 responden menurut Green, 1991 dan Cohen, 1988), disertai sub-sampel uji sensitivitas *N* = 303 responden tanpa 30 kontradiksi S4–P4. Data dianalisis menggunakan *Moderated Regression Analysis* (MRA) dua tahap berbasis *mean-centering* (Aiken & West, 1991; Hayes, 2018) dengan pendamping *standard error* robust HC3 serta uji ketahanan *Weighted Least Squares* (WLS).",
+        "Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama (α ≥ 0,899), bebas multikolinearitas (VIF ≤ 1,092), berdistribusi residual normal (Shapiro-Wilk *p* = 0,113), dan homoskedastis (Breusch-Pagan *p* = 0,656; Glejser *p* = 0,716); meski blok suku kuadratik tidak signifikan (*p* = 0,236), uji RESET mengindikasikan kelengkungan fungsional (*p* < 0,001) sehingga kontrol kuadratik HC3 dan WLS tetap digunakan sebagai pelindung inferensi. Pada Model 1 aditif, *R*² = 0,5539; penambahan blok interaksi pada Model 2 meningkatkan *R*² menjadi 0,6589 (*Adjusted R*² = 0,6515; Δ*R*² = 0,1049; *F*(3, 325) = 33,323; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,467; *p* < 0,001) dan *speculative motive* (*b* = 0,315; *p* < 0,001) berhubungan positif signifikan dengan *impulsive buying*, sedangkan *desire for completeness* tidak menunjukkan hubungan langsung signifikan (*b* = −0,013; *p* = 0,708). Pada jalur moderasi, *self-control* terbukti kokoh melemahkan kaitan *hedonic motivation* (*b* = −0,159; *p* OLS = 0,0001; *p* HC3 < 0,001) maupun *speculative motive* (*b* = −0,342; *p* < 0,001) terhadap *impulsive buying*, sementara belum terdapat bukti moderasi pada jalur *desire for completeness* (*b* = −0,032; *p* OLS = 0,463; *p* HC3 = 0,406).",
     ]:
         p_abs = doc.add_paragraph()
         p_abs.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -416,9 +416,9 @@ def build_06_abstract():
     make_run_pure_black(rj5, "Times New Roman", Pt(12), bold=True)
 
     for p_abs_en_text in [
-        "This study empirically examines the associations of hedonic motivation, desire for completeness, and speculative motive with impulsive buying of official Indonesian physical Pok\u00e9mon Trading Card Game (Pok\u00e9mon TCG) booster packs among consumers in West Jakarta, and evaluates the moderating role of self-control.",
-        "Using an associative quantitative cross-sectional survey with purposive sampling, primary data were gathered from Indonesian citizens aged 17 and above residing or transacting in West Jakarta who purchased official booster packs within the past 12 months. From 328 frozen raw entries, 8 entries failed the standard screening, yielding a clean primary sample of N = 320 respondents (exceeding the minimum design threshold of 111 respondents per Green, 1991 and Cohen, 1988) alongside an N = 301 sensitivity subsample. Data were analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) (Aiken & West, 1991; Hayes, 2018) with HC3 robust standard errors and Weighted Least Squares (WLS) checks.",
-        "All 27 items met validity and reliability criteria in the primary sample (α ≥ 0.926), with normal residuals and no multicollinearity; the Breusch-Pagan test indicated heteroscedasticity, so HC3 robust standard errors and WLS estimates served as the inferential safeguards. Model 1 achieved R² = 0.4885, and adding the interaction block in Model 2 raised R² to 0.5361 (Adjusted R² = 0.5256; ΔR² = 0.0476; F(3, 312) = 10.662; p < 0.001). Hedonic motivation (b = 0.398), desire for completeness (b = 0.411), and speculative motive (b = 0.277) were positively associated with impulsive buying (p < 0.001). Among the three moderation paths, self-control was supported as an effective moderator weakening the speculative-motive path (b = −0.185, p OLS = 0.001, p HC3 = 0.017); moderation on the hedonic-motivation path was borderline (b = −0.117, p OLS = 0.030, p HC3 = 0.062), while no moderation evidence was found for the desire-for-completeness path in this sample (b = −0.062, p OLS = 0.239, p HC3 = 0.271). These results highlight the role of personal budgeting discipline in curbing speculative and hedonic impulses, while the drive to close collection gaps operates consistently across self-control levels.",
+        "This study examines the associations of hedonic motivation, desire for completeness, and speculative motive with impulsive buying of official Indonesian physical Pok\u00e9mon Trading Card Game (Pok\u00e9mon TCG) booster packs in West Jakarta, and evaluates the moderating role of self-control.",
+        "Using an associative quantitative cross-sectional survey (purposive sampling), primary data were collected from Indonesian citizens aged 17+ residing or transacting in West Jakarta who bought official booster packs within 12 months. From 341 raw entries (Dec 8–23, 2026), screening removed 8 non-eligible rows, leaving N = 333 primary respondents (exceeding the minimum 111-respondent threshold; Green, 1991; Cohen, 1988) plus an N = 303 sensitivity subsample excluding 30 S4–P4 contradictions, analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) with HC3 robust standard errors and WLS.",
+        "All 27 items passed validity and reliability (α ≥ 0.899), normality (Shapiro-Wilk p = 0.113), VIF (≤ 1.092), and homoscedasticity checks (Breusch-Pagan p = 0.656); quadratic blocks were non-significant (p = 0.236), while RESET (p < 0.001) was guarded with HC3 quadratic controls and WLS. Model 1 R² = 0.5539 rose in Model 2 to R² = 0.6589 (Adj. R² = 0.6515; ΔR² = 0.1049; F(3, 325) = 33.323; p < 0.001). Hedonic motivation (b = 0.467, p < 0.001) and speculative motive (b = 0.315, p < 0.001) related positively to impulsive buying, while desire for completeness was non-significant (b = −0.013, p = 0.708). Self-control robustly weakened hedonic motivation (b = −0.159, p OLS = 0.0001, p HC3 < 0.001) and speculative motive (b = −0.342, p < 0.001), with no moderation evidence for completeness (b = −0.032, p OLS = 0.463, p HC3 = 0.406).",
     ]:
         p_abs_en = doc.add_paragraph()
         p_abs_en.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -445,17 +445,17 @@ def build_06_abstract():
     remove_table_borders(tbl_abs_sig)
     for c_idx, (role_lbl, name_lbl, id_lbl) in enumerate([
         ("Mahasiswa", "(Arthur Reezan)", "NIM: 312023002"),
-        ("Dosen Pembimbing", "(Dr. Fredella Colline, S.E., M.M., CFP\u00ae, PFM, CHCP-A)", "NIDN: [NIDN_DOSEN]"),
+        ("Dosen Pembimbing", "(Dr. Fredella Colline, S.E., M.M., CFP\u00ae, PFM, CHCP-A)", "NIDN: _________________"),
     ]):
         cell = tbl_abs_sig.rows[0].cells[c_idx]
         set_cell_margins(cell, top=0, bottom=0, left=0, right=0)
         p_s = cell.paragraphs[0]
         p_s.alignment = WD_ALIGN_PARAGRAPH.LEFT
-        p_s.paragraph_format.space_before = Pt(0)
+        p_s.paragraph_format.space_before = Pt(4)
         p_s.paragraph_format.space_after = Pt(0)
         p_s.paragraph_format.line_spacing = 1.0
         p_s.paragraph_format.first_line_indent = Cm(0)
-        make_run_pure_black(p_s.add_run(f"{role_lbl}\n\n"), "Times New Roman", Pt(12))
+        make_run_pure_black(p_s.add_run(f"{role_lbl}\n"), "Times New Roman", Pt(12))
         make_run_pure_black(p_s.add_run(f"{name_lbl}\n"), "Times New Roman", Pt(12), bold=True)
         make_run_pure_black(p_s.add_run(id_lbl), "Times New Roman", Pt(12))
 

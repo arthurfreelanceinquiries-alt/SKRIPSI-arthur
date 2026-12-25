@@ -43,7 +43,7 @@
     "n_eligible": 320,
     "n_pilot": 30,
     "n_pilot_pre_batch": 6,
-    "n_pilot_post_batch": 0,
+    "n_pilot_post_batch": 24,
     "n_main": 320,
     "min_main_sample": 111,
     "main_sample_cukup": true,
@@ -53,7 +53,7 @@
   "tables": {
     "alur_penyaringan": [
       {
-        "tahap": "Baris mentah beku (cut-off 296)",
+        "tahap": "Total baris mentah survei (N = 328)",
         "jumlah": 328,
         "eksklusi": 0,
         "sisa": 328
@@ -3695,6 +3695,1386 @@
         "p_blok_interaksi": 0.011965,
         "df1": 3,
         "df2": 312
+      }
+    },
+    "quad_main": {
+      "n": 320,
+      "R2": 0.592,
+      "adjR2": 0.5774,
+      "F": 40.6298,
+      "pF": 0.0,
+      "df1": 11,
+      "df2": 308,
+      "deltaR2_quad_over_m2": 0.056,
+      "F_blok_kuadratik_ols": 10.5621,
+      "p_blok_kuadratik_ols": 0.0,
+      "F_blok_kuadratik_hc3": 8.059,
+      "p_blok_kuadratik_hc3": 3e-06,
+      "coef": [
+        {
+          "prediktor": "(Konstanta)",
+          "b": 3.4239,
+          "se_ols": 0.073,
+          "t_ols": 46.8823,
+          "p_ols": 0.0,
+          "sig_ols": true,
+          "se_hc3": 0.085,
+          "t_hc3": 40.3017,
+          "p_hc3": 0.0,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "X1c",
+          "b": 0.3868,
+          "se_ols": 0.0521,
+          "t_ols": 7.4256,
+          "p_ols": 0.0,
+          "sig_ols": true,
+          "se_hc3": 0.056,
+          "t_hc3": 6.9086,
+          "p_hc3": 0.0,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "X2c",
+          "b": 0.3859,
+          "se_ols": 0.0465,
+          "t_ols": 8.2948,
+          "p_ols": 0.0,
+          "sig_ols": true,
+          "se_hc3": 0.0373,
+          "t_hc3": 10.3408,
+          "p_hc3": 0.0,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "X3c",
+          "b": 0.2808,
+          "se_ols": 0.0514,
+          "t_ols": 5.465,
+          "p_ols": 0.0,
+          "sig_ols": true,
+          "se_hc3": 0.0492,
+          "t_hc3": 5.7115,
+          "p_hc3": 0.0,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "Mc",
+          "b": -0.129,
+          "se_ols": 0.0419,
+          "t_ols": -3.0768,
+          "p_ols": 0.00228,
+          "sig_ols": true,
+          "se_hc3": 0.05,
+          "t_hc3": -2.5816,
+          "p_hc3": 0.009835,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "X1c*Mc",
+          "b": -0.1269,
+          "se_ols": 0.0517,
+          "t_ols": -2.4553,
+          "p_ols": 0.01463,
+          "sig_ols": true,
+          "se_hc3": 0.0739,
+          "t_hc3": -1.7184,
+          "p_hc3": 0.085717,
+          "sig_hc3": false
+        },
+        {
+          "prediktor": "X2c*Mc",
+          "b": -0.0791,
+          "se_ols": 0.0494,
+          "t_ols": -1.5997,
+          "p_ols": 0.110692,
+          "sig_ols": false,
+          "se_hc3": 0.0483,
+          "t_hc3": -1.6359,
+          "p_hc3": 0.10187,
+          "sig_hc3": false
+        },
+        {
+          "prediktor": "X3c*Mc",
+          "b": -0.1918,
+          "se_ols": 0.0533,
+          "t_ols": -3.6008,
+          "p_ols": 0.00037,
+          "sig_ols": true,
+          "se_hc3": 0.0581,
+          "t_hc3": -3.3015,
+          "p_hc3": 0.000962,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "X1c^2",
+          "b": 0.0136,
+          "se_ols": 0.0401,
+          "t_ols": 0.3384,
+          "p_ols": 0.735297,
+          "sig_ols": false,
+          "se_hc3": 0.0528,
+          "t_hc3": 0.2572,
+          "p_hc3": 0.797051,
+          "sig_hc3": false
+        },
+        {
+          "prediktor": "X2c^2",
+          "b": 0.0169,
+          "se_ols": 0.0371,
+          "t_ols": 0.4556,
+          "p_ols": 0.648985,
+          "sig_ols": false,
+          "se_hc3": 0.0354,
+          "t_hc3": 0.4775,
+          "p_hc3": 0.632986,
+          "sig_hc3": false
+        },
+        {
+          "prediktor": "X3c^2",
+          "b": 0.1032,
+          "se_ols": 0.0393,
+          "t_ols": 2.6273,
+          "p_ols": 0.009036,
+          "sig_ols": true,
+          "se_hc3": 0.0432,
+          "t_hc3": 2.3903,
+          "p_hc3": 0.016833,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "Mc^2",
+          "b": 0.2245,
+          "se_ols": 0.0386,
+          "t_ols": 5.8107,
+          "p_ols": 0.0,
+          "sig_ols": true,
+          "se_hc3": 0.0436,
+          "t_hc3": 5.1523,
+          "p_hc3": 0.0,
+          "sig_hc3": true
+        }
+      ]
+    },
+    "quad_sens": {
+      "n": 301,
+      "R2": 0.5747,
+      "adjR2": 0.5585,
+      "F": 35.5008,
+      "pF": 0.0,
+      "df1": 11,
+      "df2": 289,
+      "deltaR2_quad_over_m2": 0.0608,
+      "F_blok_kuadratik_ols": 10.3283,
+      "p_blok_kuadratik_ols": 0.0,
+      "F_blok_kuadratik_hc3": 7.0264,
+      "p_blok_kuadratik_hc3": 2.1e-05,
+      "coef": [
+        {
+          "prediktor": "(Konstanta)",
+          "b": 3.45,
+          "se_ols": 0.0755,
+          "t_ols": 45.7075,
+          "p_ols": 0.0,
+          "sig_ols": true,
+          "se_hc3": 0.0899,
+          "t_hc3": 38.3822,
+          "p_hc3": 0.0,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "X1c",
+          "b": 0.3723,
+          "se_ols": 0.0542,
+          "t_ols": 6.8644,
+          "p_ols": 0.0,
+          "sig_ols": true,
+          "se_hc3": 0.059,
+          "t_hc3": 6.3112,
+          "p_hc3": 0.0,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "X2c",
+          "b": 0.3701,
+          "se_ols": 0.0489,
+          "t_ols": 7.5709,
+          "p_ols": 0.0,
+          "sig_ols": true,
+          "se_hc3": 0.0395,
+          "t_hc3": 9.3731,
+          "p_hc3": 0.0,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "X3c",
+          "b": 0.2857,
+          "se_ols": 0.0534,
+          "t_ols": 5.3489,
+          "p_ols": 0.0,
+          "sig_ols": true,
+          "se_hc3": 0.0503,
+          "t_hc3": 5.6827,
+          "p_hc3": 0.0,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "Mc",
+          "b": -0.1344,
+          "se_ols": 0.0429,
+          "t_ols": -3.1344,
+          "p_ols": 0.001899,
+          "sig_ols": true,
+          "se_hc3": 0.0511,
+          "t_hc3": -2.6287,
+          "p_hc3": 0.00857,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "X1c*Mc",
+          "b": -0.1001,
+          "se_ols": 0.0539,
+          "t_ols": -1.8589,
+          "p_ols": 0.064063,
+          "sig_ols": false,
+          "se_hc3": 0.0795,
+          "t_hc3": -1.26,
+          "p_hc3": 0.207677,
+          "sig_hc3": false
+        },
+        {
+          "prediktor": "X2c*Mc",
+          "b": -0.0934,
+          "se_ols": 0.0505,
+          "t_ols": -1.8504,
+          "p_ols": 0.06527,
+          "sig_ols": false,
+          "se_hc3": 0.0515,
+          "t_hc3": -1.8131,
+          "p_hc3": 0.069818,
+          "sig_hc3": false
+        },
+        {
+          "prediktor": "X3c*Mc",
+          "b": -0.1944,
+          "se_ols": 0.0557,
+          "t_ols": -3.4927,
+          "p_ols": 0.000553,
+          "sig_ols": true,
+          "se_hc3": 0.0636,
+          "t_hc3": -3.056,
+          "p_hc3": 0.002243,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "X1c^2",
+          "b": 0.0309,
+          "se_ols": 0.0416,
+          "t_ols": 0.7419,
+          "p_ols": 0.458751,
+          "sig_ols": false,
+          "se_hc3": 0.0572,
+          "t_hc3": 0.5401,
+          "p_hc3": 0.589143,
+          "sig_hc3": false
+        },
+        {
+          "prediktor": "X2c^2",
+          "b": 0.0098,
+          "se_ols": 0.038,
+          "t_ols": 0.2575,
+          "p_ols": 0.796946,
+          "sig_ols": false,
+          "se_hc3": 0.0367,
+          "t_hc3": 0.2669,
+          "p_hc3": 0.789527,
+          "sig_hc3": false
+        },
+        {
+          "prediktor": "X3c^2",
+          "b": 0.0999,
+          "se_ols": 0.0402,
+          "t_ols": 2.4811,
+          "p_ols": 0.013665,
+          "sig_ols": true,
+          "se_hc3": 0.0448,
+          "t_hc3": 2.2267,
+          "p_hc3": 0.025967,
+          "sig_hc3": true
+        },
+        {
+          "prediktor": "Mc^2",
+          "b": 0.2327,
+          "se_ols": 0.0401,
+          "t_ols": 5.8012,
+          "p_ols": 0.0,
+          "sig_ols": true,
+          "se_hc3": 0.0467,
+          "t_hc3": 4.9831,
+          "p_hc3": 1e-06,
+          "sig_hc3": true
+        }
+      ]
+    },
+    "discriminant_cmb": {
+      "n": 320,
+      "construct_correlations": {
+        "Y": {
+          "Y": 1.0,
+          "X1": 0.5531,
+          "X2": 0.5469,
+          "X3": 0.4817,
+          "M": -0.0396
+        },
+        "X1": {
+          "Y": 0.5531,
+          "X1": 1.0,
+          "X2": 0.4116,
+          "X3": 0.4696,
+          "M": 0.1674
+        },
+        "X2": {
+          "Y": 0.5469,
+          "X1": 0.4116,
+          "X2": 1.0,
+          "X3": 0.3805,
+          "M": 0.1264
+        },
+        "X3": {
+          "Y": 0.4817,
+          "X1": 0.4696,
+          "X2": 0.3805,
+          "X3": 1.0,
+          "M": 0.1585
+        },
+        "M": {
+          "Y": -0.0396,
+          "X1": 0.1674,
+          "X2": 0.1264,
+          "X3": 0.1585,
+          "M": 1.0
+        }
+      },
+      "max_abs_interconstruct_r": 0.5531,
+      "harman_single_factor": {
+        "pca_var_pct": 38.14,
+        "paf_var_pct": 36.16,
+        "below_50pct": true
+      },
+      "efa_5factor_varimax": {
+        "total_var_pct": 78.94,
+        "primary_loading_min": 0.7682,
+        "primary_loading_max": 0.8907,
+        "max_abs_cross_loading": 0.3041,
+        "per_construct": {
+          "Y": {
+            "primary_min": 0.7888,
+            "primary_max": 0.8402,
+            "max_cross_loading": 0.2903
+          },
+          "X1": {
+            "primary_min": 0.7682,
+            "primary_max": 0.8334,
+            "max_cross_loading": 0.3041
+          },
+          "X2": {
+            "primary_min": 0.814,
+            "primary_max": 0.8433,
+            "max_cross_loading": 0.2968
+          },
+          "X3": {
+            "primary_min": 0.8174,
+            "primary_max": 0.8438,
+            "max_cross_loading": 0.2582
+          },
+          "M": {
+            "primary_min": 0.8571,
+            "primary_max": 0.8907,
+            "max_cross_loading": 0.1031
+          }
+        }
+      },
+      "ave_fornell_larcker": {
+        "constructs": {
+          "Y": {
+            "AVE": 0.8184,
+            "sqrt_AVE": 0.9046
+          },
+          "X1": {
+            "AVE": 0.7714,
+            "sqrt_AVE": 0.8783
+          },
+          "X2": {
+            "AVE": 0.7818,
+            "sqrt_AVE": 0.8842
+          },
+          "X3": {
+            "AVE": 0.7803,
+            "sqrt_AVE": 0.8833
+          },
+          "M": {
+            "AVE": 0.7719,
+            "sqrt_AVE": 0.8786
+          }
+        },
+        "min_sqrt_AVE": 0.8783,
+        "fornell_larcker_ok": true
+      },
+      "htmt": {
+        "matrix": {
+          "Y": {
+            "Y": 1.0,
+            "X1": 0.5878,
+            "X2": 0.5788,
+            "X3": 0.5105,
+            "M": 0.0566
+          },
+          "X1": {
+            "Y": 0.5878,
+            "X1": 1.0,
+            "X2": 0.4438,
+            "X3": 0.5061,
+            "M": 0.1795
+          },
+          "X2": {
+            "Y": 0.5788,
+            "X1": 0.4438,
+            "X2": 1.0,
+            "X3": 0.4083,
+            "M": 0.1365
+          },
+          "X3": {
+            "Y": 0.5105,
+            "X1": 0.5061,
+            "X2": 0.4083,
+            "X3": 1.0,
+            "M": 0.17
+          },
+          "M": {
+            "Y": 0.0566,
+            "X1": 0.1795,
+            "X2": 0.1365,
+            "X3": 0.17,
+            "M": 1.0
+          }
+        },
+        "max_htmt": 0.5878,
+        "max_pair": "Y-X1",
+        "below_085": true
+      }
+    },
+    "subgroup_diagnostics": {
+      "pilot_composition": {
+        "n_pilot": 30,
+        "n_pre_batch": 6,
+        "n_in_batch100": 24
+      },
+      "subgroups": [
+        {
+          "label": "Pilot (N = 30)",
+          "n": 30,
+          "constructs": {
+            "Y": {
+              "alpha": 0.8244,
+              "mean": 4.1611,
+              "sd": 0.6274
+            },
+            "X1": {
+              "alpha": 0.764,
+              "mean": 4.2733,
+              "sd": 0.4741
+            },
+            "X2": {
+              "alpha": 0.844,
+              "mean": 4.24,
+              "sd": 0.6311
+            },
+            "X3": {
+              "alpha": 0.9108,
+              "mean": 4.14,
+              "sd": 0.7166
+            },
+            "M": {
+              "alpha": 0.8656,
+              "mean": 4.1,
+              "sd": 0.6803
+            }
+          }
+        },
+        {
+          "label": "Batch Acara Komunitas (N = 100)",
+          "n": 100,
+          "constructs": {
+            "Y": {
+              "alpha": 0.9179,
+              "mean": 4.1667,
+              "sd": 0.6209
+            },
+            "X1": {
+              "alpha": 0.9087,
+              "mean": 4.16,
+              "sd": 0.6375
+            },
+            "X2": {
+              "alpha": 0.903,
+              "mean": 4.086,
+              "sd": 0.6371
+            },
+            "X3": {
+              "alpha": 0.894,
+              "mean": 4.062,
+              "sd": 0.6128
+            },
+            "M": {
+              "alpha": 0.9121,
+              "mean": 4.115,
+              "sd": 0.6098
+            }
+          }
+        },
+        {
+          "label": "Di Luar Batch Acara (N = 220)",
+          "n": 220,
+          "constructs": {
+            "Y": {
+              "alpha": 0.9554,
+              "mean": 3.4621,
+              "sd": 1.0904
+            },
+            "X1": {
+              "alpha": 0.8981,
+              "mean": 3.1727,
+              "sd": 0.8364
+            },
+            "X2": {
+              "alpha": 0.9095,
+              "mean": 3.0655,
+              "sd": 0.9393
+            },
+            "X3": {
+              "alpha": 0.9158,
+              "mean": 3.1918,
+              "sd": 0.878
+            },
+            "M": {
+              "alpha": 0.9054,
+              "mean": 2.8788,
+              "sd": 0.814
+            }
+          }
+        },
+        {
+          "label": "Sampel Utama (N = 320)",
+          "n": 320,
+          "constructs": {
+            "Y": {
+              "alpha": 0.9556,
+              "mean": 3.6823,
+              "sd": 1.0212
+            },
+            "X1": {
+              "alpha": 0.9258,
+              "mean": 3.4813,
+              "sd": 0.9036
+            },
+            "X2": {
+              "alpha": 0.9298,
+              "mean": 3.3844,
+              "sd": 0.9778
+            },
+            "X3": {
+              "alpha": 0.9295,
+              "mean": 3.4638,
+              "sd": 0.8994
+            },
+            "M": {
+              "alpha": 0.9408,
+              "mean": 3.2651,
+              "sd": 0.9485
+            }
+          }
+        }
+      ],
+      "mra_non_batch220": {
+        "n": 220,
+        "centering_stats": {
+          "means": {
+            "Y": 3.4621,
+            "X1": 3.1727,
+            "X2": 3.0655,
+            "X3": 3.1918,
+            "M": 2.8788
+          },
+          "sds": {
+            "Y": 1.0904,
+            "X1": 0.8364,
+            "X2": 0.9393,
+            "X3": 0.878,
+            "M": 0.814
+          }
+        },
+        "model1": {
+          "R2": 0.4253,
+          "adjR2": 0.4146,
+          "F": 39.7731,
+          "pF": 0.0,
+          "df1": 4,
+          "df2": 215,
+          "coef": [
+            {
+              "prediktor": "(Konstanta)",
+              "b": 3.4621,
+              "se_ols": 0.0563,
+              "t_ols": 61.5485,
+              "p_ols": 0.0,
+              "sig_ols": true,
+              "se_hc3": 0.0572,
+              "t_hc3": 60.4997,
+              "p_hc3": 0.0,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "X1c",
+              "b": 0.381,
+              "se_ols": 0.0722,
+              "t_ols": 5.2734,
+              "p_ols": 0.0,
+              "sig_ols": true,
+              "se_hc3": 0.0839,
+              "t_hc3": 4.5434,
+              "p_hc3": 6e-06,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "X2c",
+              "b": 0.3624,
+              "se_ols": 0.0633,
+              "t_ols": 5.7247,
+              "p_ols": 0.0,
+              "sig_ols": true,
+              "se_hc3": 0.0544,
+              "t_hc3": 6.6627,
+              "p_hc3": 0.0,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "X3c",
+              "b": 0.2292,
+              "se_ols": 0.0683,
+              "t_ols": 3.3582,
+              "p_ols": 0.000928,
+              "sig_ols": true,
+              "se_hc3": 0.0784,
+              "t_hc3": 2.9242,
+              "p_hc3": 0.003454,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "Mc",
+              "b": -0.2741,
+              "se_ols": 0.0742,
+              "t_ols": -3.6914,
+              "p_ols": 0.000283,
+              "sig_ols": true,
+              "se_hc3": 0.0944,
+              "t_hc3": -2.9032,
+              "p_hc3": 0.003694,
+              "sig_hc3": true
+            }
+          ]
+        },
+        "model2": {
+          "R2": 0.5924,
+          "adjR2": 0.579,
+          "F": 44.0219,
+          "pF": 0.0,
+          "df1": 7,
+          "df2": 212,
+          "coef": [
+            {
+              "prediktor": "(Konstanta)",
+              "b": 3.318,
+              "se_ols": 0.0505,
+              "t_ols": 65.6954,
+              "p_ols": 0.0,
+              "sig_ols": true,
+              "se_hc3": 0.0535,
+              "t_hc3": 62.065,
+              "p_hc3": 0.0,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "X1c",
+              "b": 0.3716,
+              "se_ols": 0.0616,
+              "t_ols": 6.035,
+              "p_ols": 0.0,
+              "sig_ols": true,
+              "se_hc3": 0.0709,
+              "t_hc3": 5.2446,
+              "p_hc3": 0.0,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "X2c",
+              "b": 0.4018,
+              "se_ols": 0.054,
+              "t_ols": 7.4382,
+              "p_ols": 0.0,
+              "sig_ols": true,
+              "se_hc3": 0.0499,
+              "t_hc3": 8.0588,
+              "p_hc3": 0.0,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "X3c",
+              "b": 0.3155,
+              "se_ols": 0.0588,
+              "t_ols": 5.3684,
+              "p_ols": 0.0,
+              "sig_ols": true,
+              "se_hc3": 0.0565,
+              "t_hc3": 5.5841,
+              "p_hc3": 0.0,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "Mc",
+              "b": -0.2428,
+              "se_ols": 0.0633,
+              "t_ols": -3.8355,
+              "p_ols": 0.000165,
+              "sig_ols": true,
+              "se_hc3": 0.0813,
+              "t_hc3": -2.9875,
+              "p_hc3": 0.002813,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "X1c*Mc",
+              "b": -0.2775,
+              "se_ols": 0.07,
+              "t_ols": -3.9621,
+              "p_ols": 0.000102,
+              "sig_ols": true,
+              "se_hc3": 0.0966,
+              "t_hc3": -2.8742,
+              "p_hc3": 0.004051,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "X2c*Mc",
+              "b": -0.2229,
+              "se_ols": 0.0675,
+              "t_ols": -3.3003,
+              "p_ols": 0.001133,
+              "sig_ols": true,
+              "se_hc3": 0.0702,
+              "t_hc3": -3.1747,
+              "p_hc3": 0.0015,
+              "sig_hc3": true
+            },
+            {
+              "prediktor": "X3c*Mc",
+              "b": -0.3357,
+              "se_ols": 0.0688,
+              "t_ols": -4.8821,
+              "p_ols": 2e-06,
+              "sig_ols": true,
+              "se_hc3": 0.0828,
+              "t_hc3": -4.0569,
+              "p_hc3": 5e-05,
+              "sig_hc3": true
+            }
+          ]
+        },
+        "moderation_step": {
+          "deltaR2": 0.1672,
+          "F_blok_interaksi": 28.9816,
+          "p_blok_interaksi": 0.0,
+          "df1": 3,
+          "df2": 212,
+          "signifikan": true
+        },
+        "assumptions": {
+          "normalitas_shapiro_wilk": {
+            "stat": 0.9934,
+            "df": 220,
+            "p": 0.440092,
+            "normal": true
+          },
+          "normalitas_ks_lilliefors": {
+            "stat": 0.0337,
+            "df": 220,
+            "p": 0.811542,
+            "normal": true
+          },
+          "multikolinearitas_model1": [
+            {
+              "prediktor": "X1c",
+              "tolerance": 0.8705,
+              "vif": 1.1488,
+              "lulus": true
+            },
+            {
+              "prediktor": "X2c",
+              "tolerance": 0.8991,
+              "vif": 1.1122,
+              "lulus": true
+            },
+            {
+              "prediktor": "X3c",
+              "tolerance": 0.8848,
+              "vif": 1.1302,
+              "lulus": true
+            },
+            {
+              "prediktor": "Mc",
+              "tolerance": 0.8703,
+              "vif": 1.1491,
+              "lulus": true
+            }
+          ],
+          "multikolinearitas_model2": [
+            {
+              "prediktor": "X1c",
+              "tolerance": 0.8619,
+              "vif": 1.1602,
+              "lulus": true
+            },
+            {
+              "prediktor": "X2c",
+              "tolerance": 0.888,
+              "vif": 1.1261,
+              "lulus": true
+            },
+            {
+              "prediktor": "X3c",
+              "tolerance": 0.8587,
+              "vif": 1.1646,
+              "lulus": true
+            },
+            {
+              "prediktor": "Mc",
+              "tolerance": 0.8609,
+              "vif": 1.1615,
+              "lulus": true
+            },
+            {
+              "prediktor": "X1c*Mc",
+              "tolerance": 0.8127,
+              "vif": 1.2305,
+              "lulus": true
+            },
+            {
+              "prediktor": "X2c*Mc",
+              "tolerance": 0.9032,
+              "vif": 1.1071,
+              "lulus": true
+            },
+            {
+              "prediktor": "X3c*Mc",
+              "tolerance": 0.8438,
+              "vif": 1.1852,
+              "lulus": true
+            }
+          ],
+          "hetero_glejser_model1_4pred": {
+            "F": 0.7285,
+            "df1": 4,
+            "df2": 215,
+            "p": 0.573362,
+            "bebas_hetero_f": true,
+            "predictors": [
+              {
+                "prediktor": "X1c",
+                "b": 0.0434,
+                "t": 1.2298,
+                "p": 0.220102,
+                "bebas_hetero": true
+              },
+              {
+                "prediktor": "X2c",
+                "b": 0.0262,
+                "t": 0.8469,
+                "p": 0.397968,
+                "bebas_hetero": true
+              },
+              {
+                "prediktor": "X3c",
+                "b": 0.0034,
+                "t": 0.1031,
+                "p": 0.917952,
+                "bebas_hetero": true
+              },
+              {
+                "prediktor": "Mc",
+                "b": 0.0072,
+                "t": 0.198,
+                "p": 0.843263,
+                "bebas_hetero": true
+              }
+            ]
+          },
+          "hetero_glejser_model2_7pred": {
+            "F": 0.9551,
+            "df1": 7,
+            "df2": 212,
+            "p": 0.465126,
+            "bebas_hetero_f": true,
+            "predictors": [
+              {
+                "prediktor": "X1c",
+                "b": 0.042,
+                "t": 1.1862,
+                "p": 0.23689,
+                "bebas_hetero": true
+              },
+              {
+                "prediktor": "X2c",
+                "b": 0.0321,
+                "t": 1.0322,
+                "p": 0.30317,
+                "bebas_hetero": true
+              },
+              {
+                "prediktor": "X3c",
+                "b": 0.0086,
+                "t": 0.253,
+                "p": 0.800491,
+                "bebas_hetero": true
+              },
+              {
+                "prediktor": "Mc",
+                "b": 0.0115,
+                "t": 0.315,
+                "p": 0.753044,
+                "bebas_hetero": true
+              },
+              {
+                "prediktor": "X1c*Mc",
+                "b": -0.0332,
+                "t": -0.8245,
+                "p": 0.410583,
+                "bebas_hetero": true
+              },
+              {
+                "prediktor": "X2c*Mc",
+                "b": 0.0363,
+                "t": 0.9342,
+                "p": 0.351252,
+                "bebas_hetero": true
+              },
+              {
+                "prediktor": "X3c*Mc",
+                "b": -0.0519,
+                "t": -1.3122,
+                "p": 0.190885,
+                "bebas_hetero": true
+              }
+            ]
+          },
+          "hetero_breusch_pagan": {
+            "stat": 8.3191,
+            "df": 7,
+            "p": 0.305299,
+            "bebas_hetero": true
+          },
+          "linearitas_reset_model1": {
+            "F": 32.3755,
+            "df1": 1,
+            "df2": 214,
+            "p": 0.0,
+            "linear": false
+          },
+          "linearitas_reset_model2": {
+            "F": 53.3725,
+            "df1": 1,
+            "df2": 211,
+            "p": 0.0,
+            "linear": false
+          },
+          "kelengkungan_kuadratik_model1": {
+            "F_blok_kuadratik": 4.9592,
+            "df1": 4,
+            "df2": 211,
+            "p_blok_kuadratik": 0.000769,
+            "terms": [
+              {
+                "prediktor": "X1c^2",
+                "b": -0.008,
+                "t": -0.1242,
+                "p": 0.901291,
+                "linear": true
+              },
+              {
+                "prediktor": "X2c^2",
+                "b": 0.0447,
+                "t": 0.808,
+                "p": 0.419982,
+                "linear": true
+              },
+              {
+                "prediktor": "X3c^2",
+                "b": 0.1739,
+                "t": 3.0436,
+                "p": 0.002634,
+                "linear": false
+              },
+              {
+                "prediktor": "Mc^2",
+                "b": 0.1928,
+                "t": 2.8026,
+                "p": 0.005541,
+                "linear": false
+              }
+            ]
+          },
+          "kelengkungan_kuadratik_model2": {
+            "F_blok_kuadratik": 0.8078,
+            "df1": 4,
+            "df2": 208,
+            "p_blok_kuadratik": 0.521411,
+            "terms": [
+              {
+                "prediktor": "X1c^2",
+                "b": -0.0579,
+                "t": -1.006,
+                "p": 0.315587,
+                "linear": true
+              },
+              {
+                "prediktor": "X2c^2",
+                "b": 0.0059,
+                "t": 0.1138,
+                "p": 0.909488,
+                "linear": true
+              },
+              {
+                "prediktor": "X3c^2",
+                "b": 0.0774,
+                "t": 1.3755,
+                "p": 0.170453,
+                "linear": true
+              },
+              {
+                "prediktor": "Mc^2",
+                "b": 0.0455,
+                "t": 0.6993,
+                "p": 0.485124,
+                "linear": true
+              }
+            ]
+          }
+        },
+        "simple_slopes": {
+          "X1": {
+            "X_mean": 3.1727,
+            "X_sd": 0.8364,
+            "levels": {
+              "rendah_m1sd": {
+                "label": "-1 SD",
+                "Mc_value": -0.814,
+                "slope": 0.5975,
+                "se_ols": 0.0798,
+                "t_ols": 7.4844,
+                "p_ols": 0.0,
+                "se_hc3": 0.1045,
+                "t_hc3": 5.7204,
+                "p_hc3": 0.0,
+                "pred_Y_at_X_minus_1SD": 3.0159,
+                "pred_Y_at_X_0SD": 3.5157,
+                "pred_Y_at_X_plus_1SD": 4.0154
+              },
+              "rata_rata_0sd": {
+                "label": "0 SD",
+                "Mc_value": 0.0,
+                "slope": 0.3716,
+                "se_ols": 0.0616,
+                "t_ols": 6.035,
+                "p_ols": 0.0,
+                "se_hc3": 0.0709,
+                "t_hc3": 5.2446,
+                "p_hc3": 0.0,
+                "pred_Y_at_X_minus_1SD": 3.0072,
+                "pred_Y_at_X_0SD": 3.318,
+                "pred_Y_at_X_plus_1SD": 3.6288
+              },
+              "tinggi_p1sd": {
+                "label": "+1 SD",
+                "Mc_value": 0.814,
+                "slope": 0.1457,
+                "se_ols": 0.0878,
+                "t_ols": 1.6594,
+                "p_ols": 0.098521,
+                "se_hc3": 0.1072,
+                "t_hc3": 1.3597,
+                "p_hc3": 0.17538,
+                "pred_Y_at_X_minus_1SD": 2.9985,
+                "pred_Y_at_X_0SD": 3.1204,
+                "pred_Y_at_X_plus_1SD": 3.2423
+              }
+            }
+          },
+          "X2": {
+            "X_mean": 3.0655,
+            "X_sd": 0.9393,
+            "levels": {
+              "rendah_m1sd": {
+                "label": "-1 SD",
+                "Mc_value": -0.814,
+                "slope": 0.5832,
+                "se_ols": 0.0764,
+                "t_ols": 7.6286,
+                "p_ols": 0.0,
+                "se_hc3": 0.0726,
+                "t_hc3": 8.0321,
+                "p_hc3": 0.0,
+                "pred_Y_at_X_minus_1SD": 2.9679,
+                "pred_Y_at_X_0SD": 3.5157,
+                "pred_Y_at_X_plus_1SD": 4.0635
+              },
+              "rata_rata_0sd": {
+                "label": "0 SD",
+                "Mc_value": 0.0,
+                "slope": 0.4018,
+                "se_ols": 0.054,
+                "t_ols": 7.4382,
+                "p_ols": 0.0,
+                "se_hc3": 0.0499,
+                "t_hc3": 8.0588,
+                "p_hc3": 0.0,
+                "pred_Y_at_X_minus_1SD": 2.9406,
+                "pred_Y_at_X_0SD": 3.318,
+                "pred_Y_at_X_plus_1SD": 3.6954
+              },
+              "tinggi_p1sd": {
+                "label": "+1 SD",
+                "Mc_value": 0.814,
+                "slope": 0.2204,
+                "se_ols": 0.0777,
+                "t_ols": 2.8372,
+                "p_ols": 0.004993,
+                "se_hc3": 0.0789,
+                "t_hc3": 2.7922,
+                "p_hc3": 0.005714,
+                "pred_Y_at_X_minus_1SD": 2.9134,
+                "pred_Y_at_X_0SD": 3.1204,
+                "pred_Y_at_X_plus_1SD": 3.3274
+              }
+            }
+          },
+          "X3": {
+            "X_mean": 3.1918,
+            "X_sd": 0.878,
+            "levels": {
+              "rendah_m1sd": {
+                "label": "-1 SD",
+                "Mc_value": -0.814,
+                "slope": 0.5888,
+                "se_ols": 0.0858,
+                "t_ols": 6.8644,
+                "p_ols": 0.0,
+                "se_hc3": 0.0877,
+                "t_hc3": 6.7114,
+                "p_hc3": 0.0,
+                "pred_Y_at_X_minus_1SD": 2.9987,
+                "pred_Y_at_X_0SD": 3.5157,
+                "pred_Y_at_X_plus_1SD": 4.0326
+              },
+              "rata_rata_0sd": {
+                "label": "0 SD",
+                "Mc_value": 0.0,
+                "slope": 0.3155,
+                "se_ols": 0.0588,
+                "t_ols": 5.3684,
+                "p_ols": 0.0,
+                "se_hc3": 0.0565,
+                "t_hc3": 5.5841,
+                "p_hc3": 0.0,
+                "pred_Y_at_X_minus_1SD": 3.041,
+                "pred_Y_at_X_0SD": 3.318,
+                "pred_Y_at_X_plus_1SD": 3.595
+              },
+              "tinggi_p1sd": {
+                "label": "+1 SD",
+                "Mc_value": 0.814,
+                "slope": 0.0422,
+                "se_ols": 0.0763,
+                "t_ols": 0.5533,
+                "p_ols": 0.580617,
+                "se_hc3": 0.0881,
+                "t_hc3": 0.479,
+                "p_hc3": 0.632446,
+                "pred_Y_at_X_minus_1SD": 3.0833,
+                "pred_Y_at_X_0SD": 3.1204,
+                "pred_Y_at_X_plus_1SD": 3.1574
+              }
+            }
+          }
+        }
+      },
+      "quad_non_batch220": {
+        "n": 220,
+        "R2": 0.5987,
+        "adjR2": 0.5774,
+        "F": 28.2061,
+        "pF": 0.0,
+        "df1": 11,
+        "df2": 208,
+        "deltaR2_quad_over_m2": 0.0062,
+        "F_blok_kuadratik_ols": 0.8078,
+        "p_blok_kuadratik_ols": 0.521411,
+        "F_blok_kuadratik_hc3": 0.7074,
+        "p_blok_kuadratik_hc3": 0.587704,
+        "coef": [
+          {
+            "prediktor": "(Konstanta)",
+            "b": 3.2716,
+            "se_ols": 0.0901,
+            "t_ols": 36.3028,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.099,
+            "t_hc3": 33.058,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X1c",
+            "b": 0.3504,
+            "se_ols": 0.0633,
+            "t_ols": 5.532,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0765,
+            "t_hc3": 4.5782,
+            "p_hc3": 5e-06,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X2c",
+            "b": 0.4021,
+            "se_ols": 0.0547,
+            "t_ols": 7.3449,
+            "p_ols": 0.0,
+            "sig_ols": true,
+            "se_hc3": 0.0504,
+            "t_hc3": 7.9841,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X3c",
+            "b": 0.3049,
+            "se_ols": 0.0595,
+            "t_ols": 5.1279,
+            "p_ols": 1e-06,
+            "sig_ols": true,
+            "se_hc3": 0.0588,
+            "t_hc3": 5.1833,
+            "p_hc3": 0.0,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "Mc",
+            "b": -0.2697,
+            "se_ols": 0.0653,
+            "t_ols": -4.127,
+            "p_ols": 5.3e-05,
+            "sig_ols": true,
+            "se_hc3": 0.0819,
+            "t_hc3": -3.2943,
+            "p_hc3": 0.000987,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X1c*Mc",
+            "b": -0.2948,
+            "se_ols": 0.0719,
+            "t_ols": -4.1,
+            "p_ols": 5.9e-05,
+            "sig_ols": true,
+            "se_hc3": 0.098,
+            "t_hc3": -3.0071,
+            "p_hc3": 0.002638,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X2c*Mc",
+            "b": -0.2094,
+            "se_ols": 0.075,
+            "t_ols": -2.792,
+            "p_ols": 0.005726,
+            "sig_ols": true,
+            "se_hc3": 0.0864,
+            "t_hc3": -2.4236,
+            "p_hc3": 0.015368,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X3c*Mc",
+            "b": -0.2851,
+            "se_ols": 0.0776,
+            "t_ols": -3.6742,
+            "p_ols": 0.000304,
+            "sig_ols": true,
+            "se_hc3": 0.0849,
+            "t_hc3": -3.3594,
+            "p_hc3": 0.000781,
+            "sig_hc3": true
+          },
+          {
+            "prediktor": "X1c^2",
+            "b": -0.0579,
+            "se_ols": 0.0575,
+            "t_ols": -1.006,
+            "p_ols": 0.315587,
+            "sig_ols": false,
+            "se_hc3": 0.0749,
+            "t_hc3": -0.7721,
+            "p_hc3": 0.440084,
+            "sig_hc3": false
+          },
+          {
+            "prediktor": "X2c^2",
+            "b": 0.0059,
+            "se_ols": 0.0514,
+            "t_ols": 0.1138,
+            "p_ols": 0.909488,
+            "sig_ols": false,
+            "se_hc3": 0.0516,
+            "t_hc3": 0.1134,
+            "p_hc3": 0.909716,
+            "sig_hc3": false
+          },
+          {
+            "prediktor": "X3c^2",
+            "b": 0.0774,
+            "se_ols": 0.0563,
+            "t_ols": 1.3755,
+            "p_ols": 0.170453,
+            "sig_ols": false,
+            "se_hc3": 0.0566,
+            "t_hc3": 1.369,
+            "p_hc3": 0.171011,
+            "sig_hc3": false
+          },
+          {
+            "prediktor": "Mc^2",
+            "b": 0.0455,
+            "se_ols": 0.0651,
+            "t_ols": 0.6993,
+            "p_ols": 0.485124,
+            "sig_ols": false,
+            "se_hc3": 0.0843,
+            "t_hc3": 0.54,
+            "p_hc3": 0.589226,
+            "sig_hc3": false
+          }
+        ]
       }
     },
     "hipotesis": {

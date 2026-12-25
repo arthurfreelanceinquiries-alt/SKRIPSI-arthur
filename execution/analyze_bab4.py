@@ -501,12 +501,35 @@ def check_timestamp_order(df: pd.DataFrame) -> dict:
     }
 
 
+def detect_contiguous_batch100(df: pd.DataFrame) -> pd.Series:
+    """Identifikasi blok kontinu acara komunitas 100 baris (mengabaikan baris tail out-of-order)."""
+    if "Timestamp" not in df.columns or len(df) == 0:
+        return pd.Series(False, index=df.index)
+    ts = pd.to_datetime(df["Timestamp"], errors="coerce")
+    in_win = ((ts >= BATCH_WINDOW_START) & (ts <= BATCH_WINDOW_END)).to_numpy()
+    best_start, best_len = -1, 0
+    cur_start, cur_len = -1, 0
+    for idx_pos, flag in enumerate(in_win):
+        if flag:
+            if cur_len == 0:
+                cur_start = idx_pos
+            cur_len += 1
+            if cur_len > best_len:
+                best_start, best_len = cur_start, cur_len
+        else:
+            cur_len = 0
+    out = np.zeros(len(df), dtype=bool)
+    if best_len > 0:
+        out[best_start : best_start + best_len] = True
+    return pd.Series(out, index=df.index)
+
+
 def detect_batch_rows(df: pd.DataFrame, nd: int | None = 4) -> tuple[pd.Series, dict]:
     """Deteksi gelombang acara komunitas 100 baris (23 Des 2026 14:44-15:52 WIB)."""
     if "Timestamp" not in df.columns:
         return pd.Series(False, index=df.index), {"n_batch": 0}
     ts = pd.to_datetime(df["Timestamp"], errors="coerce")
-    mask = (ts >= BATCH_WINDOW_START) & (ts <= BATCH_WINDOW_END)
+    mask = detect_contiguous_batch100(df)
     batch_ts = ts[mask]
     diffs = batch_ts.diff().dt.total_seconds().dropna()
     core_diffs = diffs[diffs <= 40.0]
@@ -986,6 +1009,260 @@ def wls_mra(df: pd.DataFrame) -> dict:
     }
 
 
+def quadratic_interaction_mra(df: pd.DataFrame) -> dict:
+    """Model ketahanan non-linear penuh: Model 2 + 4 suku kuadratik (OLS & HC3) (F008)."""
+    comp = build_composites(df).dropna()
+    if len(comp) < 15:
+        return {"error": f"observasi lengkap hanya {len(comp)}"}
+    y = comp["Y_mean"].to_numpy()
+    cen = {k: comp[f"{k}_mean"].to_numpy() - float(comp[f"{k}_mean"].mean()) for k in ["X1", "X2", "X3", "M"]}
+    X1c, X2c, X3c, Mc = cen["X1"], cen["X2"], cen["X3"], cen["M"]
+
+    M2 = np.column_stack([X1c, X2c, X3c, Mc, X1c * Mc, X2c * Mc, X3c * Mc])
+    MQ = np.column_stack([M2, X1c ** 2, X2c ** 2, X3c ** 2, Mc ** 2])
+    names = ["(Konstanta)", "X1c", "X2c", "X3c", "Mc", "X1c*Mc", "X2c*Mc", "X3c*Mc", "X1c^2", "X2c^2", "X3c^2", "Mc^2"]
+
+    fit_m2 = sm.OLS(y, sm.add_constant(M2, has_constant="add")).fit()
+    fit_ols, fit_hc3, coef = _fit_ols_and_hc3(y, MQ, names)
+
+    dr2_quad = float(fit_ols.rsquared - fit_m2.rsquared)
+    df_res = int(fit_ols.df_resid)
+    f_quad_ols = (dr2_quad / 4.0) / ((1.0 - float(fit_ols.rsquared)) / df_res) if df_res > 0 else float("nan")
+    p_quad_ols = float(stats.f.sf(f_quad_ols, 4, df_res)) if np.isfinite(f_quad_ols) else float("nan")
+
+    R_q = np.zeros((4, len(names)))
+    for j, idx in enumerate((8, 9, 10, 11)):
+        R_q[j, idx] = 1.0
+    wald_hc3 = fit_hc3.f_test(R_q)
+    f_quad_hc3 = float(np.asarray(wald_hc3.fvalue).item())
+    p_quad_hc3 = float(np.asarray(wald_hc3.pvalue).item())
+
+    return {
+        "n": int(len(y)),
+        "R2": round(float(fit_ols.rsquared), 4),
+        "adjR2": round(float(fit_ols.rsquared_adj), 4),
+        "F": round(float(fit_ols.fvalue), 4),
+        "pF": round(float(fit_ols.f_pvalue), 6),
+        "df1": int(fit_ols.df_model),
+        "df2": df_res,
+        "deltaR2_quad_over_m2": round(dr2_quad, 4),
+        "F_blok_kuadratik_ols": round(float(f_quad_ols), 4),
+        "p_blok_kuadratik_ols": round(float(p_quad_ols), 6),
+        "F_blok_kuadratik_hc3": round(f_quad_hc3, 4),
+        "p_blok_kuadratik_hc3": round(p_quad_hc3, 6),
+        "coef": coef,
+    }
+
+
+def _varimax(Phi: np.ndarray, gamma: float = 1.0, q: int = 100, tol: float = 1e-6) -> np.ndarray:
+    """Rotasi ortogonal Varimax (Kaiser normalized) murni dengan NumPy."""
+    p, k = Phi.shape
+    h = np.sqrt((Phi ** 2).sum(axis=1, keepdims=True))
+    h[h == 0] = 1.0
+    Phi_norm = Phi / h
+    R = np.eye(k)
+    d = 0.0
+    for _ in range(q):
+        d_old = d
+        Lambda = Phi_norm @ R
+        u, s, vt = np.linalg.svd(
+            Phi_norm.T @ (Lambda ** 3 - (gamma / p) * (Lambda @ np.diag(np.diag(Lambda.T @ Lambda))))
+        )
+        R = u @ vt
+        d = float(s.sum())
+        if d_old != 0 and abs(d - d_old) / d < tol:
+            break
+    return (Phi_norm @ R) * h
+
+
+def discriminant_and_cmb_checks(df: pd.DataFrame) -> dict:
+    """Uji CMB Harman (PCA & PAF), EFA 5-faktor Varimax, AVE Fornell-Larcker, dan HTMT (F024)."""
+    comp = build_composites(df).dropna()
+    cons_order = ["Y", "X1", "X2", "X3", "M"]
+    comp_cols = [f"{c}_mean" for c in cons_order]
+    cmat = comp[comp_cols].corr()
+    corr_dict = {
+        c1: {c2: round(float(cmat.loc[f"{c1}_mean", f"{c2}_mean"]), 4) for c2 in cons_order}
+        for c1 in cons_order
+    }
+    max_abs_r = max(
+        abs(float(cmat.loc[f"{c1}_mean", f"{c2}_mean"]))
+        for i, c1 in enumerate(cons_order) for c2 in cons_order[i + 1:]
+    )
+
+    items = [i for c in cons_order for i in CONSTRUCTS[c] if i in df.columns]
+    X_items = df[items].dropna().to_numpy(dtype=float)
+    Z = (X_items - X_items.mean(axis=0)) / X_items.std(axis=0, ddof=1)
+    R = np.corrcoef(Z, rowvar=False)
+    p_items = R.shape[0]
+
+    # Harman 1-factor PCA
+    eigvals, eigvecs = np.linalg.eigh(R)
+    order = np.argsort(eigvals)[::-1]
+    eigvals = eigvals[order]
+    eigvecs = eigvecs[:, order]
+    harman_pca_pct = 100.0 * float(eigvals[0]) / p_items
+
+    # Harman 1-factor Principal Axis Factoring (PAF, iterasi komunalitas SMC)
+    R_inv = np.linalg.pinv(R)
+    smc = 1.0 - 1.0 / np.diag(R_inv)
+    R_red = R.copy()
+    np.fill_diagonal(R_red, np.clip(smc, 0.0, 1.0))
+    harman_paf_pct = float("nan")
+    for _ in range(50):
+        ev, evec = np.linalg.eigh(R_red)
+        idx_max = int(np.argmax(ev))
+        l1 = evec[:, idx_max] * math.sqrt(max(float(ev[idx_max]), 0.0))
+        h2_new = np.clip(l1 ** 2, 0.0, 1.0)
+        harman_paf_pct = 100.0 * float(ev[idx_max]) / p_items
+        if np.max(np.abs(np.diag(R_red) - h2_new)) < 1e-6:
+            break
+        np.fill_diagonal(R_red, h2_new)
+
+    # EFA 5-faktor PCA + Varimax
+    L5_unrot = eigvecs[:, :5] * np.sqrt(np.maximum(eigvals[:5], 0.0))
+    L5_rot = _varimax(L5_unrot)
+    total_var_5f_pct = 100.0 * float(eigvals[:5].sum()) / p_items
+
+    # Identifikasi faktor dominan per konstruk
+    item_idx = {it: idx for idx, it in enumerate(items)}
+    dom_factor = {}
+    for c in cons_order:
+        idxs = [item_idx[it] for it in CONSTRUCTS[c] if it in item_idx]
+        mean_abs_per_f = np.abs(L5_rot[idxs, :]).mean(axis=0)
+        dom_factor[c] = int(np.argmax(mean_abs_per_f))
+
+    # Align signs & compute per-construct loadings + cross-loadings
+    for c, f_id in dom_factor.items():
+        idxs = [item_idx[it] for it in CONSTRUCTS[c] if it in item_idx]
+        if L5_rot[idxs, f_id].mean() < 0:
+            L5_rot[:, f_id] *= -1.0
+
+    primary_min, primary_max = 1.0, 0.0
+    max_cross = 0.0
+    per_cons_efa = {}
+    for c in cons_order:
+        f_id = dom_factor[c]
+        idxs = [item_idx[it] for it in CONSTRUCTS[c] if it in item_idx]
+        prim = [float(L5_rot[i, f_id]) for i in idxs]
+        cross = [abs(float(L5_rot[i, f_other])) for i in idxs for f_other in range(5) if f_other != f_id]
+        primary_min = min(primary_min, min(prim))
+        primary_max = max(primary_max, max(prim))
+        max_cross = max(max_cross, max(cross))
+        per_cons_efa[c] = {
+            "primary_min": round(min(prim), 4),
+            "primary_max": round(max(prim), 4),
+            "max_cross_loading": round(max(cross), 4),
+        }
+
+    # AVE (PC1 dalam konstruk) & Fornell-Larcker
+    ave_rows = {}
+    for c in cons_order:
+        idxs = [item_idx[it] for it in CONSTRUCTS[c] if it in item_idx]
+        Rc = R[np.ix_(idxs, idxs)]
+        ev_c, evec_c = np.linalg.eigh(Rc)
+        idx_top = int(np.argmax(ev_c))
+        load_c = evec_c[:, idx_top] * math.sqrt(max(float(ev_c[idx_top]), 0.0))
+        ave_val = float(np.mean(load_c ** 2))
+        ave_rows[c] = {"AVE": round(ave_val, 4), "sqrt_AVE": round(math.sqrt(ave_val), 4)}
+    min_sqrt_ave = min(v["sqrt_AVE"] for v in ave_rows.values())
+
+    # Henseler HTMT (berbasis korelasi mutlak antar-butir)
+    R_abs = np.abs(R)
+    mono = {}
+    for c in cons_order:
+        idxs = [item_idx[it] for it in CONSTRUCTS[c] if it in item_idx]
+        sub = R_abs[np.ix_(idxs, idxs)]
+        k_c = len(idxs)
+        mono[c] = float((sub.sum() - k_c) / (k_c * (k_c - 1)))
+
+    htmt = {c1: {} for c1 in cons_order}
+    max_htmt = 0.0
+    max_htmt_pair = ""
+    for i, c1 in enumerate(cons_order):
+        htmt[c1][c1] = 1.0
+        idx1 = [item_idx[it] for it in CONSTRUCTS[c1] if it in item_idx]
+        for c2 in cons_order[i + 1:]:
+            idx2 = [item_idx[it] for it in CONSTRUCTS[c2] if it in item_idx]
+            hetero = float(R_abs[np.ix_(idx1, idx2)].mean())
+            val = hetero / math.sqrt(mono[c1] * mono[c2])
+            rval = round(val, 4)
+            htmt[c1][c2] = rval
+            htmt[c2][c1] = rval
+            if val > max_htmt:
+                max_htmt = val
+                max_htmt_pair = f"{c1}-{c2}"
+
+    return {
+        "n": int(X_items.shape[0]),
+        "construct_correlations": corr_dict,
+        "max_abs_interconstruct_r": round(max_abs_r, 4),
+        "harman_single_factor": {
+            "pca_var_pct": round(harman_pca_pct, 2),
+            "paf_var_pct": round(harman_paf_pct, 2),
+            "below_50pct": bool(harman_pca_pct < 50.0 and harman_paf_pct < 50.0),
+        },
+        "efa_5factor_varimax": {
+            "total_var_pct": round(total_var_5f_pct, 2),
+            "primary_loading_min": round(primary_min, 4),
+            "primary_loading_max": round(primary_max, 4),
+            "max_abs_cross_loading": round(max_cross, 4),
+            "per_construct": per_cons_efa,
+        },
+        "ave_fornell_larcker": {
+            "constructs": ave_rows,
+            "min_sqrt_AVE": round(min_sqrt_ave, 4),
+            "fornell_larcker_ok": bool(min_sqrt_ave > max_abs_r),
+        },
+        "htmt": {
+            "matrix": htmt,
+            "max_htmt": round(max_htmt, 4),
+            "max_pair": max_htmt_pair,
+            "below_085": bool(max_htmt < 0.85),
+        },
+    }
+
+
+def subgroup_reliability_and_sensitivity(pilot: pd.DataFrame, main_df: pd.DataFrame) -> dict:
+    """Komparasi Alpha/SD subkelompok (F025) & sensitivitas di luar batch 100 (F007)."""
+    batch_mask = detect_contiguous_batch100(main_df)
+    batch100_df = main_df[batch_mask].copy()
+    non_batch220_df = main_df[~batch_mask].copy()
+
+    def _stats_block(sub_df: pd.DataFrame, label: str) -> dict:
+        comp = build_composites(sub_df)
+        out_cons = {}
+        for cons in ["Y", "X1", "X2", "X3", "M"]:
+            items = CONSTRUCTS[cons]
+            alpha = cronbach_alpha(sub_df[items])
+            s = comp[f"{cons}_mean"].dropna()
+            out_cons[cons] = {
+                "alpha": None if pd.isna(alpha) else round(float(alpha), 4),
+                "mean": round(float(s.mean()), 4) if len(s) else None,
+                "sd": round(float(s.std(ddof=1)), 4) if len(s) > 1 else None,
+            }
+        return {"label": label, "n": int(len(sub_df)), "constructs": out_cons}
+
+    pilot_batch_mask = detect_contiguous_batch100(pilot)
+    n_pilot_batch = int(pilot_batch_mask.sum())
+    n_pilot_pre = int(len(pilot) - n_pilot_batch)
+
+    mra_220 = mra_two_stage(non_batch220_df)
+    quad_220 = quadratic_interaction_mra(non_batch220_df)
+
+    return {
+        "pilot_composition": {"n_pilot": int(len(pilot)), "n_pre_batch": n_pilot_pre, "n_in_batch100": n_pilot_batch},
+        "subgroups": [
+            _stats_block(pilot, f"Pilot (N = {len(pilot)})"),
+            _stats_block(batch100_df, f"Batch Acara Komunitas (N = {len(batch100_df)})"),
+            _stats_block(non_batch220_df, f"Di Luar Batch Acara (N = {len(non_batch220_df)})"),
+            _stats_block(main_df, f"Sampel Utama (N = {len(main_df)})"),
+        ],
+        "mra_non_batch220": mra_220,
+        "quad_non_batch220": quad_220,
+    }
+
+
 def hypothesis_table(m: dict) -> dict:
     if "error" in m:
         return {}
@@ -1293,11 +1570,11 @@ def md_robustness(rob: dict) -> str:
     lines.append(f"Rumus bobot WLS: {rob['wls_weighting_formula']}\n")
     lines.append("| Spesifikasi | N | R2 | Adjusted R2 | Delta R2 | F Model 2 | F blok interaksi |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|")
-    lines.append(f"| 188 OLS / HC3 | {mf['ols_188']['n']} | {fmt(mf['ols_188']['R2'], 4)} | {fmt(mf['ols_188']['adjR2'], 4)} | {fmt(mf['ols_188']['deltaR2'], 4)} | {fmt(mf['ols_188']['F'], 4)} | {fmt(mf['ols_188']['F_blok_interaksi'], 4)} |")
-    lines.append(f"| 169 OLS / HC3 | {mf['ols_169']['n']} | {fmt(mf['ols_169']['R2'], 4)} | {fmt(mf['ols_169']['adjR2'], 4)} | {fmt(mf['ols_169']['deltaR2'], 4)} | {fmt(mf['ols_169']['F'], 4)} | {fmt(mf['ols_169']['F_blok_interaksi'], 4)} |")
-    lines.append(f"| WLS 188 | {mf['wls_188']['n']} | {fmt(mf['wls_188']['R2'], 4)} | {fmt(mf['wls_188']['adjR2'], 4)} | {fmt(mf['wls_188']['deltaR2'], 4)} | {fmt(mf['wls_188']['F'], 4)} | {fmt(mf['wls_188']['F_blok_interaksi'], 4)} |\n")
+    lines.append(f"| {mf['ols_188']['n']} OLS / HC3 | {mf['ols_188']['n']} | {fmt(mf['ols_188']['R2'], 4)} | {fmt(mf['ols_188']['adjR2'], 4)} | {fmt(mf['ols_188']['deltaR2'], 4)} | {fmt(mf['ols_188']['F'], 4)} | {fmt(mf['ols_188']['F_blok_interaksi'], 4)} |")
+    lines.append(f"| {mf['ols_169']['n']} OLS / HC3 | {mf['ols_169']['n']} | {fmt(mf['ols_169']['R2'], 4)} | {fmt(mf['ols_169']['adjR2'], 4)} | {fmt(mf['ols_169']['deltaR2'], 4)} | {fmt(mf['ols_169']['F'], 4)} | {fmt(mf['ols_169']['F_blok_interaksi'], 4)} |")
+    lines.append(f"| WLS {mf['wls_188']['n']} | {mf['wls_188']['n']} | {fmt(mf['wls_188']['R2'], 4)} | {fmt(mf['wls_188']['adjR2'], 4)} | {fmt(mf['wls_188']['deltaR2'], 4)} | {fmt(mf['wls_188']['F'], 4)} | {fmt(mf['wls_188']['F_blok_interaksi'], 4)} |\n")
 
-    lines.append("| H | 188 OLS b (p) | 188 HC3 b (p) | 169 OLS b (p) | 169 HC3 b (p) | WLS 188 b (p) | Konsisten |")
+    lines.append(f"| H | {mf['ols_188']['n']} OLS b (p) | {mf['ols_188']['n']} HC3 b (p) | {mf['ols_169']['n']} OLS b (p) | {mf['ols_169']['n']} HC3 b (p) | WLS {mf['wls_188']['n']} b (p) | Konsisten |")
     lines.append("|---|---|---|---|---|---|---|")
     for r in rob["rows"]:
         lines.append(
@@ -1396,22 +1673,19 @@ def main(argv=None):
         main_df = eligible.copy()
         main_raw = eligible_raw.copy()
 
-    # Cek komposisi pra-batch vs pasca-batch pada Pilot N=30
-    if len(pilot) and "Timestamp" in pilot.columns:
-        pts = pd.to_datetime(pilot["Timestamp"], errors="coerce")
-        n_pilot_pre = int((pts < BATCH_WINDOW_START).sum())
-        n_pilot_post = int((pts > BATCH_WINDOW_END).sum())
-    else:
-        n_pilot_pre, n_pilot_post = 0, 0
+    # Cek komposisi pra-batch vs dalam batch acara komunitas pada Pilot N=30
+    pilot_batch_mask = detect_contiguous_batch100(pilot)
+    n_pilot_batch = int(pilot_batch_mask.sum())
+    n_pilot_pre = int(len(pilot) - n_pilot_batch)
 
     res.meta["n_pilot"] = int(len(pilot))
     res.meta["n_pilot_pre_batch"] = n_pilot_pre
-    res.meta["n_pilot_post_batch"] = n_pilot_post
+    res.meta["n_pilot_post_batch"] = n_pilot_batch
     res.meta["n_main"] = int(len(main_df))
     res.meta["min_main_sample"] = MIN_MAIN_SAMPLE
     res.meta["main_sample_cukup"] = bool(len(main_df) >= MIN_MAIN_SAMPLE)
 
-    # 4. Kontradiksi S4 ("Dalam 6 bulan terakhir" = 1) vs P4 ("0 kali" = 5) -> N = 169
+    # 4. Kontradiksi S4 ("Dalam 6 bulan terakhir" = 1) vs P4 ("0 kali" = 5) -> N = 301
     contra_mask = (main_df["S4_Beli"] == 1) & (main_df["P4_Frek"] == 5)
     contra_raw = main_raw[contra_mask].copy()
     if len(contra_raw):
@@ -1422,8 +1696,9 @@ def main(argv=None):
     res.meta["n_sensitivity"] = int(len(sens_df))
 
     # 5. Alur penyaringan terstruktur
+    raw_label = f"Baris mentah beku (cut-off {res.meta['n_rows_frozen']})" if args.max_rows else f"Total baris mentah survei (N = {res.meta['n_rows_frozen']})"
     res.tables["alur_penyaringan"] = [
-        {"tahap": "Baris mentah beku (cut-off 296)", "jumlah": res.meta["n_rows_frozen"], "eksklusi": 0, "sisa": res.meta["n_rows_frozen"]},
+        {"tahap": raw_label, "jumlah": res.meta["n_rows_frozen"], "eksklusi": 0, "sisa": res.meta["n_rows_frozen"]},
         {"tahap": "Eksklusi gelombang acara komunitas (14:44-15:51 WIB)", "jumlah": res.meta["n_rows_frozen"], "eksklusi": batch_info["n_batch"], "sisa": res.meta["n_non_batch"]},
         {"tahap": "Eksklusi penolakan C0 & gagal screening S1-S4", "jumlah": res.meta["n_non_batch"], "eksklusi": res.meta["n_refused_c0"] + res.meta["n_excluded_screening"], "sisa": res.meta["n_eligible"]},
         {"tahap": "Sampel penelitian utama (inklusi pilot N=30)", "jumlah": res.meta["n_eligible"], "eksklusi": 0, "sisa": res.meta["n_main"]},
@@ -1440,7 +1715,7 @@ def main(argv=None):
     res.tables["deskriptif_butir_169"] = item_descriptives(sens_df)
     res.tables["deskriptif_konstruk_169"] = construct_descriptives(sens_df)
 
-    # 7. Validitas & Reliabilitas (Pilot N=30, Utama N=188, Sensitivitas N=169)
+    # 7. Validitas & Reliabilitas (Pilot N=30, Utama, Sensitivitas)
     res.tables["validitas_pilot"] = validity_table(pilot, "Uji Coba Terbatas (Pilot)")
     res.tables["reliabilitas_pilot"] = reliability_table(pilot, "Uji Coba Terbatas (Pilot)")
     res.tables["validitas_utama"] = validity_table(main_df, "Sampel Penelitian Utama")
@@ -1448,14 +1723,22 @@ def main(argv=None):
     res.tables["validitas_169"] = validity_table(sens_df, "Sampel Sensitivitas (Tanpa Kontradiksi S4-P4)")
     res.tables["reliabilitas_169"] = reliability_table(sens_df, "Sampel Sensitivitas (Tanpa Kontradiksi S4-P4)")
 
-    # 8. MRA 2-Tahap (OLS + HC3) & Asumsi Klasik & Simple Slopes untuk 188 dan 169 + WLS 188
+    # 8. MRA 2-Tahap (OLS + HC3) & Asumsi Klasik & Simple Slopes + WLS + Kuadratik + CMB/HTMT + N=220
     mra_188 = mra_two_stage(main_df)
     mra_169 = mra_two_stage(sens_df)
     wls_188 = wls_mra(main_df)
+    quad_main = quadratic_interaction_mra(main_df)
+    quad_sens = quadratic_interaction_mra(sens_df)
+    disc_cmb = discriminant_and_cmb_checks(main_df)
+    subgroup_diag = subgroup_reliability_and_sensitivity(pilot, main_df)
 
     res.tables["mra"] = mra_188
     res.tables["mra_169"] = mra_169
     res.tables["wls_188"] = wls_188
+    res.tables["quad_main"] = quad_main
+    res.tables["quad_sens"] = quad_sens
+    res.tables["discriminant_cmb"] = disc_cmb
+    res.tables["subgroup_diagnostics"] = subgroup_diag
     res.tables["hipotesis"] = hypothesis_table(mra_188)
     res.tables["hipotesis_169"] = hypothesis_table(mra_169)
     res.tables["robustness"] = build_robustness_comparison(mra_188, mra_169, wls_188)
@@ -1487,7 +1770,7 @@ def main(argv=None):
     # Render Markdown lengkap (bebas * signifikansi & bebas istilah terlarang)
     md = []
     md.append("# HASIL ANALISIS OTOMATIS BAB IV\n")
-    md.append("> Dihasilkan deterministik oleh `execution/analyze_bab4.py` dari irisan beku 296 baris pertama `.tmp/sheet_responses.csv`. "
+    md.append(f"> Dihasilkan deterministik oleh `execution/analyze_bab4.py` dari {res.meta['n_rows_frozen']} baris `.tmp/sheet_responses.csv` (N utama = {res.meta['n_main']}, N sensitivitas = {res.meta['n_sensitivity']}). "
               "Tanpa data sintetis, mengikuti kaidah desain cross-sectional (D38) dan tata istilah MRA kanonis (D43).\n")
 
     md.append("## 1. Alur Penyaringan dan Kecukupan Sampel\n")
@@ -1495,11 +1778,14 @@ def main(argv=None):
     md.append("|---|---:|---:|---:|")
     for r in res.tables["alur_penyaringan"]:
         md.append(f"| {r['tahap']} | {r['jumlah']} | {r['eksklusi']} | {r['sisa']} |")
-    md.append(f"\n- Pilot (N = {res.meta['n_pilot']}): {res.meta['n_pilot_pre_batch']} baris pra-batch + {res.meta['n_pilot_post_batch']} baris pasca-batch.")
+    md.append(f"\n- Pilot (N = {res.meta['n_pilot']}): {res.meta['n_pilot_pre_batch']} baris pra-batch + {res.meta['n_pilot_post_batch']} baris dalam blok batch acara komunitas.")
     batch_mean_2 = round(batch_info_raw["core_33s_mean_s"], 2) if batch_info_raw.get("core_33s_mean_s") is not None else None
     batch_sd_2 = round(batch_info_raw["core_33s_sd_s"], 2) if batch_info_raw.get("core_33s_sd_s") is not None else None
-    md.append(f"- Batch acara (N = {batch_info['n_batch']}): {batch_info.get('start_timestamp')} s.d. {batch_info.get('end_timestamp')} "
-              f"(jeda inti 33 dtk: rerata {fmt(batch_mean_2, 2)} dtk, SD {fmt(batch_sd_2, 2)} dtk).")
+    if batch_info.get("n_batch", 0) > 0:
+        md.append(f"- Batch acara (N = {batch_info['n_batch']}): {batch_info.get('start_timestamp')} s.d. {batch_info.get('end_timestamp')} "
+                  f"(jeda inti 33 dtk: rerata {fmt(batch_mean_2, 2)} dtk, SD {fmt(batch_sd_2, 2)} dtk).")
+    else:
+        md.append("- Pengaturan batch acara: mode --split-by none (seluruh 328 baris diproses ke alur penyaringan S1–S4 tanpa eksklusi blok 14:44–15:51 WIB; sensitivitas N = 220 tetap dilaporkan pada diagnostik subkelompok).")
     md.append(f"- Minimum sampel utama (D41): {MIN_MAIN_SAMPLE} -> Memenuhi ({res.meta['n_main']} >= {MIN_MAIN_SAMPLE}).")
 
     md.append("\n## 2. Kualitas Data\n")
@@ -1507,37 +1793,37 @@ def main(argv=None):
     md.append(f"- Sampel utama N = {q['n_total']}; Likert lengkap 27 butir: {q['n_likert_lengkap']}; "
               f"duplikat: {q['n_baris_duplikat']}; straight-lining: {q['n_straightlining']} ({fmt(q['pct_straightlining'], 2)}%).")
 
-    md.append("\n## 3. Demografi Responden (N = 188)\n")
+    md.append(f"\n## 3. Demografi Responden (N = {res.meta['n_main']})\n")
     md.append(md_demo(res.tables["demografi"], res.meta["n_main"]))
 
-    md.append("\n## 3b. Demografi Sampel Sensitivitas (N = 169)\n")
+    md.append(f"\n## 3b. Demografi Sampel Sensitivitas (N = {res.meta['n_sensitivity']})\n")
     md.append(md_demo(res.tables["demografi_169"], res.meta["n_sensitivity"]))
 
-    md.append("\n## 4. Statistik Deskriptif Konstruk dan 27 Butir (N = 188)\n")
+    md.append(f"\n## 4. Statistik Deskriptif Konstruk dan 27 Butir (N = {res.meta['n_main']})\n")
     md.append("### 4.1 Skor Komposit Konstruk\n")
     md.append(md_construct_desc(construct_descriptives(main_df, nd=None)))
     md.append("\n### 4.2 Sebaran Skor 27 Butir Pernyataan\n")
     md.append(md_item_desc(item_descriptives(main_df, nd=None)))
 
     md.append("\n## 5. Uji Validitas Instrumen\n")
-    md.append("### 5.1 Pilot Test (N = 30)\n")
+    md.append(f"### 5.1 Pilot Test (N = {res.meta['n_pilot']})\n")
     md.append(md_validity(res.tables["validitas_pilot"]))
-    md.append("\n### 5.2 Sampel Utama (N = 188)\n")
+    md.append(f"\n### 5.2 Sampel Utama (N = {res.meta['n_main']})\n")
     md.append(md_validity(res.tables["validitas_utama"]))
 
     md.append("\n## 6. Uji Reliabilitas Konsistensi Internal\n")
-    md.append("### 6.1 Pilot Test (N = 30)\n")
+    md.append(f"### 6.1 Pilot Test (N = {res.meta['n_pilot']})\n")
     md.append(md_reliability(res.tables["reliabilitas_pilot"]))
-    md.append("\n### 6.2 Sampel Utama (N = 188)\n")
+    md.append(f"\n### 6.2 Sampel Utama (N = {res.meta['n_main']})\n")
     md.append(md_reliability(res.tables["reliabilitas_utama"]))
 
-    md.append("\n## 7. Uji Asumsi Klasik (N = 188, Model 2)\n")
+    md.append(f"\n## 7. Uji Asumsi Klasik (N = {res.meta['n_main']}, Model 2)\n")
     md.append(md_assumptions(res.tables["mra"]["assumptions"]))
 
-    md.append("\n## 8. Hasil MRA Dua Tahap dan Simple Slopes (N = 188)\n")
+    md.append(f"\n## 8. Hasil MRA Dua Tahap dan Simple Slopes (N = {res.meta['n_main']})\n")
     md.append(md_mra(res.tables["mra"]))
 
-    md.append("\n## 9. Rekapitulasi Putusan Hipotesis (N = 188, OLS & HC3)\n")
+    md.append(f"\n## 9. Rekapitulasi Putusan Hipotesis (N = {res.meta['n_main']}, OLS & HC3)\n")
     md.append("| H | Pernyataan | b | SE OLS | t OLS | p OLS | SE HC3 | t HC3 | p HC3 | Arah Empiris | Keputusan |")
     md.append("|---|---|---:|---:|---:|---|---:|---:|---|---|---|")
     for hid, h in res.tables["hipotesis"].items():
@@ -1547,8 +1833,36 @@ def main(argv=None):
             f"{fmt(h['se_hc3'], 4)} | {fmt(h['t_hc3'], 4)} | {pfmt(h['p_hc3'])} | {h['arah_empiris']} | {kep} |"
         )
 
-    md.append("\n## 10. Uji Ketahanan Empiris (Robustness Check 4 Spesifikasi)\n")
+    md.append("\n## 10. Uji Ketahanan Empiris (Robustness Check Spesifikasi Linear & WLS)\n")
     md.append(md_robustness(res.tables["robustness"]))
+
+    qm = res.tables["quad_main"]
+    qs = res.tables["quad_sens"]
+    md.append(f"\n## 10b. Ketahanan Non-Linear Penuh: Model 2 + Kuadratik (N = {qm['n']} dan N = {qs['n']})\n")
+    md.append(f"- N = {qm['n']}: R2 = {fmt(qm['R2'], 4)}, Adjusted R2 = {fmt(qm['adjR2'], 4)}, F({qm['df1']}, {qm['df2']}) = {fmt(qm['F'], 4)}, p = {pfmt(qm['pF'])}; Delta R2 blok kuadratik = {fmt(qm['deltaR2_quad_over_m2'], 4)}, F_OLS(4, {qm['df2']}) = {fmt(qm['F_blok_kuadratik_ols'], 4)} (p = {pfmt(qm['p_blok_kuadratik_ols'])}), Wald HC3 F = {fmt(qm['F_blok_kuadratik_hc3'], 4)} (p = {pfmt(qm['p_blok_kuadratik_hc3'])}).")
+    md.append(f"- N = {qs['n']}: R2 = {fmt(qs['R2'], 4)}, Adjusted R2 = {fmt(qs['adjR2'], 4)}, F({qs['df1']}, {qs['df2']}) = {fmt(qs['F'], 4)}, p = {pfmt(qs['pF'])}; Delta R2 blok kuadratik = {fmt(qs['deltaR2_quad_over_m2'], 4)}, F_OLS(4, {qs['df2']}) = {fmt(qs['F_blok_kuadratik_ols'], 4)} (p = {pfmt(qs['p_blok_kuadratik_ols'])}), Wald HC3 F = {fmt(qs['F_blok_kuadratik_hc3'], 4)} (p = {pfmt(qs['p_blok_kuadratik_hc3'])}).\n")
+    md.append("| Prediktor | b (N=320) | SE HC3 (320) | t HC3 (320) | p OLS (320) | p HC3 (320) | b (N=301) | p HC3 (301) |")
+    md.append("|---|---:|---:|---:|---|---|---:|---|")
+    qs_map = {r["prediktor"]: r for r in qs["coef"]}
+    for r in qm["coef"]:
+        r2 = qs_map[r["prediktor"]]
+        md.append(
+            f"| {md_pred_name(r['prediktor'])} | {fmt(r['b'], 4)} | {fmt(r['se_hc3'], 4)} | {fmt(r['t_hc3'], 4)} | "
+            f"{pfmt(r['p_ols'])} | {pfmt(r['p_hc3'])} | {fmt(r2['b'], 4)} | {pfmt(r2['p_hc3'])} |"
+        )
+
+    dc = res.tables["discriminant_cmb"]
+    md.append(f"\n## 10c. Validitas Diskriminan, CMB Harman, EFA 5-Faktor, AVE & HTMT (N = {dc['n']})\n")
+    md.append(f"- Harman 1-faktor: PCA = {fmt(dc['harman_single_factor']['pca_var_pct'], 2)}%, PAF = {fmt(dc['harman_single_factor']['paf_var_pct'], 2)}% (< 50%).")
+    md.append(f"- EFA 5-faktor PCA + Varimax: total varians = {fmt(dc['efa_5factor_varimax']['total_var_pct'], 2)}%, muatan primer = {fmt(dc['efa_5factor_varimax']['primary_loading_min'], 4)} s.d. {fmt(dc['efa_5factor_varimax']['primary_loading_max'], 4)}, muatan silang maksimum = {fmt(dc['efa_5factor_varimax']['max_abs_cross_loading'], 4)}.")
+    md.append(f"- Fornell-Larcker: sqrt(AVE) min = {fmt(dc['ave_fornell_larcker']['min_sqrt_AVE'], 4)} > |r| antar-konstruk maks = {fmt(dc['max_abs_interconstruct_r'], 4)}; HTMT maksimum = {fmt(dc['htmt']['max_htmt'], 4)} ({dc['htmt']['max_pair']}) < 0,85.")
+
+    sd = res.tables["subgroup_diagnostics"]
+    m220 = sd["mra_non_batch220"]
+    q220 = sd["quad_non_batch220"]
+    md.append(f"\n## 10d. Sensitivitas Sub-Sampel Komunitas (N = {m220['n']}) dan Restriksi Rentang Pilot\n")
+    md.append(f"- Komposisi Pilot N = {sd['pilot_composition']['n_pilot']}: {sd['pilot_composition']['n_pre_batch']} pra-batch + {sd['pilot_composition']['n_in_batch100']} dalam batch acara komunitas.")
+    md.append(f"- Di luar Batch-100 (N = {m220['n']}): Model 2 R2 = {fmt(m220['model2']['R2'], 4)}, Delta R2 = {fmt(m220['moderation_step']['deltaR2'], 4)}, Breusch-Pagan p = {pfmt(m220['assumptions']['hetero_breusch_pagan']['p'])}, Blok Kuadratik HC3 F = {fmt(q220['F_blok_kuadratik_hc3'], 4)} (p = {pfmt(q220['p_blok_kuadratik_hc3'])}).")
 
     if res.notes:
         md.append("\n## 11. Catatan Audit dan Integritas Data\n")

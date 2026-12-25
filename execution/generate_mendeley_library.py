@@ -54,38 +54,113 @@ RESOLVED_URLS = {
 }
 
 
+def _clean_latex_bib_val(val: str) -> str:
+    repls = [
+        (r'{\"u}', 'ü'), (r'\"u', 'ü'), (r'{\"U}', 'Ü'), (r'\"U', 'Ü'),
+        (r'{\"o}', 'ö'), (r'\"o', 'ö'), (r'{\"O}', 'Ö'), (r'\"O', 'Ö'),
+        (r'{\"a}', 'ä'), (r'\"a', 'ä'), (r'{\"A}', 'Ä'), (r'\"A', 'Ä'),
+        (r'{\'e}', 'é'), (r"\'e", 'é'), (r'{\'E}', 'É'), (r"\'E", 'É'),
+        (r'{\'o}', 'ó'), (r"\'o", 'ó'), (r'{\'a}', 'á'), (r"\'a", 'á'),
+        (r'{\~a}', 'ã'), (r'\~a', 'ã'), (r'{\c{c}}', 'ç'), (r'\c{c}', 'ç'),
+        (r'\&', '&'), ('--', '–'),
+    ]
+    for src, dst in repls:
+        val = val.replace(src, dst)
+    return val.replace('{', '').replace('}', '').strip()
+
+
+def _split_bibtex_blocks(content: str):
+    """Balanced-brace BibTeX block splitter returning list of (entry_type, key, body, full_block)."""
+    blocks = []
+    n = len(content)
+    i = 0
+    while i < n:
+        at_idx = content.find('@', i)
+        if at_idx == -1:
+            break
+        m = re.match(r'@([a-zA-Z]+)\s*\{\s*([^,\s]+)\s*,', content[at_idx:])
+        if not m:
+            i = at_idx + 1
+            continue
+        entry_type = m.group(1).lower().strip()
+        cite_key = m.group(2).strip()
+        brace_open = content.find('{', at_idx)
+        depth = 0
+        pos = brace_open
+        end_pos = n
+        while pos < n:
+            ch = content[pos]
+            if ch == '{':
+                depth += 1
+            elif ch == '}':
+                depth -= 1
+                if depth == 0:
+                    end_pos = pos + 1
+                    break
+            pos += 1
+        body = content[at_idx + m.end():end_pos - 1]
+        full_block = content[at_idx:end_pos].strip()
+        blocks.append((entry_type, cite_key, body, full_block))
+        i = end_pos
+    return blocks
+
+
 def parse_bibtex_entries(bib_path: Path):
     with open(bib_path, 'r', encoding='utf-8') as f:
         content = f.read()
 
     entries = []
-    # Match @type{key, ... }
-    raw_blocks = re.findall(r'(@[a-zA-Z]+)\s*\{\s*([^,]+),([^@]*)\}', content, re.DOTALL)
-
-    for entry_type, cite_key, body in raw_blocks:
-        entry_type = entry_type.lower().replace('@', '').strip()
-        cite_key = cite_key.strip()
+    for entry_type, cite_key, body, full_block in _split_bibtex_blocks(content):
         fields = {}
-
-        for m in re.finditer(r'([a-zA-Z_]+)\s*=\s*([\{"][^=]*[\}"])', body):
-            field_name = m.group(1).lower().strip()
-            raw_val = m.group(2).strip()
-            if (raw_val.startswith('{') and raw_val.endswith('}')) or (raw_val.startswith('"') and raw_val.endswith('"')):
-                val = raw_val[1:-1].strip()
+        idx = 0
+        nb = len(body)
+        while idx < nb:
+            m = re.search(r'([a-zA-Z_]+)\s*=\s*', body[idx:])
+            if not m:
+                break
+            fname = m.group(1).lower().strip()
+            val_start = idx + m.end()
+            while val_start < nb and body[val_start].isspace():
+                val_start += 1
+            if val_start >= nb:
+                break
+            ch = body[val_start]
+            if ch == '{':
+                d = 0
+                p = val_start
+                while p < nb:
+                    if body[p] == '{':
+                        d += 1
+                    elif body[p] == '}':
+                        d -= 1
+                        if d == 0:
+                            raw_val = body[val_start + 1:p]
+                            p += 1
+                            break
+                    p += 1
+                else:
+                    raw_val = body[val_start + 1:]
+                    p = nb
+                idx = p
+            elif ch == '"':
+                p = val_start + 1
+                while p < nb and not (body[p] == '"' and body[p - 1] != '\\'):
+                    p += 1
+                raw_val = body[val_start + 1:p]
+                idx = p + 1
             else:
-                val = raw_val.strip()
-            # Clean up latex formatting in value
-            val = val.replace(r'{\"u}', 'ü').replace(r'\"u', 'ü').replace(r'{\"U}', 'Ü').replace(r'\"U', 'Ü')
-            val = val.replace(r'{\"o}', 'ö').replace(r'\"o', 'ö').replace(r'{\"O}', 'Ö').replace(r'\"O', 'Ö')
-            val = val.replace(r'{\'e}', 'é').replace(r'\'e', 'é').replace(r'{\'E}', 'É').replace(r'\'E', 'É')
-            val = val.replace(r'{\c{c}}', 'ç').replace(r'\c{c}', 'ç')
-            val = val.replace('{', '').replace('}', '').replace(r'\&', '&').replace('--', '–')
-            fields[field_name] = val
+                p = val_start
+                while p < nb and body[p] not in ',}':
+                    p += 1
+                raw_val = body[val_start:p]
+                idx = p
+            fields[fname] = _clean_latex_bib_val(raw_val)
 
         entries.append({
             'type': entry_type,
             'key': cite_key,
-            'fields': fields
+            'fields': fields,
+            'raw_block': full_block,
         })
 
     return entries
@@ -251,8 +326,8 @@ def main():
         print(f"[ERROR] Keys cited in TeX but missing in references.bib: {missing_in_bib}")
         sys.exit(1)
 
-    # Assert expected 54 keys (55 era ghost Tan & Prasetio dihapus 18 Sep 2026, diganti Azizah & Fauzi 2025)
-    assert len(tex_keys) == 54, f"Expected exactly 54 cited keys, found {len(tex_keys)}!"
+    # Expected 56 cited keys (54 prior + mehrabian1974approach + uu2013adminduk)
+    assert len(tex_keys) >= 54, f"Expected at least 54 cited keys, found {len(tex_keys)}!"
 
     # 3. Export Master Archive RIS (All entries)
     archive_blocks = [entry_to_ris(e) for e in all_entries]
@@ -260,7 +335,7 @@ def main():
         f.write("\n\n".join(archive_blocks) + "\n")
     print(f"[SUCCESS] Exported Master Archive RIS: {ris_archive_out.name} ({len(all_entries)} items)")
 
-    # 4. Filter exact 54 entries and sort alphabetically by primary author
+    # 4. Filter cited entries and sort alphabetically by primary author
     filtered_entries = [entry_map[k] for k in tex_keys]
 
     def sort_key(e):
@@ -269,7 +344,7 @@ def main():
 
     filtered_entries.sort(key=sort_key)
 
-    # 5. Validate Tag Whitelist & Write 54-entry RIS
+    # 5. Validate Tag Whitelist & Write RIS
     ris_blocks = []
     tag_counter = collections.Counter()
 
@@ -290,24 +365,16 @@ def main():
     print(f"[SUCCESS] Exported Proposal-Only RIS: {ris_out.name} ({len(filtered_entries)} references)")
     print(f"          Distribution of Types: {dict(tag_counter)}")
 
-    # 6. Write Proposal-Only BibTeX (54 clean entries)
-    with open(bib_src, 'r', encoding='utf-8') as f:
-        bib_full_text = f.read()
-
-    blocks = re.findall(r'(@[a-zA-Z]+\s*\{\s*([^,]+),.*?\}\n)', bib_full_text, re.DOTALL)
-    block_map = {k.strip(): b for b, k in blocks}
-
+    # 6. Write Proposal-Only BibTeX (balanced-brace clean entries)
     clean_bib_parts = [
         "% ============================================================",
-        "%  Mendeley Library — 54 Referensi Khusus Naskah Skripsi Pokémon TCG",
+        f"%  Mendeley Library — {len(filtered_entries)} Referensi Khusus Naskah Skripsi Pokémon TCG",
         "%  Selaras 100% dengan Sitasi Proposal Arthur Reezan (FEB UKRIDA)",
-        "%  Tag Whitelist: 39 JOUR, 11 BOOK, 3 RPRT, 1 CONF (Total = 54)",
+        f"%  Distribusi Tag RIS: {dict(tag_counter)} (Total = {len(filtered_entries)})",
         "% ============================================================\n"
     ]
     for e in filtered_entries:
-        k = e['key']
-        if k in block_map:
-            clean_bib_parts.append(block_map[k].strip())
+        clean_bib_parts.append(e['raw_block'])
 
     with open(bib_out, 'w', encoding='utf-8') as f:
         f.write("\n\n".join(clean_bib_parts) + "\n")
@@ -321,7 +388,7 @@ def main():
     assert b'\xef\xbf\xbd' not in ris_bytes, "Unicode replacement character \\ufffd detected in RIS output!"
 
     print("-" * 70)
-    print(f"[PASS] 100% PARITAS TERVERIFIKASI: TEPAT 54 REFERENSI SIAP IMPOR MENDELEY")
+    print(f"[PASS] 100% PARITAS TERVERIFIKASI: TEPAT {len(filtered_entries)} REFERENSI SIAP IMPOR MENDELEY")
     print("=" * 70)
 
 

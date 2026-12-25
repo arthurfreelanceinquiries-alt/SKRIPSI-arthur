@@ -2730,3 +2730,22 @@
 ### Belum Dilakukan / Menunggu Persetujuan Arthur
 - Belum ada `git commit`/`push` (menunggu persetujuan eksplisit Arthur; file untracked arsip & `bab4_n328/`/`PSPP_*` dipertahankan).
 - Penyampaian klarifikasi Q36 (`F001--F002`) ke Dr. Fredella Colline tetap berada di gerbang manusia (*human gate*).
+
+---
+
+## Sesi 25 Desember 2026 (Antigravity — Remediasi Audit Lengkap F001–F026, 56 Referensi APA 7th & 12/12 Gate PASS)
+
+> [!SUMMARY] Tujuan & Solusi Catatan Ini
+> - **Untuk Apa:** Menuntaskan seluruh **26 temuan audit eksternal (`F001–F026`)** pada naskah D46 ($N = 320$ primer, $N = 301$ sensitivitas, $N = 30$ pilot), bibliografi 56 referensi, skrip pembangun Markdown/Word/PDF, serta grafik Bab I–IV.
+> - **Masalah yang Diselesaikan:** Salah atribusi sitasi & anotasi draf (`F001–F003`, `F016`), inkonsistensi visual/caption (`F004–F006`, `F018`, `F021`), transparansi pengumpulan data & lonjakan alpha/kontrol/kuadratik (`F007–F008`, `F014–F015`, `F024–F026`), overclaim kausal & klaim prediktor terkuat (`F009–F011`, `F013`), ketiadaan Lampiran kuesioner lengkap + status asal-usul (`F012`), jalur folder internal & placeholder template (`F017`, `F019`), serta standarisasi APA 7th & tata letak tabel (`F020`, `F022–F023`).
+> - **Keputusan/Output:** Terbentuk `Proposal_Arthur_PokemonTCG.pdf` (`99` halaman, `ABSTRAK` `vii` dan `ABSTRACT` `viii` pas 1 halaman), `PROPOSAL_SKRIPSI_POKEMON_TCG.md` (`1300` baris, 56 entri DP APA 7th dengan `&` + DOI/URL + Lampiran 1A/1B), `Proposal_Arthur_PokemonTCG.docx` (`619` paragraf, `30` tabel, `56` bookmark `Ref_*`, `327` sitasi *in-text* tertaut, `28` caption LOT/LOF, `88` entri TOC), dan seluruh 4 verifikasi eksekusi bersih: `verify_docx_typography.py` PASS, `verify_pdf_docx_parity.py` PASS, `verify_no_ai_markers.py` PASS (`0` temuan pada DOCX/PDF/Panduan/6 modular; PPTX sempro SKIP karena `python-pptx` tidak terpasang), dan `run_thesis_graph.py --gate extended` **12/12 PASS**.
+
+### Perubahan File Terverifikasi
+- **Bibliografi & Mendeley (56/56 paritas):** `01_Naskah_Utama/references.bib`, `Proposal_Arthur_PokemonTCG.aux`, `Proposal_Arthur_PokemonTCG.bbl`, `06_Referensi_Jurnal_PDF/KATALOG_REFERENSI_JURNAL.md`, `execution/generate_mendeley_library.py`, `execution/verify_mendeley_integrity.py` (penambahan `mehrabian1974approach` & `uu2013adminduk`, koreksi penulis `aquino`/`baumeister2024`/`giarlotta`/`huo`/`pranggabayu`/`Katauke`, pembersihan anotasi `pengganti ...`).
+- **Diagram & Mesin Statistik:** `execution/generate_clean_diagrams.py` + 5 PNG (`Gambar 1.1` label Miliar seragam, `Gambar 1.3` catatan ke gambar, `Gambar 2.1` netral H4–H6, `Gambar 3.1` daring+QR/luring Google Forms + `N=320` + `Python statsmodels`, `Gambar 4.1` `N=320`), serta perbaikan header `execution/analyze_bab4.py` pada `bab4_n328/LAPORAN_BAB4.md`.
+- **Naskah Master `.tex`:** pembaruan menyeluruh `F001–F026`, penambahan **Tabel 4.8** (Fornell-Larcker, HTMT, EFA, Harman CMB), pergeseran penomoran tabel menjadi `Tabel 4.1–4.18` (termasuk **Tabel 4.17** Kuadratik+Interaksi HC3 & **Tabel 4.18** Sensitivitas Non-Sesi Komunitas $N=220$), serta penambahan **`LAMPIRAN` (`Lampiran 1A` & `Lampiran 1B`)** 38 butir lengkap.
+- **Pipeline Sinkronisasi & Gerbang:** `execution/sync_markdown_from_tex.py` (generator DP APA 7th langsung dari `references.bib`, parser seimbang `_replace_cmd_balanced`, parsing `LAMPIRAN` & `Tabel 4.8–4.18`), `execution/build_proposal_word.py` (skip `---` di DP, `<w:cantSplit/>` + `<w:tblHeader/>` + `keep_with_next`, penyesuaian `ABSTRACT` 1 halaman, sinkronisasi nomor halaman TOC/LOT/LOF tepat, pencegahan duplikasi caption `Gambar 2.1`, perbaikan header bold+italic `Tabel 4.8`), `execution/extract_frontmatter_pages.py`, dan `execution/verify_italic_parity.py` (`lanjutan lampiran`).
+
+### Konfirmasi Manual Tersisa (*Human-Only Gate*)
+- **G-6 (Identitas Administratif):** Mengisi manual `NIDN: _________________` pembimbing/Kaprodi, menempelkan `Meterai Rp10.000`, serta mengonfirmasi nama Kaprodi S1 Manajemen aktif (`Rita Amelinda, S.E., M.M.` vs `Dr. Daniel Widjaja`).
+- **Q36 & Git:** Penyampaian klarifikasi `Q36` ke Dr. Fredella Colline dan persetujuan `git commit`/`push` tetap berada pada keputusan Arthur.

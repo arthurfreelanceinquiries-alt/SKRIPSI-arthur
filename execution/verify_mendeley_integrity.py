@@ -30,7 +30,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 MENDELEY_TAG_WHITELIST = {'JOUR', 'BOOK', 'CONF', 'RPRT', 'THES', 'GEN'}
 FORBIDDEN_TAGS = {'ELEC', 'WEB', 'MISC'}
-EXPECTED_COUNT = 54
+EXPECTED_COUNT = 56
 
 
 def get_tex_keys(tex_path: Path):
@@ -56,9 +56,12 @@ def get_markdown_dp_count(md_path: Path):
     if '# DAFTAR PUSTAKA' not in text:
         return 0
     dp_section = text.split('# DAFTAR PUSTAKA')[-1]
+    for stop_hdr in ('\n# LAMPIRAN', '\n## LAMPIRAN'):
+        if stop_hdr in dp_section:
+            dp_section = dp_section.split(stop_hdr, 1)[0]
     dp_lines = [
         line.strip() for line in dp_section.splitlines()
-        if line.strip() and not line.strip().startswith('#') and not line.strip().startswith('>')
+        if line.strip() and not line.strip().startswith('#') and not line.strip().startswith('>') and line.strip() != '---'
     ]
     return len(dp_lines)
 
@@ -116,6 +119,26 @@ def parse_ris_records(ris_path: Path):
                 fields[tag.strip()].append(val.strip())
         records.append(fields)
     return records
+
+
+def check_bib_syntax_and_cleanliness(bib_path: Path, label: str):
+    if not bib_path.exists():
+        return False, f"{label} tidak ditemukan"
+    content = bib_path.read_text(encoding='utf-8')
+    depth = 0
+    min_depth = 0
+    for ch in content:
+        if ch == '{':
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth < min_depth:
+                min_depth = depth
+    if depth != 0 or min_depth < 0:
+        return False, f"{label} brace tidak seimbang (final_depth={depth}, min_depth={min_depth})"
+    if 'pengganti ' in content.lower():
+        return False, f"{label} masih mengandung anotasi draf 'pengganti ...'"
+    return True, f"{label} valid (brace depth=0, 0 anotasi draf)"
 
 
 def parse_bib_keys(bib_path: Path):
@@ -342,6 +365,15 @@ def run_tests():
     else:
         print(f"  -> [FAIL] Tautan tidak terdeteksi sebagai hyperlink Word: {missing_word_links}")
         all_passed = False
+
+    # TEST 8: Sintaks Kurung Kurawal & Kebersihan Anotasi BibTeX
+    print(f"\n[TEST 8] Memeriksa Integritas Kurung Kurawal & Kebersihan Anotasi BibTeX...")
+    ref_bib = root / "01_Naskah_Utama" / "references.bib"
+    for b_p, b_lbl in [(ref_bib, "references.bib"), (bib_path, "Mendeley_Library_Arthur_PokemonTCG.bib")]:
+        ok_b, msg_b = check_bib_syntax_and_cleanliness(b_p, b_lbl)
+        print(f"  -> {msg_b}")
+        if not ok_b:
+            all_passed = False
 
     # -------------------------------------------------------------
     # FINAL VERDICT
