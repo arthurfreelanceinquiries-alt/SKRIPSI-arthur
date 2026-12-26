@@ -247,3 +247,13 @@ Pekerjaan fase 3 yang masih harus dijalankan:
 - `docs/improvement/KEPUTUSAN_DATASET_FINAL_341.md`
 
 **Batas perubahan:** file mentah responden tidak disalin ke repository. `main` tidak diubah; seluruh dokumen audit berada pada branch kerja dan draft PR.
+
+
+### Status tambahan fase 3 — diagnostik pengaruh awal
+
+- [x] Hitung leverage, residual studentized eksternal, Cook's distance, DFFITS, dan DFBETAs untuk model utama N=333.
+- [x] Lakukan pemeriksaan case-deletion secara diagnostik atas 22 observasi dengan Cook's D > 4/n dan satu observasi dengan Cook's D tertinggi.
+- [x] Verifikasi bahwa pola keputusan H1–H6 tidak berubah pada dua uji pengaruh tersebut.
+- [ ] Inspeksi visual residual-vs-fitted dan component/partial-residual plots.
+- [ ] Tinjau observasi ber-leverage tinggi/DFBETAs berdasarkan konteks data dan masukan pembimbing.
+- [ ] Dokumentasikan keputusan final tentang kecukupan bentuk fungsional; jangan menghapus observasi hanya karena melewati ambang statistik.
