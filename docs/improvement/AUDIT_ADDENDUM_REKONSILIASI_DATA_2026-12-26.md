@@ -1,51 +1,71 @@
-# Audit Addendum — Critical Data Version Reconciliation (2026-12-26)
+# Audit Addendum — Rekonsiliasi Snapshot dan Verifikasi Ekspor Final 341 (2026-12-26)
 
 ## Executive finding
 
-A new repository-wide inspection identified materially different survey snapshots and analysis outputs. The thesis currently reports **341 raw / 333 main / 303 sensitivity**, while other tracked analysis artifacts report **296 raw / 188 main / 169 sensitivity** and **328 raw / 320 main / 301 sensitivity**. These cannot all represent the same frozen dataset and inclusion logic.
+Sebelum file final diunggah, repository memuat artefak dari beberapa snapshot: naskah 341/333/303, analisis historis 296/188/169, serta analisis historis 328/320/301. Perbedaan itu semula menjadi blocker provenance. Pada 26 Desember 2026 penulis mengunggah ekspor Excel final 341 respons. File ini telah diperiksa secara independen; flow 341 → 333 dan sensitivitas 303 direproduksi, demikian juga ringkasan MRA dan diagnostik utama.
 
-This is a **critical provenance/reproducibility blocker**. It does not establish which snapshot is correct. The author must identify the final authorized export and collection cutoff before the thesis results are revised.
+Dengan demikian, blocker teknis yang berasal dari ketiadaan ekspor final **sudah ditutup untuk file unggahan ini**. Hal tersebut tidak otomatis menutup seluruh isu akademik atau etik.
 
-## Evidence found in main
+## Bukti terbaru
 
-| Artifact | Snapshot / reported sample | Key issue |
-|---|---|---|
-| `01_Naskah_Utama/Proposal_Arthur_PokemonTCG.tex` | 341 raw; N=333 main; N=303 sensitivity | Current thesis narrative includes 30 internal-pilot responses in main sample. |
-| `03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4/LAPORAN_BAB4.md` | 296 rows; N=188 main; N=169 sensitivity | Excludes 100-response timing batch; 19 S4/P4 conflicts. |
-| `03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4_n328/LAPORAN_BAB4.md` | 328 rows; N=320 main; N=301 sensitivity | Different snapshot and different batch handling. |
-| `07_Review_&_Audit/Respons_Integrity_2026-12-23/KESIAPAN_DATA_BAB4.md` | 296 rows; 100 batch; 188 eligible | Reports pilot M2 r=.313 < r-critical .361; pilot self-control alpha=.750; 19 conflicts. |
-| `03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4/log_batch100.csv` and `07_Review_&_Audit/Respons_Integrity_2026-12-23/jeda_33_detik_data.json` | 100-response batch | Timestamp gaps become unusually regular around 33 seconds. Treat as signal for review, not proof of fabrication. |
+| Item | Temuan |
+|---|---|
+| Input | Sheet `Form Responses 1`, 342 baris termasuk header × 39 kolom |
+| Respons mentah | 341 |
+| SHA-256 | `3967c4fa9f03f537b96c16666ea980f97c2bab02e582db29435a658ed0331204` |
+| Respons lengkap/eligible | N=333 |
+| Sensitivitas | N=303 setelah mengeluarkan 30 kasus S4 “Dalam 6 bulan” + P4 “0 kali” |
+| Duplikasi vektor 27 butir | 0 |
+| Straight-lining seluruh 27 butir | 0 |
+| Timestamp duplikat | 0 |
+| Urutan timestamp | Monotonik dalam ekspor |
+| Batch 100 lama | Tidak tereproduksi sebagai blok dalam file baru; hanya satu timestamp dari file baru masuk jendela waktu tersebut |
 
-## Findings requiring resolution
+Rincian flow, definisi pertanyaan, dan batas interpretasi tercantum dalam `AUDIT_DATASET_FINAL_341_REKONSILIASI.md`.
 
-### F-01 — Dataset lineage conflict (Critical)
-Three different row counts and analytic sample sizes are represented in the repository. Establish one authoritative raw export with form revision, export timestamp, collection cutoff, checksum, and documented transformation lineage. Do not copy summary statistics from one snapshot into a manuscript based on another.
+## Rekonsiliasi temuan lama
 
-### F-02 — Timing batch provenance (Critical)
-The 100-row batch was excluded in the 296-row analysis but apparently not excluded in the 328-row report; the thesis uses a 341-row dataset. Review recruitment records, collection channel, event context, consent, eligibility, response provenance, and supervisor-approved criteria. Timestamp regularity alone is insufficient to label responses invalid. Record inclusion/exclusion decisions without inspecting whether they improve significance.
+### F-01 — Dataset lineage conflict
 
-### F-03 — Pilot/main sample overlap (Major)
-The 296-row report explicitly says the N=188 main sample includes the pilot (6 pre-batch + 24 post-batch). The thesis also states that 30 internal pilot responses are included in N=333. Confirm whether pilot participants answered the exact final instrument, whether any items/forms were changed, and whether the study protocol permitted pooling. If the pilot identified a failing item or led to instrument changes, pooling requires a defensible methodological explanation and may not be appropriate.
+Teratasi untuk analisis file yang diunggah. N=333 dan N=303 kini dapat direproduksi; snapshot 296 dan 328 ditandai sebagai sejarah artefak yang berbeda dan tidak boleh dicampur ke dalam naskah final.
 
-### F-04 — Pilot M2 inconsistency (Major)
-The 2026-12-24 readiness report states pilot M2 item-total r=.313, below r-critical .361, while current thesis wording says all 27 pilot items were valid/reliable. Recompute from the exact pilot-only records and item scoring; inspect whether corrected item-total or Pearson item-total was used and reconcile the criterion. Do not silently change the pilot decision.
+### F-02 — Timing batch provenance
 
-### F-05 — S4/P4 contradictions (Major)
-The 296-row report records 19 contradictions; the current thesis reports 30 in a different snapshot. The sensitivity sample must be derived from the same authoritative dataset and exact rule. Do not infer gift/group purchases absent evidence.
+File final terbaru tidak menunjukkan blok 100 respons rapat pada jendela 14:44–15:52 tanggal 23 Desember 2026. Oleh sebab itu, aturan eksklusi batch lama tidak diterapkan ke ekspor 341 baru. File log batch lama tetap perlu dijelaskan secara historis; keteraturan timestamp sendiri bukan bukti fabrikasi.
 
-### F-06 — Ethics and minors (Critical)
-All three sample snapshots include an age category starting at 17. Verify actual participants under 18 and the institutional protocol for assent/guardian permission. No retroactive ethics approval may be implied.
+### F-03 — Pilot/main sample overlap
 
-## Required evidence to close the blocker
+30 respons lengkap pertama dalam ekspor baru dapat direkonstruksi berdasarkan urutan timestamp. Alpha pilot yang dihitung ulang adalah Y=.9129, X1=.9213, X2=.9232, X3=.9255, M=.9306; semua corrected item-total correlation di atas .361. Ini konsisten dengan klaim inti naskah tentang pilot pada ekspor final dan berbeda dari angka M2=.313/alpha M=.750 pada laporan snapshot 296 lama. Tetap minta sign-off pembimbing bahwa first 30 complete responses adalah pilot dan tidak ada perubahan instrumen sebelum pooling.
 
-1. Authoritative raw export (CSV/XLSX) for the dataset used in the final thesis, or a secure location plus exact export metadata/checksum.
-2. Google Form revision history and the date/time at which collection was closed.
-3. Pilot participant identifiers/flag and whether they are in the final sample; exact instrument version used by pilot and main participants.
-4. Recruitment/provenance evidence for the 100-response timing batch and supervisor-approved inclusion rule.
-5. Written confirmation from the author/supervisor about the primary sample definition and institutional ethics guidance for under-18 respondents.
+### F-04 — Pilot M2 inconsistency
 
-## Safe next action
+Untuk ekspor final, corrected item-total M2 pada 30 respons pilot adalah .8506, bukan .313. Angka .313 berasal dari laporan kesiapan data berbasis snapshot historis 296 dan tidak boleh digunakan untuk menggambarkan pilot dari ekspor final. Arsip historis jangan dihapus; beri label bahwa sumbernya snapshot berbeda.
 
-Freeze the current manuscript and preserve all historical analysis snapshots. Rebuild the analytic dataset only after provenance is resolved. Publish a new deterministic report and then update all thesis outputs from that one source of truth.
+### F-05 — S4/P4
 
-**No raw records were changed by this audit addendum. No conclusion is made that the 100 responses are fabricated.**
+30 kasus tegas: S4 “Dalam 6 bulan terakhir” dan P4 “0 kali”. N=333 dipertahankan sebagai sampel utama sesuai screening S4 ≤12 bulan; N=303 menjadi sensitivitas. Sebanyak 108 kasus S4 “6–12 bulan” dan P4>0 tidak otomatis merupakan kontradiksi karena cakupan produk pada S4 dan P4 tidak identik. Pelaporan harus membedakan ketidaksesuaian tegas dari ambiguitas cakupan.
+
+### F-06 — Ethics and minors
+
+Belum teratasi. Ekspor menunjukkan kelompok usia mulai dari 17 tahun, tetapi kategori umur tidak mengidentifikasi berapa responden yang tepat berusia 17. Prosedur persetujuan etik, assent/izin wali, dan arahan institusi tetap perlu diverifikasi kepada pembimbing/otoritas UKRIDA. Jangan mengklaim persetujuan etik retroaktif.
+
+## Reproduksi hasil statistik
+
+Laporan `REPRODUKSI_ANALISIS_DATASET_FINAL_341.md` merekam:
+- Alpha konstruk Y=.9329, X1=.9161, X2=.9129, X3=.8994, M=.9220 pada N=333.
+- R² Model 1=.5539; R² Model 2=.6589; ΔR²=.1049.
+- Koefisien utama: X1=.4665; X2=-.0132; X3=.3145; X1×M=-.1589; X2×M=-.0318; X3×M=-.3424.
+- H1/H3/H4/H6 didukung; H2/H5 tidak didukung.
+- RESET tetap signifikan (power 2 dan power 3, p<.001) meski blok kuadratik kolektif tidak signifikan.
+
+## Status gates
+
+- **Data freeze / flow:** completed untuk ekspor final yang diunggah.
+- **Reproduksi MRA inti:** completed untuk N=333 dan sensitivitas N=303.
+- **Pilot sign-off:** pending.
+- **S4/P4 wording and sign-off:** pending.
+- **Ethics review:** pending.
+- **Functional-form diagnostics:** pending.
+- **Measurement/theory/format audits:** pending.
+
+File mentah tidak dimasukkan ke repository. Data mentah tetap berada pada kendali penulis; dokumen dalam branch hanya menyimpan hash dan temuan agregat.
