@@ -176,3 +176,33 @@ Korelasi antarfaktor oblique (diurutkan Y, X1, X2, X3, M):
 Y dan X1 sama-sama paling kuat berasosiasi dengan faktor 1 menurut rerata muatan absolut (Y=0,4907; X1=0,8870). Namun, item Y hanya memiliki muatan utama 0,4736–0,5098 pada faktor tersebut dan cross-loading maksimum 0,3525, sedangkan item X1 memiliki muatan utama 0,8202–0,9264. Ini bukan bukti bahwa dua konstruk identik, tetapi mengindikasikan pemisahan item Y kurang bersih pada alternatif retensi empat faktor. Hasil ini perlu menjadi batas interpretasi H1, meskipun koefisien regresi dan pola hipotesis dapat direproduksi.
 
 Rincian 27 item, matriks faktor, dan benchmark eigenvalue tersedia di `docs/improvement/AUDIT_STRUKTUR_PENGUKURAN_FINAL_341.md`. Tidak ada butir atau respons yang dihapus/dimodifikasi berdasarkan hasil faktor ini.
+
+
+## 12. Pemeriksaan visual residual dan robust RESET
+
+Residual-versus-fitted diperiksa dengan scatterplot dan kurva LOWESS (frac=0,45). Kurva pemulus menunjukkan pola melengkung: residual cenderung lebih rendah pada fitted terendah, meningkat pada rentang tengah, lalu menurun pada fitted tertinggi. Pada kelompok desil fitted, rerata residual paling tinggi sekitar 0,178 pada desil ke-7 dan kembali negatif sekitar -0,163 pada desil tertinggi. Pola ini konsisten dengan sinyal bahwa bentuk linear Model 2 belum sepenuhnya menangkap pola data.
+
+Component-plus-residual plots (deskriptif) menunjukkan kecenderungan positif untuk X1 dan X3, negatif untuk M, dan relatif datar untuk X2. Karena Model 2 juga memuat interaksi, grafik per komponen utama tidak boleh dibaca sebagai pengganti interpretasi simple slopes atau sebagai bukti fungsi parsial yang sepenuhnya linear.
+
+### Uji bentuk fungsi dan ketahanan HC3
+
+| Pemeriksaan | Statistik | p | Kesimpulan terbatas |
+|---|---:|---:|---|
+| Ramsey RESET OLS, power 2 | F=25,4687 | 7,51×10⁻⁷ | Sinyal misspecification |
+| Ramsey RESET OLS, power 3 | F=13,4450 | 2,46×10⁻⁶ | Sinyal misspecification |
+| Wald HC3 bersama untuk tambahan fitted² dan fitted³ | F(2,323)=25,6108 | 4,74×10⁻¹¹ | Sinyal tetap kuat dengan kovarians robust |
+| Empat suku kuadratik yang ditentukan sebelumnya (OLS) | F(4,321)=1,3935 | 0,2359 | Tidak signifikan bersama |
+| Empat suku kuadratik yang ditentukan sebelumnya (Wald HC3) | F(4,321)=1,2927 | 0,2727 | Tidak signifikan bersama |
+
+Hasil ini berarti:
+1. RESET memberi sinyal kemungkinan salah spesifikasi bentuk fungsi atau variabel yang tidak tercakup.
+2. Empat suku kuadratik sederhana untuk X1, X2, X3, dan M tidak memperoleh dukungan bersama dari uji OLS maupun HC3.
+3. Ketidaksignifikanan blok kuadratik tidak membatalkan RESET, karena kedua prosedur menguji bentuk alternatif yang berbeda.
+4. HC3 membantu inferensi yang lebih tahan terhadap heteroskedastisitas, tetapi tidak memperbaiki bentuk fungsi yang salah.
+5. Tidak ada bentuk fungsi baru yang dipilih dari pencarian spesifikasi demi signifikansi. Model utama dipertahankan untuk transparansi, dan sinyal RESET harus dijelaskan sebagai keterbatasan sampai ada spesifikasi alternatif yang dibenarkan teori dan disetujui pembimbing.
+
+Grafik kerja untuk penelaahan:
+- `/mnt/data/residual_vs_fitted_model2.png`
+- `/mnt/data/partial_residuals_model2.png`
+
+Kedua gambar merupakan diagnostik agregat N=333 dan tidak menampilkan identitas atau baris data responden.
