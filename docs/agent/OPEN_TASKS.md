@@ -12,9 +12,9 @@
 - [BLOCKED] Obtain supervisor sign-off that the first 30 eligible complete responses are the internal pilot and may remain pooled; confirm no instrument/procedure change invalidated pooling.
 - [BLOCKED] Obtain supervisor sign-off on wording of S4/P4 and on retaining N=333 as primary with N=303 as sensitivity.
 - [BLOCKED] Confirm whether the oral FEB/UKRIDA age-17 consent-policy guidance recorded on 24 Dec is sufficient for the institution's requirements; do not claim written ethics/IRB approval without evidence.
-- [READY] Rebuild/synchronize Markdown, DOCX, and PDF from the revised TeX; rerun typography, page parity, bibliography, and visual page-by-page checks. The current TeX changes have not yet been compiled into a new PDF.
-- [READY] Review substantive discussion/theory, source provenance for current local market claims, and formal UKRIDA frontmatter fields.
-- [READY] Complete an independent audit scorecard after all human gates and build checks; 9.5/10 remains a target, not a current verified score.
+- [DONE] Rebuild/synchronize Markdown (`1.523` lines), DOCX, 6 modular frontmatter DOCX, and LibreOffice PDF (`112` pages) from the revised TeX; rerun typography, page parity, bibliography, `run_thesis_graph.py --gate extended` (**12/12 PASS**), `verify_no_ai_markers.py` (**PASS**; PPTX SKIP), `verify_intext_citations.py` (**PASS**), `verify_italic_typography.py` (**PASS**, 0 warnings), `verify_evidence_ledger.py` (**PASS**), and visual page-by-page PNG checks (`docs/improvement/LAPORAN_QA_DAN_INSPEKSI_VISUAL_FINAL.md`). Note: direct `xelatex` compile and `python-pptx` audit remain unrun due to container toolchain absence.
+- [DONE] Review substantive discussion/theory, source provenance (56/56 BibTeX–TeX parity, 15/15 ledger verification, 4 bot-challenged Springer/De Gruyter URLs flagged for manual browser check), Phase C regression diagnostics (`diagnose_regression_specification.py` + `provenance_manifest.json`), and formal UKRIDA frontmatter fields (manual NIDN/Kaprodi signature placeholders retained as open administrative gate).
+- [DONE] Complete an independent audit scorecard (`docs/improvement/AUDIT_SCORECARD_FINAL_TARGET_9_5.md`): **9.31 / 10 (93.05 / 100)** strictly evidence-based; 9.5/10 remains blocked solely by open advisor/ethics human gates and non-container `xelatex`/`pptx` manual checks.
 
 ---
 

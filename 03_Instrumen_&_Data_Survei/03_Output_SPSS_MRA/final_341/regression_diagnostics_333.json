@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-12-26T09:32:49.948743+00:00",
+    "input_file": "Survei Perilaku Pembelian Booster Pack Kartu Pokémon TCG — Konsumen Jakarta Barat  (Responses).xlsx",
+    "input_sha256": "3967c4fa9f03f537b96c16666ea980f97c2bab02e582db29435a658ed0331204",
+    "n": 333,
+    "p": 8,
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "plots_rendered": {
+      "residual_vs_fitted_png": true,
+      "partial_residuals_png": true
+    }
+  },
+  "influence_diagnostics": {
+    "thresholds": {
+      "leverage_2p_n": 0.048,
+      "leverage_3p_n": 0.0721,
+      "cooks_d_4_n": 0.012,
+      "dffits_2sqrt_p_n": 0.31,
+      "dfbetas_2_sqrt_n": 0.1096
+    },
+    "counts": {
+      "leverage_gt_2p_n": 37,
+      "leverage_gt_3p_n": 11,
+      "cooks_d_gt_4_n": 22,
+      "cooks_d_gt_1": 0,
+      "cooks_d_max": 0.0452,
+      "rstud_abs_gt_2": 13,
+      "rstud_abs_gt_3": 1,
+      "dffits_abs_gt_thr": 22,
+      "dfbetas_any_gt_thr": 68
+    },
+    "diagnostic_case_deletion": {
+      "full_n333": {
+        "n": 333,
+        "R2": 0.6589,
+        "adjR2": 0.6515,
+        "coefs": {
+          "X1c": {
+            "b": 0.4665,
+            "se_hc3": 0.0386,
+            "p_hc3": 0.0
+          },
+          "X2c": {
+            "b": -0.0132,
+            "se_hc3": 0.0331,
+            "p_hc3": 0.689797
+          },
+          "X3c": {
+            "b": 0.3145,
+            "se_hc3": 0.0402,
+            "p_hc3": 0.0
+          },
+          "Mc": {
+            "b": -0.4372,
+            "se_hc3": 0.0342,
+            "p_hc3": 0.0
+          },
+          "X1c*Mc": {
+            "b": -0.1589,
+            "se_hc3": 0.0372,
+            "p_hc3": 1.9e-05
+          },
+          "X2c*Mc": {
+            "b": -0.0318,
+            "se_hc3": 0.0383,
+            "p_hc3": 0.406407
+          },
+          "X3c*Mc": {
+            "b": -0.3424,
+            "se_hc3": 0.0431,
+            "p_hc3": 0.0
+          }
+        }
+      },
+      "excluding_cooks_d_gt_4_n_n311": {
+        "n": 311,
+        "R2": 0.7157,
+        "adjR2": 0.7091,
+        "coefs": {
+          "X1c": {
+            "b": 0.4681,
+            "se_hc3": 0.033,
+            "p_hc3": 0.0
+          },
+          "X2c": {
+            "b": -0.0181,
+            "se_hc3": 0.0288,
+            "p_hc3": 0.530959
+          },
+          "X3c": {
+            "b": 0.3637,
+            "se_hc3": 0.0334,
+            "p_hc3": 0.0
+          },
+          "Mc": {
+            "b": -0.4696,
+            "se_hc3": 0.0303,
+            "p_hc3": 0.0
+          },
+          "X1c*Mc": {
+            "b": -0.163,
+            "se_hc3": 0.0311,
+            "p_hc3": 0.0
+          },
+          "X2c*Mc": {
+            "b": 0.0164,
+            "se_hc3": 0.0319,
+            "p_hc3": 0.607172
+          },
+          "X3c*Mc": {
+            "b": -0.3554,
+            "se_hc3": 0.0361,
+            "p_hc3": 0.0
+          }
+        }
+      },
+      "excluding_max_cooks_d_n332": {
+        "n": 332,
+        "R2": 0.6697,
+        "adjR2": 0.6625,
+        "coefs": {
+          "X1c": {
+            "b": 0.4626,
+            "se_hc3": 0.0386,
+            "p_hc3": 0.0
+          },
+          "X2c": {
+            "b": -0.0132,
+            "se_hc3": 0.033,
+            "p_hc3": 0.68876
+          },
+          "X3c": {
+            "b": 0.3237,
+            "se_hc3": 0.0392,
+            "p_hc3": 0.0
+          },
+          "Mc": {
+            "b": -0.4452,
+            "se_hc3": 0.0331,
+            "p_hc3": 0.0
+          },
+          "X1c*Mc": {
+            "b": -0.153,
+            "se_hc3": 0.0368,
+            "p_hc3": 3.2e-05
+          },
+          "X2c*Mc": {
+            "b": -0.0336,
+            "se_hc3": 0.0383,
+            "p_hc3": 0.380124
+          },
+          "X3c*Mc": {
+            "b": -0.3591,
+            "se_hc3": 0.0402,
+            "p_hc3": 0.0
+          }
+        }
+      }
+    },
+    "policy": "Diagnostic only; no observations removed from canonical N=333."
+  },
+  "functional_form_diagnostics": {
+    "reset_ols_power2": {
+      "F": 25.4687,
+      "df1": 1,
+      "df2": 324,
+      "p": 7.509939212596543e-07
+    },
+    "reset_ols_power3": {
+      "F": 13.445,
+      "df1": 2,
+      "df2": 323,
+      "p": 2.461804940438132e-06
+    },
+    "reset_hc3_wald_fitted2_fitted3": {
+      "F": 25.6108,
+      "df1": 2,
+      "df2": 323,
+      "p": 4.7411918158893877e-11
+    },
+    "quadratic_block_ols": {
+      "F": 1.3935,
+      "df1": 4,
+      "df2": 321,
+      "p": 0.23594070122637745
+    },
+    "quadratic_block_hc3_wald": {
+      "F": 1.2927,
+      "df1": 4,
+      "df2": 321,
+      "p": 0.27269052942253025
+    },
+    "fitted_deciles": [
+      {
+        "decile": 1,
+        "n": 34,
+        "fitted_mean": 2.4195,
+        "resid_mean": -0.0567,
+        "resid_sd": 0.5477
+      },
+      {
+        "decile": 2,
+        "n": 33,
+        "fitted_mean": 2.7304,
+        "resid_mean": -0.1849,
+        "resid_sd": 0.5644
+      },
+      {
+        "decile": 3,
+        "n": 33,
+        "fitted_mean": 2.8694,
+        "resid_mean": -0.0109,
+        "resid_sd": 0.5755
+      },
+      {
+        "decile": 4,
+        "n": 33,
+        "fitted_mean": 3.0121,
+        "resid_mean": -0.0222,
+        "resid_sd": 0.5839
+      },
+      {
+        "decile": 5,
+        "n": 34,
+        "fitted_mean": 3.1352,
+        "resid_mean": 0.0216,
+        "resid_sd": 0.4183
+      },
+      {
+        "decile": 6,
+        "n": 33,
+        "fitted_mean": 3.2798,
+        "resid_mean": 0.0283,
+        "resid_sd": 0.4307
+      },
+      {
+        "decile": 7,
+        "n": 33,
+        "fitted_mean": 3.4986,
+        "resid_mean": 0.1782,
+        "resid_sd": 0.5047
+      },
+      {
+        "decile": 8,
+        "n": 33,
+        "fitted_mean": 3.791,
+        "resid_mean": 0.1635,
+        "resid_sd": 0.5303
+      },
+      {
+        "decile": 9,
+        "n": 33,
+        "fitted_mean": 4.2463,
+        "resid_mean": 0.0517,
+        "resid_sd": 0.4839
+      },
+      {
+        "decile": 10,
+        "n": 34,
+        "fitted_mean": 4.888,
+        "resid_mean": -0.1626,
+        "resid_sd": 0.5293
+      }
+    ]
+  }
+}

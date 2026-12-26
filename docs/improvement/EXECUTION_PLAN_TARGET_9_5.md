@@ -255,7 +255,7 @@ Pekerjaan fase 3 yang masih harus dijalankan:
 - [x] Hitung leverage, residual studentized eksternal, Cook's distance, DFFITS, dan DFBETAs untuk model utama N=333.
 - [x] Lakukan pemeriksaan case-deletion secara diagnostik atas 22 observasi dengan Cook's D > 4/n dan satu observasi dengan Cook's D tertinggi.
 - [x] Verifikasi bahwa pola keputusan H1–H6 tidak berubah pada dua uji pengaruh tersebut.
-- [ ] Inspeksi visual residual-vs-fitted dan component/partial-residual plots.
+- [x] Inspeksi visual residual-vs-fitted dan component/partial-residual plots (`03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/final_341/residual_vs_fitted_model2.png`, `partial_residuals_model2.png`).
 - [ ] Tinjau observasi ber-leverage tinggi/DFBETAs berdasarkan konteks data dan masukan pembimbing.
 - [ ] Dokumentasikan keputusan final tentang kecukupan bentuk fungsional; jangan menghapus observasi hanya karena melewati ambang statistik.
 
@@ -269,7 +269,7 @@ Pekerjaan fase 3 yang masih harus dijalankan:
 - [x] Revisi naskah Bab III/IV/V untuk mengungkap ketidakstabilan pemisahan Y–X1.
 - [ ] Dosen pembimbing mengesahkan interpretasi struktur pengukuran dan keterbatasannya.
 - [ ] CFA pada sampel independen bila waktu, instrumen, dan ketentuan akademik memungkinkan; jangan menyebut PAF sebagai CFA.
-- [ ] Audit silang semua tabel/abstrak/kesimpulan agar tidak ada klaim validitas konvergen/diskriminan yang tertinggal.
+- [x] Audit silang semua tabel/abstrak/kesimpulan agar tidak ada klaim validitas konvergen/diskriminan yang tertinggal.
 
 **Gate pengukuran:** sampai sign-off akademik tersedia, penelitian tidak boleh menyatakan validitas diskriminan terkonfirmasi. Koefisien H1 harus dibahas dengan keterbatasan pemisahan Y–X1.
 

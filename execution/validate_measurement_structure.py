@@ -20,9 +20,57 @@ CONSTRUCTS={"Y":[f"Y{i}" for i in range(1,7)],
 ITEMS=[v for g in CONSTRUCTS.values() for v in g]
 ITEM_RE=re.compile(r"^\s*(Y[1-6]|X[123]_[1-5]|M[1-6])\s*\.",re.I)
 
+def _read_xlsx_stdlib(path: Path, sheet_name: str):
+    import zipfile, xml.etree.ElementTree as ET
+    ns_main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    ns = {"s": ns_main}
+    with zipfile.ZipFile(path) as z:
+        ss = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("s:si", ns):
+                ss.append("".join(t.text or "" for t in si.iter(f"{{{ns_main}}}t")))
+        target_xml = "xl/worksheets/sheet1.xml"
+        if sheet_name and "xl/workbook.xml" in z.namelist() and "xl/_rels/workbook.xml.rels" in z.namelist():
+            wb = ET.fromstring(z.read("xl/workbook.xml"))
+            rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+            rid_map = {r.attrib.get("Id"): r.attrib.get("Target") for r in rels}
+            for sh in wb.findall(".//s:sheet", ns):
+                if sh.attrib.get("name") == sheet_name:
+                    rid = sh.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
+                    if rid in rid_map:
+                        tgt = rid_map[rid].lstrip("/")
+                        target_xml = tgt if tgt.startswith("xl/") else f"xl/{tgt}"
+                    break
+        sheet = ET.fromstring(z.read(target_xml))
+        def _col_idx(col_letters: str) -> int:
+            n = 0
+            for ch in col_letters:
+                n = n * 26 + (ord(ch) - ord("A") + 1)
+            return n - 1
+        raw_rows, max_col = [], 0
+        for row in sheet.findall(".//s:sheetData/s:row", ns):
+            rm = {}
+            for c in row.findall("s:c", ns):
+                ref = c.attrib.get("r", "")
+                cs = "".join(ch for ch in ref if ch.isalpha())
+                if not cs: continue
+                idx = _col_idx(cs); max_col = max(max_col, idx + 1)
+                t = c.attrib.get("t"); v = c.find("s:v", ns)
+                val = v.text if v is not None else ""
+                if t == "s" and val != "": val = ss[int(val)]
+                rm[idx] = val
+            if rm: raw_rows.append(rm)
+    if not raw_rows: return pd.DataFrame()
+    headers = [str(raw_rows[0].get(i, f"col_{i}")).strip() for i in range(max_col)]
+    return pd.DataFrame([[r.get(i, np.nan) for i in range(max_col)] for r in raw_rows[1:]], columns=headers)
+
 def read_input(path,sheet):
     if path.suffix.lower()==".csv": return pd.read_csv(path)
-    if path.suffix.lower() in {".xlsx",".xlsm",".xls"}: return pd.read_excel(path,sheet_name=sheet)
+    if path.suffix.lower() in {".xlsx",".xlsm",".xls"}:
+        try:
+            return pd.read_excel(path,sheet_name=sheet)
+        except ImportError:
+            return _read_xlsx_stdlib(path,sheet)
     raise ValueError("Input must be XLSX/XLSM/XLS/CSV")
 
 def item_matrix(df):

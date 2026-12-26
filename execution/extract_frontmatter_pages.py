@@ -343,12 +343,13 @@ def build_04_kata_pengantar():
 def build_05_abstrak():
     doc = _new_doc()
     h_abs = add_frontmatter_heading(doc, "ABSTRAK", page_break=False)
-    h_abs.paragraph_format.space_after = Pt(4)
+    h_abs.paragraph_format.space_after = Pt(0)
+    h_abs.paragraph_format.line_spacing = 1.0
 
     p_j4 = doc.add_paragraph()
     p_j4.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_j4.paragraph_format.space_before = Pt(0)
-    p_j4.paragraph_format.space_after = Pt(2)
+    p_j4.paragraph_format.space_after = Pt(0)
     p_j4.paragraph_format.line_spacing = 1.0
     rj4 = p_j4.add_run(
         "PENGARUH HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, DAN SPECULATIVE MOTIVE "
@@ -361,15 +362,15 @@ def build_05_abstrak():
     make_run_pure_black(rj4, "Times New Roman", Pt(12), bold=True)
 
     for p_abs_text in [
-        "Penelitian ini menguji secara empiris keterkaitan asosiatif *hedonic motivation*, *desire for completeness*, dan *speculative motive* terhadap *impulsive buying* *booster pack* kartu Pok\u00e9mon *Trading Card Game* (Pok\u00e9mon TCG) fisik resmi berbahasa Indonesia pada konsumen di Jakarta Barat, serta mengevaluasi peran *self-control* dalam memoderasi ketiga hubungan tersebut.",
-        "Penelitian menggunakan pendekatan kuantitatif asosiatif dengan desain survei *cross-sectional* dan teknik *purposive sampling* terhadap WNI berusia minimal 17 tahun yang berdomisili atau beraktivitas di Jakarta Barat serta pernah membeli *booster pack* resmi dalam 12 bulan terakhir. Dari 341 baris respons mentah yang terkumpul pada 8–23 Desember 2026, 8 respons tidak lolos penyaringan standar sehingga diperoleh sampel utama bersih sebanyak *N* = 333 responden (melampaui ambang desain minimal 111 responden menurut Green, 1991), disertai sub-sampel uji sensitivitas *N* = 303 responden tanpa 30 kontradiksi S4–P4. Data dianalisis menggunakan *Moderated Regression Analysis* (MRA) dua tahap berbasis *mean-centering* (Aiken & West, 1991; Hayes, 2018) dengan galat baku robust HC3 serta uji ketahanan *Weighted Least Squares* (WLS).",
-        "Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama (α ≥ 0,899), bebas multikolinearitas (VIF ≤ 1,092), berdistribusi residual normal (Shapiro-Wilk *p* = 0,113), dan homoskedastis (Breusch-Pagan *p* = 0,656; Glejser *p* = 0,716); meski blok suku kuadratik tidak signifikan (*p* = 0,236), uji Ramsey RESET bernilai signifikan (*p* < 0,001) yang mengindikasikan kemungkinan salah spesifikasi bentuk fungsional pada model linear dan belum dihilangkan oleh blok kuadratik, HC3, maupun WLS, sehingga model linear ditafsirkan sebagai aproksimasi orde pertama. Pada Model 1 aditif, *R*² = 0,5539; penambahan blok interaksi pada Model 2 meningkatkan *R*² menjadi 0,6589 (*Adjusted R*² = 0,6515; Δ*R*² = 0,1049; *F*(3, 325) = 33,323; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,467; *p* < 0,001) dan *speculative motive* (*b* = 0,315; *p* < 0,001) berasosiasi positif signifikan dengan *impulsive buying*, sedangkan *desire for completeness* tidak menunjukkan asosiasi langsung signifikan (*b* = −0,013; *p* = 0,708). Pada jalur moderasi, *self-control* secara statistik melemahkan kaitan *hedonic motivation* (*b* = −0,159; *p* OLS = 0,0001; *p* HC3 < 0,001) maupun *speculative motive* (*b* = −0,342; *p* < 0,001) terhadap *impulsive buying*, sementara belum terdapat bukti moderasi pada jalur *desire for completeness* (*b* = −0,032; *p* OLS = 0,463; *p* HC3 = 0,406).",
+        "Penelitian ini menguji keterkaitan asosiatif *hedonic motivation*, *desire for completeness*, dan *speculative motive* terhadap *impulsive buying* *booster pack* kartu Pok\u00e9mon *Trading Card Game* (TCG) fisik resmi berbahasa Indonesia di Jakarta Barat serta peran moderasi *self-control*.",
+        "Penelitian survei *cross-sectional* kuantitatif asosiatif (*purposive sampling*) ini menyasar WNI berusia minimal 17 tahun di Jakarta Barat yang membeli *booster pack* resmi dalam 12 bulan terakhir. Dari 341 respons mentah (8–23 Desember 2026), 8 tidak lolos penyaringan sehingga diperoleh sampel utama *N* = 333 (melampaui ambang 111 menurut Green, 1991) dan sub-sampel sensitivitas *N* = 303 tanpa 30 kontradiksi S4–P4, yang dianalisis via *Moderated Regression Analysis* (MRA) dua tahap *mean-centered* (Aiken & West, 1991; Hayes, 2018) dengan galat baku robust HC3 dan uji ketahanan *Weighted Least Squares* (WLS).",
+        "Seluruh butir valid dan reliabel pada sampel utama (α ≥ 0,899), bebas multikolinearitas (VIF ≤ 1,092), normal (Shapiro-Wilk *p* = 0,113), dan homoskedastis (Breusch-Pagan *p* = 0,656; Glejser *p* = 0,716). Meskipun blok kuadratik tidak signifikan (*p* = 0,236), Ramsey RESET signifikan (*p* < 0,001) mengindikasikan potensi salah spesifikasi bentuk fungsional yang belum teratasi blok kuadratik, HC3, maupun WLS, sehingga model linear ditafsirkan sebagai aproksimasi orde pertama. Model 1 mencapai *R*² = 0,5539; penambahan blok interaksi pada Model 2 menaikkan *R*² menjadi 0,6589 (*Adjusted R*² = 0,6515; Δ*R*² = 0,1049; *F*(3, 325) = 33,323; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,467; *p* < 0,001) dan *speculative motive* (*b* = 0,315; *p* < 0,001) berasosiasi positif signifikan dengan *impulsive buying*, sedangkan *desire for completeness* tidak signifikan (*b* = −0,013; *p* = 0,708). *Self-control* melemahkan kaitan *hedonic motivation* (*b* = −0,159; *p* OLS = 0,0001; *p* HC3 < 0,001) dan *speculative motive* (*b* = −0,342; *p* < 0,001), hingga tidak lagi signifikan pada kendali diri tinggi (+1 SD), namun belum memoderasi jalur *desire for completeness* (*b* = −0,032; *p* OLS = 0,463; *p* HC3 = 0,406).",
     ]:
         p_abs = doc.add_paragraph()
         p_abs.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         p_abs.paragraph_format.line_spacing = 1.0
         p_abs.paragraph_format.space_before = Pt(0)
-        p_abs.paragraph_format.space_after = Pt(1)
+        p_abs.paragraph_format.space_after = Pt(0)
         p_abs.paragraph_format.first_line_indent = Cm(1.25)
         parse_markdown_runs(p_abs, p_abs_text, base_size=Pt(12))
 
@@ -377,6 +378,7 @@ def build_05_abstrak():
     p_kw.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p_kw.paragraph_format.line_spacing = 1.0
     p_kw.paragraph_format.space_before = Pt(2)
+    p_kw.paragraph_format.space_after = Pt(0)
     p_kw.paragraph_format.first_line_indent = Cm(0)
     make_run_pure_black(p_kw.add_run("Kata Kunci: "), "Times New Roman", Pt(12), bold=True)
     parse_markdown_runs(
@@ -418,7 +420,7 @@ def build_06_abstract():
     for p_abs_en_text in [
         "This study examines the associations of hedonic motivation, desire for completeness, and speculative motive with impulsive buying of official Indonesian physical Pok\u00e9mon Trading Card Game (Pok\u00e9mon TCG) booster packs in West Jakarta, and evaluates the moderating role of self-control.",
         "Using an associative quantitative cross-sectional survey (purposive sampling), primary data were collected from Indonesian citizens aged 17+ residing or transacting in West Jakarta who bought official booster packs within 12 months. From 341 raw entries (Dec 8–23, 2026), screening removed 8 non-eligible rows, leaving N = 333 primary respondents (exceeding the minimum 111-respondent threshold; Green, 1991) plus an N = 303 sensitivity subsample excluding 30 S4–P4 contradictions, analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) with HC3 robust standard errors and WLS.",
-        "All 27 items passed validity and reliability (α ≥ 0.899), normality (Shapiro-Wilk p = 0.113), VIF (≤ 1.092), and homoscedasticity checks (Breusch-Pagan p = 0.656); quadratic blocks were non-significant (p = 0.236), while Ramsey RESET (p < 0.001) indicates potential functional-form misspecification in the linear model not resolved by quadratic terms, HC3, or WLS, so the linear MRA is interpreted as a first-order approximation. Model 1 R² = 0.5539 rose in Model 2 to R² = 0.6589 (Adj. R² = 0.6515; ΔR² = 0.1049; F(3, 325) = 33.323; p < 0.001). Hedonic motivation (b = 0.467, p < 0.001) and speculative motive (b = 0.315, p < 0.001) related positively to impulsive buying, while desire for completeness was non-significant (b = −0.013, p = 0.708). Self-control statistically attenuated hedonic motivation (b = −0.159, p OLS = 0.0001, p HC3 < 0.001) and speculative motive (b = −0.342, p < 0.001), with no moderation evidence for completeness (b = −0.032, p OLS = 0.463, p HC3 = 0.406).",
+        "All 27 items passed validity and reliability criteria in the primary sample (α ≥ 0.899), with normal residuals (Shapiro-Wilk p = 0.113), no multicollinearity (VIF ≤ 1.092), and homoscedastic variance (Breusch-Pagan p = 0.656; Glejser p = 0.716); although quadratic blocks were non-significant (p = 0.236), Ramsey RESET (p < 0.001) indicates potential functional-form misspecification in the linear model not resolved by quadratic terms, HC3, or WLS, so the linear MRA is interpreted as a first-order approximation. Model 1 achieved R² = 0.5539, and adding the interaction block in Model 2 raised R² to 0.6589 (Adjusted R² = 0.6515; ΔR² = 0.1049; F(3, 325) = 33.323; p < 0.001). Hedonic motivation (b = 0.467; p < 0.001) and speculative motive (b = 0.315; p < 0.001) were positively associated with impulsive buying, whereas desire for completeness showed no significant direct association (b = −0.013; p = 0.708). Self-control statistically attenuated both hedonic motivation (b = −0.159, p OLS = 0.0001, p HC3 < 0.001) and speculative motive (b = −0.342, p < 0.001), while no moderation evidence was found for desire for completeness (b = −0.032, p OLS = 0.463, p HC3 = 0.406). Overall, stronger self-control dampens hedonic impulses and statistically attenuates speculative tendencies to non-significance at high levels (+1 SD).",
     ]:
         p_abs_en = doc.add_paragraph()
         p_abs_en.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY

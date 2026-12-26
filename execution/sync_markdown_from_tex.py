@@ -187,7 +187,7 @@ def main():
     md_lines.append("- [LAMPIRAN](#lampiran)")
     md_lines.append("  - [Lampiran 1. Kuesioner Penelitian Lengkap dan Keterangan Asal-Usul Butir](#lampiran-1-kuesioner-penelitian-lengkap-dan-keterangan-asal-usul-butir)")
     md_lines.append("  - [Lampiran 2. Buku Kode, Aturan Penyaringan, dan Ringkasan Audit Data Anonim](#lampiran-2-buku-kode-aturan-penyaringan-dan-ringkasan-audit-data-anonim)")
-    md_lines.append("  - [Lampiran 3. Spesifikasi Reproduksibilitas Analisis, Matriks EFA Lengkap, Interval Kepercayaan 95%, dan Keluaran Sensitivitas N = 303](#lampiran-3-spesifikasi-reproduksibilitas-analisis-matriks-efa-lengkap-interval-kepercayaan-95-dan-keluaran-sensitivitas-n--303)")
+    md_lines.append("  - [Lampiran 3. Spesifikasi Reproduksibilitas Analisis, Matriks PCA Eksploratif dan PAF-Promax, Interval Kepercayaan 95%, dan Keluaran Sensitivitas N = 303](#lampiran-3-spesifikasi-reproduksibilitas-analisis-matriks-pca-eksploratif-dan-paf-promax-interval-kepercayaan-95-dan-keluaran-sensitivitas-n--303)")
     md_lines.append("")
     md_lines.append("---")
     md_lines.append("")
@@ -515,10 +515,12 @@ _TAB_LABEL_NUM = {
     'tab:lampiran1_likert': 'Lampiran 1B',
     'tab:lampiran2_kodebook': 'Lampiran 2A',
     'tab:lampiran2_audit': 'Lampiran 2B',
-    'tab:lampiran3_efa': 'Lampiran 3A',
-    'tab:lampiran3_ci': 'Lampiran 3B',
-    'tab:lampiran3_n303': 'Lampiran 3C',
-    'tab:lampiran3_wls': 'Lampiran 3D',
+    'tab:lampiran3_pca': 'Lampiran 3A',
+    'tab:lampiran3_paf_promax': 'Lampiran 3B',
+    'tab:lampiran3_parallel': 'Lampiran 3C',
+    'tab:lampiran3_ci': 'Lampiran 3D',
+    'tab:lampiran3_n303': 'Lampiran 3E',
+    'tab:lampiran3_wls': 'Lampiran 3F',
 }
 
 
@@ -1149,9 +1151,12 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
         'tab:lampiran1_likert': 'Lampiran 1B',
         'tab:lampiran2_kodebook': 'Lampiran 2A',
         'tab:lampiran2_audit': 'Lampiran 2B',
-        'tab:lampiran3_efa': 'Lampiran 3A',
-        'tab:lampiran3_ci': 'Lampiran 3B',
-        'tab:lampiran3_n303': 'Lampiran 3C',
+        'tab:lampiran3_pca': 'Lampiran 3A',
+        'tab:lampiran3_paf_promax': 'Lampiran 3B',
+        'tab:lampiran3_parallel': 'Lampiran 3C',
+        'tab:lampiran3_ci': 'Lampiran 3D',
+        'tab:lampiran3_n303': 'Lampiran 3E',
+        'tab:lampiran3_wls': 'Lampiran 3F',
         'fig:media_franchise_ranking': 'Gambar 1.1',
         'fig:pokemon_card_growth': 'Gambar 1.2',
         'fig:pricecharting_disparity': 'Gambar 1.3',

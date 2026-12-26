@@ -2765,3 +2765,19 @@
 ### Konfirmasi Manual Tersisa (*Human-Only Gate*)
 - **G-6 (Identitas Administratif):** Mengisi manual `NIDN: _________________` pembimbing/Kaprodi, menempelkan `Meterai Rp10.000`, serta mengonfirmasi nama Kaprodi S1 Manajemen aktif (`Rita Amelinda, S.E., M.M.` vs `Dr. Daniel Widjaja`).
 - **Q36 & Git:** Penyampaian klarifikasi `Q36` ke Dr. Fredella Colline dan persetujuan `git commit`/`push` tetap berada pada keputusan Arthur.
+
+
+---
+
+## Sesi 2026-12-26 (WIB) — Eksekusi Menyeluruh Phase A–H D48 pada `improvement/target-audit-9-5`
+
+- **Branch & Kebersihan Repo:** Dikerjakan sepenuhnya di branch `improvement/target-audit-9-5` (PR Draft #1 -> `main`, tanpa merge, tanpa mengubah `main`, dan tanpa menyentuh/meng-commit file responden mentah maupun `.tmp/`).
+- **Phase A–C (Reproduksi Statistik & Diagnostik Spesifikasi):**
+  - Verifikasi hash SHA-256 workbook final Google Forms (`3967c4fa9f03f537b96c16666ea980f97c2bab02e582db29435a658ed0331204`) serta paritas 0 perbedaan sel terhadap `.tmp/sheet_responses_v2_341_newform.csv`.
+  - Penambahan fallback pembaca `.xlsx` stdlib pada `execution/analyze_bab4.py` (`--split-by none`) dan `execution/validate_measurement_structure.py`; verifikasi penuh `N=333` (`M1 R²=0,5539; M2 R²=0,6589; ΔR²=0,1049; H1/H3/H4/H6 didukung; H2/H5 tidak`), `N=303`, WLS, kuadratik, PAF-Promax (5 faktor & 4 faktor), dan analisis paralel 2.000 permutasi.
+  - Penambahan `execution/diagnose_regression_specification.py` -> menghasilkan `regression_diagnostics_333.json`, `residual_vs_fitted_model2.png`, `partial_residuals_model2.png`, dan `provenance_manifest.json` di `03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/final_341/`. Menegaskan Cook's D maks `0,0452`, kestabilan uji hapus kasus $N=311$/$N=332$, serta HC3 Wald RESET `F(2, 323) = 25,6108` (`p < 0,001`).
+- **Phase D–G (Perbaikan Naskah, Sinkronisasi Build, & QA Visual):**
+  - Perbaikan `Proposal_Arthur_PokemonTCG.tex` (rujukan Lampiran `3D/3E/3F`, jeda timestamp 47 detik, diagnostik pengaruh/RESET HC3, typo `semiparametrik`, keterangan loading `X3`, ringkas `ABSTRAK` 1 halaman, `\emph{booster pack}`), `sync_markdown_from_tex.py`, `extract_frontmatter_pages.py`, dan `build_proposal_word.py` (konversi `rφ`, lebar `Tabel 4.8` & `Lampiran 3E`, seluruh 89 TOC + 23 LOT + 6 LOF sinkron ke PDF 112 halaman).
+  - Hasil QA pasca-build terakhir: `run_thesis_graph.py --gate extended` **12/12 PASS**, `verify_no_ai_markers.py` **PASS** (PPTX SKIP), `verify_intext_citations.py` **PASS**, `verify_italic_typography.py` **PASS**, `verify_evidence_ledger.py` **PASS**, serta 0 temuan blank/overflow/orphan pada inspeksi PDF & PNG `pdftoppm`.
+- **Phase H (Audit Scorecard Akhir):**
+  - Diterbitkan [`docs/improvement/LAPORAN_QA_DAN_INSPEKSI_VISUAL_FINAL.md`](docs/improvement/LAPORAN_QA_DAN_INSPEKSI_VISUAL_FINAL.md) dan [`docs/improvement/AUDIT_SCORECARD_FINAL_TARGET_9_5.md`](docs/improvement/AUDIT_SCORECARD_FINAL_TARGET_9_5.md) dengan skor tertimbang jujur **9,31 / 10 (93,05 / 100)** dan daftar *human gates* terbuka yang eksplisit.

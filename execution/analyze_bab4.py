@@ -208,9 +208,86 @@ def _norm_dash(s: str) -> str:
 # --------------------------------------------------------------------------
 # Pemuatan, normalisasi kolom, & pengodean nilai
 # --------------------------------------------------------------------------
+def _read_xlsx_stdlib(path: str, sheet_name: str | None = None) -> pd.DataFrame:
+    """Stdlib XLSX reader fallback when openpyxl is unavailable."""
+    import zipfile
+    import xml.etree.ElementTree as ET
+
+    ns_main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    ns = {"s": ns_main}
+    with zipfile.ZipFile(path) as z:
+        ss = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            root_ss = ET.fromstring(z.read("xl/sharedStrings.xml"))
+            for si in root_ss.findall("s:si", ns):
+                ss.append("".join(t.text or "" for t in si.iter(f"{{{ns_main}}}t")))
+
+        target_xml = "xl/worksheets/sheet1.xml"
+        if sheet_name and "xl/workbook.xml" in z.namelist() and "xl/_rels/workbook.xml.rels" in z.namelist():
+            wb = ET.fromstring(z.read("xl/workbook.xml"))
+            rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+            rid_map = {r.attrib.get("Id"): r.attrib.get("Target") for r in rels}
+            for sh in wb.findall(".//s:sheet", ns):
+                if sh.attrib.get("name") == sheet_name:
+                    rid = sh.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
+                    if rid in rid_map:
+                        tgt = rid_map[rid].lstrip("/")
+                        target_xml = tgt if tgt.startswith("xl/") else f"xl/{tgt}"
+                    break
+
+        sheet = ET.fromstring(z.read(target_xml))
+
+        def _col_idx(col_letters: str) -> int:
+            n = 0
+            for ch in col_letters:
+                n = n * 26 + (ord(ch) - ord("A") + 1)
+            return n - 1
+
+        raw_rows = []
+        max_col = 0
+        for row in sheet.findall(".//s:sheetData/s:row", ns):
+            row_map = {}
+            for c in row.findall("s:c", ns):
+                ref = c.attrib.get("r", "")
+                col_str = "".join(ch for ch in ref if ch.isalpha())
+                if not col_str:
+                    continue
+                idx = _col_idx(col_str)
+                max_col = max(max_col, idx + 1)
+                t = c.attrib.get("t")
+                v = c.find("s:v", ns)
+                val = v.text if v is not None else ""
+                if t == "s" and val != "":
+                    val = ss[int(val)]
+                elif t == "inlineStr":
+                    is_el = c.find("s:is", ns)
+                    val = "".join(x.text or "" for x in is_el.iter(f"{{{ns_main}}}t")) if is_el is not None else ""
+                row_map[idx] = val
+            if row_map:
+                raw_rows.append(row_map)
+
+    if not raw_rows:
+        return pd.DataFrame()
+    headers = [str(raw_rows[0].get(i, f"col_{i}")).strip() for i in range(max_col)]
+    data = []
+    for r in raw_rows[1:]:
+        arr = [r.get(i, np.nan) for i in range(max_col)]
+        data.append(arr)
+    df = pd.DataFrame(data, columns=headers)
+    if headers and headers[0].lower().startswith("timestamp"):
+        num_ts = pd.to_numeric(df[headers[0]], errors="coerce")
+        if num_ts.notna().any():
+            ts_dt = pd.to_datetime(num_ts, unit="D", origin="1899-12-30", errors="coerce")
+            df[headers[0]] = ts_dt.dt.strftime("%Y-%m-%d %H:%M:%S").where(ts_dt.notna(), df[headers[0]])
+    return df
+
+
 def load_raw(path: str) -> pd.DataFrame:
     if path.lower().endswith((".xlsx", ".xls")):
-        df = pd.read_excel(path)
+        try:
+            df = pd.read_excel(path)
+        except ImportError:
+            df = _read_xlsx_stdlib(path)
     else:
         df = pd.read_csv(path)
     df.columns = [str(c).strip() for c in df.columns]
