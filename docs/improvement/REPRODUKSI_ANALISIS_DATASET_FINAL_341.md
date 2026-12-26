@@ -140,3 +140,39 @@ Seluruh distribusi ini dihitung dengan denominator N=333 dan sesuai dengan freku
 ## 10. Simple slopes X3 pada N=303
 
 Untuk sampel sensitivitas N=303, simple slope X3 pada self-control +1 SD adalah b=0,0505; p OLS=0,2777 dan p HC3=0,2942. Dengan demikian, slope pada titik moderator tinggi juga tidak signifikan pada sampel sensitivitas. Hasil ini konsisten dengan kehati-hatian interpretasi: interaksi X3×M signifikan negatif, tetapi slope X3 pada +1 SD tidak berbeda signifikan dari nol dalam simple-slope test yang dilaporkan.
+
+
+## 11. Audit struktur pengukuran: PCA, analisis paralel, dan PAF-Promax
+
+Audit metode mengidentifikasi bahwa prosedur yang sebelumnya disebut EFA lima faktor adalah PCA lima komponen dengan Varimax. Angka yang sebelumnya disebut AVE dihitung dari PC1 per konstruk dan bukan AVE dari model pengukuran CFA/PLS. Oleh karena itu, naskah tidak lagi mengklaim AVE atau Fornell–Larcker.
+
+### Analisis paralel
+
+Dijalankan dengan 2.000 permutasi independen per butir (seed 20261226), mempertahankan distribusi marginal empiris setiap item. Observed eigenvalue lima = 1,2097, sedangkan benchmark acak persentil ke-95 untuk rank kelima = 1,3525. Empat eigenvalue pertama melampaui benchmark acak; analisis paralel menyarankan empat faktor.
+
+### PAF-Promax lima faktor
+
+Dengan 5 faktor dipaksakan, PAF (SMC initial communalities, 15 iterasi sampai delta 4,73×10⁻⁸) dan rotasi Promax power=4 menghasilkan:
+
+| Konstruk | Loading primer min–maks | Cross-loading absolut maksimum |
+|---|---:|---:|
+| Y | 0,7500–0,8583 | 0,0688 |
+| X1 | 0,7775–0,8639 | 0,0776 |
+| X2 | 0,7948–0,8454 | 0,1038 |
+| X3 | 0,7927–0,8125 | 0,0917 |
+| M | 0,7641–0,8456 | 0,1090 |
+
+Korelasi antarfaktor oblique (diurutkan Y, X1, X2, X3, M):
+| | Y | X1 | X2 | X3 | M |
+|---|---:|---:|---:|---:|---:|
+| Y | 1,0000 | 0,5775 | 0,1415 | 0,3626 | -0,5639 |
+| X1 | 0,5775 | 1,0000 | 0,1986 | 0,0932 | -0,2238 |
+| X2 | 0,1415 | 0,1986 | 1,0000 | 0,1669 | -0,1738 |
+| X3 | 0,3626 | 0,0932 | 0,1669 | 1,0000 | -0,1683 |
+| M | -0,5639 | -0,2238 | -0,1738 | -0,1683 | 1,0000 |
+
+### Sensitivitas PAF empat faktor
+
+Y dan X1 sama-sama paling kuat berasosiasi dengan faktor 1 (mean absolute loading Y=0,4907; X1=0,8870). Ini menandakan pemisahan konstruk dependen Y dan prediktor X1 tidak stabil terhadap alternatif retensi empat faktor. Hasil ini perlu menjadi batas interpretasi H1, meskipun koefisien regresi dan pola hipotesis dapat direproduksi.
+
+Rincian 27 item, matriks faktor, dan benchmark eigenvalue tersedia di `docs/improvement/AUDIT_STRUKTUR_PENGUKURAN_FINAL_341.md`. Tidak ada butir atau respons yang dihapus/dimodifikasi berdasarkan hasil faktor ini.
