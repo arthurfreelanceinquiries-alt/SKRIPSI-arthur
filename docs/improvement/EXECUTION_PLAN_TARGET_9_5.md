@@ -171,3 +171,29 @@
 
 ---
 **Important:** This plan authorizes no data alteration, no fabricated ethics approval, and no automatic sample exclusion. The target is evidence-led academic quality, not p-value optimization.
+
+
+## Addendum 2026-12-26 — repository evidence reconciliation (new P0 blocker)
+
+A fresh recursive inventory of `main` found multiple analysis snapshots that must not be treated as interchangeable:
+
+- Current `01_Naskah_Utama/Proposal_Arthur_PokemonTCG.tex` reports 341 raw rows, N=333 main, and N=303 sensitivity; it states 30 internal-pilot responses are included in the main sample.
+- `03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4/LAPORAN_BAB4.md` reports a frozen 296-row snapshot, excludes a 100-response timing batch, and reports N=188 main / N=169 sensitivity.
+- `03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4_n328/LAPORAN_BAB4.md` reports a separate 328-row snapshot, N=320 main / N=301 sensitivity.
+- `07_Review_&_Audit/Respons_Integrity_2026-12-23/KESIAPAN_DATA_BAB4.md` documents the 296-row snapshot: 100-response batch exclusion, 188 eligible rows, 19 S4/P4 contradictions, and pilot M2 item-total r=0.313 below r-critical 0.361 (pilot self-control alpha 0.750). The same report says the 188-row main sample's M2 is above threshold.
+- `log_batch100.csv` and `jeda_33_detik_data.json` show a highly regular timing sequence in a 100-response batch. This is an integrity signal requiring neutral verification; it is not, by itself, proof that responses are fabricated or automated.
+
+**Immediate consequence:** the previously recorded N=333/N=303 cannot be assumed to be the only or latest canonical analysis merely because it appears in the TeX. The repository contains materially different frozen datasets and results. No chapter/table/PDF edits may proceed until the author identifies the authoritative export, its collection cutoff, and the approved treatment of the batch and pilot responses.
+
+### Additional Phase 0 tasks (mandatory)
+
+- [ ] Compare timestamps, respondent counts, form revision IDs, and hashes/metadata for every dataset snapshot.
+- [ ] Identify whether the 341-row export is available and recoverable; if not, stop and request it rather than reconstructing it from summaries.
+- [ ] Reconcile 296 / 328 / 341 row snapshots and the respective 188 / 320 / 333 analysis populations.
+- [ ] Verify whether the 100-row batch is included in the 328/341 snapshots and document the objective exclusion rule, provenance, and supervisor approval.
+- [ ] Verify whether pilot respondents were also included in the final analytic sample and whether any item wording or form revision changed after the pilot.
+- [ ] Reconcile the pilot M2 result (r=0.313 in the 296-row readiness report) with the thesis claim that all 27 pilot items passed.
+- [ ] Verify the actual latest Google Form revision and data freeze; the readiness report dated 2026-12-24 states the form was still accepting responses at that snapshot.
+- [ ] Create one immutable canonical dataset plus separate, reproducible analysis populations and logs; keep historical snapshots archived and clearly labeled.
+
+**Gate 0 revised:** no score improvement claim and no substantive thesis rewrite until these discrepancies are resolved. Treat this as a critical blocker, not a cosmetic documentation task.
