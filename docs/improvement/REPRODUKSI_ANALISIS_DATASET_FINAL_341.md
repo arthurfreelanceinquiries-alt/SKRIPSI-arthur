@@ -96,3 +96,27 @@ Angka-angka ini dapat dipakai sebagai basis revisi karena sudah direproduksi dar
 ## 7. Batas reproduksi
 
 Reproduksi ini memverifikasi ringkasan deskriptif, alpha, MRA, HC3, sensitivitas, dan diagnostik di atas. Audit visual grafik residual, investigasi observasi berpengaruh satu per satu, validitas isi skala X3, validitas diskriminan, prosedur etika, dan kepatuhan format UKRIDA bukan bagian dari angka yang disahkan oleh reproduksi ini dan tetap merupakan pekerjaan terpisah.
+
+
+## 8. Diagnostik observasi berpengaruh (N=333)
+
+Pemeriksaan pengaruh dilakukan pada Model 2 menggunakan leverage, residual studentized eksternal, Cook's distance, DFFITS, dan DFBETAs. Ambang berikut dipakai sebagai **penanda pemeriksaan**, bukan aturan penghapusan otomatis.
+
+| Ukuran | Ambang pemeriksaan | Temuan |
+|---|---:|---:|
+| Leverage | 2p/n = 0,0480 | 37 observasi di atas ambang |
+| Leverage | 3p/n = 0,0721 | 11 observasi di atas ambang |
+| Cook's distance | 4/n = 0,0120 | 22 observasi di atas ambang |
+| Cook's distance | 1,00 | Tidak ada observasi di atas 1; maksimum 0,0452 |
+| Residual studentized eksternal | | r | > 2 | 13 observasi |
+| Residual studentized eksternal | | r | > 3 | 1 observasi |
+| DFFITS | 2√(p/n) = 0,3100 | 22 observasi di atas ambang |
+| DFBETAs | 2/√n = 0,1096 | 68 observasi memiliki setidaknya satu koefisien di atas ambang |
+
+### Uji sensitivitas pengaruh (diagnostik saja)
+
+- Model lengkap N=333 menghasilkan pola: X1 positif signifikan, X2 tidak signifikan, X3 positif signifikan; X1×M dan X3×M negatif signifikan; X2×M tidak signifikan.
+- Mengeluarkan sementara 22 observasi dengan Cook's distance >4/n menghasilkan N=311 dan pola inferensial yang sama: X1 b=0,467 (p<0,001), X2 b=-0,018 (p=0,533), X3 b=0,362 (p<0,001), X1×M b=-0,163 (p<0,001), X2×M b=0,016 (p=0,607), X3×M b=-0,355 (p<0,001).
+- Mengeluarkan sementara satu observasi dengan Cook's distance tertinggi menghasilkan pola yang sama: X1 b=0,463 (p<0,001), X2 b=-0,013 (p=0,692), X3 b=0,325 (p<0,001), X1×M b=-0,153 (p<0,001), X2×M b=-0,034 (p=0,380), X3×M b=-0,359 (p<0,001).
+
+Analisis pengaruh ini **tidak menjadi dasar eksklusi sampel**. N=333 tetap menjadi sampel utama dan setiap observasi tetap dipertahankan. Proporsi penanda leverage/DFBETAs yang melewati ambang perlu diulas bersama grafik diagnostik dan konteks substantif sebelum model dinyatakan memadai.
