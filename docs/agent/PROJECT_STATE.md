@@ -1,5 +1,25 @@
 # Project State — Skripsi Arthur
 
+
+## CURRENT CANONICAL STATE — D48 (26 Desember 2026)
+
+**Ekspor final yang menjadi basis revisi:** file Excel Google Forms yang diunggah penulis pada 26 Desember 2026 (SHA-256 `3967c4fa9f03f537b96c16666ea980f97c2bab02e582db29435a658ed0331204`). File memiliki 341 respons dan 39 kolom; file mentah tidak disalin ke GitHub.
+
+- **341 respons mentah → 333 respons lengkap dan eligible.** Delapan respons gagal screening/berhenti sebelum 27 item Likert (7 gagal S4; 1 gagal S3). Tidak ada imputasi.
+- **Analisis utama sementara N=333**, termasuk 30 respons pertama yang disebut pilot; **sensitivitas N=303** mengeluarkan 30 respons dengan S4 “Dalam 6 bulan terakhir” tetapi P4 “0 kali”. Pooling pilot memerlukan sign-off pembimbing.
+- 108 pasangan S4 “6–12 bulan terakhir” dan P4>0 dicatat sebagai ambiguitas cakupan pertanyaan, bukan kontradiksi otomatis atau dasar eksklusi.
+- Ekspor final tidak mereproduksi blok batch 100 timestamp pada snapshot lama. Jangan gunakan filter `--exclude-batch` untuk ekspor final ini tanpa bukti lineage.
+- Urutan kolom tidak stabil; P3a berada di kolom mentah ke-10 pada ekspor final. Selalu map berdasarkan teks header.
+- MRA N=333 direproduksi: Model 1 R²=0,5539; Model 2 R²=0,6589; ΔR²=0,1049. H1/H3/H4/H6 didukung; H2/H5 tidak didukung.
+- Ramsey RESET tetap signifikan (OLS power 2/3; uji Wald HC3 fitted²+fitted³ p<0,001); empat suku kuadratik X1/X2/X3/M tidak signifikan bersama. Bentuk fungsi belum terselesaikan.
+- Skrip `execution/analyze_bab4.py` default `--split-by none` agar pilot dipool sesuai spesifikasi naskah; gunakan `--split-by head` hanya jika pembimbing secara eksplisit memutuskan pilot dikeluarkan. Tidak gunakan `--exclude-batch` pada ekspor final.
+- Pemeriksaan pengukuran: prosedur yang sebelumnya diberi label EFA adalah PCA 5 komponen Varimax; angka PC1 bukan AVE. Klaim AVE/Fornell–Larcker telah ditarik. Analisis paralel 2.000 permutasi menyarankan 4 faktor; PAF-Promax 5 faktor dipaksakan membentuk pola lima grup yang bersih, tetapi solusi 4 faktor menempatkan Y dan X1 pada faktor dominan yang sama dengan pemisahan item Y yang lebih lemah. Validitas diskriminan belum terkonfirmasi.
+- PAF-Promax dan analisis paralel kini direkam pada Lampiran 3; diagnostik visual residual/fitted telah dijalankan.
+- **Etika:** catatan repositori menyebut pembimbing telah memberikan persetujuan lisan terkait usia minimal 17 tahun dan informed consent mandiri. Catatan lisan ini bukan dokumen persetujuan komite etik/IRB; naskah hanya boleh menyatakan hal yang benar-benar dapat dibuktikan.
+- PR peningkatan mutu #1 tetap draft pada branch `improvement/target-audit-9-5`; `main` tidak diubah dan tidak ada merge.
+
+**Dokumen audit saat ini:** `docs/improvement/AUDIT_DATASET_FINAL_341_REKONSILIASI.md`, `REPRODUKSI_ANALISIS_DATASET_FINAL_341.md`, `AUDIT_STRUKTUR_PENGUKURAN_FINAL_341.md`, serta `EXECUTION_PLAN_TARGET_9_5.md`.
+
 Last verified: 2026-12-25 (WIB, sesi Antigravity — remediasi audit F001–F026 & verifikasi 12/12 PASS)
 Status: **D46 kanonis + D47 remediasi audit (`F001–F026`) terverifikasi (25 Des 2026):** seluruh 26 temuan audit eksternal selesai dituntaskan pada `01_Naskah_Utama/Proposal_Arthur_PokemonTCG.tex`, `references.bib`/`.aux`/`.bbl` (**56/56 paritas** + `mehrabian1974approach` & `uu2013adminduk`, tanpa anotasi `pengganti`), skrip pembangun (`sync_markdown_from_tex.py` dengan generator DP APA 7th, `build_proposal_word.py` dengan `<w:cantSplit/>`/`<w:tblHeader/>`, `extract_frontmatter_pages.py`, `verify_italic_parity.py`), 5 diagram bersih `01_Naskah_Utama/images/*.png`, `PROPOSAL_SKRIPSI_POKEMON_TCG.md` (`1300` baris, DP APA 7th + `Lampiran 1A/1B`), `Proposal_Arthur_PokemonTCG.docx` (`619` paragraf, `30` tabel, `56` bookmark DP, `327` sitasi aktif, `28` LOT/LOF, `88` TOC), `Proposal_Arthur_PokemonTCG.pdf` (**99 halaman**; `ABSTRAK` `vii` dan `ABSTRACT` `viii` pas 1 halaman), serta 6 DOCX frontmatter modular. Verifikasi final pasca-edit terakhir: `verify_docx_typography.py` PASS, `verify_pdf_docx_parity.py` PASS, `verify_no_ai_markers.py` PASS (`0` temuan DOCX/PDF/Panduan/modular; PPTX SKIP karena `python-pptx` tidak tersedia), dan `run_thesis_graph.py --gate extended` **12/12 PASS**. Menunggu konfirmasi manusia untuk pengisian `[NIDN_*]`/nama Kaprodi aktif, penyampaian `Q36` ke pembimbing, dan persetujuan commit/push Git.
 
@@ -17,7 +37,7 @@ Status: **D46 kanonis + D47 remediasi audit (`F001–F026`) terverifikasi (25 De
 - S1–S4 tetap 4 halaman terpisah (menggabungkan merusak routing Google Forms); P3a kolom ke-39 di Sheets.
 - `PATCH_D45_S3_P5_P3a.gs` **SUPERSEDED**; jangan jalankan `.gs` patch lama terhadap form live.
 
-## Data respons & integritas (D46 kanonis, 24 Des 2026)
+## Data respons & integritas (D46 historis; disupersesi oleh D48, 26 Des 2026)
 
 - Sumber otoritatif D46: `.tmp/sheet_responses.csv` irisan data beku **328 baris respons** (tanpa `--exclude-batch`, tanpa `--max-rows`, `--split-by none`) dengan arsip keluaran deterministik di `03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/bab4_n328/` (`hasil_analisis.json` sebagai sumber angka kanonis; `LAPORAN_BAB4.md` header telah diselaraskan; `log_kontradiksi_s4_p4.csv`). Atas temuan audit `F007`/`F014` dan transparansi prosedur, Subbab 3.2.3 & 4.1.1 kini menjelaskan kronologi pengumpulan `5–23 Des 2026`, penyertaan sesi komunitas 100 baris dengan pendampingan pengisian dari jawaban lisan (`23 Des 2026`), loncatan urutan waktu baris `146 -> 147`, serta **uji sensitivitas non-sesi komunitas $N = 220$ (`Tabel 4.18`)** yang membuktikan heteroskedastisitas menghilang (BP $p = 0{,}305$) dan moderasi H4–H6 tampil lebih kuat pada $N = 220$ (sehingga estimasi utama $N = 320$ konservatif).
 - **328 total baris beku** → **8 baris** gagal screening (`C0, S1–S4`) → **320 sampel utama bersih** (termasuk pilot $N = 30$; **+209** atas ambang D41 = 111), lengkap 27 butir Likert, 0 duplikat, 0% straight-lining, tanpa imputasi, dan mencakup 100% delapan kecamatan Jakarta Barat pada `P3`.
