@@ -430,7 +430,7 @@ Penarikan sampel memakai teknik sampel bertujuan (*purposive sampling*). Respond
 - *Pengalaman Riil Konsumsi:* Kriteria ini memastikan responden benar-benar pernah mengalami proses pengambilan keputusan belanja di etalase toko dan merasakan sensasi membuka bungkus kartu (*pack opening thrill*).
 - **Bias Ingatan Retrospektif (*Recall Bias*):** Rentang waktu 12 bulan (diutamakan 6 bulan) lazim dipakai dalam riset perilaku konsumen agar memori kognitif dan luapan emosional saat bertransaksi masih tersimpan segar dalam ingatan responden, sehingga data yang dilaporkan lebih dapat diandalkan.
 - **Lolos *Screening Question* pada Bagian Awal Kuesioner:**
-- *Mekanisme Penyaringan Otomatis:* Untuk menjamin bahwa setiap responden memenuhi kriteria inklusi di atas, formulir Google Forms dilengkapi persetujuan (*informed consent* C0) dan empat pertanyaan penyaring terpisah (*screening questions* S1–S4) pada bagian awal. Responden yang menolak berpartisipasi atau menjawab tidak memenuhi syarat pada salah satu butir penyaring secara otomatis diarahkan ke halaman penutup tanpa mengisi butir Likert. Selanjutnya, pasca-ekspor data dari lembar tanggapan, peneliti menjalankan penyaringan deterministik standar (pemeriksaan kelengkapan 27 butir Likert, pengecekan duplikat, dan deteksi pola *straight-lining*) serta audit kualitas data pasca-pengumpulan (termasuk pemeriksaan silang S4–P4 untuk uji sensitivitas dan audit pola waktu pengisian).
+- *Mekanisme Penyaringan Otomatis:* Untuk menyaring kesesuaian responden terhadap kriteria inklusi di atas, formulir Google Forms dilengkapi persetujuan (*informed consent* C0) dan empat pertanyaan penyaring terpisah (*screening questions* S1–S4) pada bagian awal. Responden yang menolak berpartisipasi atau menjawab tidak memenuhi syarat pada salah satu butir penyaring secara otomatis diarahkan ke halaman penutup tanpa mengisi butir Likert. Selanjutnya, pasca-ekspor data dari lembar tanggapan, peneliti menjalankan penyaringan deterministik standar (pemeriksaan kelengkapan 27 butir Likert, pengecekan duplikat, dan deteksi pola *straight-lining*) serta audit kualitas data pasca-pengumpulan (termasuk pemeriksaan silang S4–P4 untuk uji sensitivitas dan audit pola waktu pengisian).
 - *Efisiensi Administratif:* Penyaringan dua lapis (alur formulir otomatis di depan dan audit skrip pasca-ekspor) mencegah masuknya responden di luar kriteria serta memastikan seluruh tahapan pembersihan data terdokumentasi secara transparan.
   
 
@@ -580,7 +580,7 @@ Masukan dan keluaran tiap tahap pada Gambar 3.1 adalah sebagai berikut:
 - **Tahap 3:** Masukan berupa peta teori; keluaran berupa kerangka konseptual dan hipotesis H1–H6.
 - **Tahap 4:** Masukan berupa kerangka konseptual; keluaran berupa kuesioner operasional (Tabel 3.1 dan 3.2).
 - **Tahap 5:** Masukan berupa kuesioner draf; keluaran berupa data percontohan $n=30$ beserta evaluasi butir.
-- **Keputusan validitas:** Masukan berupa data percontohan; keluaran berupa keputusan lanjut (instrumen valid dan reliabel) atau revisi butir.
+- **Keputusan reliabilitas & korelasi awal:** Masukan berupa data percontohan; keluaran berupa keputusan lanjut (butir memenuhi korelasi butir-total dan reliabilitas internal) atau revisi butir.
 - **Tahap 6:** Masukan berupa instrumen final; keluaran berupa data survei daring serta QR/luring Google Forms ($N = 333$ bersih melampaui ambang minimal 111; $N = 303$ sensitivitas tanpa kontradiksi S4–P4).
 - **Tahap 7:** Masukan berupa data survei utama; keluaran berupa hasil uji asumsi klasik (Shapiro-Wilk, Kolmogorov-Smirnov, Tolerance/VIF, Glejser, Breusch-Pagan, suku kuadratik, dan RESET), estimasi Model 1–Model 2, Uji Kelayakan Model (Uji F) dan uji F blok interaksi ($\Delta R^2$), serta uji t H1–H6 dengan OLS, HC3, WLS, dan spesifikasi kuadratik.
 - **Tahap 8:** Masukan berupa seluruh hasil analisis; keluaran berupa pembahasan, kesimpulan, keterbatasan, dan rekomendasi.
@@ -918,7 +918,7 @@ $$\hat{Y} = 3{,}3228 + 0{,}4665 X_1^* - 0{,}0132 X_2^* + 0{,}3145 X_3^* - 0{,}43
 
 ### 4.5.2 Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi ($R^2$)
 
-Sebelum mengevaluasi signifikansi masing-masing koefisien secara parsial, dilakukan Uji Kelayakan Model (Uji Statistik F) dan pemeriksaan koefisien determinasi sebagaimana disajikan pada Tabel 4.12. Model 1 menghasilkan koefisien determinasi $R^2 = 0{,}5539$ ($\text{Adjusted } R^2 = 0{,}5485$) dengan nilai $F(4, 328) = 101{,}8243$ ($p < 0{,}001$). Setelah ketiga istilah interaksi moderasi dimasukkan pada Model 2, nilai $R^2$ meningkat menjadi $0{,}6589$ ($\text{Adjusted } R^2 = 0{,}6515$) dengan $F(7, 325) = 89{,}6681$ ($p < 0{,}001$). Peningkatan daya jelas blok interaksi sebesar $\Delta R^2 = 0{,}1049$ (10,49 poin persentase) terbukti sangat signifikan pada uji F blok interaksi Model 1 terhadap Model 2 ($F(3, 325) = 33{,}3227$; $p < 0{,}001$). Secara keseluruhan, kedua model layak menjelaskan variasi *Impulsive Buying*, dan blok moderasi *Self-Control* menyumbang peningkatan daya jelas yang substansial.
+Sebelum mengevaluasi signifikansi masing-masing koefisien secara parsial, dilakukan Uji Kelayakan Model (Uji Statistik F) dan pemeriksaan koefisien determinasi sebagaimana disajikan pada Tabel 4.12. Model 1 menghasilkan koefisien determinasi $R^2 = 0{,}5539$ ($\text{Adjusted } R^2 = 0{,}5485$) dengan nilai $F(4, 328) = 101{,}8243$ ($p < 0{,}001$). Setelah ketiga istilah interaksi moderasi dimasukkan pada Model 2, nilai $R^2$ meningkat menjadi $0{,}6589$ ($\text{Adjusted } R^2 = 0{,}6515$) dengan $F(7, 325) = 89{,}6681$ ($p < 0{,}001$). Peningkatan daya jelas blok interaksi sebesar $\Delta R^2 = 0{,}1049$ (10,49 poin persentase; selisih presisi penuh $0{,}658856 - 0{,}553922 = 0{,}104934$) terbukti sangat signifikan pada uji F blok interaksi Model 1 terhadap Model 2 ($F(3, 325) = 33{,}3227$; $p < 0{,}001$). Secara keseluruhan, kedua model layak menjelaskan variasi *Impulsive Buying*, dan blok moderasi *Self-Control* menyumbang peningkatan daya jelas yang substansial.
 
 **Tabel 4.12 Ringkasan Uji Kelayakan Model (Uji Statistik F) dan Koefisien Determinasi ($N = 333$)**
 
@@ -1096,7 +1096,7 @@ Secara interpretatif, tidak signifikannya jalur parsial $X_2 \rightarrow Y$ meng
 
 ### 4.6.3 Pengaruh *Speculative Motive* terhadap *Impulsive Buying*
 
-Pengujian hipotesis ketiga mengonfirmasi bahwa *Speculative Motive* ($X_3$) berhubungan positif signifikan dengan *Impulsive Buying* pada Model 2 ($b = 0{,}3145$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$) serta konsisten di seluruh spesifikasi ketahanan ($N = 303$, WLS, dan kuadratik HC3). Dalam perspektif keuangan perilaku (Keynes, 1936; Shiller, 2000; Colline, 2024), harapan memperoleh keuntungan modal (*capital gain*) melalui peluang menarik kartu langka yang berpotensi memperoleh sertifikasi *PSA 10 Gem Mint* ditafsirkan sebagai pemicu ekspektasi imbal hasil asimetris (Gächter et al., 2022). Disparitas harga pasar sekunder antara kartu mentah dan kartu bersertifikat (PriceCharting, 2026) dapat membuat harga eceran satu bungkus kemasan dipersepsikan sebagian konsumen sebagai peluang berbiaya kecil dengan ekspektasi imbal hasil tinggi (sebagai interpretasi mekanisme persepsi, karena penelitian ini tidak mengukur literasi probabilitas, pengeluaran riil, maupun realisasi imbal hasil responden).
+Pengujian hipotesis ketiga menunjukkan bahwa *Speculative Motive* ($X_3$) berhubungan positif signifikan dengan *Impulsive Buying* pada Model 2 ($b = 0{,}3145$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$) serta konsisten di seluruh spesifikasi ketahanan ($N = 303$, WLS, dan kuadratik HC3). Dalam perspektif keuangan perilaku (Keynes, 1936; Shiller, 2000; Colline, 2024), harapan memperoleh keuntungan modal (*capital gain*) melalui peluang menarik kartu langka yang berpotensi memperoleh sertifikasi *PSA 10 Gem Mint* ditafsirkan sebagai pemicu ekspektasi imbal hasil asimetris (Gächter et al., 2022). Disparitas harga pasar sekunder antara kartu mentah dan kartu bersertifikat (PriceCharting, 2026) dapat membuat harga eceran satu bungkus kemasan dipersepsikan sebagian konsumen sebagai peluang berbiaya kecil dengan ekspektasi imbal hasil tinggi (sebagai interpretasi mekanisme persepsi, karena penelitian ini tidak mengukur literasi probabilitas, pengeluaran riil, maupun realisasi imbal hasil responden).
 
 Temuan ini sejalan dengan penelitian Aryadi dan Lingga (2024) pada komunitas TCG di Jabodetabek yang menunjukkan motivasi kolektor berhubungan dengan partisipasi investasi kartu koleksi, analogi aset spekulatif non-konvensional oleh Baur et al. (2018), anomali permintaan berbasis nostalgia pada pasar kartu koleksi oleh Aquino dan Gershenson (2024), dorongan FOMO yang dirangkum Alfina et al. (2023), serta studi Colline (2024) mengenai bias perilaku investor Indonesia.
 
@@ -1205,7 +1205,7 @@ Berdasarkan temuan empiris dan enam keterbatasan di atas, diajukan saran sebagai
 
 16. Chan, T. K. H., Cheung, C. M. K., & Lee, Z. W. Y. (2017). The State of Online Impulse-Buying Research: A Literature Analysis. *Information & Management*, *54*(2), 204–217. https://doi.org/10.1016/j.im.2016.06.001
 
-17. Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences* (2 ed.). Lawrence Erlbaum Associates.
+17. Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences* (2nd ed.). Lawrence Erlbaum Associates.
 
 18. Colline, F. (2024). Biases in Indonesian Stock Investor Behavior. *Accounting and Finance Studies*, *4*(2), 88–98. https://doi.org/10.47153/afs42.9372024
 
@@ -1215,7 +1215,7 @@ Berdasarkan temuan empiris dan enam keterbatasan di atas, diajukan saran sebagai
 
 21. Gao, L., Huang, Y., & Simonson, I. (2014). The Influence of Initial Possession Level on Consumers' Adoption of a Collection Goal: A Tipping Point Effect. *Journal of Marketing*, *78*(6), 143–156. https://doi.org/10.1509/jm.13.0475
 
-22. Ghozali, I. (2018). *Aplikasi Analisis Multivariate dengan Program IBM SPSS 25* (9 ed.). Badan Penerbit Universitas Diponegoro.
+22. Ghozali, I. (2018). *Aplikasi Analisis Multivariate dengan Program IBM SPSS 25* (9th ed.). Badan Penerbit Universitas Diponegoro.
 
 23. Giarlotta, A., & Petralia, A. (2024). Simon's Bounded Rationality. *Decisions in Economics and Finance*, *47*(1), 327–346. https://doi.org/10.1007/s10203-024-00436-2
 
