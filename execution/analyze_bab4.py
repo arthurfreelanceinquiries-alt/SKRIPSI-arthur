@@ -1180,7 +1180,7 @@ def discriminant_and_cmb_checks(df: pd.DataFrame) -> dict:
 
     primary_min, primary_max = 1.0, 0.0
     max_cross = 0.0
-    per_cons_efa = {}
+    per_cons_pca = {}
     for c in cons_order:
         f_id = dom_factor[c]
         idxs = [item_idx[it] for it in CONSTRUCTS[c] if it in item_idx]
@@ -1189,14 +1189,14 @@ def discriminant_and_cmb_checks(df: pd.DataFrame) -> dict:
         primary_min = min(primary_min, min(prim))
         primary_max = max(primary_max, max(prim))
         max_cross = max(max_cross, max(cross))
-        per_cons_efa[c] = {
+        per_cons_pca[c] = {
             "factor_index": f_id + 1,
             "primary_min": round(min(prim), 4),
             "primary_max": round(max(prim), 4),
             "max_cross_loading": round(max(cross), 4),
         }
 
-    efa_item_loadings = []
+    pca_item_loadings = []
     for c in cons_order:
         f_id = dom_factor[c]
         for it in CONSTRUCTS[c]:
@@ -1206,7 +1206,7 @@ def discriminant_and_cmb_checks(df: pd.DataFrame) -> dict:
             row_loads = {f"f_{c_col}": round(float(L5_rot[i, dom_factor[c_col]]), 4) for c_col in cons_order}
             prim_val = float(L5_rot[i, f_id])
             max_cr = max(abs(float(L5_rot[i, f_o])) for f_o in range(5) if f_o != f_id)
-            efa_item_loadings.append({
+            pca_item_loadings.append({
                 "butir": it,
                 "konstruk": c,
                 "kmo": kmo_per_item.get(it),
@@ -1215,7 +1215,7 @@ def discriminant_and_cmb_checks(df: pd.DataFrame) -> dict:
                 "max_cross_loading": round(max_cr, 4),
             })
 
-    # Henseler HTMT (berbasis korelasi mutlak antar-butir)
+    # Rasio HTMT-like eksploratif berbasis korelasi absolut antar-butir; bukan uji CFA/validitas konfirmatori.
     R_abs = np.abs(R)
     mono = {}
     for c in cons_order:
@@ -1263,8 +1263,8 @@ def discriminant_and_cmb_checks(df: pd.DataFrame) -> dict:
             "primary_loading_min": round(primary_min, 4),
             "primary_loading_max": round(primary_max, 4),
             "max_abs_cross_loading": round(max_cross, 4),
-            "per_construct": per_cons_efa,
-            "item_loadings": efa_item_loadings,
+            "per_construct": per_cons_pca,
+            "item_loadings": pca_item_loadings,
         },
         "htmt": {
             "matrix": htmt,
@@ -2020,14 +2020,14 @@ def main(argv=None):
             f"{fmt(er['f_X2'], 4)} | {fmt(er['f_X3'], 4)} | {fmt(er['f_M'], 4)} | {fmt(er['max_cross_loading'], 4)} |"
         )
 
-    md.append("\\n### Matriks Korelasi Antar-Konstruk dan Rasio HTMT Eksploratif\\n")
+    md.append("\n### Matriks Korelasi Antar-Konstruk dan Rasio HTMT Eksploratif\n")
     cons_list = ["Y", "X1", "X2", "X3", "M"]
     md.append("| Konstruk | Y | X1 | X2 | X3 | M |")
     md.append("|---|---:|---:|---:|---:|---:|")
     for c1 in cons_list:
         corrs = " | ".join(fmt(dc["construct_correlations"][c1][c2], 4) for c2 in cons_list)
         md.append(f"| {c1} | {corrs} |")
-    md.append("\\nHTMT (korelasi absolut antarbutir; interpretasikan secara eksploratif):\\n")
+    md.append("\nRasio HTMT-like (korelasi absolut antarbutir; interpretasikan secara eksploratif):\n")
     md.append("| Konstruk | Y | X1 | X2 | X3 | M |")
     md.append("|---|---:|---:|---:|---:|---:|")
     for c1 in cons_list:
