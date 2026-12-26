@@ -20,7 +20,7 @@ Tiga hal yang harus dibedakan: **draf legacy**, **form live yang diperiksa**, da
 
 Bukti LIVE: form publik HTTP 200 (50 item, 12 `pageBreakItem` / 13 halaman aktual, 27 butir Likert), `isPublished=true`, `isAcceptingResponses=true`, `emailCollectionType=DO_NOT_COLLECT`. Patch P3a menaikkan revisionId `0000002b` → `0000002c` (`itemId 105e79fe`), lalu penutupan B4 consent dan koreksi email kampus menghasilkan `0000002f` → **`00000030`** tanpa mengubah item/routing. Per pemeriksaan *read-only* 10 Desember 2026, tercatat **11 respons masuk** di form live.
 
-**Peringatan urutan kolom:** Google Sheets menambahkan pertanyaan baru di **ujung kanan** lembar, bukan pada posisi section-nya di form. P3a yang tampil setelah P3 di form justru berada di **kolom 39**, sesudah M6. Dataset analisis karena itu memakai urutan baku di bawah, bukan urutan mentah lembar, dan setiap impor wajib memetakan ulang nama kolom.
+**Peringatan urutan kolom dan versi ekspor:** posisi kolom mentah tidak boleh diasumsikan tetap. Pada ekspor historis yang diperiksa saat codebook ini disusun, P3a ditemukan di kolom 39 setelah M6. Namun, pada ekspor final 341 respons yang diaudit pada 26 Desember 2026, P3a berada di kolom mentah ke-10, setelah P3 dan sebelum P4/P5. Urutan kolom Google Sheets dapat berubah mengikuti waktu penambahan/perubahan item. Dataset analisis tetap harus memakai urutan baku di bawah; setiap impor wajib memetakan ulang berdasarkan teks header pertanyaan, bukan nomor kolom.
 
 Angka kolom di bawah adalah **urutan dataset analisis**. Simpan ekspor mentah apa adanya, beserta revisionId form dan tanggal ekspor, di samping peta label pertanyaan. Jangan menggabungkan kode numerik lintas versi tanpa menelusuri label asalnya.
 
@@ -110,7 +110,7 @@ Kontrol kualitas final: N bersih minimal 111 (memenuhi Green 1991: `N ≥ 50 + 8
 ## 6. Prosedur ekspor dan verifikasi ulang
 
 1. Ekspor dari lembar `Form Responses 1` sebagai CSV, lalu simpan dengan nama yang memuat tanggal dan revisionId form.
-2. Petakan kolom mentah ke nama baku §3 berdasarkan **teks pertanyaan**, bukan posisi. P3a akan berada di ujung kanan lembar.
+2. Petakan kolom mentah ke nama baku §3 berdasarkan **teks pertanyaan**, bukan posisi. Posisi P3a harus dibaca dari ekspor aktual karena dapat berbeda antarversi (kolom 39 pada ekspor historis; kolom 10 pada ekspor final 341 respons yang diaudit 26 Desember 2026).
 3. Verifikasi: jumlah kolom hasil pemetaan = 40; jumlah butir Likert = 27; semua nilai Likert ∈ {1,…,5}; tidak ada C0=0 pada berkas analisis.
 4. Simpan berkas mentah, berkas terpetakan, dan log eksklusi beserta catatan revisionId.
 5. Bila form diubah lagi setelah ekspor, ekspor ulang dan perbarui kodebook ini; jangan mencampur berkas dari dua revisionId berbeda.
