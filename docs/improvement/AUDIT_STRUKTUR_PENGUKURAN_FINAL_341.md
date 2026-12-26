@@ -72,7 +72,7 @@ Pada solusi PAF empat faktor dengan Promax, asosiasi absolut rata-rata konstruk 
 | X3 | 0,0817 | 0,0328 | 0,8399 | 0,0861 | F3 |
 | M | 0,1030 | 0,0453 | 0,0821 | 0,8701 | F4 |
 
-Y dan X1 sama-sama paling kuat berasosiasi dengan faktor pertama pada solusi empat faktor. Ini menandakan bahwa pemisahan empiris variabel dependen Y dari prediktor X1 **tidak stabil terhadap alternatif retensi empat faktor**. Implikasinya, hasil hubungan X1 terhadap Y (H1) harus ditafsirkan dengan kehati-hatian pengukuran yang lebih besar.
+Dengan aturan pengaitan konstruk ke faktor berdasarkan rerata muatan absolut tertinggi, Y dan X1 sama-sama paling kuat berasosiasi dengan faktor pertama pada solusi empat faktor. Namun, item Y memiliki muatan utama pada faktor tersebut sebesar 0,4736–0,5098 dan cross-loading maksimum hingga 0,3525; item X1 memiliki muatan utama 0,8202–0,9264. Jadi, hasil ini **tidak membuktikan Y dan X1 identik**, tetapi menunjukkan bahwa pemisahan item Y kurang bersih pada alternatif retensi empat faktor. Implikasinya, hasil hubungan X1 terhadap Y (H1) harus ditafsirkan dengan kehati-hatian pengukuran yang lebih besar.
 
 ## 6. Rasio antarbutir HTMT-like dan korelasi konstruk
 
