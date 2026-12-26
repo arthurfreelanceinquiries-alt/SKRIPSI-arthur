@@ -1,4 +1,6 @@
 # HASIL ANALISIS OTOMATIS BAB IV
+> **STATUS: SNAPSHOT HISTORIS — JANGAN DIGUNAKAN SEBAGAI HASIL FINAL.** Laporan ini dihitung dari 296 baris dan alur eksklusi batch 100 (N utama=188; sensitivitas=169). Pada 26 Desember 2026 penulis menyerahkan ekspor final 341 respons; hasil verifikasi dan reproduksi terbaru ada di `docs/improvement/AUDIT_DATASET_FINAL_341_REKONSILIASI.md` dan `docs/improvement/REPRODUKSI_ANALISIS_DATASET_FINAL_341.md`. Simpan laporan ini sebagai arsip historis; jangan mencampur angka, sampel, atau log batch-nya dengan ekspor final 341.
+
 
 > Dihasilkan deterministik oleh `execution/analyze_bab4.py` dari irisan beku 296 baris pertama `.tmp/sheet_responses.csv`. Tanpa data sintetis, mengikuti kaidah desain cross-sectional (D38) dan tata istilah MRA kanonis (D43).
 
