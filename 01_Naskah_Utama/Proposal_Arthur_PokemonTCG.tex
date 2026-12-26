@@ -133,7 +133,7 @@
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 \setlength{\cftaftertoctitleskip}{12pt}
 
-% ---- BIBLIOGRAPHY (APA Style via natbib + apalike) ----
+% ---- BIBLIOGRAPHY (APA-like via natbib + apalike di TeX; APA 7th di pipeline DOCX/MD) ----
 \usepackage{natbib}
 \bibliographystyle{apalike}
 \bibpunct{(}{)}{;}{a}{,}{,}
@@ -417,11 +417,11 @@ Penulis menyadari bahwa tugas akhir ini masih memiliki keterbatasan. Segala krit
 \end{center}
 
 \vspace{0.15cm}
-Penelitian ini menguji secara empiris pengaruh \emph{hedonic motivation}, \emph{desire for completeness}, dan \emph{speculative motive} terhadap \emph{impulsive buying} \emph{booster pack} kartu Pok\'emon \emph{Trading Card Game} (Pok\'emon TCG) fisik resmi berbahasa Indonesia pada konsumen di Jakarta Barat, serta mengevaluasi peran \emph{self-control} dalam memoderasi ketiga hubungan tersebut.
+Penelitian ini menguji secara empiris keterkaitan asosiatif \emph{hedonic motivation}, \emph{desire for completeness}, dan \emph{speculative motive} terhadap \emph{impulsive buying} \emph{booster pack} kartu Pok\'emon \emph{Trading Card Game} (Pok\'emon TCG) fisik resmi berbahasa Indonesia pada konsumen di Jakarta Barat, serta mengevaluasi peran \emph{self-control} dalam memoderasi ketiga hubungan tersebut.
 
-Penelitian menggunakan pendekatan kuantitatif asosiatif dengan desain survei \emph{cross-sectional} dan teknik \emph{purposive sampling} terhadap WNI berusia minimal 17 tahun yang berdomisili atau beraktivitas di Jakarta Barat serta pernah membeli \emph{booster pack} resmi dalam 12 bulan terakhir. Dari 341 baris respons mentah yang terkumpul pada 8--23 Desember 2026, 8 respons tidak lolos penyaringan standar sehingga diperoleh sampel utama bersih sebanyak $N = 333$ responden (melampaui ambang desain minimal 111 responden menurut \citealp{green1991subjects} dan \citealp{cohen1988statistical}), disertai sub-sampel uji sensitivitas $N = 303$ responden tanpa 30 kontradiksi S4--P4. Data dianalisis menggunakan \emph{Moderated Regression Analysis} (MRA) dua tahap berbasis \emph{mean-centering} \citep{aiken1991multiple, hayes2018introduction} dengan pendamping \emph{standard error} robust HC3 serta uji ketahanan \emph{Weighted Least Squares} (WLS).
+Penelitian menggunakan pendekatan kuantitatif asosiatif dengan desain survei \emph{cross-sectional} dan teknik \emph{purposive sampling} terhadap WNI berusia minimal 17 tahun yang berdomisili atau beraktivitas di Jakarta Barat serta pernah membeli \emph{booster pack} resmi dalam 12 bulan terakhir. Dari 341 baris respons mentah yang terkumpul pada 8--23 Desember 2026, 8 respons tidak lolos penyaringan standar sehingga diperoleh sampel utama bersih sebanyak $N = 333$ responden (melampaui ambang desain minimal 111 responden menurut \citealp{green1991subjects}), disertai sub-sampel uji sensitivitas $N = 303$ responden tanpa 30 kontradiksi S4--P4. Data dianalisis menggunakan \emph{Moderated Regression Analysis} (MRA) dua tahap berbasis \emph{mean-centering} \citep{aiken1991multiple, hayes2018introduction} dengan galat baku robust HC3 serta uji ketahanan \emph{Weighted Least Squares} (WLS).
 
-Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama ($\alpha \ge 0{,}899$), bebas multikolinearitas ($\text{VIF} \le 1{,}092$), berdistribusi residual normal (Shapiro-Wilk $p = 0{,}113$), dan homoskedastis (Breusch-Pagan $p = 0{,}656$; Glejser $p = 0{,}716$); meski blok suku kuadratik tidak signifikan ($p = 0{,}236$), uji RESET mengindikasikan kelengkungan fungsional ($p < 0{,}001$) sehingga kontrol kuadratik HC3 dan WLS tetap digunakan sebagai pelindung inferensi. Pada Model 1 aditif, $R^2 = 0{,}5539$; penambahan blok interaksi pada Model 2 meningkatkan $R^2$ menjadi $0{,}6589$ ($\text{Adjusted } R^2 = 0{,}6515$; $\Delta R^2 = 0{,}1049$; $F(3, 325) = 33{,}323$; $p < 0{,}001$). Secara parsial, \emph{hedonic motivation} ($b = 0{,}467$; $p < 0{,}001$) dan \emph{speculative motive} ($b = 0{,}315$; $p < 0{,}001$) berhubungan positif signifikan dengan \emph{impulsive buying}, sedangkan \emph{desire for completeness} tidak menunjukkan hubungan langsung signifikan ($b = -0{,}013$; $p = 0{,}708$). Pada jalur moderasi, \emph{self-control} terbukti kokoh melemahkan kaitan \emph{hedonic motivation} ($b = -0{,}159$; $p_{\text{OLS}} = 0{,}0001$; $p_{\text{HC3}} < 0{,}001$) maupun \emph{speculative motive} ($b = -0{,}342$; $p < 0{,}001$) terhadap \emph{impulsive buying}, sementara belum terdapat bukti moderasi pada jalur \emph{desire for completeness} ($b = -0{,}032$; $p_{\text{OLS}} = 0{,}463$; $p_{\text{HC3}} = 0{,}406$). Temuan ini menegaskan bahwa kendali diri berperan meredam dorongan hedonis serta menetralkan motif spekulatif pada taraf tinggi.
+Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama ($\alpha \ge 0{,}899$), bebas multikolinearitas ($\text{VIF} \le 1{,}092$), berdistribusi residual normal (Shapiro-Wilk $p = 0{,}113$), dan homoskedastis (Breusch-Pagan $p = 0{,}656$; Glejser $p = 0{,}716$). Meskipun blok kuadratik tidak signifikan ($p = 0{,}236$), uji Ramsey RESET bernilai signifikan ($p < 0{,}001$) yang mengindikasikan kemungkinan salah spesifikasi bentuk fungsional pada model linear dan belum dihilangkan oleh blok kuadratik, HC3, maupun WLS, sehingga model linear ditafsirkan sebagai aproksimasi orde pertama. Pada Model 1 aditif, $R^2 = 0{,}5539$; penambahan blok interaksi pada Model 2 meningkatkan $R^2$ menjadi $0{,}6589$ ($\text{Adjusted } R^2 = 0{,}6515$; $\Delta R^2 = 0{,}1049$; $F(3, 325) = 33{,}323$; $p < 0{,}001$). Secara parsial, \emph{hedonic motivation} ($b = 0{,}467$; $p < 0{,}001$) dan \emph{speculative motive} ($b = 0{,}315$; $p < 0{,}001$) berasosiasi positif signifikan dengan \emph{impulsive buying}, sedangkan \emph{desire for completeness} tidak menunjukkan asosiasi langsung signifikan ($b = -0{,}013$; $p = 0{,}708$). Pada jalur moderasi, \emph{self-control} secara statistik melemahkan kaitan \emph{hedonic motivation} ($b = -0{,}159$; $p_{\text{OLS}} = 0{,}0001$; $p_{\text{HC3}} < 0{,}001$) dan \emph{speculative motive} ($b = -0{,}342$; $p < 0{,}001$) dengan \emph{impulsive buying}, sementara belum ditemukan bukti moderasi pada jalur \emph{desire for completeness} ($b = -0{,}032$; $p_{\text{OLS}} = 0{,}463$; $p_{\text{HC3}} = 0{,}406$). Temuan ini mengindikasikan bahwa kendali diri berperan meredam dorongan hedonis serta melemahkan kaitan motif spekulatif hingga tidak lagi signifikan secara statistik pada taraf kendali diri tinggi ($+1\text{ SD}$).
 
 \vspace{0.2cm}
 \noindent\textbf{Kata Kunci:} \emph{Impulsive Buying}, \emph{Hedonic Motivation}, \emph{Desire for Completeness}, \emph{Speculative Motive}, \emph{Self-Control}, \emph{Moderated Regression Analysis}, Pok\'emon TCG, Jakarta Barat, Keuangan Perilaku (\emph{Behavioral Finance}).
@@ -447,9 +447,9 @@ Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama ($
 \vspace{0.1cm}
 \emph{This study empirically examines the associations of hedonic motivation, desire for completeness, and speculative motive with impulsive buying of official Indonesian physical Pok\'emon Trading Card Game (Pok\'emon TCG) booster packs among consumers in West Jakarta, and evaluates the moderating role of self-control.}
 
-\emph{Using an associative quantitative cross-sectional survey with purposive sampling, primary data were gathered from Indonesian citizens aged 17 and above residing or transacting in West Jakarta who purchased official booster packs within the past 12 months. From 341 raw entries collected during December 8--23, 2026, 8 entries failed the standard screening, yielding a clean primary sample of $N = 333$ respondents (exceeding the minimum design threshold of 111 respondents per \citealp{green1991subjects} and \citealp{cohen1988statistical}) alongside an $N = 303$ sensitivity subsample excluding 30 S4--P4 contradictions. Data were analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) \citep{aiken1991multiple, hayes2018introduction} with HC3 robust standard errors and Weighted Least Squares (WLS) checks.}
+\emph{Using an associative quantitative cross-sectional survey with purposive sampling, primary data were gathered from Indonesian citizens aged 17 and above residing or transacting in West Jakarta who purchased official booster packs within the past 12 months. From 341 raw entries collected during December 8--23, 2026, 8 entries failed the standard screening, yielding a clean primary sample of $N = 333$ respondents (exceeding the minimum design threshold of 111 respondents per \citealp{green1991subjects}) alongside an $N = 303$ sensitivity subsample excluding 30 S4--P4 contradictions. Data were analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) \citep{aiken1991multiple, hayes2018introduction} with HC3 robust standard errors and Weighted Least Squares (WLS) checks.}
 
-\emph{All 27 items met validity and reliability criteria in the primary sample ($\alpha \ge 0.899$), with normal residuals (Shapiro-Wilk $p = 0.113$), no multicollinearity ($\text{VIF} \le 1.092$), and homoscedastic variance (Breusch-Pagan $p = 0.656$; Glejser $p = 0.716$); although quadratic blocks were non-significant ($p = 0.236$), Ramsey RESET ($p < 0.001$) was guarded with HC3 quadratic-control and WLS checks. Model 1 achieved $R^2 = 0.5539$, and adding the interaction block in Model 2 raised $R^2$ to $0.6589$ (Adjusted $R^2 = 0.6515$; $\Delta R^2 = 0.1049$; $F(3, 325) = 33.323$; $p < 0.001$). Hedonic motivation ($b = 0.467$; $p < 0.001$) and speculative motive ($b = 0.315$; $p < 0.001$) were positively associated with impulsive buying, whereas desire for completeness showed no significant direct association ($b = -0.013$; $p = 0.708$). Self-control robustly attenuated both hedonic motivation ($b = -0.159$, $p_{\text{OLS}} = 0.0001$, $p_{\text{HC3}} < 0.001$) and speculative motive ($b = -0.342$, $p < 0.001$), while no moderation evidence was found for desire for completeness ($b = -0.032$, $p_{\text{OLS}} = 0.463$, $p_{\text{HC3}} = 0.406$). Overall, stronger self-control dampens hedonic impulses and neutralizes speculative tendencies at high levels.}
+\emph{All 27 items met validity and reliability criteria in the primary sample ($\alpha \ge 0.899$), with normal residuals (Shapiro-Wilk $p = 0.113$), no multicollinearity ($\text{VIF} \le 1.092$), and homoscedastic variance (Breusch-Pagan $p = 0.656$; Glejser $p = 0.716$); although quadratic blocks were non-significant ($p = 0.236$), Ramsey RESET ($p < 0.001$) indicates potential functional-form misspecification in the linear model not resolved by quadratic terms, HC3, or WLS, so the linear MRA is interpreted as a first-order approximation. Model 1 achieved $R^2 = 0.5539$, and adding the interaction block in Model 2 raised $R^2$ to $0.6589$ (Adjusted $R^2 = 0.6515$; $\Delta R^2 = 0.1049$; $F(3, 325) = 33.323$; $p < 0.001$). Hedonic motivation ($b = 0.467$; $p < 0.001$) and speculative motive ($b = 0.315$; $p < 0.001$) were positively associated with impulsive buying, whereas desire for completeness showed no significant direct association ($b = -0.013$; $p = 0.708$). Self-control statistically attenuated both hedonic motivation ($b = -0.159$, $p_{\text{OLS}} = 0.0001$, $p_{\text{HC3}} < 0.001$) and speculative motive ($b = -0.342$, $p < 0.001$), while no moderation evidence was found for desire for completeness ($b = -0.032$, $p_{\text{OLS}} = 0.463$, $p_{\text{HC3}} = 0.406$). Overall, stronger self-control dampens hedonic impulses and statistically attenuates speculative tendencies to non-significance at high levels ($+1\text{ SD}$).}
 
 \vspace{0.15cm}
 \noindent\textbf{\emph{Keywords:}} \emph{Impulsive Buying, Hedonic Motivation, Desire for Completeness, Speculative Motive, Self-Control, Moderated Regression Analysis, Pok\'emon TCG, West Jakarta, Behavioral Finance.}
@@ -516,20 +516,20 @@ Hasil estimasi menunjukkan seluruh butir valid dan reliabel pada sampel utama ($
 
 \subsection{Latar Belakang Penelitian}
 
-Waralaba media (\emph{media franchise}) Pok\'emon yang diciptakan oleh Satoshi Tajiri bersama Game Freak dan diluncurkan oleh Nintendo pada tahun 1996 di Jepang telah berkembang menjadi fenomena budaya pop global paling berpengaruh di dunia. Berdasarkan data agregasi industri media internasional, Pok\'emon dinobatkan sebagai waralaba media dengan pendapatan tertinggi sepanjang masa (\emph{the highest-grossing media franchise in history}), dengan estimasi pendapatan kotor kumulatif melampaui US\$ 100,0 miliar \citep{statista2024pokemon}. Angka ini melampaui waralaba legendaris dunia lainnya seperti \emph{Hello Kitty}, \emph{Winnie the Pooh}, \emph{Mickey Mouse}, maupun \emph{Star Wars}. Keberhasilan ini ditopang ekosistem multimedia yang saling memperkuat: lini permainan video (dari RPG Generasi I di Game Boy hingga Generasi IX di Switch, serta \emph{Pok\'emon GO}, \emph{UNITE}, dan \emph{TCG Pocket}); lini animasi dan film (anime 25 tahun Satoshi dan Pikachu di 190 negara, \emph{The First Movie} (1998), \emph{Detective Pikachu} (2019), dan \emph{Horizons}); serta lini lisensi, gerai \emph{Pok\'emon Center}, dan turnamen tahunan \emph{World Championships}.
+Waralaba media (\emph{media franchise}) Pok\'emon yang diciptakan oleh Satoshi Tajiri bersama Game Freak dan diluncurkan oleh Nintendo pada tahun 1996 di Jepang telah berkembang menjadi fenomena budaya pop global paling berpengaruh di dunia. Berdasarkan estimasi industri media internasional, Pok\'emon dinobatkan sebagai waralaba media dengan estimasi total penjualan sepanjang masa tertinggi di dunia (\emph{highest-grossing media franchise}), dengan estimasi penjualan kumulatif sepanjang masa sekitar US\$ 100,0 miliar \citep{statista2024pokemon}. Angka estimasi tersebut melampaui waralaba legendaris dunia lainnya seperti \emph{Hello Kitty}, \emph{Winnie the Pooh}, \emph{Mickey Mouse}, maupun \emph{Star Wars}. Keberhasilan ini ditopang ekosistem multimedia yang saling memperkuat: lini permainan video (dari RPG Generasi I di Game Boy hingga Generasi IX di Switch, serta \emph{Pok\'emon GO}, \emph{UNITE}, dan \emph{TCG Pocket}); lini animasi dan film (anime 25 tahun Satoshi dan Pikachu di 190 negara, \emph{The First Movie} (1998), \emph{Detective Pikachu} (2019), dan \emph{Horizons}); serta lini lisensi, gerai \emph{Pok\'emon Center}, dan turnamen tahunan \emph{World Championships}.
 
-Berdasarkan data komparasi industri media global, dominasi ekonomi waralaba Pok\'emon disajikan pada Gambar 1.1.
+Berdasarkan data komparasi industri media global, dominasi estimasi penjualan waralaba Pok\'emon disajikan pada Gambar 1.1.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.80\textwidth]{images/gambar1_1_media_franchise_ranking.png}
-  \caption{Peringkat 10 Waralaba Media Berpendapatan Tertinggi di Dunia Sepanjang Masa}
+  \caption{Peringkat 10 Waralaba Media dengan Estimasi Total Penjualan Tertinggi di Dunia Sepanjang Masa}
   \label{fig:media_franchise_ranking}
   \vspace{0.1cm}
-  {\footnotesize \textit{Sumber: Statista Chart 24277 (terbit Februari 2021; diakses 18 September 2026) dan Laporan Keuangan Tahunan Korporat.}\par}
+  {\footnotesize \textit{Sumber: Statista Chart 24277 oleh Katharina Buchholz (terbit 24 Februari 2021; diakses 18 September 2026) dan estimasi total penjualan sepanjang masa korporat.}\par}
 \end{figure}
 
-Sebagaimana ditunjukkan pada Gambar 1.1, Pok\'emon menempati posisi puncak sebagai waralaba media nomor satu di dunia dengan total pendapatan melampaui US\$ 100,0 miliar \citep{statista2024pokemon}. Bukti empiris ini mengonfirmasi bahwa Pok\'emon bukan sekadar hiburan musiman anak-anak, melainkan bisnis raksasa yang terus berkembang dan memiliki perputaran pendapatan yang kuat dari generasi ke generasi.
+Sebagaimana ditunjukkan pada Gambar 1.1, Pok\'emon menempati posisi puncak sebagai waralaba media nomor satu di dunia dengan estimasi penjualan sepanjang masa sekitar US\$ 100,0 miliar \citep{statista2024pokemon}. Bukti deskriptif ini menunjukkan bahwa Pok\'emon bukan sekadar hiburan musiman anak-anak, melainkan ekosistem komersial lintas generasi yang memiliki daya beli tinggi.
 
 Di antara seluruh pilar ekosistem multimedia tersebut, \textbf{permainan kartu fisik atau \emph{Pok\'emon Trading Card Game} (Pok\'emon TCG)} memegang peranan yang sangat penting dan memiliki salah satu perputaran ekonomi koleksi fisik (\emph{physical collectibles}) terbesar di dunia. Hingga tahun 2024, The Pok\'emon Company mencatat bahwa produksi kumulatif kartu Pok\'emon fisik telah menembus lebih dari 64,8 miliar lembar kartu yang didistribusikan ke lebih dari 93 wilayah dan diterjemahkan ke dalam berbagai bahasa dunia \citep{pokemoncompany2024}. Kartu Pok\'emon bukan lagi sekadar alat permainan meja (\emph{tabletop game}) anak-anak, melainkan telah berkembang menjadi \textbf{barang koleksi (\emph{collectibles})} bernilai ekonomi tinggi yang diperdagangkan secara aktif oleh kalangan dewasa muda, investor hobi, dan balai lelang global. Pertumbuhan produksi kartu Pok\'emon TCG secara global ditunjukkan pada Gambar 1.2.
 
@@ -544,15 +544,15 @@ Di antara seluruh pilar ekosistem multimedia tersebut, \textbf{permainan kartu f
 
 Berdasarkan Gambar 1.2, terlihat jelas terjadinya lonjakan produksi kartu fisik yang sangat tajam dalam lima tahun terakhir. Pada Maret 2019, total produksi kumulatif global tercatat sebesar 28,8 miliar lembar kartu. Namun, pasca dimulainya ekspansi pencetakan kartu versi resmi bahasa lokal, termasuk peluncuran resmi kartu berbahasa Indonesia pada Agustus 2019 serta meningkatnya tren hobi koleksi fisik selama masa pandemi, total produksi naik sebesar 125\% hingga menembus 64,8 miliar lembar kartu pada Maret 2024 \citep{pokemoncompany2024}. Pencetakan lebih dari 11,9 miliar lembar kartu hanya dalam kurun waktu satu tahun fiskal (2023--2024) mengindikasikan tingginya permintaan pasar dan membuktikan tingginya antusiasme belanja di kalangan konsumen.
 
-Di Indonesia, kartu resmi Pok\'emon TCG berbahasa Indonesia hadir sejak 2019 melalui AKG Games dan didistribusikan agresif di ribuan gerai ritel modern (Indomaret, Alfamart, Gramedia, Toys Kingdom), tidak hanya di toko hobi khusus. Penempatan di etalase kasir mengubah hobi ceruk menjadi konsumsi populer nasional dan menciptakan pasar sekunder yang likuid. Minat masyarakat, khususnya mahasiswa dan Generasi Z, didorong oleh perpaduan antara fungsi hiburan, prestise sosial, hobi mengoleksi kartu langka, dan motif spekulasi finansial.
+Di Indonesia, kartu resmi Pok\'emon TCG berbahasa Indonesia diluncurkan sejak Agustus 2019 oleh mitra distribusi PT AKG Entertainment (AKG Games) melalui kemitraan ritel modern nasional (seperti Indomaret, Alfamart, Gramedia, dan Toys Kingdom), di samping jaringan toko hobi resmi. Penempatan kemasan di etalase kasir ritel umum memperluas akses konsumsi dari toko hobi khusus ke khalayak ritel umum serta membentuk pasar sekunder daring yang aktif. Minat masyarakat, khususnya mahasiswa dan dewasa muda, dipengaruhi oleh perpaduan fungsi hiburan, interaksi komunitas, hasrat melengkapi koleksi, dan ekspektasi nilai pasar sekunder.
 
-Pada tingkatan yang lebih spesifik, aktivitas pembelian Pok\'emon TCG sangat terkonsentrasi di Jakarta Barat, wilayah yang bukan sekadar konsentrasi geografis konsumen, melainkan juga lokasi yang sangat sesuai untuk meneliti perilaku konsumen hobi. Kawasan ini didiami oleh beberapa toko hobi resmi (\emph{Local Game Stores} / LGS) mitra AKG Games yang paling aktif di Jabodetabek, yakni gerai di kawasan \textbf{Tanjung Duren, Central Park, Mall Taman Anggrek, dan Puri Indah}, yang setiap minggu menyelenggarakan turnamen resmi (\emph{Gym Battle}) dan mempertemukan ratusan pemain aktif secara tatap muka. Selain ekosistem LGS, kepadatan gerai \emph{convenience store} dan toko buku di setiap kecamatan Jakarta Barat menciptakan titik-titik pembelian impulsif yang tersebar dan mudah diakses. Keberadaan \textbf{Universitas Kristen Krida Wacana (UKRIDA)} di Tanjung Duren memberikan kedekatan lokasi bagi peneliti dalam menjangkau langsung ekosistem ritel dan komunitas responden survei. Dengan demikian, Jakarta Barat dipilih bukan secara arbitrer, melainkan karena keempat pilar kualifikasi yang akan diuraikan lebih lanjut pada akhir Subbab~1.1 dan Bab~III.
+Pada tingkatan yang lebih spesifik, aktivitas pembelian dan komunitas Pok\'emon TCG memiliki ekosistem yang aktif di Jakarta Barat. Berdasarkan direktori toko resmi mitra AKG Entertainment (\emph{Pok\'emon GYM Shop}), di Jakarta Barat terdapat beberapa gerai mitra aktif, antara lain IKI Card Shop dan Sultan Pokebab Card Shop di kawasan Tanjung Duren (Grogol Petamburan), Puri Indah Pokemon (Pipo) dan Ogre Lair di kawasan Puri Indah dan Kembangan, serta Azure Games di Cengkareng, selain aktivitas komunitas hobi di sekitar pusat perbelanjaan Central Park dan Mall Taman Anggrek yang menyelenggarakan turnamen resmi (\emph{Gym Battle}) secara berkala. Selain ekosistem LGS tersebut, kepadatan gerai \emph{convenience store} dan toko buku di delapan kecamatan Jakarta Barat menciptakan titik-titik pembelian spontan yang mudah diakses. Keberadaan \textbf{Universitas Kristen Krida Wacana (UKRIDA)} di Tanjung Duren memberi peneliti akses langsung ke lingkungan ritel dan komunitas responden survei. Dengan demikian, pemilihan Jakarta Barat didasarkan pada pertimbangan ekosistem komunitas, aksesibilitas, titik penjualan ritel, dan homogenitas konteks geografis.
 
-Dinamika pasar Pok\'emon TCG fisik di Indonesia memunculkan fenomena perilaku konsumsi yang sangat unik sekaligus problematis. Produk kartu fisik dijual dalam format kemasan acak tertutup (\emph{blind pack} atau \emph{booster pack}) dengan harga eceran resmi yang sangat terjangkau, berkisar antara Rp20.000 hingga Rp30.000 per bungkus (berisi 5 lembar kartu acak). Namun, di dalam bungkus tersebut tersimpan peluang probabilitas untuk menarik kartu dengan tingkat kelangkaan tinggi (\emph{Special Illustration Rare / SAR}, kartu \emph{Super Rare / SR}, atau \emph{Ultra Rare / UR}). Di pasar sekunder daring (Tokopedia, Shopee, grup lelang Facebook, dan komunitas media sosial), kartu-kartu berkarakter favorit (seperti Charizard, Pikachu, atau kartu karakter pelatih wanita yang populer) dapat bernilai sangat tinggi, mulai dari ratusan ribu hingga puluhan juta rupiah per lembar (lih.\ pantauan pasar sekunder \citep{pricecharting2024}).
+Dinamika pasar Pok\'emon TCG fisik di Indonesia memunculkan fenomena perilaku konsumsi yang menarik sekaligus relevan bagi kajian keuangan perilaku. Produk kartu fisik dijual dalam format kemasan acak tertutup (\emph{blind pack} atau \emph{booster pack}) dengan harga eceran resmi berkisar Rp20.000 hingga Rp30.000 per bungkus (berisi 5 lembar kartu acak pada lini standar bahasa Indonesia). Di dalam kemasan tersebut terdapat peluang probabilitas memperoleh kartu berkelangkaan tinggi (\emph{Special Illustration Rare / SAR}, \emph{Super Rare / SR}, atau \emph{Ultra Rare / UR}). Pada basis data pemantau harga pasar sekunder dan platform jual beli daring, kartu karakter populer atau berkondisi prima dapat diperdagangkan jauh di atas harga eceran \emph{booster pack} \citep{pricecharting2024}.
 
-Fenomena disparitas harga pasar sekunder ini diperkuat oleh keberadaan industri \textbf{sertifikasi penilaian kondisi fisik kartu (\emph{card grading})}. Lembaga \emph{grading} independen berstandar internasional terkemuka seperti \textbf{PSA (\emph{Professional Sports Authenticator})}, \textbf{BGS (\emph{Beckett Grading Services})}, dan \textbf{CGC Cards} memeriksa kondisi fisik kartu secara detail berdasarkan empat kriteria utama: kesimetrisan cetak (\emph{centering}), kebersihan permukaan tanpa goresan (\emph{surface}), kerapian tepi (\emph{edges}), dan ketajaman sudut kartu (\emph{corners}). Kartu yang memenuhi kesempurnaan tertinggi akan disegel permanen dalam wadah akrilik kedap udara (\emph{tamper-evident slab}) dan diberi label skor kualitas 1 hingga 10 (\emph{PSA 10 Gem Mint} atau \emph{BGS 10 Pristine}). Kartu berpredikat \emph{Gem Mint 10} langsung menjadi barang koleksi berharga yang mudah dijual di bursa lelang global dengan harga yang melonjak berkali-kali lipat dibandingkan kartu mentah (\emph{raw card}) \citep{pricecharting2024}. Kehadiran pasar \emph{grading} ini memicu spekulasi (\emph{grading arbitrage}), di mana konsumen membeli \emph{booster pack} dengan harapan mendapatkan kartu langka bernilai tinggi yang dapat dijual kembali demi keuntungan modal (\emph{capital gain}).
+Fenomena disparitas harga pasar sekunder ini diperkuat oleh keberadaan lembaga \textbf{sertifikasi penilaian kondisi fisik kartu (\emph{third-party card grading})} berskala internasional seperti \textbf{PSA (\emph{Professional Sports Authenticator})}, \textbf{BGS (\emph{Beckett Grading Services})}, dan \textbf{CGC Cards}. Secara teknis, PSA memberikan skor holistik skala 1 hingga 10 (dengan puncak \emph{PSA 10 Gem Mint}) berdasarkan evaluasi kondisi cetak, sudut, tepi, dan permukaan, sedangkan BGS mengevaluasi skor 1 hingga 10 yang dirinci ke dalam empat subskor formal (\emph{centering, surface, edges, corners}) serta menyegel kartu dalam wadah akrilik protektif (\emph{slab}). Kartu berpredikat \emph{Gem Mint 10} memiliki likuiditas dan premi harga lebih tinggi dibandingkan kartu mentah (\emph{raw/ungraded card}). Berbeda dari lembaga \emph{grading} tersebut, \textbf{PriceCharting} berfungsi sebagai agregator pelacak harga pasar sekunder dinamis (bukan penerbit sertifikat \emph{grading}) yang mencatat estimasi harga transaksi kartu mentah maupun bersertifikasi dalam dolar AS \citep{pricecharting2024}. Kehadiran premi harga \emph{grading} memicu harapan keuntungan (\emph{grading arbitrage}), di mana sebagian konsumen membeli \emph{booster pack} dengan ekspektasi memperoleh kartu langka yang kelak dapat dinilai tinggi dan dijual kembali untuk memperoleh imbal hasil (\emph{capital gain}).
 
-Disparitas harga pasar sekunder yang ekstrem antara kartu mentah (\emph{ungraded}) dengan kartu berkondisi sempurna yang telah memperoleh sertifikasi \emph{PSA 10 Gem Mint} pada seri Pok\'emon populer disajikan pada Gambar 1.3.
+Disparitas harga pasar sekunder antara kartu mentah (\emph{ungraded}) dan kartu bersertifikasi \emph{PSA 10 Gem Mint} pada lima kartu contoh seri \emph{Shining Fates} disajikan pada Gambar 1.3.
 
 \begin{figure}[htbp]
   \centering
@@ -560,39 +560,39 @@ Disparitas harga pasar sekunder yang ekstrem antara kartu mentah (\emph{ungraded
   \caption{Disparitas Harga Pasar Sekunder Kartu Pok\'emon Mentah (\emph{Ungraded}) vs. Bersertifikasi \emph{PSA 10 Gem Mint} Seri \emph{Shining Fates}}
   \label{fig:pricecharting_disparity}
   \vspace{0.1cm}
-  {\footnotesize \textit{Sumber: PriceCharting Market Database -- Pok\'emon Shining Fates Price Guide \citep{pricecharting2024} (snapshot edisi Inggris, N=5 kartu contoh, diakses 18 September 2026; ungraded = harga pasar kartu mentah, PSA 10 = harga lelang bersertifikasi Gem Mint; harga bersifat ilustratif, volatil, dan bukan estimasi nasional).}\par}
+  {\footnotesize \textit{Sumber: Basis data pelacak harga dinamis PriceCharting -- Pok\'emon Shining Fates Price Guide \citep{pricecharting2024} (snapshot edisi Inggris per 18 September 2026 dalam US\$, N = 5 kartu contoh; ungraded = kartu mentah, PSA 10 = bersertifikasi Gem Mint menurut skala PSA; data bersifat ilustratif, volatil, dan tidak merepresentasikan rata-rata pasar nasional).}\par}
 \end{figure}
 
-Sebagaimana disajikan pada Gambar 1.3, kartu berkondisi sempurna (\emph{PSA 10 Gem Mint}) mengalami lonjakan harga yang sangat tinggi di pasar sekunder, mulai dari 2,0 kali lipat pada kartu langka utama (\emph{Charizard VMAX \#SV107}) hingga menembus 23,7 kali lipat (\emph{Kyogre \#21}) dan 26,0 kali lipat (\emph{Reshiram \#17}) dibandingkan kondisi kartu mentah tanpa sertifikasi \citep{pricecharting2024}. Fenomena perbedaan harga yang besar ini mengilustrasikan latar dorongan spekulasi finansial (\emph{Speculative Motive} / $X_3$) di mana konsumen berpotensi terdorong membeli \emph{booster pack} acak demi mengejar peluang keuntungan arbitrase \emph{grading} (\emph{grading arbitrage}). Data ini bersifat ilustratif deskriptif (bukan uji kausal $X_3$ terhadap $Y$); keterbatasan transferabilitas harga edisi Inggris ke pasar ritel domestik berbahasa Indonesia dinyatakan sebagai keterbatasan kontekstual, meskipun pola disparitas harga antara kartu mentah dan kartu terverifikasi juga tampak secara searah pada transaksi pasar sekunder daring domestik (tanpa generalisasi besaran angka).
+Sebagaimana disajikan pada Gambar 1.3, pada snapshot pasar per 18 September 2026 terlihat disparitas harga antara kondisi mentah dan \emph{PSA 10 Gem Mint} berkisar dari 2,0 kali lipat (\emph{Charizard VMAX \#SV107}) hingga 23,7 kali lipat (\emph{Kyogre \#21}) dan 26,0 kali lipat (\emph{Reshiram \#17}) \citep{pricecharting2024}. Ilustrasi empiris ini menggambarkan latar dorongan spekulasi finansial (\emph{Speculative Motive} / $X_3$): perbedaan antara harga \emph{booster pack} dan potensi nilai kartu sekunder dapat memicu persepsi asimetri imbal hasil. Data gambar ini bersifat ilustratif deskriptif (bukan estimasi regresi maupun bukti kausal $X_3$ terhadap $Y$), dan perbedaan pasar edisi Inggris (US\$) dibandingkan kartu berbahasa Indonesia dicatat sebagai keterbatasan kontekstual.
 
-Perbedaan harga yang sangat jauh dan sistem kemasan acak berbasis probabilitas tersebut memicu pembelian berulang: setiap seri baru diluncurkan, gerai dipadati antrean dan produk terjual habis dalam waktu singkat, sementara konsumen membeli \emph{booster pack} berulang kali secara spontan di kasir tanpa perencanaan anggaran. Paradoksnya, harga eceran yang terjangkau (Rp20.000--Rp30.000) dianggap sebagai pengeluaran kecil yang tidak berisiko, padahal isi kemasan berpeluang menjadi kartu jutaan rupiah setelah \emph{grading}. Konsumen yang semula hanya berbelanja kebutuhan harian terdorong menambah bungkus kartu ke keranjang karena dorongan emosi sesaat, rasa penasaran saat membuka bungkus kartu, dan harapan memperoleh keuntungan. Pola inilah gejala \textbf{pembelian impulsif (\emph{impulsive buying})} pada kartu Pok\'emon fisik di Indonesia.
+Kombinasi mekanisme kemasan acak berbasis probabilitas, harga satuan yang relatif rendah (Rp20.000--Rp30.000), dan visibilitas harga sekunder yang tinggi sering menggeser keputusan belanja dari perencanaan anggaran menuju pembelian berulang secara spontan di gerai ritel. Dalam perspektif \textbf{Manajemen Keuangan Perilaku (\emph{Behavioral Finance})}, harga eceran per kemasan yang tampak kecil kerap dikategorikan dalam \emph{mental accounting} sebagai hiburan berisiko rendah, padahal akumulasi pembelian acak tanpa batas anggaran mencerminkan kegagalan penganggaran pribadi serta pencarian imbal hasil berisiko tinggi (mirip perilaku spekulasi ritel non-konvensional). Pola pembelian tanpa perencanaan inilah yang menjadi fokus kajian \textbf{pembelian impulsif (\emph{impulsive buying})} pada kartu Pok\'emon fisik.
 
-Melihat fenomena tersebut, penelitian ini membedah faktor penentu pembelian impulsif kartu Pok\'emon TCG fisik di Indonesia dalam kerangka manajemen keuangan perilaku (\emph{Behavioral Finance}). Kebaruan (\emph{novelty}) penelitian ini tiga hal:
+Melihat fenomena tersebut, penelitian ini membedah determinan pembelian impulsif kartu Pok\'emon TCG fisik dalam kerangka manajemen keuangan perilaku (\emph{Behavioral Finance}). Kebaruan (\emph{novelty}) penelitian ini berfokus pada tiga aspek integratif:
 \begin{enumerate}
-  \item \textbf{Karakteristik Produk Bernilai Ganda:} Riset terdahulu umumnya meneliti busana, makanan, atau belanja daring umum. Penelitian ini meneliti kartu fisik koleksi berlisensi resmi yang memiliki pasar sekunder terstandardisasi (\emph{PSA 10 Gem Mint}).
-  \item \textbf{Tiga dorongan sekaligus:} Riset terdahulu umumnya menguji satu dimensi. Penelitian ini mengintegrasikan motivasi hedonis (\emph{Hedonic Motivation} / $X_1$), hasrat melengkapi himpunan (\emph{Desire for Completeness} / $X_2$), dan motif spekulasi finansial (\emph{Speculative Motive} / $X_3$) dalam satu model.
-  \item \textbf{Moderasi kontrol diri:} Berbeda dari studi yang menempatkan variabel psikologis sebagai prediktor langsung atau mediator, penelitian ini memposisikan \textbf{\emph{Self-Control}} sebagai \textbf{pemoderasi} terhadap pengaruh ketiga dorongan tersebut terhadap desakan belanja impulsif.
+  \item \textbf{Konteks Produk Koleksi Berlisensi dengan Pasar Sekunder:} Berbeda dari mayoritas studi pembelian impulsif yang menyoroti produk konsumsi cepat habis, busana, atau belanja daring umum, penelitian ini mengkaji produk koleksi fisik berformat \emph{booster pack} acak resmi berbahasa Indonesia di Jakarta Barat yang memiliki pasar sekunder serta acuan nilai \emph{grading} internasional.
+  \item \textbf{Integrasi Tiga Motif Konsumsi dan Spekulasi:} Penelitian ini menggabungkan tiga mekanisme dorongan yang lazim dikaji terpisah---yaitu motivasi hedonis (\emph{Hedonic Motivation} / $X_1$), hasrat melengkapi koleksi (\emph{Desire for Completeness} / $X_2$), dan motif spekulasi finansial (\emph{Speculative Motive} / $X_3$)---ke dalam satu model regresi moderasi terpadu.
+  \item \textbf{Evaluasi Peran Moderasi Kendali Diri:} Penelitian ini menguji secara simultan apakah \emph{Self-Control} ($M$) berfungsi sebagai peredam kontinjensi pada jalur dorongan emosional, kognitif kolektor, dan spekulasi finansial dalam konteks keuangan perilaku konsumen muda.
 \end{enumerate}
 
-Secara teoretis, berbagai penelitian tentang perilaku konsumen menunjukkan bahwa keputusan pembelian impulsif muncul karena perpaduan antara situasi di tempat belanja dan kondisi psikologis di dalam diri pembeli \citep{nyrhinen2024online, iyer2020impulse, lubis2022evaluation}. Dalam pembelian kartu Pok\'emon TCG fisik, cara kerja berbagai dorongan tersebut dapat dipahami secara nyata melalui skenario pengalaman sehari-hari konsumen berikut.
+Secara teoretis, berbagai penelitian mengenai perilaku konsumen menunjukkan bahwa kecenderungan pembelian impulsif muncul melalui interaksi antara rangsangan situasional tempat belanja dan kondisi psikologis internal pembeli \citep{nyrhinen2024online, iyer2020impulse, lubis2022evaluation}. Dalam pembelian kartu Pok\'emon TCG fisik, dinamika ketiga dorongan tersebut dapat diilustrasikan melalui pengalaman berbelanja sehari-hari berikut.
 
-Seorang mahasiswa memasuki gerai minimarket untuk berbelanja kebutuhan harian tanpa rencana membeli kartu. Namun, pemicu berdimensi \textbf{situasional} berupa penempatan display kemasan \emph{booster pack} berwarna mencolok di dekat meja kasir memikat perhatiannya \citep{rook1987buying, chan2017state}, disertai persepsi kelangkaan kartu dan emosi terantisipasi saat melihat kemasan terbatas \citep{qu2023impulse}. Baginya, membeli satu kemasan seharga Rp20.000 bukan sekadar membeli lima lembar kertas bergambar, melainkan membeli sensasi kejutan (\emph{unboxing thrill}), yaitu rasa senang dan penasaran saat membuka kemasan acak demi menemukan kartu langka di dalamnya. Pemicu berdimensi \textbf{afektif} atau pencarian kenikmatan emosional inilah yang dalam penelitian ini disebut \textbf{\emph{Hedonic Motivation}} ($X_1$) \citep{arnold2003hedonic, mariyana2023influence, babin1994work}.
+Seorang konsumen memasuki gerai ritel untuk kebutuhan harian tanpa rencana membeli kartu. Namun, pemicu \textbf{situasional} berupa penempatan display \emph{booster pack} di dekat meja kasir menarik perhatian \citep{rook1987buying, chan2017state}, disertai persepsi kelangkaan dan antisipasi emosional \citep{qu2023impulse}. Pembelian kemasan seharga Rp20.000 tidak lagi sekadar membeli lima kartu kertas, melainkan membeli sensasi kejutan dan hiburan saat membuka kemasan acak (\emph{unboxing thrill}). Pemicu \textbf{afektif} pencarian kenikmatan emosional tersebut merepresentasikan \textbf{\emph{Hedonic Motivation}} ($X_1$) \citep{arnold2003hedonic, mariyana2023influence, babin1994work}.
 
-Sensasi tersebut tidak berhenti pada satu bungkus. Setiap kartu memiliki nomor urut seri (misalnya No.~001 sampai No.~150). Ketika dimasukkan ke dalam album koleksi (\emph{binder}), konsumen melihat dua atau tiga slot kosong di antara deretan kartu yang sudah terkumpul. Celah tersebut memicu ketegangan berdimensi \textbf{kognitif kolektor}, yaitu perasaan tidak nyaman saat melihat himpunan koleksi belum tuntas yang berakar pada fenomena psikologis \emph{Zeigarnik Effect} \citep{zeigarnik1927behalten, barasz2017pseudo, belk1995collecting}. Dorongan mental untuk menutup kekosongan himpunan ini melahirkan hasrat kuat membeli kemasan baru demi melengkapi binder, yang dalam penelitian ini disebut \textbf{\emph{Desire for Completeness}} ($X_2$) \citep{gao2014completing}.
+Selanjutnya, kartu Pok\'emon TCG diterbitkan dalam seri bernomor urut resmi (misalnya pada ekspansi \emph{Scarlet \& Violet: 151} dengan penomoran dasar 001/165 hingga 165/165 serta kartu rahasia atau \emph{secret rare} bernomor 166/165 hingga 207/165). Ketika kartu disusun dalam album koleksi (\emph{binder}), slot nomor yang masih kosong memunculkan ketegangan \textbf{kognitif kolektor} akibat persepsi tugas atau himpunan yang belum tuntas \citep{zeigarnik1927behalten, barasz2017pseudo, belk1995collecting}. Setelah konsumen mengadopsi tujuan mengoleksi saat kepemilikan awal mulai terbentuk \citep{gao2014completing}, celah pada album mendorong keinginan melengkapi himpunan yang dalam penelitian ini dikaji sebagai \textbf{\emph{Desire for Completeness}} ($X_2$).
 
-Di sisi lain, konsumen juga mengetahui dinamika pasar kartu fisik. Kartu bergambar langka (\emph{Secret Rare}) berkondisi sempurna yang memperoleh sertifikasi penilaian fisik \emph{PSA 10 Gem Mint} harganya melonjak drastis di pasar sekunder, di mana dengan modal Rp20.000 per bungkus, kartu tertentu dapat terjual hingga jutaan rupiah per lembar (lih.\ perbedaan harga pada Gambar 1.3). Realitas ini memberikan pemicu berdimensi \textbf{finansial}, yakni ekspektasi keuntungan finansial (\emph{capital gain}) dan perilaku spekulatif atas aset non-konvensional \citep{shiller2000irrational, colline2024biases}, analog dengan dinamika return aset spekulatif alternatif di pasar keuangan \citep{baur2018bitcoin}, yang dalam penelitian ini disebut \textbf{\emph{Speculative Motive}} ($X_3$).
+Pada sisi \textbf{keuangan perilaku}, pengetahuan konsumen tentang lonjakan harga kartu langka di pasar sekunder serta ekspektasi keuntungan modal (\emph{capital gain}) dan arbitrase \emph{grading} mencerminkan perilaku spekulatif ritel pada aset non-konvensional \citep{shiller2000irrational, colline2024biases}, analog dengan dinamika aset spekulatif alternatif di pasar keuangan \citep{baur2018bitcoin}. Ekspektasi imbal hasil inilah yang didefinisikan sebagai \textbf{\emph{Speculative Motive}} ($X_3$), yang dalam perspektif Manajemen Keuangan merepresentasikan pengabaian evaluasi risiko-imbal hasil secara disiplin.
 
-Ketika ketiga dorongan ini hadir secara bersamaan di hadapan display kasir ritel, yakni kesenangan saat membuka kemasan (\emph{Hedonic Motivation}), keinginan melengkapi koleksi (\emph{Desire for Completeness}), dan harapan keuntungan finansial (\emph{Speculative Motive}), pertimbangan rasional konsumen melemah, sehingga terjadilah keputusan belanja seketika tanpa perencanaan anggaran yang disebut \textbf{pembelian impulsif} (\emph{Impulsive Buying} / $Y$) \citep{rook1987buying}. Di sinilah \textbf{\emph{Self-Control}} ($M$) memegang peranan penting sebagai pengendali perilaku: konsumen dengan kontrol diri yang baik mampu menahan dorongan belanja spontan di gerai ritel, sedangkan konsumen dengan kontrol diri yang rendah akan lebih rentan melakukan pembelian berulang kali tanpa perencanaan yang matang \citep{tangney2004high, baumeister2002yield}. Perumusan instrumen operasional dan pengujian empiris atas model ini diuraikan pada Bab II dan Bab III.
+Ketika dorongan kenikmatan membuka kemasan (\emph{Hedonic Motivation}), hasrat melengkapi koleksi (\emph{Desire for Completeness}), dan harapan imbal hasil finansial (\emph{Speculative Motive}) hadir secara bersamaan di gerai ritel, disiplin anggaran pribadi mudah tergerus sehingga berasosiasi dengan keputusan belanja spontan (\emph{Impulsive Buying} / $Y$) \citep{rook1987buying}. Dalam kondisi tersebut, \textbf{\emph{Self-Control}} ($M$) berperan sebagai mekanisme regulasi diri finansial untuk menahan desakan belanja sesaat maupun mencegah pengeluaran berulang tanpa perencanaan anggaran \citep{tangney2004high, baumeister2002yield}. Uraian kerangka teori dan penyusunan instrumen dibahas pada Bab II dan Bab III.
 
-Meskipun secara konseptual ketiga faktor pendorong tersebut dapat memicu pembelian impulsif, telaah terhadap berbagai penelitian terdahulu menunjukkan bahwa hubungan antara variabel-variabel ini dengan pembelian impulsif tidak selalu seragam. Adanya ketidakkonsistenan temuan empiris (\emph{research gap}) antarpeneliti menjadi landasan penting perlunya penelitian ini dilakukan kembali.
+Meskipun secara konseptual ketiga faktor pendorong tersebut berpotensi berkaitan dengan pembelian impulsif, kajian literatur terdahulu menunjukkan bahwa temuan empiris tidak selalu seragam, dengan catatan bahwa sebagian studi pembanding berasal dari konteks e-dagang, \emph{live-streaming}, \emph{blind box}, aset kripto, atau gim daring sehingga perannya di sini bersifat analogi mekanisme perilaku, bukan bukti langsung dari ekosistem Pok\'emon TCG. Adanya variasi temuan antarpeneliti menjadi dasar perlunya pengujian kembali model ini.
 
-\textbf{Pertama, pada hubungan antara motivasi hedonis (\emph{Hedonic Motivation}) dan pembelian impulsif (\emph{Impulsive Buying}).} Sebagian besar penelitian, seperti yang dilakukan oleh \citet{arnold2003hedonic}, \citet{mariyana2023influence}, \citet{pranggabayu2022pengaruh}, \citet{tirtayasa2020effect}, \citet{zheng2019impact}, serta studi terbaru \citet{gong2024unveiling}, menemukan bahwa motivasi hedonis berpengaruh positif dan signifikan terhadap pembelian impulsif. Konsumen yang mencari kesenangan emosional dan hiburan terbukti lebih mudah melakukan pembelian spontan. Namun demikian, teori akuntansi mental (\emph{mental budgeting}) oleh \citet{skwara2023effects} dan pemodelan regulasi diri \citep{baumeister2024selfcontrol} menggarisbawahi batas rasionalitas konsumen: ketika individu memiliki batasan anggaran pengeluaran yang ketat, dorongan belanja hedonis dapat ditekan dan tidak selalu berujung pada pembelian impulsif. Perbedaan orientasi belanja antara pencarian kesenangan semata dan disiplin anggaran inilah yang menciptakan variasi hasil dalam berbagai situasi belanja.
+\textbf{Pertama, pada hubungan antara motivasi hedonis (\emph{Hedonic Motivation}) dan pembelian impulsif (\emph{Impulsive Buying}).} Sebagian besar studi, antara lain \citet{arnold2003hedonic}, \citet{mariyana2023influence}, \citet{pranggabayu2022pengaruh}, \citet{tirtayasa2020effect}, \citet{zheng2019impact}, serta \citet{gong2024unveiling} pada konteks belanja daring maupun kemasan acak, menemukan bahwa motivasi hedonis berasosiasi positif signifikan dengan pembelian impulsif. Namun demikian, kajian akuntansi mental (\emph{mental budgeting}) oleh \citet{skwara2023effects} dan teori regulasi diri \citep{baumeister2024selfcontrol} menunjukkan bahwa ketika individu menetapkan batas anggaran pengeluaran yang ketat, dorongan hedonis dapat diredam dan tidak otomatis berujung pada pembelian impulsif.
 
-\textbf{Kedua, pada hubungan antara hasrat kelengkapan (\emph{Desire for Completeness}) dan pembelian impulsif.} Studi seminal \citet{gao2014completing} mengenai efek menuntaskan himpunan (\emph{The Completing the Set Effect}) dan \citet{barasz2017pseudo} mengenai bingkai semu himpunan (\emph{Pseudo-Set Framing}) membuktikan bahwa hasrat melengkapi koleksi memperkuat kecenderungan konsumen mengejar penyelesaian rangkaian item yang belum lengkap; pada konteks kemasan acak di Asia, studi \citet{gong2024unveiling} dan \citet{dewi2026understanding} melengkapi gambaran ini dengan menunjukkan bahwa persepsi kelangkaan, ketidakpastian isi, dan rasa ingin tahu mendorong FOMO serta pembelian impulsif konsumen \emph{blind box}. Sebaliknya, kajian \citet{zhang2022uncertainty} menunjukkan bahwa ketidakpastian produk kemasan acak berasosiasi negatif dengan nilai fungsional ($\beta = -0{,}228$) meskipun menaikkan nilai emosional dan sosial, sementara tinjauan literatur S-O-R \citet{chan2017state} menegaskan bahwa apakah rangsangan berujung pada pembelian impulsif bergantung pada penilaian nilai dan keterbatasan situasional individu.
+\textbf{Kedua, pada hubungan antara hasrat kelengkapan (\emph{Desire for Completeness}) dan pembelian impulsif.} Studi \citet{gao2014completing} menunjukkan adanya titik balik adopsi tujuan mengoleksi setelah kepemilikan awal melewati lebih dari satu item, sedangkan \citet{barasz2017pseudo} membuktikan melalui mekanisme bingkai himpunan semu (\emph{pseudo-set framing}) bahwa persepsi himpunan yang belum lengkap mendorong perilaku mengejar penutupan koleksi; temuan ini sejalan dengan bukti pada konsumen \emph{blind box} bahwa rasa ingin tahu dan kelangkaan mendorong pembelian impulsif \citep{gong2024unveiling, dewi2026understanding}. Sebaliknya, \citet{zhang2022uncertainty} menunjukkan bahwa ketidakpastian produk kemasan acak berasosiasi negatif dengan nilai fungsional ($\beta = -0{,}228$) meskipun menaikkan nilai emosional dan sosial, sementara tinjauan literatur S-O-R \citet{chan2017state} menegaskan bahwa respons perilaku sangat bergantung pada evaluasi nilai dan kendala situasional individu.
 
-\textbf{Ketiga, pada hubungan antara motif spekulasi (\emph{Speculative Motive}) dan pembelian impulsif.} Telaah aset spekulatif non-konvensional oleh \citet{baur2018bitcoin} pada Bitcoin versus lindung nilai tradisional, studi komunitas kartu koleksi di Jabodetabek oleh \citet{aryadi2024personal}, serta observasi \citet{shiller2000irrational} dalam \emph{Irrational Exuberance} menunjukkan bahwa ekspektasi apresiasi nilai dan dorongan spekulasi mendorong transaksi aktif melampaui nilai guna dasar. Temuan \citet{aquino2024expecting} pada kartu koleksi olahraga juga mendokumentasikan anomali harga persisten berbasis nostalgia sekitar 20\% di luar prediksi pasar efisien, sementara \citet{colline2024biases} mengidentifikasi bias \emph{herding} serta \citet{alfina2023fomo} menggarisbawahi peran FOMO dalam keputusan belanja. Sebaliknya, \citet{gachter2022individual} menegaskan keengganan menanggung kerugian (\emph{loss aversion}) pada pilihan berisiko maupun tanpa risiko, dan \citet{skwara2023effects} menunjukkan mekanisme anggaran mental (\emph{mental budgeting}), sehingga dorongan spekulasi tidak selalu langsung terwujud menjadi pembelian impulsif pada individu yang lebih berhati-hati terhadap risiko finansial.
+\textbf{Ketiga, pada hubungan antara motif spekulasi (\emph{Speculative Motive}) dan pembelian impulsif.} Studi \citet{baur2018bitcoin} mengenai karakteristik spekulatif Bitcoin, kajian transaksi komunitas kartu koleksi di Jabodetabek \citep{aryadi2024personal}, dan analisis \citet{shiller2000irrational} dalam \emph{Irrational Exuberance} menunjukkan bahwa ekspektasi apresiasi harga dapat mendorong permintaan spekulatif melampaui nilai guna dasar. Temuan \citet{aquino2024expecting} pada pasar kartu koleksi olahraga juga mengidentifikasi premi harga persisten berbasis nostalgia sekitar 20\% di luar prediksi pasar efisien, sementara \citet{colline2024biases} menyoroti bias \emph{herding} pada investor domestik dan \citet{alfina2023fomo} menggarisbawahi peran FOMO dalam keputusan pembelian. Sebaliknya, \citet{gachter2022individual} menegaskan peran keengganan terhadap kerugian (\emph{loss aversion}), dan \citet{skwara2023effects} menekankan mekanisme anggaran mental, sehingga harapan imbal hasil spekulatif tidak selalu mendorong belanja impulsif bagi konsumen yang menghindari risiko finansial.
 
-\textbf{Keempat hingga Keenam, pada pengaruh pengendalian dan peran moderasi kontrol diri (\emph{Self-Control}) terhadap ketiga dorongan utama.} Literatur psikologi konsumsi \citep{baumeister2002yield, tangney2004high, prihatiningrum2021effect, nyrhinen2024online} menempatkan kontrol diri sebagai faktor regulasi yang berasosiasi negatif dengan kecenderungan pembelian impulsif, meskipun studi \citet{jain2023selfcontrol} pada pembelian kompulsif mencatat bahwa kendali diri tidak selalu langsung menghentikan dorongan belanja tanpa intervensi faktor afektif, serta paparan promosi daring intensif dapat memicu pembelian tidak terencana dan penyesalan pascabeli \citep{widyastuti2024power, lubis2022evaluation}. Ketika ditempatkan sebagai variabel pemoderasi pada jalur keempat hingga keenam, temuan empiris juga masih terbelah: \citet{lienardy2026role} menemukan bahwa \emph{self-control} secara signifikan memperlemah hubungan perilaku hedonis dan pembelian impulsif, sementara \citet{katauke2023financial} pada konteks Jepang menunjukkan hubungan negatif antara regulasi rasional berupa literasi finansial dan diskonto hiperbolik. Sebaliknya, \citet{apidana2022peran} melaporkan bahwa \emph{self-control} gagal memoderasi pengaruh motif hedonis ($p = 0{,}597$), dan \citet{artadita2024how} mendokumentasikan penolakan efek moderasi \emph{self-control} terhadap kenikmatan belanja pada \emph{online gamers} Generasi Z di Indonesia ($\beta = 0{,}092; p = 0{,}113$). Selain perdebatan pada jalur hedonis tersebut, pengujian empiris mengenai apakah \emph{self-control} mampu memoderasi dorongan kelengkapan koleksi dan motif spekulasi dalam satu model terpadu pada konsumen kartu Pok\'emon TCG belum banyak terdokumentasikan.
+\textbf{Keempat hingga Keenam, pada keterkaitan langsung dan peran moderasi kontrol diri (\emph{Self-Control}).} Literatur psikologi konsumsi \citep{baumeister2002yield, tangney2004high, prihatiningrum2021effect, nyrhinen2024online} menempatkan kontrol diri sebagai faktor regulasi yang berasosiasi negatif dengan pembelian impulsif, walaupun \citet{jain2023selfcontrol} dalam konteks pembelian kompulsif mencatat kendali diri tidak selalu bekerja secara tunggal tanpa regulasi afektif, dan paparan promosi daring tetap memicu penyesalan pascabeli \citep{widyastuti2024power, lubis2022evaluation}. Ketika diuji sebagai pemoderasi, hasil empiris masih terbelah: \citet{lienardy2026role} mendapati \emph{self-control} memperlemah secara signifikan keterkaitan belanja hedonis dan pembelian impulsif, dan \citet{katauke2023financial} menunjukkan kaitan negatif regulasi rasional berupa literasi finansial terhadap diskonto hiperbolik. Sebaliknya, \citet{apidana2022peran} tidak menemukan bukti moderasi yang signifikan pada pengaruh motif hedonis ($p = 0{,}597$), serta \citet{artadita2024how} juga melaporkan ketiadaan dukungan efek moderasi \emph{self-control} terhadap kenikmatan belanja pada \emph{online gamers} Generasi Z di Indonesia ($\beta = 0{,}092; p = 0{,}113$). Selain perbedaan hasil pada jalur hedonis tersebut, pengujian empiris mengenai peran moderasi \emph{self-control} atas dorongan kelengkapan koleksi dan motif spekulasi dalam satu model terpadu pada konsumen kartu Pok\'emon TCG di Indonesia masih terbatas.
 
 Adanya ketidakkonsistenan hasil penelitian terdahulu (\emph{research gap}) pada pengaruh langsung serta peran moderasi tersebut menegaskan pentingnya pengujian model secara terpadu pada konteks konsumen kartu Pok\'emon TCG di Indonesia. Pembahasan mendalam tiap variabel beserta pengembangan hipotesis diuraikan pada Bab II.
 
@@ -610,7 +610,7 @@ Berdasarkan latar belakang masalah, arti penting secara empiris, dan kebaruan ko
 
 \subsection{Perumusan Masalah}
 
-Berdasarkan latar belakang penelitian yang telah diuraikan, maka perumusan masalah dalam penelitian ini adalah sebagai berikut:
+Berdasarkan latar belakang penelitian yang telah diuraikan, serta dengan menegaskan bahwa dalam desain survei \emph{cross-sectional} ini istilah ``pengaruh'' merujuk pada keterkaitan asosiatif-prediktif secara statistik (bukan bukti kausal eksperimental), maka perumusan masalah dalam penelitian ini adalah sebagai berikut:
 \begin{enumerate}
   \item Apakah \emph{Hedonic Motivation} berpengaruh terhadap \emph{Impulsive Buying} \emph{booster pack} kartu Pok\'emon TCG pada konsumen di Jakarta Barat?
   \item Apakah \emph{Desire for Completeness} berpengaruh terhadap \emph{Impulsive Buying} \emph{booster pack} kartu Pok\'emon TCG pada konsumen di Jakarta Barat?
@@ -639,8 +639,8 @@ Hasil penelitian ini memberikan kontribusi nyata baik secara teoretis maupun pra
 \subsubsection{Manfaat Teoretis}
 \begin{enumerate}
   \item \textbf{Pengembangan Teori Keuangan Perilaku (\emph{Behavioral Finance}):} Memberikan kontribusi empiris dalam menerapkan teori keuangan perilaku pada pasar barang koleksi (\emph{collectibles}), khususnya dalam menjelaskan bagaimana motif spekulasi finansial, bias perilaku investor Indonesia \citep{colline2024biases}, dan bias kognitif koleksi berinteraksi memicu keputusan pembelian impulsif.
-  \item \textbf{Kontribusi terhadap Kajian Kontrol Diri (\emph{Self-Control}):} Memperdalam pemahaman teoretis mengenai peran pengendalian diri (\emph{Self-Regulation Theory}) dalam memoderasi dan meredam dorongan belanja spontan pada barang-barang berkategori kesenangan dan spekulasi hobi \citep{prihatiningrum2021effect, apidana2022peran, lienardy2026role}.
-  \item \textbf{Referensi Akademis Baru:} Menjadi rujukan ilmiah pionir bagi penelitian-penelitian di masa depan di lingkungan Fakultas Ekonomi dan Bisnis terkait perilaku konsumen dan dinamika ekonomi industri \emph{Trading Card Game} di Indonesia yang selama ini masih sangat jarang diteliti.
+  \item \textbf{Kontribusi terhadap Kajian Kontrol Diri (\emph{Self-Control}):} Memperdalam pemahaman teoretis mengenai peran pengendalian diri (\emph{Self-Regulation Theory}) dalam memoderasi keterkaitan antara dorongan kesenangan, hasrat koleksi, serta spekulasi ritel dan perilaku belanja impulsif \citep{prihatiningrum2021effect, apidana2022peran, lienardy2026role}.
+  \item \textbf{Referensi Akademis Lanjutan:} Menjadi acuan empiris awal bagi penelitian di lingkungan Fakultas Ekonomi dan Bisnis mengenai perilaku keuangan konsumen muda dan dinamika pasar barang koleksi fisik (\emph{Trading Card Game}) di Indonesia.
 \end{enumerate}
 
 \subsubsection{Manfaat Praktis}
@@ -675,18 +675,18 @@ Penelitian ini berpijak pada pendekatan \textbf{Keuangan Perilaku (\emph{Behavio
 
 Dalam konteks kartu Pok\'emon TCG, \emph{Behavioral Finance} memberikan landasan penjelasan yang kuat. Kartu Pok\'emon fisik telah berkembang menjadi barang koleksi bernilai investasi yang penuh dengan bias perilaku keuangan: ilusi probabilitas menarik kartu bernilai jutaan rupiah dari kemasan yang terjangkau, keinginan menikmati kesenangan saat membuka kemasan, serta harapan keuntungan yang membuat pembeli mengabaikan batas anggaran pribadi.
 
-\subsubsection{Pendekatan \emph{Stimulus-Organism-Response} (S-O-R)}
+\subsubsection{Pendekatan \emph{Stimulus-Organism-Response} (S-O-R) sebagai Lensa Konseptual}
 
-Model \emph{Stimulus-Organism-Response} (S-O-R) yang dikemukakan secara seminal oleh \citet{mehrabian1974approach} dalam psikologi lingkungan dan diterapkan pada kajian pembelian impulsif modern oleh \citet{chan2017state} serta \citet{huo2023exploring} menjadi kerangka pendukung penelitian ini. Model ini menjelaskan bahwa pemicu lingkungan eksternal (\emph{Stimulus}) memengaruhi kondisi internal kognitif dan afektif individu (\emph{Organism}), yang pada gilirannya memicu tindakan nyata (\emph{Response}):
+Model \emph{Stimulus-Organism-Response} (S-O-R) yang dikemukakan secara seminal oleh \citet{mehrabian1974approach} dalam psikologi lingkungan dan diterapkan pada kajian pembelian impulsif oleh \citet{chan2017state} serta \citet{huo2023exploring} digunakan dalam penelitian ini sebagai \textbf{lensa pengorganisasian konseptual} (bukan model mediasi kausal S $\rightarrow$ O $\rightarrow$ R yang diestimasi terpisah dalam persamaan regresi). Dalam kerangka interpretatif tersebut, pemicu lingkungan ritel (\emph{Stimulus}) dikaitkan dengan motif internal afektif, kognitif, dan finansial individu (\emph{Organism}) serta tindakan pembelian spontan (\emph{Response}):
 \begin{enumerate}
-  \item \textbf{Stimulus (S):} Pajangan kemasan \emph{booster pack} di kasir minimarket, mekanisme kejutan bungkus acak (\emph{blind-pack}), promosi rilis seri baru, serta dinamika harga mahal di pasar sekunder.
-  \item \textbf{Organism (O):} Kondisi emosional mencari kesenangan (\emph{Hedonic Motivation} / $X_1$), desakan psikologis menutup slot album (\emph{Desire for Completeness} / $X_2$), motif spekulasi keuntungan modal (\emph{Speculative Motive} / $X_3$), serta kapasitas pengaturan diri sebagai pemoderasi (\emph{Self-Control} / $M$).
-  \item \textbf{Response (R):} Tindakan akhir berupa pembelian spontan dan tidak terencana (\emph{Impulsive Buying} / $Y$).
+  \item \textbf{Domain Stimulus (S) Kontekstual:} Pajangan kemasan \emph{booster pack} di kasir ritel, mekanisme kemasan acak (\emph{blind-pack}), rilis seri baru, dan eksposur harga pasar sekunder.
+  \item \textbf{Domain Organism (O) yang Diukur:} Motif internal konsumen berupa pencarian kesenangan (\emph{Hedonic Motivation} / $X_1$), dorongan kelengkapan himpunan (\emph{Desire for Completeness} / $X_2$), motif spekulasi finansial (\emph{Speculative Motive} / $X_3$), serta kapasitas regulasi diri sebagai pemoderasi (\emph{Self-Control} / $M$).
+  \item \textbf{Domain Response (R) yang Diukur:} Kecenderungan pembelian spontan tanpa perencanaan anggaran (\emph{Impulsive Buying} / $Y$).
 \end{enumerate}
 
-\subsubsection{Psikologi Kolektor dan \emph{Collection-Goal Tipping Point Effect}}
+\subsubsection{Psikologi Kolektor, \emph{Goal Adoption}, dan \emph{Pseudo-Set Framing}}
 
-Mengoleksi merupakan kegiatan belanja yang didasari oleh rasa senang dan minat besar terhadap produk yang didorong oleh kebutuhan psikologis akan keteraturan dan pencapaian \citep{belk1995collecting}. Dorongan ini berakar pada \emph{Zeigarnik Effect} \citep{zeigarnik1927behalten}, di mana tugas atau susunan yang belum lengkap menghasilkan ketegangan kognitif internal (\emph{cognitive tension}) yang menuntut penyelesaian (\emph{closure}). \citet{gao2014completing} dalam studi pentingnya di \emph{Journal of Marketing} memformalkan fenomena ini sebagai \textbf{\emph{collection-goal tipping point effect}}, menunjukkan bahwa motivasi konsumen mengakuisisi barang menguat saat set mendekati kelengkapan. \citet{barasz2017pseudo} memperkuat temuan ini melalui konsep \textbf{\emph{Pseudo-Set Framing}}, di mana pembeli terdorong melengkapi item yang dibingkai sebagai kesatuan himpunan utuh.
+Mengoleksi merupakan kegiatan konsumsi terarah yang didorong oleh minat terhadap objek berseri serta kebutuhan akan keteraturan dan pencapaian \citep{belk1995collecting}. Dalam psikologi kognitif, ketegangan internal akibat rangkaian atau tugas yang belum selesai berakar pada \emph{Zeigarnik Effect} \citep{zeigarnik1927behalten}, yaitu kondisi mental ketika himpunan yang masih berjarak dari penyelesaian memicu dorongan penutupan (\emph{closure}). Secara lebih spesifik dalam literatur pemasaran, \citet{gao2014completing} menunjukkan mekanisme \textbf{\emph{collection-goal tipping point effect}}, yaitu bagaimana kepemilikan awal lebih dari satu unit memicu konsumen untuk \emph{mengadopsi tujuan melengkapi himpunan} (titik balik adopsi tujuan koleksi). Sementara itu, \citet{barasz2017pseudo} melalui konsep \textbf{\emph{Pseudo-Set Framing}} memperlihatkan bagaimana pengelompokan unit dalam bingkai himpunan yang tampak berbatas mendorong individu menuntaskan keseluruhan unit meskipun batas tersebut bersifat artifisial. Dalam konteks Pok\'emon TCG, suatu ``set'' terdefinisi secara eksplisit oleh nomor urut katalog ekspansi resmi (misalnya seri \emph{Scarlet \& Violet: 151} dengan daftar nomor 001/165 hingga 165/165 dan kartu rahasia 166/165 hingga 207/165), sehingga slot kosong di album koleksi memvisualisasikan ketidaklengkapan himpunan secara langsung.
 
 \subsubsection{Teori Regulasi Diri (\emph{Self-Regulation Theory})}
 
@@ -696,21 +696,21 @@ Teori regulasi diri \citep{baumeister2002yield} menjelaskan bagaimana individu m
 
 \subsubsection{Variabel Dependen ($Y$): Pembelian Impulsif (\emph{Impulsive Buying})}
 
-Pembelian impulsif didefinisikan sebagai dorongan belanja yang mendadak, kuat, dan terus-menerus untuk segera membeli tanpa pertimbangan sadar sebelumnya mengenai konsekuensi pengeluaran \citep{rook1987buying, lubis2022evaluation, nyrhinen2024online}. \citet{verplanken2001individual} mengidentifikasi dua dimensi utama: (1) dimensi kognitif (ketiadaan perencanaan dan pengabaian anggaran); dan (2) dimensi afektif (luapan kegembiraan dan dorongan emosional tak tertahankan). \citet{nyrhinen2024online} membuktikan bahwa dorongan pembelian impulsif dipicu oleh konvergensi stimulus digital afektif, kerentanan kognitif internal konsumen, dan lemahnya kendali diri.
+Pembelian impulsif didefinisikan sebagai dorongan belanja yang mendadak, kuat, dan berulang untuk segera membeli tanpa pertimbangan sadar sebelumnya mengenai konsekuensi keuangan \citep{rook1987buying, lubis2022evaluation, nyrhinen2024online}. \citet{verplanken2001individual} mengembangkan skala \emph{Impulse Buying Tendency} yang terdiri atas 20 butir dalam dua dimensi utama: dimensi kognitif (10 butir mengenai ketiadaan perencanaan dan pengabaian pertimbangan) serta dimensi afektif (10 butir mengenai dorongan emosional dan kegembiraan berbelanja). Untuk menjaga keringkasan instrumen survei lapangan sekaligus menangkap konteks kemasan acak Pok\'emon TCG, penelitian ini mengadaptasi 6 butir operasional yang menyeimbangkan aspek kognitif ketiadaan rencana anggaran (Y1--Y3) dan desakan afektif sesaat di gerai/saat rilis (Y4--Y6). \citet{nyrhinen2024online} menunjukkan bahwa kecenderungan pembelian impulsif berkaitan erat dengan konvergensi rangsangan belanja, kerentanan kognitif, dan lemahnya regulasi diri.
 
 \subsubsection{Variabel Independen ($X_1$): Motivasi Hedonis (\emph{Hedonic Motivation})}
 
-Motivasi hedonis merujuk pada dorongan berbelanja demi kesenangan emosional, hiburan, dan pengalaman multisensori, bukan semata fungsi atau manfaat praktis \citep{babin1994work, widyastuti2024power}. \citet{arnold2003hedonic} merumuskan enam dimensi motivasi hedonis, di mana dimensi sensasi petualangan dan kejutan (\emph{adventure shopping}) serta pelepasan stres dan hadiah diri (\emph{gratification shopping}) merupakan dimensi paling dominan dalam pembelian \emph{booster pack} kartu Pok\'emon TCG fisik. Dimensi keenam, perburuan harga murah (\emph{value shopping}), sengaja tidak diadaptasi karena harga eceran \emph{booster pack} bersifat pasti dan seragam (Rp20.000--Rp30.000), sehingga motif tawar-menawar tidak relevan; operasionalisasi memakai lima dimensi terapan (X1.1--X1.5 pada Tabel 3.2).
+Motivasi hedonis merujuk pada dorongan berbelanja demi kesenangan emosional, hiburan, dan pengalaman multisensori, bukan semata manfaat fungsional \citep{babin1994work, widyastuti2024power}. \citet{arnold2003hedonic} merumuskan enam dimensi motivasi belanja hedonis (\emph{adventure, gratification, social, role, idea}, dan \emph{value shopping}). Pada konteks kemasan resmi \emph{booster pack} Pok\'emon TCG, dimensi keenam (\emph{value shopping} atau perburuan diskon/harga murah) tidak diadaptasi karena harga eceran resmi bersifat standar dan seragam (Rp20.000--Rp30.000) tanpa mekanisme tawar-menawar. Oleh karena itu, operasionalisasi variabel ini mengadaptasi lima dimensi relevan (\emph{adventure, gratification, social, role}, dan \emph{idea shopping}) yang tercakup dalam butir X1.1--X1.5 pada Tabel 3.2.
 
 \subsubsection{Variabel Independen ($X_2$): Hasrat Kelengkapan Koleksi (\emph{Desire for Completeness})}
 
-Hasrat kelengkapan koleksi (\emph{desire for completeness}) didefinisikan sebagai dorongan motivasional internal individu untuk melengkapi seluruh elemen dari suatu himpunan yang telah terdefinisi batasannya secara utuh \citep{belk1995collecting, gao2014completing, barasz2017pseudo}. Dimensi utamanya mencakup: persepsi batasan himpunan (\emph{perceived set boundaries}), ketegangan kognitif celah koleksi (\emph{cognitive incompletion tension}), dan desakan penuntasan himpunan (\emph{drive for closure}). Setiap seri Pok\'emon TCG memiliki nomor urut resmi; kotak slot kosong pada album \emph{binder} kolektor memicu ketegangan kognitif yang mendesak pembelian kemasan tambahan demi mengisi nomor yang hilang.
+Hasrat kelengkapan koleksi (\emph{desire for completeness}) didefinisikan secara operasional sebagai dorongan motivasional yang dirasakan individu untuk melengkapi elemen suatu seri atau himpunan koleksi yang dipandang memiliki batas jelas \citep{belk1995collecting, gao2014completing, barasz2017pseudo}. Dimensi utamanya mencakup persepsi batasan himpunan (\emph{perceived set boundaries}), ketegangan kognitif akibat celah koleksi (\emph{cognitive incompletion tension}), dan dorongan menuntaskan himpunan (\emph{drive for closure}). Dalam ekosistem Pok\'emon TCG, kolektor memiliki dua jalur pemenuhan koleksi yang secara konseptual berbeda: pembelian kemasan acak (\emph{booster pack}) maupun pembelian kartu satuan lepasan (\emph{single card}) secara terencana di pasar sekunder; penelitian ini mengukur persepsi hasrat kelengkapan secara umum dan mengaitkannya secara khusus dengan pembelian impulsif \emph{booster pack}, sementara preferensi terhadap pembelian \emph{single card} tidak diukur sebagai variabel terpisah.
 
 \subsubsection{Variabel Independen ($X_3$): Motif Spekulasi Finansial (\emph{Speculative Motive})}
 
-Motif spekulasi berakar pada teori moneter \citet{keynes1936general} dan \emph{Behavioral Finance} \citep{shiller2000irrational, colline2024biases}, serta beranalog pada perilaku spekulatif aset non-konvensional \citep{baur2018bitcoin}, yaitu hasrat mengakuisisi barang dengan ekspektasi menjualnya kembali demi perolehan keuntungan modal (\emph{capital gain}). Dimensinya meliputi: ekspektasi kenaikan harga pasar, sensitivitas terhadap likuiditas pasar sekunder, dan motif arbitrase \emph{grading} (\emph{grading arbitrage}).
+Motif spekulasi berakar pada motif spekulasi keuangan \citet{keynes1936general} dan literatur \emph{Behavioral Finance} \citep{shiller2000irrational, colline2024biases}, serta beranalogi pada perilaku spekulatif aset non-konvensional \citep{baur2018bitcoin}, yaitu dorongan mengakuisisi produk dengan ekspektasi apresiasi harga dan potensi imbal hasil finansial (\emph{capital gain}) di pasar sekunder. Dalam perspektif Manajemen Keuangan, konstruk ini berbeda baik dari \emph{investasi rasional jangka panjang} (yang berbasis valuasi arus kas atau diversifikasi risiko terukur) maupun dari \emph{minat koleksi murni} (yang berorientasi estetika dan kepemilikan tanpa orientasi jual-kembali). Dimensi $X_3$ mencakup ekspektasi menarik kartu langka bernilai jual tinggi, perbandingan biaya per bungkus terhadap potensi imbal hasil, persepsi aset alternatif yang dapat terapresiasi, persepsi likuiditas jual-kembali, serta daya tarik sertifikasi \emph{grading}.
 
-Kehadiran lembaga sertifikasi \emph{grading} independen internasional (\textbf{PSA, BGS, CGC}) yang menilai kondisi fisik kartu secara detail pada skala 1--10 (\emph{Gem Mint 10}) mengubah kartu Pok\'emon menjadi barang koleksi bernilai ekonomi tinggi. Kartu bergradasi \emph{PSA 10 Gem Mint} memiliki likuiditas lelang global dan harga jual yang melonjak hingga puluhan kali lipat dibandingkan kartu mentah (\emph{raw card}), sehingga menjadi pemicu motif spekulasi finansial pembeli.
+Kehadiran lembaga sertifikasi kondisi fisik pihak ketiga seperti \textbf{PSA} (skala holistik 1--10 dengan puncak \emph{PSA 10 Gem Mint}), \textbf{BGS} (skala 1--10 dengan empat subskor \emph{centering, surface, edges, corners}), dan \textbf{CGC Cards} memperkuat persepsi nilai jual kembali kartu langka, sementara situs pemantau harga seperti \textbf{PriceCharting} menyediakan rujukan transaksi pasar sekunder secara dinamis \citep{pricecharting2024}. Dalam kerangka keuangan perilaku, persepsi potensi arbitrase \emph{grading} tersebut berpotensi memicu bias optimisme dan melemahkan evaluasi rasional atas probabilitas penarikan kartu langka yang rendah.
 
 \subsubsection{Variabel Moderasi ($M$): Kontrol Diri (\emph{Self-Control})}
 
@@ -743,7 +743,7 @@ Berikut disajikan ringkasan sepuluh studi empiris 2021--2026 yang menopang perum
 
 1 & \citet{pranggabayu2022pengaruh} & Pengaruh \emph{Hedonic Shopping Motivation} dan \emph{Store Atmosphere} terhadap \emph{Impulsive Buying} & X1: \emph{Hedonic shopping motivation}, X2: \emph{Store atmosphere}; Y: \emph{Impulsive buying}; Regresi linear berganda (200 responden) & Motivasi belanja hedonis terbukti mendorong \emph{impulsive buying}; kesenangan berbelanja menurunkan pertimbangan rasional konsumen. \\
 \addlinespace[4pt]
-2 & \citet{apidana2022peran} & Peran \emph{Self-Control} dalam Memoderasi Pengaruh \emph{Hedonic Motives} dan \emph{Shopping Lifestyle} terhadap \emph{Impulse Buying} & X1: \emph{Hedonic motives}, X2: \emph{Shopping lifestyle}; Y: \emph{Impulse buying}; Mod: \emph{Self-control}; MRA & Motif hedonis positif signifikan; kontrol diri memoderasi \emph{shopping lifestyle} (H4 diterima, $\beta<0$) tetapi GAGAL memoderasi \emph{hedonic motives} (H3 ditolak, p=0,597). \\
+2 & \citet{apidana2022peran} & Peran \emph{Self-Control} dalam Memoderasi Pengaruh \emph{Hedonic Motives} dan \emph{Shopping Lifestyle} terhadap \emph{Impulse Buying} & X1: \emph{Hedonic motives}, X2: \emph{Shopping lifestyle}; Y: \emph{Impulse buying}; Mod: \emph{Self-control}; MRA & Motif hedonis positif signifikan; kontrol diri memoderasi \emph{shopping lifestyle} (H4 diterima, $\beta<0$) tetapi tidak ditemukan bukti moderasi yang signifikan pada \emph{hedonic motives} (H3 tidak terdukung, $p=0{,}597$). \\
 \addlinespace[4pt]
 3 & \citet{lienardy2026role} & \emph{The Role of Self-Control in Moderating the Influence of Shopping Lifestyle and Hedonistic Behavior on Impulsive Buying} & X1: \emph{Shopping lifestyle}, X2: \emph{Hedonistic behavior}; Y: \emph{Impulsive buying}; Mod: \emph{Self-control}; MRA (160 responden) & Perilaku hedonis menunjukkan hubungan positif yang signifikan dengan pembelian impulsif; kontrol diri terbukti memoderasi dan memperlemah pengaruh perilaku hedonis terhadap \emph{impulsive buying}. \\
 \addlinespace[4pt]
@@ -763,7 +763,7 @@ Berikut disajikan ringkasan sepuluh studi empiris 2021--2026 yang menopang perum
 \end{longtable}
 \vspace{-0.3cm}
 \begin{flushleft}
-  \footnotesize\textit{Sumber: Data diolah dari publikasi jurnal ilmiah bereputasi 2021--2026 (2026).}
+  \footnotesize\textit{Sumber: Data diolah dari publikasi jurnal ilmiah 2021--2026 (2026). Catatan: Studi pada konteks e-dagang, gim daring, dan aset kripto berfungsi sebagai rujukan analogi mekanisme perilaku lintas domain, bukan bukti empiris langsung pasar Pok\'emon TCG.}
 \end{flushleft}
 \endgroup
 
@@ -780,9 +780,9 @@ Keterkaitan psikologis ini terbukti nyata pada perilaku pembeli kartu Pok\'emon 
 
 \subsubsection{Pengaruh \emph{Desire for Completeness} terhadap \emph{Impulsive Buying}}
 
-Secara psikologis, dorongan untuk menuntaskan suatu himpunan berakar kokoh pada \emph{Zeigarnik Effect} \citep{zeigarnik1927behalten}, yaitu prinsip bahwa pikiran manusia mengalami ketegangan kognitif ketika menghadapi struktur yang belum tuntas. Dalam perilaku konsumsi koleksi, mekanisme ini dipertegas oleh \citet{gao2014completing} melalui efek menuntaskan himpunan (\emph{The Completing the Set Effect}) dan \citet{barasz2017pseudo} melalui bingkai semu himpunan (\emph{Pseudo-Set Framing}), yang menunjukkan bahwa keengganan terhadap ketidaklengkapan (\emph{aversion to incompleteness}) mendorong akuisisi lanjutan \citep{belk1995collecting}. Pada konteks kemasan tertutup (\emph{blind-box}), mekanisme kejutan dan rasa ingin tahu dalam \citet{gong2024unveiling} serta persepsi kelangkaan, ketidakpastian isi, dan FOMO dalam \citet{dewi2026understanding} memperkuat dorongan pembelian impulsif konsumen muda. Sementara itu, \citet{zhang2022uncertainty} menunjukkan bahwa ketidakpastian produk menggeser persepsi nilai dari fungsi ke nilai emosional dan sosial, sedangkan tinjauan S-O-R \citet{chan2017state} menegaskan peran stimulus produk dan evaluasi internal sebagai pemicu pembelian impulsif.
+Secara psikologis, dorongan untuk menuntaskan suatu himpunan berakar pada \emph{Zeigarnik Effect} \citep{zeigarnik1927behalten}, yaitu kondisi ketika pikiran mengalami ketegangan kognitif menghadapi struktur yang belum selesai. Dalam perilaku konsumsi koleksi, \citet{gao2014completing} menunjukkan bahwa kepemilikan awal dapat memicu adopsi tujuan melengkapi koleksi (\emph{collection-goal tipping point effect}), sementara \citet{barasz2017pseudo} membuktikan melalui \emph{Pseudo-Set Framing} bahwa persepsi himpunan yang belum lengkap mendorong konsumen mengejar penutupan set \citep{belk1995collecting}. Sebagai analogi konteks kemasan tertutup (\emph{blind-box}), \citet{gong2024unveiling} dan \citet{dewi2026understanding} menunjukkan bahwa rasa ingin tahu, persepsi kelangkaan, ketidakpastian isi, dan FOMO berasosiasi positif dengan pembelian impulsif konsumen muda. Sementara itu, \citet{zhang2022uncertainty} menunjukkan bahwa ketidakpastian produk menggeser persepsi nilai dari nilai fungsional ke nilai emosional dan sosial, sedangkan tinjauan S-O-R \citet{chan2017state} menegaskan peran evaluasi internal dalam menjembatani rangsangan toko dengan belanja impulsif.
 
-Kondisi psikologis tersebut teramati secara jelas pada ekosistem kartu Pok\'emon TCG. Setiap seri kartu dirilis dengan nomor urut resmi yang terstandarisasi (misalnya No.~001 sampai No.~150). Ketika seorang kolektor menyusun kartunya ke dalam album \emph{binder} dan melihat hanya tersisa beberapa kotak slot kosong di antara deretan kartu yang telah terkumpul, celah visual tersebut memicu desakan kognitif yang kuat untuk menuntaskan set tersebut. Keinginan mendesak untuk menutup kekosongan binder tersebut mendorong kolektor membeli \emph{booster pack} baru secara spontan saat melihat stok tersedia di toko ritel. Berdasarkan landasan teoretis dan kajian empiris tersebut, maka hipotesis kedua dirumuskan sebagai berikut:
+Kondisi tersebut relevan diamati pada kolektor kartu Pok\'emon TCG. Setiap seri dirilis dengan penomoran katalog resmi (misalnya seri \emph{Scarlet \& Violet: 151} bernomor dasar 001/165 hingga 165/165 serta kartu rahasia 166/165 hingga 207/165). Ketika slot kosong terlihat pada album koleksi (\emph{binder}), celah visual tersebut secara konseptual berpotensi mendorong pembelian \emph{booster pack} tambahan di gerai ritel, meskipun keterkaitan tersebut perlu diuji secara empiris mengingat sebagian kolektor dapat memilih jalur pembelian kartu lepasan (\emph{single card}). Berdasarkan landasan teoretis dan kajian empiris tersebut, maka hipotesis kedua dirumuskan sebagai berikut:
 
 \vspace{0.2cm}
 \textbf{H2: \emph{Desire for Completeness} berpengaruh positif terhadap \emph{Impulsive Buying} \emph{booster pack} kartu Pok\'emon TCG.}
@@ -809,7 +809,7 @@ Dalam konteks pembelian kartu Pok\'emon TCG, ketika seorang konsumen berdiri di 
 
 Respon emosional terhadap ketegangan kognitif akibat koleksi yang belum tuntas (\emph{Zeigarnik Effect}) diduga bergantung pada kapasitas regulasi diri individu. Menurut \citet{tangney2004high} serta \citet{baumeister2002yield}, individu dengan kontrol diri yang matang memiliki kecenderungan lebih besar untuk menahan desakan sesaat dan menunda kepuasan. Meskipun studi moderasi \emph{self-control} pada konstruk \emph{Desire for Completeness} secara khusus masih terbatas, temuan \citet{apidana2022peran} dan \citet{lienardy2026role} mengisyaratkan kemungkinan kontrol diri memoderasi dorongan gaya hidup atau kesenangan belanja, sedangkan hasil \citet{artadita2024how} pada \emph{online gamers} memunculkan kemungkinan bahwa dorongan berbasis kesenangan hobi dapat lebih sulit diredam oleh pengendalian diri. Oleh karena itu, hipotesis kelima dirumuskan secara netral guna menguji arah dan signifikansi moderasi secara empiris:
 
-Keterkaitan ini tercermin nyata dalam strategi kolektor kartu Pok\'emon TCG. Seorang kolektor dengan kontrol diri yang tinggi menyadari bahwa membeli \emph{booster pack} kemasan acak secara terus-menerus demi mencari satu lembar kartu spesifik yang hilang memiliki peluang probabilitas yang sangat kecil dan berisiko memboroskan uang. Kapasitas kontrol diri membantu pembeli mengendalikan keinginan belanja spontan di etalase toko dan mengarahkan perilaku mereka pada pembelian terencana di pasar sekunder (membeli kartu lepasan). Dengan kata lain, kontrol diri yang kuat mencegah hasrat kelengkapan berkembang menjadi perilaku belanja impulsif yang tidak terkendali. Berdasarkan landasan teoretis dan kajian empiris tersebut, maka hipotesis kelima dirumuskan sebagai berikut:
+Keterkaitan ini berpeluang muncul dalam strategi konsumsi kolektor kartu Pok\'emon TCG. Secara teoretis, kolektor dengan kontrol diri tinggi diharapkan lebih mampu menahan desakan belanja spontan \emph{booster pack} di etalase toko ketika menyadari rendahnya peluang menarik kartu tertentu secara acak (dan secara konseptual berpeluang mengalihkan keputusan ke pembelian terencana seperti kartu lepasan, meski pilihan jalur belanja sekunder tidak diukur secara langsung dalam studi ini). Namun, mengingat perbedaan hasil pada literatur moderasi sebelumnya, arah dan signifikansi peran moderasi kontrol diri pada jalur ini diuji secara netral dua sisi. Berdasarkan landasan teoretis dan kajian empiris tersebut, maka hipotesis kelima dirumuskan sebagai berikut:
 
 \vspace{0.2cm}
 \textbf{H5: \emph{Self-Control} memoderasi pengaruh \emph{Desire for Completeness} terhadap \emph{Impulsive Buying} \emph{booster pack} kartu Pok\'emon TCG.}
@@ -900,7 +900,7 @@ Hubungan struktural antarvariabel disajikan pada Gambar 2.1:
 \caption{Model Rerangka Konseptual Penelitian}
 \label{fig:rerangka_penelitian}
 \begin{flushleft}
-  \footnotesize\textit{Keterangan:} Garis lurus menunjukkan pengaruh langsung yang dihipotesiskan (H1, H2, H3); garis putus-putus menunjukkan efek moderasi kontrol diri (H4, H5, H6).\\
+  \footnotesize\textit{Keterangan:} Garis lurus menunjukkan keterkaitan langsung yang dihipotesiskan (H1, H2, H3); garis putus-putus menunjukkan peran moderasi kontrol diri yang diuji dua sisi (H4, H5, H6).\\
   \textit{Sumber: Data diolah peneliti (2026)}
 \end{flushleft}
 \end{figure}
@@ -960,11 +960,9 @@ Penelitian ini menetapkan batasan operasional sebagai berikut:
 
 \subsubsection{Populasi dan Identifikasi Sumber Komunitas}
 
-Populasi penelitian ini adalah seluruh konsumen atau kolektor kartu fisik Pok\'emon \emph{Trading Card Game} resmi berbahasa Indonesia di wilayah Jakarta Barat. Populasi ini tergolong tidak terbatas (\emph{infinite / unknown population}) karena jumlah seluruh pembeli kartu tidak dapat diketahui secara pasti mengingat luas dan dinamisnya jaringan distribusi ritel modern di wilayah Jakarta Barat.
-
-Keberadaan dan identifikasi populasi sasaran dalam penelitian ini bersumber dari ekosistem nyata komunitas TCG dan jaringan ritel di Jakarta Barat:
+Populasi sasaran (\emph{target population}) penelitian ini adalah seluruh konsumen atau kolektor kartu fisik Pok\'emon \emph{Trading Card Game} resmi berbahasa Indonesia di wilayah Jakarta Barat. Karena jumlah keseluruhan pembeli tidak tercatat dalam basis data sensus mana pun dan pembelian berlangsung dinamis melalui gerai ritel umum maupun toko hobi, penelitian ini menghadapi \textbf{ukuran populasi yang tidak diketahui (\emph{unknown population size})}, sehingga populasi terjangkau (\emph{accessible population}) didefinisikan pada responden yang dapat diakses melalui ekosistem berikut:
 \begin{enumerate}
-  \item \textbf{Komunitas Toko Hobi Resmi (\emph{Local Game Stores} / LGS):} Jaringan komunitas pemain dan kolektor terdaftar yang aktif berkegiatan di toko hobi resmi mitra AKG Games di wilayah Jakarta Barat (seperti gerai LGS di kawasan Tanjung Duren, Central Park, Mall Taman Anggrek, dan Puri Indah) yang rutin menyelenggarakan turnamen mingguan (\emph{Gym Battle}).
+  \item \textbf{Komunitas Toko Hobi Resmi (\emph{Local Game Stores} / LGS):} Jaringan komunitas pemain dan kolektor yang beraktivitas di gerai mitra resmi AKG Entertainment (\emph{Pok\'emon GYM Shop}) di wilayah Jakarta Barat (seperti gerai di kawasan Tanjung Duren, Grogol Petamburan, Puri Indah/Kembangan, dan Cengkareng, serta komunitas sekitar Central Park dan Mall Taman Anggrek) yang rutin menyelenggarakan turnamen mingguan (\emph{Gym Battle}).
   \item \textbf{Konsumen Gerai Ritel Fisik Modern:} Konsumen yang melakukan pembelian \emph{booster pack} resmi di gerai \emph{convenience store} (Indomaret, Alfamart) dan toko buku besar (Gramedia) yang tersebar padat di seluruh wilayah kecamatan di Jakarta Barat.
   \item \textbf{Komunitas Daring Berbasis Regional:} Anggota komunitas daring (grup Facebook, Discord, WhatsApp, dan Telegram) yang berdomisili, berkuliah/bekerja, atau aktif bertransaksi jual-beli kartu fisik secara temu langsung (\emph{cash on delivery} / COD) di wilayah Jakarta Barat.
 \end{enumerate}
@@ -976,7 +974,7 @@ Penarikan sampel memakai teknik sampel bertujuan (\emph{purposive sampling}). Re
   \item \textbf{Warga Negara Indonesia (WNI) yang Berdomisili atau Beraktivitas/Bertransaksi di Wilayah Jakarta Barat:} Kriteria ini memastikan responden mengalami langsung dinamika ketersediaan produk kartu resmi berbahasa Indonesia di gerai ritel modern maupun toko hobi di wilayah Jakarta Barat. Pemilihan wilayah Jakarta Barat didasari oleh empat pertimbangan utama: (1) konsentrasi gerai toko hobi resmi (\emph{LGS hub}) dan turnamen rutin; (2) kedekatan geografis dengan peneliti di kampus UKRIDA Tanjung Duren yang memudahkan penjangkauan ekosistem ritel maupun komunitas TCG setempat; (3) kepadatan titik penjualan ritel kasir minimarket modern yang mendistribusikan \emph{booster pack} harga terjangkau secara merata; serta (4) pengendalian variasi eksternal terkait disparitas ketersediaan stok fisik dan biaya pengiriman antardaerah guna memaksimalkan validitas internal model.
   \item \textbf{Berusia Minimal 17 Tahun pada Saat Pengisian Kuesioner:} 
   \begin{itemize}
-    \item \emph{Aspek Kedewasaan Administratif dan Hak Sipil:} Berdasarkan Undang-Undang Republik Indonesia Nomor 24 Tahun 2013 tentang Perubahan atas Undang-Undang Nomor 23 Tahun 2006 tentang Administrasi Kependudukan \citep{uu2013adminduk}, batas usia 17 tahun menandai kepemilikan Kartu Tanda Penduduk (KTP) sebagai bukti kedewasaan administratif dan hak sipil di Indonesia. Perlu ditegaskan bahwa kepemilikan KTP merupakan bukti administrasi, bukan penetapan universal atas kecakapan seseorang memberikan persetujuan penelitian; karena itu batas usia 17 tahun pada penelitian ini ditetapkan semata sebagai kriteria inklusi sampel, bukan sebagai pengganti penilaian etik. Perlindungan etik yang diterapkan: partisipasi sukarela melalui pernyataan persetujuan eksplisit, pengumpulan data tanpa identitas (tanpa nama, alamat, surel, maupun nomor telepon), penggunaan data terbatas untuk keperluan akademik dan dilaporkan secara agregat, hak responden untuk berhenti kapan saja sebelum mengirim jawaban, serta penyimpanan data mentah yang hanya dapat diakses oleh peneliti dan dosen pembimbing dan akan dihapus setelah proses akademik selesai. Ketentuan akademik dan usia inklusi minimal 17 tahun tersebut telah dikomunikasikan secara lisan kepada dosen pembimbing dalam sesi bimbingan sebelum pengumpulan data dilaksanakan.
+    \item \emph{Aspek Kedewasaan Administratif dan Status Persetujuan Etik:} Berdasarkan Undang-Undang Republik Indonesia Nomor 24 Tahun 2013 tentang Perubahan atas Undang-Undang Nomor 23 Tahun 2006 tentang Administrasi Kependudukan \citep{uu2013adminduk}, batas usia 17 tahun menandai kepemilikan Kartu Tanda Penduduk (KTP) sebagai bukti kedewasaan administratif di Indonesia. Batas usia 17 tahun digunakan semata sebagai kriteria inklusi sampel dewasa muda, bukan pengganti persetujuan etik formal. \textbf{Secara transparan dicatat bahwa penelitian ini tidak melalui peninjauan komite etik institusional formal (\emph{Institutional Review Board} / IRB)}; sebagai gantinya, protokol pengumpulan data telah dikonsultasikan dan disetujui secara lisan oleh dosen pembimbing dalam sesi bimbingan, menggunakan pernyataan persetujuan sukarela eksplisit (\emph{informed consent} C0), menjamin anonimitas penuh tanpa pengumpulan PII (nama, alamat, surel, maupun nomor telepon), membatasi pelaporan secara agregat, menjamin hak mengundurkan diri sebelum pengiriman, dan membatasi akses data mentah hanya bagi peneliti dan pembimbing.
     \item \emph{Diskresi Keuangan Mandiri:} Pada usia 17 tahun ke atas (umumnya berada pada jenjang pendidikan akhir SMA atau mahasiswa perguruan tinggi), individu telah memiliki alokasi diskresi keuangan pribadi (uang saku mandiri atau penghasilan kerja paruh waktu) yang dapat dibelanjakan secara independen di gerai kasir minimarket.
     \item \emph{Kapasitas Kognitif:} Memastikan kematangan kognitif responden dalam memahami butir-butir pernyataan kuesioner ilmiah secara objektif dan bertanggung jawab.
   \end{itemize}
@@ -987,20 +985,20 @@ Penarikan sampel memakai teknik sampel bertujuan (\emph{purposive sampling}). Re
   \end{itemize}
   \item \textbf{Lolos \emph{Screening Question} pada Bagian Awal Kuesioner:}
   \begin{itemize}
-    \item \emph{Mekanisme Penyaringan Otomatis:} Untuk menjamin bahwa setiap responden memenuhi kriteria inklusi di atas, formulir Google Forms dilengkapi persetujuan (\emph{informed consent} C0) dan empat pertanyaan penyaring terpisah (\emph{screening questions} S1--S4) pada bagian awal. Responden yang menolak berpartisipasi atau menjawab tidak memenuhi syarat pada salah satu butir penyaring secara otomatis diarahkan ke halaman penutup tanpa mengisi butir Likert. Selanjutnya, pasca-ekspor data dari lembar tanggapan, peneliti menjalankan penyaringan deterministik otomatis (pemeriksaan kelengkapan 27 butir Likert, pengecekan duplikat, deteksi pola \emph{straight-lining}, pemeriksaan konsistensi silang S4--P4, serta audit klaster waktu pengisian).
+    \item \emph{Mekanisme Penyaringan Otomatis:} Untuk menjamin bahwa setiap responden memenuhi kriteria inklusi di atas, formulir Google Forms dilengkapi persetujuan (\emph{informed consent} C0) dan empat pertanyaan penyaring terpisah (\emph{screening questions} S1--S4) pada bagian awal. Responden yang menolak berpartisipasi atau menjawab tidak memenuhi syarat pada salah satu butir penyaring secara otomatis diarahkan ke halaman penutup tanpa mengisi butir Likert. Selanjutnya, pasca-ekspor data dari lembar tanggapan, peneliti menjalankan penyaringan deterministik standar (pemeriksaan kelengkapan 27 butir Likert, pengecekan duplikat, dan deteksi pola \emph{straight-lining}) serta audit kualitas data pasca-pengumpulan (termasuk pemeriksaan silang S4--P4 untuk uji sensitivitas dan audit pola waktu pengisian).
     \item \emph{Efisiensi Administratif:} Penyaringan dua lapis (alur formulir otomatis di depan dan audit skrip pasca-ekspor) mencegah masuknya responden di luar kriteria serta memastikan seluruh tahapan pembersihan data terdokumentasi secara transparan.
   \end{itemize}
 \end{enumerate}
 
 \subsubsection{Prosedur Distribusi Kuesioner: Pendekatan Gabungan Dua Jalur (Daring dan Luring)}
 
-Guna menjangkau segmen pembeli daring maupun pengunjung gerai komunitas di Jakarta Barat secara proporsional, pengumpulan data dilaksanakan melalui dua jalur distribusi yang seluruhnya menggunakan instrumen digital Google Forms yang sama (tanpa formulir kertas maupun verifikasi kartu identitas):
+Guna menjangkau segmen pembeli daring maupun pengunjung gerai komunitas di Jakarta Barat, pengumpulan data dilaksanakan melalui dua jalur distribusi yang seluruhnya menggunakan instrumen digital Google Forms yang sama (tanpa formulir kertas maupun verifikasi kartu identitas). Karena memakai penarikan sampel non-probabilitas, sebaran responden lintas jalur dan kecamatan tidak diklaim proporsional secara statistik terhadap struktur populasi:
 \begin{enumerate}
   \item \textbf{Jalur Daring Berbasis Komunitas Regional:} Tautan Google Forms disebarkan melalui kanal media sosial dan pesan instan komunitas Pok\'emon TCG Jabodetabek/Jakarta Barat (grup WhatsApp, Telegram, dan Discord) bagi anggota yang berdomisili, berkuliah, bekerja, atau aktif bertransaksi di Jakarta Barat. Pertanyaan penyaring S3 dan item profil P3--P3a memastikan keterkaitan responden dengan wilayah penelitian tetap terjaga tanpa mengumpulkan nama, surel, maupun data KTP.
   \item \textbf{Jalur Luring di Komunitas dan Sekitar Kampus/LGS:} Peneliti menyebarkan tautan dan kode QR Google Forms secara langsung di kawasan ekosistem Pok\'emon TCG Jakarta Barat (acara komunitas dan sekitar gerai LGS/ritel di Jakarta Barat) agar pengunjung dan pemain aktif dapat mengisi kuesioner secara mandiri pada perangkat masing-masing.
 \end{enumerate}
 
-Kombinasi kedua jalur ini selama periode 8--23 Desember 2026 mencapai target \textbf{minimal 111 responden} dan menghasilkan 341 baris entri mentah; melalui prosedur penyaringan standar diperoleh $N = 333$ sampel utama bersih, serta dilengkapi uji sensitivitas sub-sampel tanpa 30 kontradiksi S4--P4 ($N = 303$) pada Subbab 4.1.1 dan 4.5.5.
+Kombinasi kedua jalur ini selama periode 8--23 Desember 2026 melampaui target minimal 111 responden dan menghasilkan 341 baris entri mentah; melalui prosedur penyaringan standar diperoleh $N = 333$ sampel utama bersih (termasuk 30 respons \emph{internal pilot} di awal pengumpulan), serta dilengkapi uji sensitivitas sub-sampel tanpa 30 kontradiksi S4--P4 ($N = 303$) pada Subbab 4.1.1 dan 4.5.5. Penggabungan 30 respons uji coba awal ke dalam sampel utama ($N = 333$) dilakukan berdasarkan prosedur \emph{internal pilot design}: sepanjang dan sesudah uji coba $N = 30$, tidak ada satu pun perubahan pada redaksi butir, jangkar skala Likert, urutan pertanyaan, aturan penyaringan, maupun moda administrasi instrumen, sehingga kriteria inklusi dan pengukuran bersifat identik; selain itu, komposisi demografi serta stabilitas statistiknya dibandingkan dengan sampel non-pilot dilaporkan pada Bab IV.
 
 \subsubsection{Penentuan Ukuran Sampel}
 
@@ -1021,7 +1019,7 @@ Ukuran sampel minimum yang dipersyaratkan adalah 111 responden, dihitung dengan 
   \[ N \ge 104 + 7 = 111\text{ responden} \]
 \end{itemize}
 
-Hasil perhitungan Green (1991) di atas menetapkan syarat minimum 111 responden. Penelitian ini menetapkan batas minimum sampel bersih yang dapat dianalisis (\emph{usable and analyzable sample}) sebanyak \textbf{minimal 111 responden}, yang melampaui kebutuhan dasar estimasi serta tetap mencakup uji coba instrumen ($N = 30$) sebagai evaluasi awal di dalam sampel utama. Jumlah minimal 111 responden tersebut memenuhi kriteria \citet{green1991subjects} dan \citet{cohen1988statistical} untuk kekuatan uji (\emph{statistical power}) $\ge 0,80$ pada taraf nyata 5\% dengan asumsi efek sedang (\emph{medium effect size}, $f^2 = 0,15$). Pada realisasi lapangan setelah penyaringan akhir, diperoleh $N = 333$ sampel utama bersih (melampaui batas 111 sebanyak 222 responden), beserta sub-sampel sensitivitas $N = 303$ responden sebagaimana dirinci pada Bab IV.
+Hasil perhitungan aturan praktis (\emph{rule of thumb}) \citet{green1991subjects} di atas menetapkan ambang minimum 111 responden untuk regresi berganda dengan 7 prediktor pada kekuatan uji $\ge 0{,}80$, $\alpha = 0{,}05$, dan asumsi efek sedang ($f^2 = 0{,}15$). Perlu dicatat secara metodologis bahwa uji signifikansi efek interaksi moderasi ($\Delta R^2$) umumnya menuntut ukuran sampel lebih besar dibanding efek utama \citep{cohen1988statistical, aiken1991multiple}; oleh karena itu, ambang 111 ditetapkan sebagai batas bawah desain (\emph{minimum floor}), sedangkan pada realisasi lapangan diperoleh $N = 333$ sampel utama bersih (tiga kali lipat batas minimum 111), yang secara empiris menghasilkan kekuatan uji \emph{post-hoc} $> 99\%$ untuk blok interaksi yang teramati ($\Delta R^2 = 0{,}1049$; $f^2_{\text{inter}} = 0{,}3076$), disertai sub-sampel sensitivitas $N = 303$ responden pada Bab IV.
 
 \subsubsection{Justifikasi Komparatif Pemilihan Teknik Sampling}
 
@@ -1064,6 +1062,8 @@ Penelitian ini menguji hipotesis dengan prosedur regresi hirarkis \emph{Moderate
 
 Penyertaan $M^*$ pada Model 1 sebagai garis dasar aditif (\emph{additive baseline}) menjamin bahwa peningkatan koefisien determinasi (selisih $R^2$ Model 2 terhadap $R^2$ Model 1) murni mengukur kontribusi tambahan dari ketiga variabel interaksi moderasi. Koefisien $\beta_4$ ($M^*$ terhadap $Y$) pada Model 1 semata-mata merupakan kontrol garis dasar aditif agar selisih $R^2$ tidak tercampur efek langsung pemoderasi; $\beta_4$ tidak diuji sebagai hipotesis tersendiri dan tidak memiliki pasangan RM/Tujuan/H (hipotesis penelitian tetap 6: H1--H3 langsung, H4--H6 moderasi). Uraian kesenjangan penelitian pada latar belakang mengenai pengaruh langsung kontrol diri terhadap pembelian impulsif berfungsi sebagai justifikasi teoretis perlunya memasukkan $M^*$ sebagai garis dasar, bukan sebagai hipotesis tambahan.
 
+Sementara itu, variabel profil yang diukur dalam kuesioner (jenis kelamin P1, kelompok usia P2, frekuensi pembelian P4, dan kanal pembelian utama P5) diperlakukan sebagai deskriptor karakteristik sampel dan tidak dimasukkan ke dalam Model 1 dan Model 2 utama demi menjaga parsimoni serta mempertahankan kesesuaian dengan model konseptual H1--H6 tanpa penambahan prediktor yang tidak dihipotesiskan. Meski demikian, untuk memastikan bahwa estimasi koefisien MRA tidak bias akibat ketiadaan variabel kontrol sosiodemografis tersebut, model sensitivitas eksploratif yang menyertakan P1, P2, P4, dan P5 dilaporkan secara transparan pada Subbab 4.5.6.
+
 \subsection{Operasionalisasi Variabel}
 
 Operasionalisasi variabel penelitian disajikan secara rinci pada Tabel 3.2 (teks pernyataan lengkap dan keterangan asal-usul tiap butir tercantum pada Lampiran 1).
@@ -1093,17 +1093,24 @@ Operasionalisasi variabel penelitian disajikan secara rinci pada Tabel 3.2 (teks
 \midrule
 \textbf{\emph{Hedonic Motivation} ($X_1$)} & Dorongan berbelanja yang dipandu oleh pencarian kesenangan emosional, hiburan, dan sensasi petualangan \citep{arnold2003hedonic, babin1994work}. & 1. Rasa senang dan penasaran saat membuka kemasan (\emph{adventure shopping}).\newline 2. Pelepasan stres dan hiburan diri (\emph{gratification shopping}).\newline 3. Interaksi dan kebersamaan dengan rekan sehobi (\emph{social shopping}).\newline 4. Kesenangan berbelanja untuk dihadiahkan atau dinikmati bersama (\emph{role shopping}).\newline 5. Antusiasme mengikuti tren rilis dan pembaruan desain produk (\emph{idea shopping}).\newline(\citealp{arnold2003hedonic}) & Interval \\
 \midrule
-\textbf{\emph{Desire for Completeness} ($X_2$)} & Dorongan psikologis menuntaskan seluruh susunan rangkaian koleksi akibat ketegangan kognitif ketidaklengkapan \citep{belk1995collecting, gao2014completing, barasz2017pseudo}. & 1. Perasaan tidak nyaman melihat adanya celah kosong pada rangkaian koleksi.\newline 2. Ketidaktenangan pikiran saat mengetahui ada unit yang belum dimiliki dalam himpunan.\newline 3. Dorongan kuat untuk terus menambah unit demi melengkapi rangkaian koleksi.\newline 4. Kepuasan batin saat berhasil menuntaskan satu set lengkap.\newline 5. Peningkatan desakan berbelanja saat jumlah unit yang tersisa semakin sedikit.\newline(\citealp{barasz2017pseudo}; \citealp{gao2014completing}) & Interval \\
+\textbf{\emph{Desire for Completeness} ($X_2$)} & Dorongan motivasional yang dirasakan untuk melengkapi elemen suatu seri koleksi berbatas tanpa membedakan jalur \emph{single card} \citep{belk1995collecting, gao2014completing, barasz2017pseudo}. & 1. Perasaan tidak nyaman melihat adanya celah kosong pada rangkaian koleksi.\newline 2. Ketidaktenangan pikiran saat mengetahui ada unit yang belum dimiliki dalam himpunan.\newline 3. Dorongan kuat untuk terus menambah unit demi melengkapi rangkaian koleksi.\newline 4. Kepuasan batin saat berhasil menuntaskan satu set lengkap.\newline 5. Peningkatan desakan berbelanja saat jumlah unit yang tersisa semakin sedikit.\newline(Butir 1--4 diadaptasi dari \citealp{barasz2017pseudo}; \citealp{gao2014completing}; butir 5 disusun peneliti dengan dukungan konseptual \citealp{barasz2017pseudo, zeigarnik1927behalten}) & Interval \\
 \midrule
-\textbf{\emph{Speculative Motive} ($X_3$)} & Ekspektasi memperoleh keuntungan finansial di masa depan melalui apresiasi kenaikan harga aset di pasar sekunder \citep{shiller2000irrational, colline2024biases, aryadi2024personal}. & 1. Ekspektasi memperoleh unit langka bernilai jual tinggi di masa depan.\newline 2. Penilaian kelayakan biaya pembelian dibanding potensi keuntungan di masa depan.\newline 3. Pandangan terhadap produk sebagai aset alternatif yang nilainya dapat terapresiasi.\newline 4. Persepsi tingginya likuiditas dan kemudahan penjualan kembali di pasar sekunder.\newline 5. Ketertarikan pada kartu bersertifikasi resmi untuk meningkatkan harga jual kembali.\newline(Dikembangkan kontekstual berlandaskan \citealp{colline2024biases} dan \citealp{aryadi2024personal}; lihat Lampiran 1) & Interval \\
+\textbf{\emph{Speculative Motive} ($X_3$)} & Ekspektasi memperoleh keuntungan finansial di masa depan melalui apresiasi harga atau arbitrase \emph{grading} di pasar sekunder \citep{keynes1936general, shiller2000irrational, baur2018bitcoin, colline2024biases, aryadi2024personal}. & 1. Ekspektasi memperoleh kartu langka bernilai jual tinggi di masa depan.\newline 2. Penilaian kelayakan harga \emph{pack} dibanding potensi keuntungan sekunder.\newline 3. Pandangan terhadap kartu sebagai aset alternatif yang dapat terapresiasi.\newline 4. Persepsi likuiditas dan kemudahan jual kembali di pasar sekunder.\newline 5. Ketertarikan pada kartu bergradasi (\emph{PSA 10}) untuk premi harga.\newline(Dikembangkan peneliti berbasis \citealp{keynes1936general, shiller2000irrational, baur2018bitcoin, colline2024biases, aryadi2024personal}; lihat Lampiran 1B) & Interval \\
 \midrule
 \textbf{\emph{Self-Control} ($M$)} & Kapasitas pengendalian diri individu untuk menolak godaan belanja impulsif, menunda kepuasan sesaat, dan menaati batas rencana anggaran \citep{tangney2004high, baumeister2002yield, apidana2022peran, lienardy2026role}. & 1. Kemampuan menolak godaan berbelanja di luar rencana anggaran belanja.\newline 2. Kebiasaan mempertimbangkan konsekuensi keuangan sebelum bertransaksi.\newline 3. Disiplin diri untuk menahan dorongan belanja spontan saat melihat barang menarik.\newline 4. Kemampuan menunda kesenangan belanja saat ini demi tujuan jangka panjang.\newline 5. Kemampuan menahan diri agar tidak mudah terpengaruh oleh suasana di toko.\newline 6. Konsistensi dalam mematuhi batasan anggaran pengeluaran yang telah ditetapkan.\newline(Diadaptasi dari \citealp{tangney2004high}) & Interval \\
 \end{longtable}
 \vspace{-0.3cm}
 \begin{flushleft}
-  \footnotesize\textit{Sumber: Operasionalisasi peneliti berdasarkan rujukan skala tercantum; status adopsi/pengembangan tiap butir dirinci pada Lampiran 1.}
+  \footnotesize\textit{Sumber: Operasionalisasi peneliti berdasarkan rujukan skala tercantum; pemetaan lengkap butir--konstruk dan status asal-usul tercantum pada Lampiran 1B.}
 \end{flushleft}
 \endgroup
+
+\noindent\textbf{Keterbukaan Pengukuran: Tumpang-Tindih Semantik $Y$--$M$ dan Pengembangan Skala $X_3$.}
+Dua catatan metodologis mengenai konstruksi instrumen perlu dinyatakan secara terbuka sejak tahap perancangan:
+\begin{enumerate}
+  \item \textbf{Tumpang-Tindih Semantik Domain Belanja pada Butir $M$ dan $Y$:} Skala asli \emph{Brief Self-Control Scale} \citep{tangney2004high} mengukur kendali diri umum sebagai sifat personal lintas situasi, tetapi dalam adaptasi kontekstual belanja kartu pada penelitian ini, sejumlah butir $M$ secara eksplisit menyinggung disiplin anggaran dan penahanan dorongan belanja spontan (khususnya pasangan $Y_2$ vs.\ $M_2$ terkait pengabaian versus pertimbangan dampak keuangan, $Y_6$ vs.\ $M_3$ terkait kesulitan versus kemampuan menahan dorongan membeli, serta butir anggaran $M_1$, $M_4$, dan $M_6$). Akibatnya, secara semantik butir $M$ memiliki kedekatan domain perilaku dengan kebalikan $Y$ (\emph{Impulsive Buying}), yang berpotensi memengaruhi korelasi terbalik ($r_{Y,M}$) dan muatan silang antar-faktor. Tingkat keterpisahan empiris kedua konstruk ini diuji melalui analisis faktor eksploratori (EFA) 5 faktor, AVE/Fornell-Larcker, dan HTMT pada Subbab 4.3.1 serta dicatat sebagai keterbatasan pengukuran pada Bab V.
+  \item \textbf{Proses Penyusunan Skala $X_3$ (\emph{Speculative Motive}) dan Batasan Validitas Isi:} Karena belum tersedia instrumen baku berbahasa Indonesia yang secara khusus mengukur motif spekulasi kartu koleksi dengan mekanisme \emph{grading arbitrage}, lima butir $X_3$ ($X_{3.1}$--$X_{3.5}$) disusun sendiri oleh peneliti melalui sintesis konsep spekulasi dan aset non-konvensional \citep{keynes1936general, shiller2000irrational, baur2018bitcoin, colline2024biases, aryadi2024personal}. Dalam konsultasi bimbingan pra-lapangan melalui WhatsApp pada 17 November 2026, dosen pembimbing meninjau draf kuesioner (menanyakan pemetaan rujukan \citealp{colline2024biases} pada $X_3$, meminta penambahan opsi \emph{marketplace} pada P5, serta memperjelas redaksi komuter pada S3) dan memberikan persetujuan bersyarat untuk disebarkan setelah perbaikan formulir tersebut. \textbf{Secara jujur dinyatakan bahwa $X_3$ tidak melalui validasi pengembangan skala formal: tidak dilakukan panel ahli \emph{Content Validity Index} (CVI) maupun \emph{cognitive interview} terstruktur.} Nilai \emph{Cronbach's Alpha} pada uji coba ($0{,}9255$; $N = 30$) dan sampel utama ($0{,}8994$; $N = 333$) hanya mencerminkan konsistensi internal antarbutir dan \textbf{bukan} bukti validitas isi maupun validitas konstruk; keterbatasan validitas isi formal ini dicatat secara terbuka pada Subbab 4.6.7, Bab V, dan Lampiran 1B.
+\end{enumerate}
 
 \subsection{Metode Analisis Data}
 
@@ -1154,7 +1161,7 @@ Tahapan pelaksanaan penelitian ini dari awal perumusan gagasan hingga penarikan 
 
   % Kolom Kiri: Tahap Persiapan & Pengembangan
   \node (step1) [process] {\textbf{1. Identifikasi Fenomena \& Masalah}\\Pemetaan antrean rilis kartu fisik, kemasan acak (\emph{booster pack}), perbedaan harga lelang, dan sertifikasi kondisi kartu (\emph{grading} PSA).};
-  \node (step2) [process, below=of step1] {\textbf{2. Studi Kepustakaan \& Pemetaan Teori}\\Kajian \emph{Behavioral Finance}, Teori S-O-R, \emph{Collection-Goal Tipping Point Effect}, \& \emph{Self-Control}.};
+  \node (step2) [process, below=of step1] {\textbf{2. Studi Kepustakaan \& Pemetaan Teori}\\Kajian \emph{Behavioral Finance}, Teori S-O-R, \emph{Goal Adoption \& Pseudo-Set Framing}, \& \emph{Self-Control}.};
   \node (step3) [process, below=of step2] {\textbf{3. Perumusan Model \& Hipotesis}\\Pengembangan kerangka konseptual (H1--H3 efek utama; H4--H6 efek moderasi netral).};
   \node (step4) [process, below=of step3] {\textbf{4. Perancangan Instrumen Kuesioner}\\Operasionalisasi variabel $Y, X_1, X_2, X_3, M$ berbasis skala Likert 5 poin teruji.};
   \node (step5) [process, below=of step4] {\textbf{5. Uji Coba Instrumen (\emph{Pilot Test})}\\Evaluasi awal 30 respons pertama (seluruh 27 butir valid dan reliabel).};
@@ -1199,32 +1206,32 @@ Tahapan pelaksanaan penelitian ini dari awal perumusan gagasan hingga penarikan 
 
 \subsection{Jadwal Pelaksanaan Penelitian}
 
-Pelaksanaan seluruh tahapan kegiatan penelitian berlangsung selama 6 (enam) bulan kalender, sebagaimana dirangkum pada Tabel 3.3:
+Pelaksanaan seluruh tahapan kegiatan penelitian berlangsung selama enam bulan kalender dari Juli hingga Desember 2026 (pengumpulan data lapangan pada 8--23 Desember 2026), sebagaimana dirangkum pada Tabel 3.3:
 
 \begin{table}[H]
 \centering
-\caption{Jadwal Pelaksanaan Kegiatan Penelitian (Tahun 2026)}
+\caption{Jadwal Pelaksanaan Kegiatan Penelitian (Juli--Desember 2026)}
 \label{tab:jadwal_penelitian}
 \begin{tabularx}{\textwidth}{c X cccccc}
 \toprule
-\multirow{2}{*}{\textbf{No}} & \multirow{2}{*}{\textbf{Tahapan Kegiatan Penelitian}} & \multicolumn{6}{c}{\textbf{Bulan Pelaksanaan}} \\
+\multirow{2}{*}{\textbf{No}} & \multirow{2}{*}{\textbf{Tahapan Kegiatan Penelitian}} & \multicolumn{6}{c}{\textbf{Bulan Pelaksanaan (2026)}} \\
 \cmidrule(lr){3-8}
-& & \textbf{B1} & \textbf{B2} & \textbf{B3} & \textbf{B4} & \textbf{B5} & \textbf{B6} \\
+& & \textbf{Jul} & \textbf{Agu} & \textbf{Sep} & \textbf{Okt} & \textbf{Nov} & \textbf{Des} \\
 \midrule
 1 & Identifikasi fenomena pasar dan perumusan topik & $\bullet$ & & & & & \\
 2 & Studi kepustakaan dan telaah jurnal ilmiah & $\bullet$ & $\bullet$ & & & & \\
 3 & Penyusunan naskah proposal penelitian (Bab I--III) & & $\bullet$ & $\bullet$ & & & \\
-4 & Bimbingan intensif dan revisi naskah penelitian & & $\bullet$ & $\bullet$ & & & \\
-5 & Pelaksanaan Seminar Proposal Skripsi & & & $\bullet$ & & & \\
-6 & Uji coba instrumen kuesioner (\emph{pilot test} $n=30$) & & & & $\bullet$ & & \\
-7 & Pengumpulan data lapangan survei utama ($N = 333$) & & & & $\bullet$ & $\bullet$ & \\
-8 & Tabulasi data dan pengolahan statistik (OLS, HC3, WLS) & & & & & $\bullet$ & \\
-9 & Penyusunan laporan Bab IV (Analisis) dan Bab V (Penutup) & & & & & $\bullet$ & $\bullet$ \\
-10 & Ujian Sidang Tugas Akhir dan Komprehensif & & & & & & $\bullet$ \\
+4 & Bimbingan intensif dan revisi naskah penelitian & & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+5 & Pelaksanaan Seminar Proposal Skripsi & & & & $\bullet$ & & \\
+6 & Uji coba instrumen kuesioner (\emph{pilot test} $N = 30$) & & & & & & $\bullet$ \\
+7 & Pengumpulan data lapangan survei utama ($N = 333$) & & & & & & $\bullet$ \\
+8 & Tabulasi data dan pengolahan statistik (OLS, HC3, WLS) & & & & & & $\bullet$ \\
+9 & Penyusunan laporan Bab IV (Analisis) dan Bab V (Penutup) & & & & & & $\bullet$ \\
+10 & Ujian Sidang Tugas Akhir dan Komprehensif (akhir Desember 2026 / pasca-revisi) & & & & & & $\bullet$ \\
 \bottomrule
 \end{tabularx}
 \begin{flushleft}
-  \footnotesize\textit{Keterangan: B1 = Bulan ke-1; B2 = Bulan ke-2; B3 = Bulan ke-3; B4 = Bulan ke-4; B5 = Bulan ke-5; B6 = Bulan ke-6 tahun akademik 2026.}
+  \footnotesize\textit{Keterangan: Kolom Jul--Des merujuk pada bulan kalender Juli sampai Desember 2026; pengumpulan data survei (\emph{pilot} $N=30$ dan sampel utama $N=333$) berlangsung pada 8--23 Desember 2026.}
 \end{flushleft}
 \end{table}
 
@@ -1250,7 +1257,7 @@ Pengumpulan data penelitian berlangsung pada 8 hingga 23 Desember 2026 melalui G
 
 Penyaringan standar mensyaratkan setiap baris (1) menyatakan persetujuan partisipasi (\emph{informed consent} C0), (2) lolos kriteria S1--S4 (warga negara Indonesia, usia minimal 17 tahun, memiliki keterkaitan dengan Jakarta Barat, dan pernah membeli \emph{booster pack} resmi dalam 6--12 bulan terakhir), serta (3) melengkapi seluruh 27 butir Likert. Seluruh 341 baris respons menyatakan persetujuan partisipasi (C0), sedangkan 8 baris tidak lolos kriteria penyaringan standar: 7 baris memilih opsi S4 ``Lebih dari 12 bulan lalu atau belum pernah'' yang di luar kriteria, dan 1 baris memilih S3 ``Tidak memiliki keterkaitan'' dengan S4 kosong; kedelapan baris tersebut tidak mengisi salah satu pun dari 27 butir Likert. Penyaringan tersebut menghasilkan sampel penelitian utama yang bersih sebanyak $N = 333$ responden dengan kelengkapan 27 butir Likert serta kolom profil P1--P5 sebesar 100\% (seluruh isian P3a juga terisi lengkap tanpa baris kosong), nol baris duplikat, dan nol indikasi pola pengisian seragam (\emph{straight-lining}). Tidak ada imputasi data; 8 baris yang gagal penyaringan diarsipkan apa adanya. Sebanyak 30 baris layak awal digunakan untuk evaluasi uji coba terbatas (\emph{pilot test}) dan tetap dipertahankan di dalam sampel utama $N = 333$. Jumlah $N = 333$ melampaui ambang batas minimum 111 responden menurut \citet{green1991subjects} sebesar 222 responden.
 
-Pemeriksaan silang antara pertanyaan penyaring S4 (pembelian dalam rentang 6 bulan terakhir atau 6--12 bulan terakhir) dan item profil P4 (frekuensi pembelian 6 bulan terakhir) menemukan 30 baris pada sampel utama yang memilih ``Dalam 6 bulan terakhir'' pada S4 tetapi memilih ``0 kali'' pada P4. Untuk menjaga transparansi metodologis, 30 baris tersebut tetap dipertahankan dalam analisis utama $N = 333$ karena kriteria inklusi minimal 1 kali dalam 12 bulan terakhir tetap sah, sekaligus diuji ulang tanpa ke-30 baris tersebut pada sub-sampel sensitivitas $N = 303$ responden. Selain itu, seluruh urutan waktu (\emph{timestamp}) dari baris pertama hingga baris ke-341 berjalan berurutan menaik dari 8 hingga 23 Desember 2026 tanpa loncatan waktu mundur. Alur penyaringan sampel dirangkum pada Tabel 4.1.
+Selanjutnya, pada tahap audit kualitas data pasca-pengumpulan (bukan sebagai aturan eksklusi pra-pengumpulan yang ditetapkan sebelumnya), pemeriksaan silang antara pertanyaan penyaring S4 (pembelian dalam rentang 6 bulan terakhir atau 6--12 bulan terakhir) dan item profil P4 (frekuensi pembelian 6 bulan terakhir) menemukan 30 baris pada sampel utama yang memilih ``Dalam 6 bulan terakhir'' pada S4 sekaligus memilih ``0 kali'' pada P4. Penyebab pasti ketidaksesuaian pada ke-30 baris tersebut tidak dapat dipastikan secara retrospektif, namun kemungkinan mencakup perbedaan ingatan rentang waktu (\emph{recall}) atau perbedaan penafsiran antara keterpaparan pembukaan \emph{booster pack} (misalnya melalui pemberian atau patungan komunitas) dan transaksi pembelian langsung. Karena kriteria inklusi formal pada S4 (minimal satu kali dalam 12 bulan terakhir) tetap terpenuhi dan pengecekan ini muncul pada audit kualitas data pasca-pengumpulan, ke-30 baris tersebut tetap dipertahankan dalam sampel utama $N = 333$, kemudian dievaluasi secara pasca-ekspor melalui sub-sampel sensitivitas $N = 303$ tanpa ke-30 baris tersebut (Tabel 4.18 pada Subbab 4.5.5 serta Lampiran 3C) guna memastikan stabilitas seluruh estimasi. Selain itu, seluruh urutan waktu (\emph{timestamp}) dari baris pertama hingga baris ke-341 berjalan berurutan menaik dari 8 hingga 23 Desember 2026 tanpa loncatan waktu mundur. Alur penyaringan sampel dirangkum pada Tabel 4.1.
 
 \begin{table}[H]
 \centering
@@ -1428,7 +1435,7 @@ Berdasarkan skor komposit rata-rata tiap konstruk pada Tabel 4.4, variabel \emph
 
 \subsubsection{Uji Coba Terbatas (\emph{Pilot Test})}
 
-Pengujian validitas awal dilakukan pada 30 responden layak pertama ($df = 28$; $\alpha = 5\%$ dua sisi) dengan nilai ambang $r_{\text{tabel}} = 0{,}3610$. Hasil perhitungan pada Tabel 4.5 menunjukkan bahwa seluruh 27 butir pernyataan memiliki korelasi item-total Pearson ($r_{\text{hitung}}$) jauh di atas 0,3610, berkisar dari 0,7969 (Y4) hingga 0,9218 (X1\_1). Pada indeks korelasi \emph{corrected item-total}, seluruh 27 butir juga jauh melampaui ambang batas konvensional 0,30 maupun $r_{\text{tabel}} = 0{,}3610$, berkisar antara 0,7016 (X3\_2) hingga 0,8680 (X1\_1), termasuk butir M2 yang mencatat $r_{\text{hitung}} = 0{,}8999$ dengan \emph{corrected item-total} sebesar 0,8506. Dengan demikian, seluruh 27 indikator dinyatakan valid sejak tahap uji coba terbatas.
+Pengujian validitas awal dilakukan pada 30 responden layak pertama ($df = 28$; $\alpha = 5\%$ dua sisi) dengan nilai ambang $r_{\text{tabel}} = 0{,}3610$. Hasil perhitungan pada Tabel 4.5 menunjukkan bahwa seluruh 27 butir pernyataan memiliki korelasi item-total Pearson ($r_{\text{hitung}}$) jauh di atas 0,3610, berkisar dari 0,7969 (Y4) hingga 0,9218 (X1\_1). Pada indeks korelasi \emph{corrected item-total}, seluruh 27 butir juga jauh melampaui ambang batas konvensional 0,30 maupun $r_{\text{tabel}} = 0{,}3610$, berkisar antara 0,7016 (X3\_2) hingga 0,8680 (X1\_1), termasuk butir M2 yang mencatat $r_{\text{hitung}} = 0{,}8999$ dengan \emph{corrected item-total} sebesar 0,8506. Selain itu, skor komposit uji coba ($N = 30$: rerata $Y = 3{,}4556$, $X_1 = 3{,}2600$, $X_2 = 3{,}0533$, $X_3 = 3{,}4400$, $M = 2{,}6889$; $\alpha = 0{,}9129\text{--}0{,}9306$) selaras dengan sampel utama ($N = 333$: $\alpha = 0{,}8994\text{--}0{,}9329$). Dengan demikian, seluruh 27 indikator dinyatakan valid dan stabil sejak tahap uji coba terbatas.
 
 \begingroup
 \singlespacing
@@ -1580,9 +1587,9 @@ Uji reliabilitas konsistensi internal menggunakan koefisien \emph{Cronbach's Alp
 
 Mengingat konstruk \emph{Impulsive Buying} ($Y$) dan \emph{Self-Control} ($M$) sama-sama diukur dalam instrumen laporan diri pada perilaku belanja, dilakukan evaluasi validitas konvergen (\emph{Average Variance Extracted} / AVE), validitas diskriminan (kriteria Fornell-Larcker dan rasio HTMT), \emph{Exploratory Factor Analysis} (EFA) lima faktor dengan rotasi Varimax, serta uji faktor tunggal Harman untuk memeriksa risiko \emph{Common Method Bias} (CMB).
 
-Berdasarkan Tabel 4.8, kelima konstruk memiliki AVE di atas 0,50 (berkisar 0,7132 untuk $X_3$ hingga 0,7494 untuk $Y$) dengan akar kuadrat AVE ($\sqrt{\text{AVE}}$) minimum sebesar 0,8445, jauh melampaui korelasi Pearson antarkonstruk absolut tertinggi ($\max |r| = 0{,}5547$ antara $Y$ dan $X_1$). Nilai rasio HTMT antarkonstruk seluruhnya berada jauh di bawah ambang konservatif 0,85 ($\text{HTMT}_{\text{maks}} = 0{,}5995$ pada pasangan $Y$--$X_1$). Secara khusus, korelasi antara $Y$ dan $M$ bernilai negatif moderat sesuai arah teoretis ($r = -0{,}5422$; $\text{HTMT} = 0{,}5844 < 0{,}85$), namun tetap berada jauh di bawah nilai $\sqrt{\text{AVE}}$ masing-masing ($0{,}8657$ dan $0{,}8483$), sehingga validitas diskriminan antara \emph{Impulsive Buying} dan \emph{Self-Control} terpenuhi secara memadai.
+Berdasarkan Tabel 4.8, kelima konstruk memiliki AVE di atas 0,50 (berkisar 0,7132 untuk $X_3$ hingga 0,7494 untuk $Y$; dihitung melalui rumus $\text{AVE} = \frac{1}{k}\sum \lambda_i^2$ dari muatan komponen utama pertama per konstruk pada matriks korelasi butir masing-masing) dengan akar kuadrat AVE ($\sqrt{\text{AVE}}$) minimum sebesar 0,8445, jauh melampaui korelasi Pearson antarkonstruk absolut tertinggi ($\max |r| = 0{,}5547$ antara $Y$ dan $X_1$). Nilai rasio HTMT antarkonstruk (rasio rata-rata korelasi mutlak antarbutir lintas konstruk terhadap rata-rata geometrik korelasi mutlak antarbutir intrakonstruk) seluruhnya berada di bawah ambang konservatif 0,85 \citep{hair2019multivariate} ($\text{HTMT}_{\text{maks}} = 0{,}5995$ pada pasangan $Y$--$X_1$). Secara khusus, karena butir adaptasi $M$ secara semantik menyentuh domain disiplin belanja yang berlawanan langsung dengan $Y$ (terutama pasangan $Y_2$ vs.\ $M_2$ mengenai pertimbangan dampak keuangan dan $Y_6$ vs.\ $M_3$ mengenai kemampuan menahan dorongan membeli, di samping $M_1$, $M_4$, dan $M_6$), korelasi antara $Y$ dan $M$ bernilai negatif cukup erat ($r = -0{,}5422$; $\text{HTMT} = 0{,}5844$). Meski keterpisahan empiris tetap memadai karena $\text{HTMT}_{\text{maks}} = 0{,}5995 < 0{,}85$ dan korelasi $|r|$ masih jauh di bawah $\sqrt{\text{AVE}}$ masing-masing ($0{,}8657$ dan $0{,}8483$), tumpang-tindih domain semantik $Y$--$M$ tetap dicatat sebagai catatan pengukuran penting.
 
-Hasil EFA lima faktor (rotasi Varimax) menghasilkan struktur lima faktor yang bersih dengan total varians terekstraksi sebesar 73,85\%; seluruh 27 butir memuat kuat pada faktor konseptual masing-masing ($0{,}7376\text{--}0{,}8658$) dan muatan silang (\emph{cross-loading}) absolut tertinggi hanya 0,3017 ($Y$ maks silang 0,3017; $M$ maks silang 0,2751). Selain itu, uji faktor tunggal Harman menghasilkan varians faktor tunggal sebesar 32,25\% pada PCA dan 30,08\% pada PAF (di bawah ambang 50\%), sehingga varians metode bersama tidak mendominasi temuan survei.
+Uji kelayakan analisis faktor menunjukkan nilai \emph{Kaiser-Meyer-Olkin Measure of Sampling Adequacy} ($\text{KMO} = 0{,}9273$) dan uji sferisitas Bartlett yang sangat signifikan ($\chi^2 = 6403{,}61$; $df = 351$; $p < 0{,}001$). Ekstraksi faktor menghasilkan tepat lima komponen dengan \emph{eigenvalue} $> 1{,}0$ (masing-masing 8,7064; 3,5898; 3,3253; 3,1078; dan 1,2097; komponen keenam turun tajam menjadi 0,4958). Hasil EFA lima faktor (PCA dengan rotasi Varimax) menghasilkan struktur lima faktor yang bersih dengan total varians terekstraksi sebesar 73,85\%; seluruh 27 butir memuat kuat pada faktor konseptual masing-masing ($0{,}7376\text{--}0{,}8658$) dengan muatan silang absolut tertinggi sebesar 0,3017 ($Y_5$ ke faktor $M = -0{,}3017$; $M_4$ ke faktor $Y = -0{,}2751$; matriks lengkap 27 butir tersedia pada Lampiran 3). Sementara itu, uji faktor tunggal Harman menghasilkan varians faktor tunggal sebesar 32,25\% pada PCA dan 30,08\% pada PAF ($< 50\%$); kendati uji faktor tunggal Harman hanya merupakan diagnostik awal yang tidak sepenuhnya menyingkirkan kemungkinan varians metode bersama, kejelasan struktur lima faktor EFA dan HTMT $< 0{,}85$ menunjukkan bahwa bias metode tidak mengaburkan keterpisahan kelima konstruk.
 
 \begin{table}[H]
 \centering
@@ -1601,7 +1608,7 @@ $M$ \emph{Self-Control} (0,7196) & $-$0,5422 & $-$0,2075 & $-$0,1632 & $-$0,1524
 \bottomrule
 \end{tabular}
 \begin{flushleft}
-  \footnotesize\textit{Catatan: Nilai diagonal cetak tebal adalah $\sqrt{\text{AVE}}$; segitiga bawah adalah korelasi Pearson antarvariabel ($r$); segitiga atas adalah rasio HTMT ($\text{maks} = 0{,}5995 < 0{,}85$). EFA 5 faktor Varimax = 73,85\% varians (muatan utama 0,7376--0,8658; muatan silang maks 0,3017). Uji Harman CMB: PCA = 32,25\%, PAF = 30,08\% ($<$ 50\%). Sumber: Data primer diolah peneliti (2026).}
+  \footnotesize\textit{Catatan: Nilai diagonal cetak tebal adalah $\sqrt{\text{AVE}}$; segitiga bawah adalah korelasi Pearson antarvariabel ($r$); segitiga atas adalah rasio HTMT ($\text{maks} = 0{,}5995 < 0{,}85$). $\text{KMO} = 0{,}9273$; Bartlett $\chi^2 = 6403{,}61$ ($df = 351$; $p < 0{,}001$). EFA 5 faktor Varimax = 73,85\% varians (muatan utama 0,7376--0,8658; muatan silang maks 0,3017; rincian 27 butir pada Lampiran 3). Uji Harman CMB: PCA = 32,25\%, PAF = 30,08\% ($<$ 50\%). Sumber: Data primer diolah peneliti (2026).}
 \end{flushleft}
 \end{table}
 
@@ -1661,9 +1668,9 @@ Model 2 (Interaksi Penuh) & $X_3^* \cdot M^*$ & 0,9324 & 1,0726 & Lolos \\
 
 \subsubsection{Uji Heteroskedastisitas dan Linearitas}
 
-Pengujian heteroskedastisitas pada residual Model 2 menggunakan uji Glejser 4 prediktor, uji Glejser 7 prediktor, dan uji Breusch-Pagan. Sesuai ringkasan Tabel 4.11, seluruh pengujian menunjukkan varians residual bersifat homoskedastis: uji Glejser 4 prediktor menghasilkan $F(4, 328) = 0{,}8358$ ($p = 0{,}503$), uji Glejser 7 prediktor Model 2 menghasilkan $F(7, 325) = 0{,}6477$ ($p = 0{,}716$, dengan seluruh nilai $p$ individual berkisar antara 0,259 hingga 0,935), dan uji Breusch-Pagan menghasilkan $LM = 5{,}0316$ ($df = 7$; $p = 0{,}656$). Dengan demikian, tidak terdeteksi gejala heteroskedastisitas pada model penelitian. Meski asumsi homoskedastisitas terpenuhi, \emph{standard error} robust HC3 dan estimasi pembanding \emph{Weighted Least Squares} (WLS) tetap disajikan pada Subbab 4.5 sebagai uji ketahanan konfirmatif \citep{hayes2018introduction}.
+Pengujian heteroskedastisitas pada residual Model 2 ($e_{\text{M2}}$) menggunakan uji Glejser 4 prediktor ($|e_{\text{M2}}|$ diregresikan pada $X_1^*, X_2^*, X_3^*, M^*$), uji Glejser 7 prediktor ($|e_{\text{M2}}|$ diregresikan pada seluruh tujuh prediktor Model 2), dan uji Breusch-Pagan ($e_{\text{M2}}^2$ diregresikan pada tujuh prediktor Model 2). Sesuai ringkasan Tabel 4.11, seluruh pengujian menunjukkan varians residual bersifat homoskedastis: uji Glejser 4 prediktor menghasilkan $F(4, 328) = 0{,}8358$ ($p = 0{,}503$), uji Glejser 7 prediktor Model 2 menghasilkan $F(7, 325) = 0{,}6477$ ($p = 0{,}716$, dengan seluruh nilai $p$ individual berkisar antara 0,259 hingga 0,935), dan uji Breusch-Pagan menghasilkan $LM = 5{,}0316$ ($df = 7$; $p = 0{,}656$). Dengan demikian, tidak terdeteksi gejala heteroskedastisitas pada model penelitian. Meski asumsi homoskedastisitas terpenuhi, \emph{standard error} robust HC3 dan estimasi pembanding \emph{Weighted Least Squares} (WLS) tetap disajikan pada Subbab 4.5 sebagai uji ketahanan konfirmatif \citep{hayes2018introduction}.
 
-Untuk memeriksa asumsi linearitas, dilakukan pengujian blok suku kuadratik pada masing-masing model serta uji Ramsey RESET. Hasil uji blok suku kuadratik tidak menunjukkan kelengkungan kuadratik yang signifikan baik pada Model 1 ($F(4, 324) = 1{,}2413$; $p = 0{,}293$) maupun Model 2 ($F(4, 321) = 1{,}3935$; $p = 0{,}236$; keempat suku kuadratik individual masing-masing mencatat $p \ge 0{,}085$). Namun demikian, uji Ramsey RESET bernilai signifikan pada Model 1 ($F(1, 327) = 31{,}3602$; $p < 0{,}001$) dan Model 2 ($F(1, 324) = 25{,}4687$; $p < 0{,}001$), yang mengindikasikan sensitivitas terhadap bentuk fungsional non-polinomial tingkat tinggi. Temuan tersebut ditindaklanjuti dengan uji ketahanan spesifikasi kuadratik penuh pada Subbab 4.5.5 serta dicatat sebagai keterbatasan bentuk fungsional. Sesuai kaidah analisis data survei \emph{cross-sectional} \citep{ghozali2018aplikasi}, pengujian korelasi serial residual antarwaktu tidak digunakan karena data dikumpulkan pada satu titik waktu, bukan data runtun waktu.
+Untuk memeriksa asumsi linearitas dan kesesuaian bentuk fungsional, dilakukan pengujian blok suku kuadratik serta uji Ramsey RESET. Hasil uji blok suku kuadratik tidak menunjukkan kelengkungan kuadratik yang signifikan baik pada Model 1 ($F(4, 324) = 1{,}2413$; $p = 0{,}293$) maupun Model 2 ($F(4, 321) = 1{,}3935$; $p = 0{,}236$; keempat suku kuadratik individual mencatat $p \ge 0{,}085$). Namun demikian, uji Ramsey RESET (berbasis tambahan pangkat polinomial nilai prediksi pada $\text{power} = 2$ maupun $\text{power} = 3$) bernilai signifikan baik pada Model 1 ($\text{power} = 2$: $F(1, 327) = 31{,}3602$; $p < 0{,}001$) maupun Model 2 ($\text{power} = 2$: $F(1, 324) = 25{,}4687$; $p < 0{,}001$; serta $\text{power} = 3$: $F(2, 323) = 13{,}4450$; $p < 0{,}001$). Pemeriksaan rerata residual menurut kuartil nilai prediksi Model 2 memperlihatkan pola deviasi di wilayah tengah ($Q_1 = -0{,}0775$; $Q_2 = -0{,}0226$; $Q_3 = +0{,}0937$; $Q_4 = +0{,}0073$), dan penyertaan variabel kontrol terukur pada Subbab 4.5.6 juga tidak menghilangkan signifikansi RESET ($F(1, 317) = 20{,}7131$; $p < 0{,}001$). Signifikansi uji Ramsey RESET mengindikasikan kemungkinan salah spesifikasi bentuk fungsional pada model linear, yaitu bahwa bentuk fungsi model mungkin belum memadai dan terdapat kemungkinan variabel lain yang relevan secara teori yang belum tercakup. \textbf{Secara metodologis ditegaskan bahwa blok suku kuadratik yang tidak signifikan ($p = 0{,}236$), galat baku robust HC3, maupun pembobotan WLS tidak menghilangkan sinyal salah spesifikasi dari Ramsey RESET tersebut.} Oleh karena itu, model MRA linear dalam penelitian ini ditafsirkan sebagai aproksimasi orde pertama atas struktur interaksi linier, sedangkan keterbatasan bentuk fungsi dan kemungkinan variabel lain yang relevan secara teori dicatat secara eksplisit pada Subbab 4.6.7 dan Bab V. Sesuai kaidah analisis data survei \emph{cross-sectional} \citep{ghozali2018aplikasi}, pengujian korelasi serial residual antarwaktu tidak digunakan karena data dikumpulkan pada satu titik waktu, bukan data runtun waktu.
 
 \begin{table}[H]
 \centering
@@ -1679,8 +1686,8 @@ Heteroskedastisitas & Breusch-Pagan ($df = 7$) & $LM = 5{,}0316$ & 0,656 & Homos
 \midrule
 Linearitas Kuadratik & Blok kuadratik Model 1 & $F(4, 324) = 1{,}2413$ & 0,293 & Tidak ada efek kuadratik signifikan \\
 Linearitas Kuadratik & Blok kuadratik Model 2 & $F(4, 321) = 1{,}3935$ & 0,236 & Tidak ada efek kuadratik signifikan \\
-Bentuk Fungsional & Ramsey RESET Model 1 & $F(1, 327) = 31{,}3602$ & $<$ 0,001 & Indikasi kelengkungan non-polinomial \\
-Bentuk Fungsional & Ramsey RESET Model 2 & $F(1, 324) = 25{,}4687$ & $<$ 0,001 & Indikasi kelengkungan non-polinomial \\
+Bentuk Fungsional & Ramsey RESET Model 1 & $F(1, 327) = 31{,}3602$ & $<$ 0,001 & Indikasi salah spesifikasi \\
+Bentuk Fungsional & Ramsey RESET Model 2 & $F(1, 324) = 25{,}4687$ & $<$ 0,001 & Indikasi salah spesifikasi \\
 \bottomrule
 \end{tabular}
 \begin{flushleft}
@@ -1724,7 +1731,7 @@ Uji F Blok Interaksi (M1 vs M2) & -- & -- & 0,1049 & 33,3227 & 3; 325 & $<$ 0,00
 \bottomrule
 \end{tabular}
 \begin{flushleft}
-  \footnotesize\textit{Sumber: Data primer diolah peneliti (2026).}
+  \footnotesize\textit{Catatan: Selisih presisi penuh $\Delta R^2 = R^2_{\text{Model 2}} - R^2_{\text{Model 1}} = 0{,}658856 - 0{,}553922 = 0{,}104934 \approx 0{,}1049$ (perbedaan $0{,}0001$ dari pengurangan angka pembulatan $0{,}6589 - 0{,}5539$ berasal dari pembulatan empat desimal). Sumber: Data primer diolah peneliti (2026).}
 \end{flushleft}
 \end{table}
 
@@ -1760,7 +1767,7 @@ Model 2 & $X_3^* \cdot M^*$ & $-$0,3424 & 0,0406 & $-$8,4429 & $<$ 0,001 & 0,043
 \bottomrule
 \end{tabular}
 \begin{flushleft}
-  \footnotesize\textit{Sumber: Data primer diolah peneliti (2026).}
+  \footnotesize\textit{Catatan: Interval kepercayaan 95\% lengkap (OLS dan HC3) untuk Model 1 dan Model 2 disajikan pada Tabel Lampiran 3B. Sumber: Data primer diolah peneliti (2026).}
 \end{flushleft}
 \end{table}
 
@@ -1771,14 +1778,14 @@ Model 2 & $X_3^* \cdot M^*$ & $-$0,3424 & 0,0406 & $-$8,4429 & $<$ 0,001 & 0,043
 \small
 \begin{tabular}{clccccc}
 \toprule
-\textbf{H} & \textbf{Rumusan Hipotesis} & \textbf{$b$} & \textbf{$p$ OLS} & \textbf{$p$ HC3} & \textbf{Arah Empiris} & \textbf{Keputusan} \\
+\textbf{H} & \textbf{Rumusan Hipotesis} & \textbf{$b$} & \textbf{95\% CI HC3} & \textbf{$p$ OLS / $p$ HC3} & \textbf{Arah Empiris} & \textbf{Keputusan} \\
 \midrule
-H1 & \emph{Hedonic Motivation} berpengaruh positif terhadap \emph{Impulsive Buying} & 0,4665 & $<$ 0,001 & $<$ 0,001 & Positif (+) & Didukung \\
-H2 & \emph{Desire for Completeness} berpengaruh positif terhadap \emph{Impulsive Buying} & $-$0,0132 & 0,708 & 0,690 & Tidak signifikan & Tidak didukung \\
-H3 & \emph{Speculative Motive} berpengaruh positif terhadap \emph{Impulsive Buying} & 0,3145 & $<$ 0,001 & $<$ 0,001 & Positif (+) & Didukung \\
-H4 & \emph{Self-Control} memoderasi pengaruh \emph{Hedonic Motivation} terhadap \emph{Impulsive Buying} & $-$0,1589 & 0,0001 & $<$ 0,001 & Melemahkan ($-$) & Didukung \\
-H5 & \emph{Self-Control} memoderasi pengaruh \emph{Desire for Completeness} terhadap \emph{Impulsive Buying} & $-$0,0318 & 0,463 & 0,406 & Tidak signifikan & Tidak didukung \\
-H6 & \emph{Self-Control} memoderasi pengaruh \emph{Speculative Motive} terhadap \emph{Impulsive Buying} & $-$0,3424 & $<$ 0,001 & $<$ 0,001 & Melemahkan ($-$) & Didukung \\
+H1 & \emph{Hedonic Motivation} berasosiasi positif dengan \emph{Impulsive Buying} & 0,4665 & [0,3906; 0,5424] & $<$ 0,001 / $<$ 0,001 & Positif (+) & Didukung \\
+H2 & \emph{Desire for Completeness} berasosiasi positif dengan \emph{Impulsive Buying} & $-$0,0132 & [$-$0,0783; 0,0519] & 0,708 / 0,690 & Tidak signifikan & Tidak didukung \\
+H3 & \emph{Speculative Motive} berasosiasi positif dengan \emph{Impulsive Buying} & 0,3145 & [0,2355; 0,3936] & $<$ 0,001 / $<$ 0,001 & Positif (+) & Didukung \\
+H4 & \emph{Self-Control} memoderasi keterkaitan \emph{Hedonic Motivation} dengan \emph{Impulsive Buying} & $-$0,1589 & [$-$0,2321; $-$0,0858] & 0,0001 / $<$ 0,001 & Melemahkan ($-$) & Didukung \\
+H5 & \emph{Self-Control} memoderasi keterkaitan \emph{Desire for Completeness} dengan \emph{Impulsive Buying} & $-$0,0318 & [$-$0,1071; 0,0435] & 0,463 / 0,406 & Tidak signifikan & Tidak didukung \\
+H6 & \emph{Self-Control} memoderasi keterkaitan \emph{Speculative Motive} dengan \emph{Impulsive Buying} & $-$0,3424 & [$-$0,4272; $-$0,2576] & $<$ 0,001 / $<$ 0,001 & Melemahkan ($-$) & Didukung \\
 \bottomrule
 \end{tabular}
 \begin{flushleft}
@@ -1831,7 +1838,7 @@ $X_3 \rightarrow Y$ & Tinggi ($+$1 SD) & 0,0228 & 0,0464 & 0,4907 & 0,624 & 0,04
 
 \subsubsection{Uji Ketahanan Empiris (\emph{Robustness Check})}
 
-Untuk menguji kestabilan hasil terhadap estimasi simpangan baku robust, pengecualian 30 baris kontradiksi S4 dan P4, serta pembobotan varians residual, dilakukan uji ketahanan pada empat spesifikasi: (1) OLS utama ($N = 333$), (2) pendamping \emph{robust} HC3 ($N = 333$), (3) sub-sampel sensitivitas tanpa kontradiksi S4 dan P4 ($N = 303$, dilaporkan baik OLS maupun HC3), dan (4) \emph{Weighted Least Squares} / WLS ($N = 333$) dengan bobot $w_i = 1 / \max(\hat{\sigma}_i, 10^{-4})^2$ dari regresi bantu Glejser 7 prediktor Model 2.
+Untuk menguji kestabilan hasil terhadap estimasi simpangan baku robust, pengecualian 30 baris kontradiksi S4 dan P4, serta pembobotan varians residual, dilakukan uji ketahanan pada empat spesifikasi: (1) OLS utama ($N = 333$), (2) pendamping \emph{robust} HC3 ($N = 333$), (3) sub-sampel sensitivitas tanpa kontradiksi S4 dan P4 ($N = 303$, dilaporkan baik OLS maupun HC3), dan (4) \emph{Weighted Least Squares} / WLS ($N = 333$) dengan bobot $w_i = 1 / \max(\hat{\sigma}_i, 0{,}0001)^2$ dari regresi bantu Glejser 7 prediktor Model 2 (rincian koefisien, SE, dan nilai $t$ WLS pada Lampiran 3D).
 
 Sebagaimana dirangkum pada Tabel 4.16, daya jelas Model 2 tetap tinggi di seluruh spesifikasi ($R^2 = 0{,}6589$ pada OLS/HC3 333; $R^2 = 0{,}6644$ pada sensitivitas 303 dengan $\Delta R^2 = 0{,}0939$, $F(3, 295) = 27{,}5184, p < 0{,}001$; serta $R^2 = 0{,}6577$ pada WLS 333 dengan $\Delta R^2 = 0{,}1250$, $F(3, 325) = 39{,}5610, p < 0{,}001$). Seluruh kesimpulan pengujian hipotesis identik sempurna di keempat spesifikasi: H1 ($X_1^*$), H3 ($X_3^*$), H4 ($X_1^* \cdot M^*$), dan H6 ($X_3^* \cdot M^*$) konsisten signifikan ($p \le 0{,}002$ pada seluruh uji), sedangkan H2 ($X_2^*$) dan H5 ($X_2^* \cdot M^*$) konsisten tidak signifikan di keempat spesifikasi ($p \ge 0{,}240$).
 
@@ -1886,7 +1893,7 @@ $(M^*)^2$ & $-$0,0355 & 0,319 & 0,256 & $-$0,0378 & 0,317 & 0,240 \\
 \end{flushleft}
 \end{table}
 
-Sebagai pelengkap audit transparansi konsistensi pengisian kuesioner, Tabel 4.18 membandingkan secara langsung hasil estimasi antara sampel utama penuh ($N = 333$) dengan sub-sampel sensitivitas yang mengecualikan 30 baris kontradiksi S4 dan P4 ($N = 303$). Pada $N = 303$, kualitas model tetap sangat stabil dengan $R^2 = 0{,}6644$ ($\Delta R^2 = 0{,}0939$; $F_{\text{blok}}(3, 295) = 27{,}5184$; $p < 0{,}001$) serta asumsi homoskedastisitas Breusch-Pagan tetap terpenuhi ($LM = 7{,}3138$; $df = 7$; $p = 0{,}397$). Seluruh arah dan signifikansi prediktor maupun moderasi tidak berubah ketika 30 baris kontradiksi S4--P4 dikeluarkan, membuktikan kesimpulan penelitian kebal terhadap ketidakseragaman pengisian frekuensi tersebut.
+Sebagai pelengkap audit transparansi konsistensi pengisian kuesioner, Tabel 4.18 membandingkan secara langsung hasil estimasi antara sampel utama penuh ($N = 333$) dengan sub-sampel sensitivitas yang mengecualikan 30 baris kontradiksi S4 dan P4 ($N = 303$). Pada $N = 303$, reliabilitas seluruh konstruk tetap tinggi ($\alpha = 0{,}9013\text{--}0{,}9335$), residual normal (Shapiro-Wilk $p = 0{,}217$; Kolmogorov-Smirnov $p = 0{,}879$), bebas heteroskedastisitas (Breusch-Pagan $LM = 7{,}3138, p = 0{,}397$; Glejser $p = 0{,}460$), dan kualitas model MRA tetap stabil: Model 1 mencapai $R^2 = 0{,}5705$ ($F(4, 298) = 98{,}9414; p < 0{,}001$) serta Model 2 mencapai $R^2 = 0{,}6644$ ($\text{Adjusted } R^2 = 0{,}6564$; $F(7, 295) = 83{,}4251$; $\Delta R^2 = 0{,}0939$; $F_{\text{blok}}(3, 295) = 27{,}5184; p < 0{,}001$). Seluruh arah, besaran koefisien, SE HC3, dan signifikansi prediktor maupun moderasi tidak berubah ketika 30 baris kontradiksi S4--P4 dikeluarkan (tabel Model 1, Model 2, interval kepercayaan 95\%, dan \emph{simple slopes} $N = 303$ disajikan lengkap pada Lampiran 3).
 
 \begin{table}[H]
 \centering
@@ -1895,21 +1902,56 @@ Sebagai pelengkap audit transparansi konsistensi pengisian kuesioner, Tabel 4.18
 \small
 \begin{tabular}{lccccc}
 \toprule
-\textbf{Indikator / Jalur} & \textbf{Utama N=333 $b$} & \textbf{Utama $p_{\text{HC3}}$} & \textbf{Sensitivitas N=303 $b$} & \textbf{Sensitivitas $p_{\text{HC3}}$} & \textbf{Perbandingan} \\
+\textbf{Indikator / Jalur} & \textbf{Utama N=333 $b$ (SE HC3)} & \textbf{Utama $p_{\text{HC3}}$} & \textbf{Sensitivitas N=303 $b$ (SE HC3)} & \textbf{Sensitivitas $p_{\text{HC3}}$} & \textbf{Perbandingan} \\
 \midrule
-$X_1^*$ (H1) & 0,4665 & $<$ 0,001 & 0,4758 & $<$ 0,001 & Konsisten positif \\
-$X_2^*$ (H2) & $-$0,0132 & 0,690 & $-$0,0126 & 0,709 & Konsisten tidak signifikan \\
-$X_3^*$ (H3) & 0,3145 & $<$ 0,001 & 0,3252 & $<$ 0,001 & Konsisten positif \\
-$M^*$ (Kontrol) & $-$0,4372 & $<$ 0,001 & $-$0,4606 & $<$ 0,001 & Konsisten negatif \\
-$X_1^* \cdot M^*$ (H4) & $-$0,1589 & $<$ 0,001 & $-$0,1387 & 0,001 & Konsisten melemahkan \\
-$X_2^* \cdot M^*$ (H5) & $-$0,0318 & 0,406 & $-$0,0264 & 0,494 & Konsisten tidak signifikan \\
-$X_3^* \cdot M^*$ (H6) & $-$0,3424 & $<$ 0,001 & $-$0,3289 & $<$ 0,001 & Konsisten melemahkan \\
+$X_1^*$ (H1) & 0,4665 (0,0386) & $<$ 0,001 & 0,4758 (0,0415) & $<$ 0,001 & Konsisten positif \\
+$X_2^*$ (H2) & $-$0,0132 (0,0331) & 0,690 & $-$0,0126 (0,0337) & 0,709 & Konsisten tidak signifikan \\
+$X_3^*$ (H3) & 0,3145 (0,0402) & $<$ 0,001 & 0,3252 (0,0420) & $<$ 0,001 & Konsisten positif \\
+$M^*$ (Kontrol) & $-$0,4372 (0,0342) & $<$ 0,001 & $-$0,4606 (0,0357) & $<$ 0,001 & Konsisten negatif \\
+$X_1^* \cdot M^*$ (H4) & $-$0,1589 (0,0372) & $<$ 0,001 & $-$0,1387 (0,0430) & 0,001 & Konsisten melemahkan \\
+$X_2^* \cdot M^*$ (H5) & $-$0,0318 (0,0383) & 0,406 & $-$0,0264 (0,0387) & 0,494 & Konsisten tidak signifikan \\
+$X_3^* \cdot M^*$ (H6) & $-$0,3424 (0,0431) & $<$ 0,001 & $-$0,3289 (0,0453) & $<$ 0,001 & Konsisten melemahkan \\
 \midrule
 $R^2$ / $\Delta R^2$ / BP $p$ & 0,6589 / 0,1049 & BP $p = 0{,}656$ & 0,6644 / 0,0939 & BP $p = 0{,}397$ & Homoskedastis dan stabil \\
 \bottomrule
 \end{tabular}
 \begin{flushleft}
-  \footnotesize\textit{Sumber: Data primer diolah peneliti (2026).}
+  \footnotesize\textit{Catatan: Reliabilitas sub-sampel $N = 303$: $\alpha_Y = 0{,}9335$, $\alpha_{X_1} = 0{,}9124$, $\alpha_{X_2} = 0{,}9135$, $\alpha_{X_3} = 0{,}9013$, $\alpha_M = 0{,}9194$. Rincian lengkap estimasi dan interval kepercayaan 95\% tersedia pada Tabel Lampiran 3C. Sumber: Data primer diolah peneliti (2026).}
+\end{flushleft}
+\end{table}
+
+\subsubsection{Uji Sensitivitas Variabel Kontrol Terukur dan Diagnostik Ramsey RESET}
+
+Sesuai justifikasi pada Subbab 3.3, variabel profil demografis dan transaksi yang diukur dalam survei (jenis kelamin P1, kelompok usia P2, frekuensi pembelian P4, dan kanal pembelian P5 dengan acuan \emph{marketplace}) dieksplorasi ke dalam Model 2 MRA pada $N = 333$ untuk memeriksa apakah koefisien fokus sensitif terhadap faktor demografi atau kebiasaan belanja terukur. Sebagaimana dirangkum pada Tabel 4.19, penambahan tujuh kovariat kontrol tersebut hanya meningkatkan daya jelas model sebesar $\Delta R^2 = 0{,}0059$ ($R^2 = 0{,}6647$; $\text{Adjusted } R^2 = 0{,}6500$; $F(14, 318) = 45{,}0360$; $p < 0{,}001$) dan tidak satu pun variabel kontrol terukur yang mencapai signifikansi statistik pada taraf 5\% ($p_{\text{HC3}} \ge 0{,}134$). Seluruh estimasi efek utama dan moderasi bertahan hampir identik ($b_{X_1^*} = 0{,}4680$, $b_{X_3^*} = 0{,}3083$, $b_{X_1^* \cdot M^*} = -0{,}1614$, $b_{X_3^* \cdot M^*} = -0{,}3393$; semuanya $p_{\text{HC3}} < 0{,}001$). Selain itu, uji Ramsey RESET pada model dengan kontrol tetap signifikan ($F(1, 317) = 20{,}7131$; $p < 0{,}001$), menunjukkan bahwa sinyal salah spesifikasi pada uji RESET tidak semata berasal dari ketiadaan variabel kontrol P1, P2, P4, ataupun P5, melainkan mencerminkan keterbatasan bentuk fungsi model linear dan kemungkinan variabel lain yang relevan secara teori di luar kontrol demografis terukur (sejalan dengan pola rerata residual kuartil: $Q_1 = -0{,}0775$; $Q_2 = -0{,}0226$; $Q_3 = +0{,}0937$; $Q_4 = +0{,}0073$).
+
+\begin{table}[H]
+\centering
+\caption{Uji Sensitivitas Model 2 MRA dengan Variabel Kontrol Terukur ($N = 333$, Robust HC3)}
+\label{tab:sensitivitas_kontrol}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Prediktor / Kovariat Kontrol} & \textbf{$b$} & \textbf{SE HC3} & \textbf{$t$ HC3} & \textbf{$p$ HC3} \\
+\midrule
+$X_1^*$ (\emph{Hedonic Motivation}) & 0,4680 & 0,0401 & 11,6595 & $<$ 0,001 \\
+$X_2^*$ (\emph{Desire for Completeness}) & $-$0,0184 & 0,0360 & $-$0,5094 & 0,610 \\
+$X_3^*$ (\emph{Speculative Motive}) & 0,3083 & 0,0407 & 7,5713 & $<$ 0,001 \\
+$M^*$ (\emph{Self-Control}) & $-$0,4403 & 0,0347 & $-$12,7024 & $<$ 0,001 \\
+$X_1^* \cdot M^*$ (H4) & $-$0,1614 & 0,0374 & $-$4,3098 & $<$ 0,001 \\
+$X_2^* \cdot M^*$ (H5) & $-$0,0239 & 0,0394 & $-$0,6055 & 0,545 \\
+$X_3^* \cdot M^*$ (H6) & $-$0,3393 & 0,0426 & $-$7,9622 & $<$ 0,001 \\
+\midrule
+Perempuan ($P_1 = 2$) & 0,0790 & 0,0606 & 1,3042 & 0,192 \\
+Kelompok Usia Ordinal ($P_2$) & $-$0,0286 & 0,0302 & $-$0,9478 & 0,343 \\
+Frekuensi Pembelian Ordinal ($P_4$) & 0,0010 & 0,0233 & 0,0417 & 0,967 \\
+Kanal LGS Resmi ($P_5 = 2$ vs.\ \emph{Marketplace}) & $-$0,1317 & 0,0879 & $-$1,4981 & 0,134 \\
+Kanal Ritel/Minimarket ($P_5 = 3$) & $-$0,0286 & 0,0960 & $-$0,2982 & 0,766 \\
+Kanal Komunitas/COD ($P_5 = 4$) & $-$0,0468 & 0,0845 & $-$0,5544 & 0,579 \\
+Kanal Lainnya ($P_5 = 5$) & $-$0,0841 & 0,0886 & $-$0,9493 & 0,342 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+  \footnotesize\textit{Catatan: $R^2 = 0{,}6647$; Adjusted $R^2 = 0{,}6500$; $\Delta R^2$ atas Model 2 kanonis = $0{,}0059$; Ramsey RESET ($\text{power} = 2$) dengan kontrol: $F(1, 317) = 20{,}7131$ ($p < 0{,}001$). Rerata residual Model 2 kanonis per kuartil prediksi: $Q_1 = -0{,}0775$, $Q_2 = -0{,}0226$, $Q_3 = +0{,}0937$, $Q_4 = +0{,}0073$. Sumber: Data primer diolah peneliti (2026).}
 \end{flushleft}
 \end{table}
 
@@ -1925,7 +1967,7 @@ Temuan ini sejalan dengan hasil penelitian terdahulu oleh \citet{pranggabayu2022
 
 Berbeda dari dugaan hipotesis kedua, \emph{Desire for Completeness} ($X_2$) tidak menunjukkan hubungan langsung yang signifikan dengan \emph{Impulsive Buying} ketika prediktor lain dan kontrol diri dikendalikan secara simultan dalam Model 1 ($b = -0{,}0576$; $p_{\text{HC3}} = 0{,}110$) maupun Model 2 ($b = -0{,}0132$; $p_{\text{OLS}} = 0{,}708$; $p_{\text{HC3}} = 0{,}690$), dan hasil tidak signifikan tersebut tetap konsisten pada sub-sampel sensitivitas $N = 303$, WLS, maupun model kuadratik HC3. Kendati korelasi bivariat sederhana antara $X_2$ dan $Y$ bernilai positif lemah ($r = 0{,}1361$), hubungan parsialnya menghilang begitu variasi dorongan hedonis ($X_1$), motif spekulatif ($X_3$), dan kendali diri ($M$) diperhitungkan bersama.
 
-Secara interpretatif, tidak signifikannya jalur parsial $X_2 \rightarrow Y$ mengindikasikan bahwa dorongan melengkapi himpunan koleksi \citep{zeigarnik1927behalten, belk1995collecting, gao2014completing, barasz2017pseudo} pada konteks \emph{booster pack} kartu Pok\'emon TCG di Jakarta Barat tidak serta-merta berwujud dalam pembelian kemasan acak secara spontan. Sebagaimana nuansa yang dicatat \citet{zhang2022uncertainty} dan \citet{chan2017state} mengenai evaluasi kognitif situasional, kolektor yang fokus mengejar kelengkapan slot album berpotensi memilih pembelian kartu satuan (\emph{single card}) yang lebih pasti secara terencana di pasar sekunder dibandingkan membeli \emph{booster pack} acak secara mendadak, sedangkan pembelian kemasan acak impulsif di segmen ini lebih erat terkait dengan kenikmatan sensori ($X_1$) maupun spekulasi ($X_3$), serta berlawanan dengan temuan signifikan pada studi \emph{blind box} \citep{dewi2026understanding, gong2024unveiling}.
+Secara interpretatif, tidak signifikannya jalur parsial $X_2 \rightarrow Y$ mengindikasikan bahwa dorongan melengkapi himpunan koleksi \citep{zeigarnik1927behalten, belk1995collecting, gao2014completing, barasz2017pseudo} pada konteks \emph{booster pack} kartu Pok\'emon TCG di Jakarta Barat tidak serta-merta berwujud dalam pembelian kemasan acak secara spontan. Sebagai hipotesis interpretatif pasca-pengujian (\emph{post-hoc}) yang masih memerlukan pengukuran langsung pada riset lanjutan, sebagaimana nuansa evaluasi situasional oleh \citet{zhang2022uncertainty} dan \citet{chan2017state}, kolektor yang berorientasi menuntaskan slot album kemungkinan lebih memilih pembelian kartu satuan (\emph{single card}) yang terencana di pasar sekunder dibandingkan membeli \emph{booster pack} acak secara mendadak, karena pembelian \emph{single card} maupun tipe pemain (kolektor murni vs.\ pemain kompetitif) tidak diukur langsung dalam kuesioner penelitian ini; sementara pembelian \emph{booster pack} impulsif lebih erat berasosiasi dengan kenikmatan sensori ($X_1$) maupun spekulasi ($X_3$), berlawanan dengan temuan signifikan pada konteks \emph{blind box} \citep{dewi2026understanding, gong2024unveiling}.
 
 \subsubsection{Pengaruh \emph{Speculative Motive} terhadap \emph{Impulsive Buying}}
 
@@ -1949,15 +1991,16 @@ Ketiadaan bukti moderasi pada H5 sejalan dengan absennya hubungan langsung signi
 
 Pada jalur keenam, interaksi antara \emph{Speculative Motive} dan \emph{Self-Control} ($X_3^* \cdot M^*$) mencatat efek moderasi pelemahan terbesar dan paling konsisten di seluruh uji ketahanan: OLS ($b = -0{,}3424$; $t = -8{,}4429$; $p_{\text{OLS}} < 0{,}001$), HC3 ($t = -7{,}9440$; $p_{\text{HC3}} < 0{,}001$), sub-sampel sensitivitas $N = 303$ ($b = -0{,}3289$; $p_{\text{HC3}} < 0{,}001$), WLS ($b = -0{,}3504$; $p < 0{,}001$), serta model kuadratik + interaksi HC3 ($b = -0{,}3471$; $p_{\text{HC3}} < 0{,}001$). Berdasarkan analisis \emph{simple slopes}, asosiasi positif motif spekulasi terhadap pembelian impulsif turun tajam dari kelompok kontrol diri rendah ($b = 0{,}6063$; $p < 0{,}001$) ke taraf rata-rata ($b = 0{,}3145$; $p < 0{,}001$), dan melemah sepenuhnya hingga tidak signifikan pada kelompok kontrol diri tinggi ($b = 0{,}0228$; $p_{\text{OLS}} = 0{,}624$; $p_{\text{HC3}} = 0{,}617$).
 
-Hasil ini konsisten dengan model rasionalitas terbatas serta regulasi diri \citep{giarlotta2024simon, baumeister2024selfcontrol} dan selaras secara konseptual dengan bukti \citet{katauke2023financial} mengenai regulasi rasional terhadap keputusan impulsif serta penghindaran kerugian \citep{gachter2022individual}. Sebagai interpretasi teoretis (mengingat kesadaran peluang kartu atau literasi probabilitas tidak diukur sebagai variabel terpisah), individu dengan kapasitas regulasi diri yang tinggi berpotensi lebih disiplin menahan transaksi spekulatif berbasis ekspektasi keuntungan modal \citep{aryadi2024personal, colline2024biases}, sedangkan konsumen dengan kontrol diri rendah berasosiasi kuat dengan pembelian kemasan acak yang didorong motif spekulatif \citep{aquino2024expecting}.
+Hasil ini konsisten dengan model rasionalitas terbatas serta regulasi diri \citep{giarlotta2024simon, baumeister2024selfcontrol} dan selaras secara konseptual dengan bukti \citet{katauke2023financial} mengenai regulasi rasional terhadap keputusan impulsif serta penghindaran kerugian \citep{gachter2022individual}. Dalam perspektif Manajemen Keuangan Perilaku, temuan ini menggarisbawahi bahwa individu dengan kendali diri yang kuat cenderung tidak mengabaikan disiplin risiko-imbal hasil maupun alokasi anggaran pribadi hanya karena ekspektasi \emph{grading arbitrage}; sebagai interpretasi teoretis (mengingat kesadaran peluang kartu, literasi keuangan, atau status kolektor tidak diukur terpisah), kapasitas regulasi diri tampak berperan efektif menahan transaksi spekulatif yang dipicu harapan keuntungan modal \citep{aryadi2024personal, colline2024biases}, sedangkan konsumen dengan kontrol diri rendah berasosiasi kuat dengan pembelian kemasan acak yang didorong motif spekulatif \citep{aquino2024expecting}.
 
 \subsubsection{Keterbatasan Metodologis Pengolahan Data}
 
-Penafsiran seluruh hasil Bab IV perlu mempertimbangkan tiga catatan keterbatasan metodologis dalam pengolahan data sebagai berikut:
+Penafsiran seluruh hasil Bab IV perlu mempertimbangkan empat catatan keterbatasan metodologis dalam pengolahan dan pengukuran data sebagai berikut:
 \begin{enumerate}
-  \item \textbf{Ketidakseragaman S4 dan P4 pada 30 Baris:} Dari 341 baris data mentah, 8 baris gagal melewati skrining sehingga diperoleh sampel utama bersih $N = 333$, namun ditemukan 30 responden yang melaporkan pembelian dalam enam bulan terakhir pada pertanyaan penyaring S4 sementara memilih nol kali pada profil frekuensi P4. Pengujian ulang pada sub-sampel sensitivitas $N = 303$ (Tabel 4.16 dan Tabel 4.18) mengonfirmasi konsistensi penuh seluruh putusan hipotesis (H1, H3, H4, H6 didukung; H2, H5 tidak didukung) dengan $R^2 = 0{,}6644$.
-  \item \textbf{Bentuk Fungsional pada Uji Ramsey RESET:} Meskipun uji homoskedastisitas Breusch-Pagan ($p = 0{,}656$), uji Glejser ($p = 0{,}716$), dan blok empat suku kuadratik pada Model 2 ($F(4, 321) = 1{,}3935$; $p = 0{,}236$) seluruhnya terpenuhi secara memadai, uji Ramsey RESET tetap mencatat signifikansi ($p < 0{,}001$) yang menandakan sensitivitas terhadap bentuk fungsional non-polinomial tingkat tinggi. Pengujian ketahanan pada Tabel 4.17 memastikan penyertaan suku kuadratik tidak mengubah signifikansi maupun arah koefisien H1--H6.
-  \item \textbf{Dokumentasi Keluaran dan Log Verifikasi:} Seluruh keluaran statistik lengkap, log eksklusi 8 baris skrining, dan catatan 30 baris S4--P4 diarsipkan secara deterministik pada dokumen pelengkap penelitian agar auditabilitas hasil tetap terjaga tanpa membebani naskah utama.
+  \item \textbf{Ketidakseragaman S4 dan P4 pada 30 Baris:} Dari 341 baris data mentah, 8 baris gagal melewati skrining sehingga diperoleh sampel utama bersih $N = 333$, namun pada audit kualitas data pasca-pengumpulan ditemukan 30 responden yang memilih ``Dalam 6 bulan terakhir'' pada penyaring S4 sementara memilih nol kali pada profil frekuensi P4. Pengujian ulang pasca-ekspor pada sub-sampel sensitivitas $N = 303$ (Tabel 4.16, Tabel 4.18, dan Lampiran 3C) mengonfirmasi konsistensi penuh seluruh putusan hipotesis (H1, H3, H4, H6 didukung; H2, H5 tidak didukung) dengan $R^2 = 0{,}6644$.
+  \item \textbf{Bentuk Fungsional pada Uji Ramsey RESET:} Meskipun uji homoskedastisitas Breusch-Pagan ($p = 0{,}656$), uji Glejser ($p = 0{,}716$), dan blok empat suku kuadratik pada Model 2 ($F(4, 321) = 1{,}3935$; $p = 0{,}236$) terpenuhi serta sensitivitas variabel kontrol terukur (Tabel 4.19) tidak mengubah koefisien fokus, uji Ramsey RESET tetap signifikan pada $\text{power} = 2$ ($p < 0{,}001$) maupun $\text{power} = 3$ ($p < 0{,}001$), yang mengindikasikan kemungkinan salah spesifikasi bentuk fungsional pada model linear (bentuk fungsi model mungkin belum memadai serta terdapat kemungkinan variabel lain yang relevan secara teori yang belum tercakup). Sebagaimana ditegaskan pada Subbab 4.4.3, blok suku kuadratik yang tidak signifikan, HC3, maupun WLS tidak menghilangkan sinyal salah spesifikasi Ramsey RESET sehingga MRA linear ditafsirkan sebagai aproksimasi orde pertama.
+  \item \textbf{Tumpang-Tindih Semantik $Y$--$M$ dan Ketiadaan Validasi Skala Formal pada $X_3$:} Sebagaimana dicatat pada Subbab 3.4, sejumlah butir adaptasi $M$ menyentuh domain disiplin belanja yang berlawanan langsung dengan $Y$, khususnya pasangan $Y_2$ vs.\ $M_2$ (pertimbangan dampak keuangan) dan $Y_6$ vs.\ $M_3$ (kesulitan versus kemampuan menahan dorongan membeli) di samping $M_1$, $M_4$, dan $M_6$, sehingga berkorelasi erat dengan $Y$ ($r = -0{,}5422$; $\text{HTMT}_{Y,M} = 0{,}5844$; $\text{HTMT}_{\text{maks}} = 0{,}5995 < 0{,}85$; muatan silang EFA hingga $0{,}3017$). Sementara itu, kelima butir $X_3$ yang disusun peneliti hanya ditinjau konseptual oleh pembimbing via WhatsApp pada 17 November 2026 tanpa validasi pengembangan skala formal (tanpa panel ahli CVI ataupun \emph{cognitive interview}); nilai $\alpha = 0{,}8994$ ($\text{AVE} = 0{,}7132$) mencerminkan konsistensi internal dan bukan bukti validitas isi maupun validitas konstruk.
+  \item \textbf{Dokumentasi Keluaran dan Log Verifikasi:} Seluruh spesifikasi reproduksibilitas, matriks muatan EFA 27 butir lengkap, interval kepercayaan 95\%, hasil lengkap $N = 303$, buku kode, serta ringkasan audit eksklusi didokumentasikan pada Lampiran 2 dan Lampiran 3.
 \end{enumerate}
 
 % ============================================================
@@ -1984,35 +2027,42 @@ Berdasarkan hasil analisis MRA dua tahap terhadap $N = 333$ konsumen dan kolekto
   \item \emph{Speculative Motive} berhubungan positif dan signifikan dengan \emph{Impulsive Buying} ($b = 0{,}3145$; $p_{\text{OLS}} < 0{,}001$; $p_{\text{HC3}} < 0{,}001$). Harapan memperoleh kartu langka bernilai tinggi di pasar sekunder dan potensi keuntungan \emph{grading} berkaitan dengan meningkatnya pembelian kemasan secara spontan.
   \item \emph{Self-Control} memoderasi secara negatif dan signifikan hubungan antara \emph{Hedonic Motivation} dan \emph{Impulsive Buying} secara konsisten pada OLS ($b = -0{,}1589$; $p_{\text{OLS}} = 0{,}0001$), HC3 ($p_{\text{HC3}} < 0{,}001$), sensitivitas $N = 303$ ($p_{\text{HC3}} = 0{,}001$), WLS ($p < 0{,}001$), dan model kuadratik HC3 ($b = -0{,}1910$; $p_{\text{HC3}} < 0{,}001$). Kemiringan $X_1 \rightarrow Y$ melemah dari kontrol diri rendah ($b = 0{,}6020$) ke taraf rata-rata ($b = 0{,}4665$) dan taraf tinggi ($b = 0{,}3311$), meski tetap signifikan positif pada kontrol diri tinggi ($p < 0{,}001$).
   \item \emph{Self-Control} tidak terbukti memoderasi hubungan antara \emph{Desire for Completeness} dan \emph{Impulsive Buying} ($b = -0{,}0318$; $p_{\text{OLS}} = 0{,}463$; $p_{\text{HC3}} = 0{,}406$), dan kemiringan jalur $X_2 \rightarrow Y$ tetap tidak signifikan pada seluruh taraf kontrol diri dari rendah hingga tinggi ($p \ge 0{,}384$).
-  \item \emph{Self-Control} memoderasi secara negatif dan signifikan hubungan antara \emph{Speculative Motive} dan \emph{Impulsive Buying} secara konsisten pada OLS ($b = -0{,}3424$; $p_{\text{OLS}} < 0{,}001$), HC3 ($p_{\text{HC3}} < 0{,}001$), sensitivitas $N = 303$ ($p_{\text{HC3}} < 0{,}001$), WLS ($b = -0{,}3504$; $p < 0{,}001$), dan model kuadratik HC3 ($b = -0{,}3471$; $p_{\text{HC3}} < 0{,}001$). Pada konsumen dengan kontrol diri tinggi ($+1\,\text{SD}$), kaitan motif spekulasi terhadap pembelian impulsif melemah dari $b = 0{,}6063$ ($p < 0{,}001$) hingga tidak lagi signifikan ($b = 0{,}0228$; $p_{\text{OLS}} = 0{,}624$; $p_{\text{HC3}} = 0{,}617$).
+  \item \emph{Self-Control} memoderasi secara negatif dan signifikan hubungan antara \emph{Speculative Motive} dan \emph{Impulsive Buying} secara konsisten pada OLS ($b = -0{,}3424$; $p_{\text{OLS}} < 0{,}001$), HC3 ($p_{\text{HC3}} < 0{,}001$), sensitivitas $N = 303$ ($p_{\text{HC3}} < 0{,}001$), WLS ($b = -0{,}3504$; $p < 0{,}001$), dan model kuadratik HC3 ($b = -0{,}3471$; $p_{\text{HC3}} < 0{,}001$). Pada konsumen dengan kontrol diri tinggi ($+1\,\text{SD}$), kaitan motif spekulasi terhadap pembelian impulsif melemah dari $b = 0{,}6063$ ($p < 0{,}001$) hingga tidak lagi signifikan secara statistik ($b = 0{,}0228$; $p_{\text{OLS}} = 0{,}624$; $p_{\text{HC3}} = 0{,}617$).
 \end{enumerate}
 
 \subsection{Implikasi Penelitian}
 
 \subsubsection{Implikasi Teoretis}
 
-Penelitian ini memperkuat integrasi kerangka \emph{Stimulus-Organism-Response} \citep{mehrabian1974approach, huo2023exploring}, psikologi kolektor \citep{gao2014completing, barasz2017pseudo}, keuangan perilaku \citep{shiller2000irrational, gachter2022individual}, dan Teori Regulasi Diri \citep{baumeister2002yield, tangney2004high} pada produk hobi berbasis kemasan acak. Temuan empiris menegaskan tiga kontribusi konseptual pada sampel ini ($R^2 = 0{,}6589$; $\Delta R^2 = 0{,}1049$): pertama, motivasi hedonis dan motif spekulasi merupakan dua penggerak utama pembelian impulsif \emph{booster pack}, sedangkan hasrat kelengkapan set tidak berasosiasi langsung setelah kedua motif tersebut serta kontrol diri dimasukkan serentak; kedua, kontrol diri berfungsi kokoh sebagai pelemah baik pada jalur hedonis (H4) maupun jalur spekulasi (H6), dan bahkan menetralkan jalur spekulasi pada taraf kendali diri tinggi; ketiga, kontrol diri ($M^*$) sendiri berkaitan negatif kuat dengan pembelian impulsif secara langsung ($b = -0{,}4372$; $p < 0{,}001$).
+Penelitian ini memperkuat integrasi kerangka \emph{Stimulus-Organism-Response} \citep{mehrabian1974approach, huo2023exploring}, psikologi kolektor \citep{gao2014completing, barasz2017pseudo}, keuangan perilaku \citep{shiller2000irrational, gachter2022individual}, dan Teori Regulasi Diri \citep{baumeister2002yield, tangney2004high} pada produk hobi berbasis kemasan acak. Temuan empiris menegaskan tiga kontribusi konseptual pada sampel ini ($R^2 = 0{,}6589$; $\Delta R^2 = 0{,}1049$): pertama, motivasi hedonis dan motif spekulasi merupakan dua penggerak utama pembelian impulsif \emph{booster pack}, sedangkan hasrat kelengkapan set tidak berasosiasi langsung setelah kedua motif tersebut serta kontrol diri dimasukkan serentak; kedua, kontrol diri berfungsi kokoh sebagai pelemah baik pada jalur hedonis (H4) maupun jalur spekulasi (H6), dan melemahkan jalur spekulasi hingga tidak lagi signifikan secara statistik pada taraf kendali diri tinggi ($+1\,\text{SD}$); ketiga, kontrol diri ($M^*$) sendiri berkaitan negatif kuat dengan pembelian impulsif secara langsung ($b = -0{,}4372$; $p < 0{,}001$).
 
 \subsubsection{Implikasi Manajerial dan Praktis}
 
-Bagi konsumen dan kolektor Pok\'emon TCG di Jakarta Barat, khususnya mahasiswa dan pembeli muda, hasil penelitian menggarisbawahi pentingnya melatih regulasi diri dan menetapkan batas anggaran bulanan khusus hobi sebelum mendatangi gerai ritel atau turnamen, mengingat pengendalian diri terbukti melemahkan dorongan hedonis dan menetralkan dorongan spekulasi berisiko tinggi terhadap kemasan acak. Bagi pengelola \emph{Local Game Store} (LGS) di Jakarta Barat dan pendidik literasi keuangan, temuan ini dapat menjadi acuan untuk mengedepankan transparansi peluang tarik (\emph{pull rate}) serta edukasi pengelolaan anggaran hobi yang sehat.
+Dalam kerangka Manajemen Keuangan Perilaku (\emph{Behavioral Finance}), temuan penelitian ini memberi tiga implikasi praktis langsung:
+\begin{enumerate}
+  \item \textbf{Bagi Konsumen dan Kolektor Pok\'emon TCG (Pengelolaan Anggaran Pribadi):} Hasil penelitian menggarisbawahi pentingnya memisahkan pos anggaran hiburan/hobi secara eksplisit (\emph{budget cap} bulanan) guna menghindari bias \emph{mental accounting} atas kemasan harga satuan kecil (Rp20.000--Rp30.000). Karena kontrol diri terbukti melemahkan dorongan hedonis dan melemahkan dorongan spekulasi hingga tidak signifikan pada taraf tinggi ($+1\,\text{SD}$), pembiasaan evaluasi risiko-imbal hasil yang realistis sebelum membeli kemasan acak berperan penting menjaga kesehatan keuangan pribadi mahasiswa dan pembeli dewasa muda di Jakarta Barat.
+  \item \textbf{Bagi Pengelola \emph{Local Game Store} (LGS) di Jakarta Barat:} Pelaku usaha toko hobi disarankan mengedepankan transparansi peluang tarik (\emph{pull rate}) serta edukasi pembelian terencana (termasuk opsi produk terarah sesuai anggaran pemain), sehingga pertumbuhan komunitas tetap sehat dan berkelanjutan tanpa semata bertumpu pada dorongan spekulasi impulsif jangka pendek.
+  \item \textbf{Bagi Edukator Literasi Keuangan:} Materi literasi keuangan untuk generasi muda perlu mencakup fenomena aset koleksi dan kemasan acak (\emph{blind-pack} / arbitrase \emph{grading}) sebagai studi kasus nyata mengenai asimetri imbal hasil, probabilitas langka, dan pentingnya regulasi diri finansial.
+\end{enumerate}
 
 \subsection{Keterbatasan Penelitian}
 
-Selain catatan teknis pengolahan data pada Subbab 4.6.7, penelitian ini memiliki keterbatasan desain sebagai berikut:
+Selain catatan teknis pengolahan data pada Subbab 4.6.7, penelitian ini memiliki enam keterbatasan pokok yang perlu diperhatikan dalam menafsirkan temuan:
 \begin{enumerate}
-  \item Desain survei \emph{cross-sectional} hanya mengukur asosiasi antarvariabel pada satu titik waktu sehingga tidak dapat menetapkan hubungan sebab-akibat secara kausal.
-  \item Teknik \emph{purposive sampling} tanpa kerangka sampling sensus nasional membatasi generalisasi statistik di luar segmen konsumen dan kolektor Pok\'emon TCG di Jakarta Barat.
-  \item Adanya 30 baris kontradiksi antara pertanyaan S4 dan P4 pada instrumen laporan diri mengindikasikan keragaman pemahaman responden atas rentang enam bulan terakhir, meskipun pengujian sensitivitas pada $N = 303$ memastikan seluruh putusan hipotesis dan $R^2$ tetap stabil.
-  \item Meski uji homoskedastisitas Breusch-Pagan ($p = 0{,}656$) serta uji blok suku kuadratik Model 2 ($p = 0{,}236$) terpenuhi, uji Ramsey RESET mencatat signifikansi ($p < 0{,}001$), mengindikasikan perlunya eksplorasi bentuk fungsional lanjutan di luar spesifikasi kuadratik sederhana.
+  \item \textbf{Desain Survei \emph{Cross-Sectional}:} Pengukuran seluruh variabel secara bersamaan pada satu titik waktu hanya dapat membuktikan hubungan asosiatif-prediktif dan tidak dapat menetapkan hubungan kausalitas eksperimental.
+  \item \textbf{Teknik \emph{Purposive Sampling} dan Cakupan Geografis:} Ketiadaan kerangka sampling sensus nasional membatasi generalisasi statistik; temuan berlaku secara analitis pada segmen konsumen terjangkau di ekosistem Pok\'emon TCG Jakarta Barat dan belum tentu merepresentasikan seluruh kolektor Indonesia.
+  \item \textbf{Pengembangan Skala $X_3$ Tanpa Validasi Pengembangan Skala Formal:} Kelima butir \emph{Speculative Motive} ($X_3$) disusun oleh peneliti berbasis literatur keuangan perilaku dan ditinjau konseptual oleh dosen pembimbing melalui WhatsApp pada 17 November 2026 (klarifikasi pemetaan \citealp{colline2024biases}, penambahan opsi \emph{marketplace} pada P5, serta klarifikasi kriteria komuter pada S3), namun tidak melalui validasi pengembangan skala formal (tanpa panel ahli CVI ataupun \emph{cognitive interview} terstruktur). Nilai \emph{Cronbach's Alpha} ($\alpha = 0{,}8994$ pada $N = 333$) hanya mencerminkan konsistensi internal antarbutir dan tidak membuktikan validitas isi maupun validitas konstruk.
+  \item \textbf{Tumpang-Tindih Semantik antara $Y$ dan $M$:} Meskipun uji diskriminan terpenuhi ($\text{HTMT}_{Y,M} = 0{,}5844$; $\text{HTMT}_{\text{maks}} = 0{,}5995 < 0{,}85$; Fornell-Larcker terpenuhi; muatan silang EFA maksimal $0{,}3017$), beberapa pasangan butir menyentuh domain belanja yang berdekatan atau berlawanan langsung, khususnya $Y_2$ vs.\ $M_2$ (pengabaian versus pertimbangan dampak keuangan saat bertransaksi) dan $Y_6$ vs.\ $M_3$ (kesulitan versus kemampuan menahan dorongan membeli), di samping butir disiplin anggaran $M_1, M_4, M_6$. Tumpang-tindih semantik ini berpotensi memengaruhi sebagian besarnya korelasi negatif $r = -0{,}5422$ serta interpretasi moderasi.
+  \item \textbf{Kontradiksi S4--P4 dan Variabel Perilaku yang Tidak Diukur:} Sebanyak 30 baris menunjukkan ketidaksesuaian antara S4 dan P4 pada audit kualitas data pasca-pengumpulan (yang dipertahankan dalam $N = 333$ karena memenuhi S4 serta tetap konsisten pada uji sensitivitas $N = 303$), selain itu preferensi pembelian kartu lepasan (\emph{single card}), status pemain kompetitif vs.\ kolektor murni, serta literasi probabilitas tidak diukur sebagai variabel terpisah.
+  \item \textbf{Signifikansi Uji Ramsey RESET ($\text{power} = 2$ dan $\text{power} = 3$):} Meskipun homoskedastisitas, normalitas, dan blok suku kuadratik terpenuhi serta penambahan kovariat kontrol P1--P5 tidak mengubah koefisien utama, signifikansi Ramsey RESET ($p < 0{,}001$) mengindikasikan kemungkinan salah spesifikasi bentuk fungsional pada model linear (bentuk fungsi model mungkin belum memadai dan terdapat kemungkinan variabel lain yang relevan secara teori yang belum tercakup). Blok suku kuadratik yang tidak signifikan, galat baku robust HC3, maupun WLS tidak menghilangkan sinyal salah spesifikasi dari Ramsey RESET tersebut.
 \end{enumerate}
 
 \subsection{Saran}
 
-Berdasarkan temuan empiris dan keterbatasan yang teridentifikasi, diajukan saran sebagai berikut:
+Berdasarkan temuan empiris dan enam keterbatasan di atas, diajukan saran sebagai berikut:
 \begin{enumerate}
-  \item \textbf{Bagi Konsumen dan Komunitas Hobi:} Konsumen disarankan menerapkan pemisahan pos anggaran hobi yang tegas (\emph{budget cap}) serta membiasakan masa jeda sebelum membeli \emph{booster pack} tambahan di gerai ritel guna mengelola dorongan hedonis dan spekulatif.
-  \item \textbf{Bagi Penelitian Selanjutnya:} Peneliti berikutnya disarankan menggunakan desain longitudinal atau eksperimen lapangan terkontrol untuk menguji arah kausalitas, menambahkan validasi silang otomatis pada formulir antara periode dan frekuensi pembelian guna menekan kontradiksi S4--P4, membedakan perilaku pembelian kemasan acak vs.\ kartu satuan (\emph{single card}) untuk menguji ulang peran \emph{Desire for Completeness}, serta mengeksplorasi model non-linear maupun pengukuran langsung kesadaran probabilitas pada komunitas hobi di wilayah metropolitan lain.
+  \item \textbf{Bagi Konsumen dan Komunitas Hobi:} Konsumen disarankan menerapkan batas pengeluaran hobi bulanan yang tertulis (\emph{budget cap}), memisahkan anggaran hobi dari pos kebutuhan pokok, serta membiasakan masa jeda sebelum membeli \emph{booster pack} tambahan di etalase kasir guna mengelola dorongan hedonis dan spekulatif.
+  \item \textbf{Bagi Penelitian Selanjutnya:} Peneliti berikutnya disarankan: (a) memakai desain longitudinal atau eksperimen lapangan untuk menguji arah kausalitas; (b) memvalidasi isi skala $X_3$ melalui panel ahli CVI formal dan \emph{cognitive interview}, serta memisahkan secara lebih tegas butir \emph{trait self-control} umum dari perilaku belanja; (c) menambahkan validasi silang otomatis pada formulir antara periode dan frekuensi pembelian guna menekan kontradiksi S4--P4; (d) mengukur langsung pembelian kartu lepasan (\emph{single card}), tipe kolektor/pemain, dan kesadaran probabilitas guna menguji hipotesis pasca-pengujian pada $X_2$; serta (e) mengeksplorasi model non-linear atau semparametrik di luar regresi linier standar pada populasi hobi di wilayah metropolitan lain.
 \end{enumerate}
 
 % ============================================================
@@ -2032,9 +2082,13 @@ Berdasarkan temuan empiris dan keterbatasan yang teridentifikasi, diajukan saran
 \phantomsection
 \addcontentsline{toc}{section}{LAMPIRAN}
 
-\subsection*{Lampiran 1. Kuesioner Penelitian Lengkap (\emph{Google Forms Live} \texttt{revisionId 00000030}) dan Keterangan Asal-Usul Butir}
+\subsection*{Lampiran 1. Kuesioner Penelitian Lengkap dan Keterangan Asal-Usul Butir}
 
-Seluruh instrumen disusun dan disebarkan melalui formulir daring anonim (\emph{Collect email addresses = OFF}). Bagian A memuat pengantar penelitian dan jaminan kerahasiaan data; Bagian B--D memuat persetujuan, penyaringan, dan profil responden; Bagian E memuat 27 butir skala Likert 5 poin (1 = Sangat Tidak Setuju s.d.\ 5 = Sangat Setuju) tanpa \emph{reverse scoring}.
+Seluruh instrumen disusun dan disebarkan melalui formulir daring Google Forms anonim (\emph{Collect email addresses = OFF}). Sebelum butir penyaring, halaman pembuka formulir memuat teks pengantar penelitian dan jaminan kerahasiaan sebagai berikut:
+
+\noindent\textbf{Teks Pengantar dan Jaminan Privasi (Halaman 1 Formulir):} ``Kuesioner ini disusun oleh Arthur Reezan (NIM 312023002, Program Studi Manajemen, FEB UKRIDA) dalam rangka penyusunan tugas akhir mengenai perilaku pembelian \emph{booster pack} fisik resmi Pok\'emon TCG berbahasa Indonesia di wilayah Jakarta Barat. Formulir ini bersifat sepenuhnya anonim (tidak mengumpulkan nama, alamat, surel, maupun nomor telepon). Data hanya digunakan untuk keperluan akademik secara agregat, Anda berhak menghentikan pengisian kapan saja sebelum menekan tombol kirim, dan seluruh data mentah akan dihapus setelah proses akademik selesai.''
+
+\noindent\textbf{Alur Percabangan Formulir (\emph{Skip Logic}):} Bagian A menyajikan persetujuan (\emph{informed consent} C0) dan empat pertanyaan penyaring berurutan (S1--S4). Apabila responden memilih ``Tidak setuju'' pada C0, ``Tidak'' pada S1/S2/S3, atau ``Lebih dari 12 bulan lalu atau belum pernah'' pada S4, sistem secara otomatis mengarahkan responden langsung ke halaman penutup (kirim formulir) sehingga Bagian B (profil P1--P5) dan Bagian C (27 butir skala Likert 1--5 tanpa \emph{reverse scoring}) tidak ditampilkan maupun diisi.
 
 \begingroup
 \singlespacing
@@ -2117,9 +2171,9 @@ X1\_5 & \emph{Hedonic Motivation} & Saya antusias mengikuti tren rilis seri dan 
 \midrule
 X2\_1 & \emph{Desire for Completeness} & Saya merasa tidak nyaman melihat bagian yang masih kosong dalam satu seri koleksi kartu Pok\'emon TCG. & Adaptasi kontekstual \citet{barasz2017pseudo, belk1995collecting} \\
 X2\_2 & \emph{Desire for Completeness} & Saya merasa tidak tenang saat mengetahui masih ada kartu yang belum saya miliki dalam satu seri koleksi Pok\'emon TCG. & Adaptasi kontekstual \citet{zeigarnik1927behalten, barasz2017pseudo} \\
-X2\_3 & \emph{Desire for Completeness} & Saya terdorong untuk terus menambah kartu demi melengkapi satu seri koleksi Pok\'emon TCG. & Adaptasi kontekstual \citet{gao2014completing} \\
+X2\_3 & \emph{Desire for Completeness} & Saya terdorong untuk terus menambah kartu demi melengkapi satu seri koleksi Pok\'emon TCG. & Adaptasi kontekstual \citet{gao2014completing, barasz2017pseudo} \\
 X2\_4 & \emph{Desire for Completeness} & Saya merasa puas ketika berhasil melengkapi satu set kartu Pok\'emon TCG. & Adaptasi kontekstual \citet{barasz2017pseudo} \\
-X2\_5 & \emph{Desire for Completeness} & Semakin sedikit kartu yang belum saya miliki dalam satu seri, semakin kuat dorongan saya untuk berbelanja demi melengkapinya. & Adaptasi kontekstual \citet{gao2014completing} (\emph{tipping point}) \\
+X2\_5 & \emph{Desire for Completeness} & Semakin sedikit kartu yang belum saya miliki dalam satu seri, semakin kuat dorongan saya untuk berbelanja demi melengkapinya. & Disusun peneliti; dukungan konseptual \citet{barasz2017pseudo, zeigarnik1927behalten} \\
 \midrule
 X3\_1 & \emph{Speculative Motive} & Saya membeli \emph{booster pack} Pok\'emon TCG dengan harapan memperoleh kartu langka yang bernilai jual tinggi di masa depan. & Disusun peneliti, dukungan konseptual \citet{aryadi2024personal, shiller2000irrational} \\
 X3\_2 & \emph{Speculative Motive} & Saya menilai biaya membeli \emph{booster pack} Pok\'emon TCG sebanding dengan potensi keuntungan dari kartu yang diperoleh di masa depan. & Disusun peneliti, dukungan konseptual \citet{colline2024biases, aryadi2024personal} \\
@@ -2136,8 +2190,221 @@ M6 & \emph{Self-Control} & Saya konsisten mematuhi batas anggaran pengeluaran ya
 \end{longtable}
 \vspace{-0.3cm}
 \begin{flushleft}
-  \footnotesize\textit{Catatan: Kelima butir $X_3$ tidak disalin dari instrumen baku yang tervalidasi pada saham ataupun gim daring, melainkan dikembangkan kontekstual oleh peneliti untuk mekanisme pasar kartu Pok\'emon TCG dan teruji valid ($r_{\text{hitung}} = 0{,}8241\text{--}0{,}8571$) serta reliabel ($\alpha = 0{,}8994$) pada $N = 333$.}
+  \footnotesize\textit{Catatan: Kelima butir $X_3$ disusun kontekstual oleh peneliti berbasis literatur keuangan perilaku dan ditinjau konseptual oleh dosen pembimbing melalui WhatsApp pada 17 November 2026 (klarifikasi pemetaan \citealp{colline2024biases} pada $X_{3.2}$ dan $X_{3.1}$, penambahan opsi \emph{marketplace} pada P5, serta klarifikasi redaksi komuter pada S3) tanpa validasi pengembangan skala formal (tanpa panel ahli CVI maupun \emph{cognitive interview} terstruktur). Nilai \emph{Cronbach's Alpha} ($\alpha = 0{,}8994$ pada $N = 333$) hanya mencerminkan konsistensi internal antarbutir dan bukan bukti validitas isi maupun validitas konstruk, meskipun kelima butir memuat bersih pada satu faktor ($0{,}8249\text{--}0{,}8347$). Butir adaptasi $M$ (terutama pasangan $Y_2$ vs.\ $M_2$ terkait pertimbangan dampak keuangan, $Y_6$ vs.\ $M_3$ terkait kemampuan menahan dorongan membeli, serta $M_1, M_4, M_6$) menyentuh domain disiplin belanja yang berlawanan langsung dengan $Y$; lihat evaluasi diskriminan pada Tabel 4.8 dan Lampiran 3.}
 \end{flushleft}
 \endgroup
+
+\newpage
+\subsection*{Lampiran 2. Buku Kode, Aturan Penyaringan, dan Ringkasan Audit Data Anonim}
+
+Tabel Lampiran 2A merangkum pengkodean seluruh variabel penyaringan, profil responden, dan penyusunan skor komposit, sedangkan Tabel Lampiran 2B merangkum hasil audit penyaringan dari 341 baris mentah menjadi $N = 333$ sampel utama dan $N = 303$ sub-sampel sensitivitas.
+
+\begingroup
+\singlespacing
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{longtable}{>{\centering\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{3.4cm}}
+\caption{Buku Kode Variabel dan Aturan Pembentukan Skor Komposit} \label{tab:lampiran2_kodebook} \\
+\toprule
+\textbf{Kode} & \textbf{Variabel} & \textbf{Aturan Pengkodean Numerik} & \textbf{Peran dalam Skrip} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\textit{Lanjutan Lampiran 2A. Buku Kode Variabel dan Aturan Pembentukan Skor Komposit}} \\[0.2cm]
+\toprule
+\textbf{Kode} & \textbf{Variabel} & \textbf{Aturan Pengkodean Numerik} & \textbf{Peran dalam Skrip} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\footnotesize\textit{Bersambung ke halaman berikutnya}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+C0, S1--S4 & Persetujuan \& Penyaring & Ya/memenuhi syarat = 1; selain itu = 0 (inklusif $S_4$: 1 = $\le 6$ bln, 2 = 6--12 bln, 0 = $>12$ bln/belum pernah) & Penentu syarat kelayakan inklusi (\texttt{INCLUDE = 1}) \\
+P1\_JK & Jenis Kelamin & 1 = Laki-laki; 2 = Perempuan & Deskriptor dan kontrol eksploratif \\
+P2\_Usia & Kelompok Usia & 1 = 17--20; 2 = 21--25; 3 = 26--30; 4 = $>30$ thn & Deskriptor dan kontrol eksploratif \\
+P3\_Kec & Kecamatan Aktivitas & 1--8 (delapan kecamatan resmi Jakarta Barat) & Deskriptor geografis \\
+P3a & Bentuk Keterkaitan & 1 = Domisili; 2 = Kuliah; 3 = Bekerja; 4 = Main/belanja; 5 = Komuter & Deskriptor keterkaitan \\
+P4\_Frek & Frekuensi 6 Bulan & 5 = 0 kali; 1 = 1 kali; 2 = 2--3; 3 = 4--6; 4 = $>6$ kali (dikode 0--4 pada kontrol) & Audit S4--P4 dan kontrol \\
+P5\_Kanal & Kanal Pembelian Utama & 1 = Marketplace; 2 = LGS resmi; 3 = Minimarket/toko buku; 4 = COD komunitas; 5 = Lainnya & Deskriptor dan dummy kontrol \\
+Y1--Y6 & \emph{Impulsive Buying} ($Y$) & Likert 1--5 searah; komposit $Y$ = rerata butir $Y_1$ s.d.\ $Y_6$ & Variabel dependen \\
+X1\_1--X1\_5 & \emph{Hedonic Motivation} ($X_1$) & Likert 1--5 searah; komposit $X_1$ = rerata 5 butir, dipusatkan $X_1^* = X_1 - \text{rerata}(X_1)$ & Prediktor utama 1 \\
+X2\_1--X2\_5 & \emph{Desire for Completeness} ($X_2$) & Likert 1--5 searah; komposit $X_2$ = rerata 5 butir, dipusatkan $X_2^* = X_2 - \text{rerata}(X_2)$ & Prediktor utama 2 \\
+X3\_1--X3\_5 & \emph{Speculative Motive} ($X_3$) & Likert 1--5 searah; komposit $X_3$ = rerata 5 butir, dipusatkan $X_3^* = X_3 - \text{rerata}(X_3)$ & Prediktor utama 3 \\
+M1--M6 & \emph{Self-Control} ($M$) & Likert 1--5 searah; komposit $M$ = rerata 6 butir, dipusatkan $M^* = M - \text{rerata}(M)$ & Pemoderasi dan garis dasar \\
+\end{longtable}
+\endgroup
+
+\begin{table}[H]
+\centering
+\caption{Ringkasan Audit Penyaringan dan Ketidaksesuaian S4--P4 Anonim ($N = 341$)}
+\label{tab:lampiran2_audit}
+\small
+\begin{tabular}{llcc}
+\toprule
+\textbf{Kategori Audit} & \textbf{Keterangan Observasi Empiris} & \textbf{Jumlah} & \textbf{Tindakan Analisis} \\
+\midrule
+Gagal Penyaringan S3 & Memilih ``Tidak memiliki keterkaitan dengan Jakarta Barat'' (17 Des 2026; 27 Likert kosong) & 1 & Dieksklusikan dari analisis \\
+Gagal Penyaringan S4 & Memilih ``Lebih dari 12 bulan lalu atau belum pernah'' (8--22 Des 2026; 27 Likert kosong) & 7 & Dieksklusikan dari analisis \\
+Duplikat \& \emph{Straight-Lining} & Pemeriksaan baris ganda identik serta variasi nol pada 27 butir Likert & 0 & Tidak ada eksklusi tambahan \\
+Kontradiksi S4--P4 & Memilih S4 ``Dalam 6 bulan terakhir'' sekaligus P4 ``0 kali'' (tetap sah pada syarat $\le 12$ bulan) & 30 & Dipertahankan di $N = 333$; diuji keluar pada $N = 303$ \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+  \footnotesize\textit{Sumber: Log deterministik \texttt{log\_eksklusi.csv} dan \texttt{log\_kontradiksi\_s4\_p4.csv} hasil skrip \texttt{analyze\_bab4.py} (2026).}
+\end{flushleft}
+\end{table}
+
+\newpage
+\subsection*{Lampiran 3. Spesifikasi Reproduksibilitas Analisis, Matriks EFA Lengkap, Interval Kepercayaan 95\%, dan Keluaran Sensitivitas $N = 303$}
+
+Seluruh analisis di Bab IV diproduksi secara deterministik dengan \texttt{execution/analyze\_bab4.py} (Python \texttt{statsmodels} + \texttt{scipy}). Nilai rata-rata pemusatan sampel utama ($N = 333$) adalah rerata $X_1 = 3{,}2048$ ($\text{SD} = 0{,}8714$), rerata $X_2 = 3{,}2252$ ($\text{SD} = 0{,}8632$), rerata $X_3 = 3{,}1988$ ($\text{SD} = 0{,}8312$), rerata $M = 2{,}6542$ ($\text{SD} = 0{,}8522$), dan rerata $Y = 3{,}3879$ ($\text{SD} = 0{,}8984$). Bobot WLS dihitung sebagai $w_i = 1 / \max(\hat{\sigma}_i, 0{,}0001)^2$ dari regresi bantu Glejser 7 prediktor Model 2 ($\hat{\sigma}_i$ berkisar $0{,}2887\text{--}0{,}5248$; rincian penuh pada Tabel Lampiran 3D).
+
+\begingroup
+\singlespacing
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\begin{longtable}{ccrrrrrrr}
+\caption{Matriks Muatan Faktor Rotasi Varimax 27 Butir (EFA 5 Faktor, $N = 333$)} \label{tab:lampiran3_efa} \\
+\toprule
+\textbf{Butir} & \textbf{Konstruk} & \textbf{KMO} & \textbf{F($Y$)} & \textbf{F($X_1$)} & \textbf{F($X_2$)} & \textbf{F($X_3$)} & \textbf{F($M$)} & \textbf{Silang Maks} \\
+\midrule
+\endfirsthead
+\multicolumn{9}{l}{\footnotesize\textit{Lanjutan Lampiran 3A. Matriks Muatan Faktor Rotasi Varimax 27 Butir}} \\[0.2cm]
+\toprule
+\textbf{Butir} & \textbf{Konstruk} & \textbf{KMO} & \textbf{F($Y$)} & \textbf{F($X_1$)} & \textbf{F($X_2$)} & \textbf{F($X_3$)} & \textbf{F($M$)} & \textbf{Silang Maks} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{9}{r}{\footnotesize\textit{Bersambung ke halaman berikutnya}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+Y1 & $Y$ & 0,9580 & \textbf{0,7376} & 0,2802 & 0,0405 & 0,1487 & $-$0,2809 & 0,2809 \\
+Y2 & $Y$ & 0,9427 & \textbf{0,7869} & 0,2296 & 0,0239 & 0,1522 & $-$0,2426 & 0,2426 \\
+Y3 & $Y$ & 0,9553 & \textbf{0,7787} & 0,2642 & 0,0911 & 0,1514 & $-$0,2365 & 0,2642 \\
+Y4 & $Y$ & 0,9539 & \textbf{0,7457} & 0,2966 & 0,0030 & 0,1520 & $-$0,2971 & 0,2971 \\
+Y5 & $Y$ & 0,9611 & \textbf{0,7468} & 0,2732 & 0,0386 & 0,1567 & $-$0,3017 & 0,3017 \\
+Y6 & $Y$ & 0,9386 & \textbf{0,7876} & 0,2336 & 0,0222 & 0,1640 & $-$0,2318 & 0,2336 \\
+\midrule
+X1\_1 & $X_1$ & 0,9202 & 0,2894 & \textbf{0,8149} & 0,0670 & 0,0499 & $-$0,0748 & 0,2894 \\
+X1\_2 & $X_1$ & 0,9183 & 0,2306 & \textbf{0,8323} & 0,1109 & $-$0,0602 & $-$0,0602 & 0,2306 \\
+X1\_3 & $X_1$ & 0,9420 & 0,2177 & \textbf{0,8029} & 0,0331 & 0,0730 & $-$0,0995 & 0,2177 \\
+X1\_4 & $X_1$ & 0,9141 & 0,2224 & \textbf{0,8499} & 0,0623 & 0,0086 & $-$0,0128 & 0,2224 \\
+X1\_5 & $X_1$ & 0,9289 & 0,1986 & \textbf{0,8361} & 0,1254 & $-$0,0037 & $-$0,0645 & 0,1986 \\
+\midrule
+X2\_1 & $X_2$ & 0,8900 & 0,0810 & 0,0733 & \textbf{0,8658} & 0,0974 & $-$0,0595 & 0,0974 \\
+X2\_2 & $X_2$ & 0,9079 & $-$0,0107 & 0,0960 & \textbf{0,8384} & 0,1108 & $-$0,0651 & 0,1108 \\
+X2\_3 & $X_2$ & 0,8667 & $-$0,0589 & 0,0489 & \textbf{0,8610} & 0,0271 & $-$0,0533 & 0,0589 \\
+X2\_4 & $X_2$ & 0,8771 & 0,0878 & 0,0869 & \textbf{0,8555} & 0,0330 & $-$0,0677 & 0,0878 \\
+X2\_5 & $X_2$ & 0,8954 & 0,0628 & 0,0511 & \textbf{0,8431} & 0,0472 & $-$0,0676 & 0,0676 \\
+\midrule
+X3\_1 & $X_3$ & 0,8869 & 0,1787 & $-$0,0269 & 0,0706 & \textbf{0,8347} & 0,0117 & 0,1787 \\
+X3\_2 & $X_3$ & 0,9086 & 0,1259 & 0,0427 & 0,1144 & \textbf{0,8340} & $-$0,1018 & 0,1259 \\
+X3\_3 & $X_3$ & 0,9087 & 0,1251 & 0,0600 & 0,0263 & \textbf{0,8257} & $-$0,0378 & 0,1251 \\
+X3\_4 & $X_3$ & 0,8853 & 0,0617 & 0,0057 & 0,0278 & \textbf{0,8249} & $-$0,0719 & 0,0719 \\
+X3\_5 & $X_3$ & 0,9043 & 0,1418 & $-$0,0053 & 0,0802 & \textbf{0,8338} & $-$0,0423 & 0,1418 \\
+\midrule
+M1 & $M$ & 0,9202 & $-$0,2138 & $-$0,0486 & $-$0,0903 & 0,0054 & \textbf{0,8316} & 0,2138 \\
+M2 & $M$ & 0,9354 & $-$0,2138 & $-$0,0384 & $-$0,0738 & $-$0,0941 & \textbf{0,8233} & 0,2138 \\
+M3 & $M$ & 0,9337 & $-$0,1162 & $-$0,0855 & 0,0136 & $-$0,0642 & \textbf{0,8283} & 0,1162 \\
+M4 & $M$ & 0,9494 & $-$0,2751 & $-$0,0606 & $-$0,1059 & $-$0,0702 & \textbf{0,7939} & 0,2751 \\
+M5 & $M$ & 0,9365 & $-$0,1835 & $-$0,0347 & $-$0,0427 & $-$0,0238 & \textbf{0,8233} & 0,1835 \\
+M6 & $M$ & 0,9331 & $-$0,2350 & $-$0,0761 & $-$0,0832 & $-$0,0330 & \textbf{0,7995} & 0,2350 \\
+\end{longtable}
+\vspace{-0.3cm}
+\begin{flushleft}
+  \footnotesize\textit{Keterangan: Ekstraksi PCA dengan rotasi Varimax; $\text{KMO} = 0{,}9273$; Bartlett $\chi^2 = 6403{,}61$ ($df = 351; p < 0{,}001$); lima eigenvalue $> 1{,}0$ (8,7064; 3,5898; 3,3253; 3,1078; 1,2097) menjelaskan 73,85\% varians total.}
+\end{flushleft}
+\endgroup
+
+\begin{table}[H]
+\centering
+\caption{Estimasi Lengkap Koefisien MRA dan Interval Kepercayaan 95\% (OLS \& HC3, $N = 333$)}
+\label{tab:lampiran3_ci}
+\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Model} & \textbf{Prediktor} & \textbf{$b$} & \textbf{95\% CI OLS} & \textbf{95\% CI HC3} & \textbf{$p$ OLS / $p$ HC3} \\
+\midrule
+Model 1 & (Konstanta) & 3,3879 & [3,3228; 3,4530] & [3,3222; 3,4536] & $<$ 0,001 / $<$ 0,001 \\
+Model 1 & $X_1^*$ & 0,4720 & [0,3945; 0,5495] & [0,3865; 0,5575] & $<$ 0,001 / $<$ 0,001 \\
+Model 1 & $X_2^*$ & $-$0,0576 & [$-$0,1358; 0,0206] & [$-$0,1285; 0,0133] & 0,148 / 0,110 \\
+Model 1 & $X_3^*$ & 0,2590 & [0,1788; 0,3391] & [0,1606; 0,3574] & $<$ 0,001 / $<$ 0,001 \\
+Model 1 & $M^*$ & $-$0,4426 & [$-$0,5220; $-$0,3631] & [$-$0,5307; $-$0,3544] & $<$ 0,001 / $<$ 0,001 \\
+\midrule
+Model 2 & (Konstanta) & 3,3228 & [3,2635; 3,3822] & [3,2621; 3,3836] & $<$ 0,001 / $<$ 0,001 \\
+Model 2 & $X_1^*$ & 0,4665 & [0,3981; 0,5349] & [0,3906; 0,5424] & $<$ 0,001 / $<$ 0,001 \\
+Model 2 & $X_2^*$ & $-$0,0132 & [$-$0,0825; 0,0561] & [$-$0,0783; 0,0519] & 0,708 / 0,690 \\
+Model 2 & $X_3^*$ & 0,3145 & [0,2430; 0,3861] & [0,2355; 0,3936] & $<$ 0,001 / $<$ 0,001 \\
+Model 2 & $M^*$ & $-$0,4372 & [$-$0,5074; $-$0,3670] & [$-$0,5045; $-$0,3699] & $<$ 0,001 / $<$ 0,001 \\
+Model 2 & $X_1^* \cdot M^*$ & $-$0,1589 & [$-$0,2389; $-$0,0790] & [$-$0,2321; $-$0,0858] & 0,0001 / $<$ 0,001 \\
+Model 2 & $X_2^* \cdot M^*$ & $-$0,0318 & [$-$0,1170; 0,0534] & [$-$0,1071; 0,0435] & 0,463 / 0,406 \\
+Model 2 & $X_3^* \cdot M^*$ & $-$0,3424 & [$-$0,4222; $-$0,2626] & [$-$0,4272; $-$0,2576] & $<$ 0,001 / $<$ 0,001 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+  \footnotesize\textit{Sumber: Keluaran deterministik \texttt{execution/analyze\_bab4.py} ($N = 333$).}
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Keluaran Lengkap MRA Model 1, Model 2, dan \emph{Simple Slopes} Sub-Sampel Sensitivitas ($N = 303$)}
+\label{tab:lampiran3_n303}
+\footnotesize
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Bagian / Jalur} & \textbf{Prediktor / Taraf $M^*$} & \textbf{$b$} & \textbf{SE OLS / HC3} & \textbf{95\% CI HC3} & \textbf{$t$ HC3} & \textbf{$p$ OLS / HC3} \\
+\midrule
+Model 1 & (Konstanta) & 3,4362 & 0,0341 / 0,0345 & [3,3684; 3,5040] & 99,7391 & $<$ 0,001 / $<$ 0,001 \\
+Model 1 & $X_1^*$ & 0,4808 & 0,0411 / 0,0463 & [0,3896; 0,5719] & 10,3812 & $<$ 0,001 / $<$ 0,001 \\
+Model 1 & $X_2^*$ & $-$0,0488 & 0,0404 / 0,0372 & [$-$0,1219; 0,0244] & $-$1,3125 & 0,228 / 0,189 \\
+Model 1 & $X_3^*$ & 0,2662 & 0,0414 / 0,0527 & [0,1626; 0,3699] & 5,0552 & $<$ 0,001 / $<$ 0,001 \\
+Model 1 & $M^*$ & $-$0,4675 & 0,0421 / 0,0465 & [$-$0,5591; $-$0,3759] & $-$10,0457 & $<$ 0,001 / $<$ 0,001 \\
+\midrule
+Model 2 & (Konstanta) & 3,3847 & 0,0312 / 0,0316 & [3,3225; 3,4468] & 107,1506 & $<$ 0,001 / $<$ 0,001 \\
+Model 2 & $X_1^*$ & 0,4758 & 0,0366 / 0,0415 & [0,3942; 0,5574] & 11,4718 & $<$ 0,001 / $<$ 0,001 \\
+Model 2 & $X_2^*$ & $-$0,0126 & 0,0362 / 0,0337 & [$-$0,0790; 0,0538] & $-$0,3736 & 0,728 / 0,709 \\
+Model 2 & $X_3^*$ & 0,3252 & 0,0375 / 0,0420 & [0,2425; 0,4080] & 7,7374 & $<$ 0,001 / $<$ 0,001 \\
+Model 2 & $M^*$ & $-$0,4606 & 0,0377 / 0,0357 & [$-$0,5308; $-$0,3904] & $-$12,9098 & $<$ 0,001 / $<$ 0,001 \\
+Model 2 & $X_1^* \cdot M^*$ & $-$0,1387 & 0,0446 / 0,0430 & [$-$0,2233; $-$0,0541] & $-$3,2276 & 0,002 / 0,001 \\
+Model 2 & $X_2^* \cdot M^*$ & $-$0,0264 & 0,0450 / 0,0387 & [$-$0,1025; 0,0496] & $-$0,6843 & 0,557 / 0,494 \\
+Model 2 & $X_3^* \cdot M^*$ & $-$0,3289 & 0,0417 / 0,0453 & [$-$0,4181; $-$0,2397] & $-$7,2590 & $<$ 0,001 / $<$ 0,001 \\
+\midrule
+\emph{Simple Slopes} & $X_1 \rightarrow Y$ ($-1\text{ SD} / 0\text{ SD} / +1\text{ SD}$) & 0,5917 / 0,4758 / 0,3599 & HC3: 0,0512 / 0,0415 / 0,0583 & -- & -- & $<$0,001 / $<$0,001 / $<$0,001 \\
+\emph{Simple Slopes} & $X_2 \rightarrow Y$ ($-1\text{ SD} / 0\text{ SD} / +1\text{ SD}$) & 0,0095 / $-$0,0126 / $-$0,0347 & HC3: 0,0472 / 0,0337 / 0,0462 & -- & -- & 0,841 / 0,709 / 0,453 \\
+\emph{Simple Slopes} & $X_3 \rightarrow Y$ ($-1\text{ SD} / 0\text{ SD} / +1\text{ SD}$) & 0,6000 / 0,3252 / 0,0505 & HC3: 0,0639 / 0,0420 / 0,0481 & -- & -- & $<$0,001 / $<$0,001 / 0,294 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+  \footnotesize\textit{Catatan: Model 1 $R^2 = 0{,}5705$ ($F(4, 298) = 98{,}9414; p < 0{,}001$); Model 2 $R^2 = 0{,}6644$ ($\text{Adjusted } R^2 = 0{,}6564$; $\Delta R^2 = 0{,}0939$; $F(7, 295) = 83{,}4251; p < 0{,}001$; $F_{\text{blok}}(3, 295) = 27{,}5184; p < 0{,}001$). SD $M^*$ ($N = 303$) = $0{,}8353$. Sumber: Data primer diolah peneliti (2026).}
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Keluaran Lengkap Estimasi \emph{Weighted Least Squares} (WLS) Model 2 ($N = 333$)}
+\label{tab:lampiran3_wls}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Prediktor} & \textbf{$b$} & \textbf{SE WLS} & \textbf{$t$ WLS} & \textbf{$p$ WLS} & \textbf{Keputusan} \\
+\midrule
+(Konstanta) & 3,3169 & 0,0306 & 108,5093 & $<$ 0,001 & Signifikan \\
+$X_1^*$ & 0,4579 & 0,0344 & 13,3141 & $<$ 0,001 & Signifikan \\
+$X_2^*$ & $-$0,0061 & 0,0349 & $-$0,1751 & 0,861 & Tidak signifikan \\
+$X_3^*$ & 0,3160 & 0,0363 & 8,6978 & $<$ 0,001 & Signifikan \\
+$M^*$ & $-$0,4341 & 0,0356 & $-$12,1927 & $<$ 0,001 & Signifikan \\
+$X_1^* \cdot M^*$ & $-$0,1764 & 0,0397 & $-$4,4448 & $<$ 0,001 & Signifikan \\
+$X_2^* \cdot M^*$ & $-$0,0485 & 0,0412 & $-$1,1779 & 0,240 & Tidak signifikan \\
+$X_3^* \cdot M^*$ & $-$0,3504 & 0,0392 & $-$8,9393 & $<$ 0,001 & Signifikan \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+  \footnotesize\textit{Catatan: Bobot $w_i = 1 / \max(\hat{\sigma}_i, 0{,}0001)^2$ ($\hat{\sigma}_i$ berkisar $0{,}2887\text{--}0{,}5248$); Model 1 WLS $R^2 = 0{,}5326$; Model 2 WLS $R^2 = 0{,}6577$, $\text{Adjusted } R^2 = 0{,}6503$, $\Delta R^2 = 0{,}1250$ ($F(7, 325) = 89{,}1895; p < 0{,}001$; $F_{\text{blok}}(3, 325) = 39{,}5610; p < 0{,}001$). Sumber: Keluaran deterministik \texttt{execution/analyze\_bab4.py}.}
+\end{flushleft}
+\end{table}
 
 \end{document}

@@ -114,8 +114,8 @@ def main():
     md_lines.append("- [BAB II KAJIAN PUSTAKA DAN PENGEMBANGAN HIPOTESIS](#bab-ii-kajian-pustaka-dan-pengembangan-hipotesis)")
     md_lines.append("  - [2.1 Landasan Teori](#21-landasan-teori)")
     md_lines.append("    - [2.1.1 Landasan Teoretis: Pendekatan Keuangan Perilaku (Behavioral Finance)](#211-landasan-teoretis-pendekatan-keuangan-perilaku-behavioral-finance)")
-    md_lines.append("    - [2.1.2 Pendekatan Stimulus-Organism-Response (S-O-R)](#212-pendekatan-stimulus-organism-response-s-o-r)")
-    md_lines.append("    - [2.1.3 Psikologi Kolektor dan Collection-Goal Tipping Point Effect](#213-psikologi-kolektor-dan-collection-goal-tipping-point-effect)")
+    md_lines.append("    - [2.1.2 Pendekatan Stimulus-Organism-Response (S-O-R) sebagai Lensa Konseptual](#212-pendekatan-stimulus-organism-response-s-o-r-sebagai-lensa-konseptual)")
+    md_lines.append("    - [2.1.3 Psikologi Kolektor, Goal Adoption, dan Pseudo-Set Framing](#213-psikologi-kolektor-goal-adoption-dan-pseudo-set-framing)")
     md_lines.append("    - [2.1.4 Teori Regulasi Diri (Self-Regulation Theory)](#214-teori-regulasi-diri-self-regulation-theory)")
     md_lines.append("  - [2.2 Kajian Variabel Penelitian](#22-kajian-variabel-penelitian)")
     md_lines.append("    - [2.2.1 Variabel Dependen (Y): Pembelian Impulsif (Impulsive Buying)](#221-variabel-dependen-y-pembelian-impulsif-impulsive-buying)")
@@ -167,6 +167,7 @@ def main():
     md_lines.append("    - [4.5.3 Uji Parsial (Uji Statistik t) dan Rekapitulasi Putusan Hipotesis](#453-uji-parsial-uji-statistik-t-dan-rekapitulasi-putusan-hipotesis)")
     md_lines.append("    - [4.5.4 Analisis Kemiringan Bersyarat (Simple Slopes)](#454-analisis-kemiringan-bersyarat-simple-slopes)")
     md_lines.append("    - [4.5.5 Uji Ketahanan Empiris (Robustness Check)](#455-uji-ketahanan-empiris-robustness-check)")
+    md_lines.append("    - [4.5.6 Uji Sensitivitas Variabel Kontrol Terukur dan Diagnostik Ramsey RESET](#456-uji-sensitivitas-variabel-kontrol-terukur-dan-diagnostik-ramsey-reset)")
     md_lines.append("  - [4.6 Pembahasan Hasil Penelitian](#46-pembahasan-hasil-penelitian)")
     md_lines.append("    - [4.6.1 Pengaruh Hedonic Motivation terhadap Impulsive Buying](#461-pengaruh-hedonic-motivation-terhadap-impulsive-buying)")
     md_lines.append("    - [4.6.2 Pengaruh Desire for Completeness terhadap Impulsive Buying](#462-pengaruh-desire-for-completeness-terhadap-impulsive-buying)")
@@ -185,6 +186,8 @@ def main():
     md_lines.append("- [DAFTAR PUSTAKA](#daftar-pustaka)")
     md_lines.append("- [LAMPIRAN](#lampiran)")
     md_lines.append("  - [Lampiran 1. Kuesioner Penelitian Lengkap dan Keterangan Asal-Usul Butir](#lampiran-1-kuesioner-penelitian-lengkap-dan-keterangan-asal-usul-butir)")
+    md_lines.append("  - [Lampiran 2. Buku Kode, Aturan Penyaringan, dan Ringkasan Audit Data Anonim](#lampiran-2-buku-kode-aturan-penyaringan-dan-ringkasan-audit-data-anonim)")
+    md_lines.append("  - [Lampiran 3. Spesifikasi Reproduksibilitas Analisis, Matriks EFA Lengkap, Interval Kepercayaan 95%, dan Keluaran Sensitivitas N = 303](#lampiran-3-spesifikasi-reproduksibilitas-analisis-matriks-efa-lengkap-interval-kepercayaan-95-dan-keluaran-sensitivitas-n--303)")
     md_lines.append("")
     md_lines.append("---")
     md_lines.append("")
@@ -416,7 +419,7 @@ def _format_apa7_authors(raw_author: str) -> str:
         else:
             toks = p_clean.split()
             if len(toks) == 1:
-                formatted.append(toks[0])
+                formatted.append(toks[0] if toks[0].endswith('.') else f"{toks[0]}.")
             else:
                 last = toks[-1]
                 inits = ' '.join(f"{t[0]}." for t in toks[:-1] if t)
@@ -507,8 +510,15 @@ _TAB_LABEL_NUM = {
     'tab:robustness_kuadratik': 'Tabel 4.17',
     'tab:sensitivitas_n220': 'Tabel 4.18',
     'tab:sensitivitas_n303': 'Tabel 4.18',
+    'tab:sensitivitas_kontrol': 'Tabel 4.19',
     'tab:lampiran1_skrining': 'Lampiran 1A',
     'tab:lampiran1_likert': 'Lampiran 1B',
+    'tab:lampiran2_kodebook': 'Lampiran 2A',
+    'tab:lampiran2_audit': 'Lampiran 2B',
+    'tab:lampiran3_efa': 'Lampiran 3A',
+    'tab:lampiran3_ci': 'Lampiran 3B',
+    'tab:lampiran3_n303': 'Lampiran 3C',
+    'tab:lampiran3_wls': 'Lampiran 3D',
 }
 
 
@@ -765,6 +775,8 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
     s = re.sub(r'\\newpage', '', s)
     s = re.sub(r'\\pagebreak', '', s)
     s = re.sub(r'\\clearpage', '', s)
+    s = re.sub(r'\\begin\{quote\}\s*', '', s)
+    s = re.sub(r'\\end\{quote\}\s*', '', s)
     s = re.sub(r'\\addlinespace(\[[^\]]*\])?', '', s)
     s = re.sub(r'\\centering', '', s)
     s = re.sub(r'\\raggedright', '', s)
@@ -793,7 +805,7 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
 | No | Peneliti (Tahun) | Judul Penelitian | Variabel & Metode | Hasil Utama Penelitian |
 |:---:|:---|:---|:---|:---|
 | 1 | Pranggabayu dan Andjarwati (2022) | Pengaruh *Hedonic Shopping Motivation* dan *Store Atmosphere* terhadap *Impulsive Buying* | X1: *Hedonic shopping motivation*, X2: *Store atmosphere*; Y: *Impulsive buying*; Regresi linear berganda (200 responden) | Motivasi belanja hedonis terbukti mendorong *impulsive buying*; kesenangan berbelanja menurunkan deliberasi rasional konsumen. |
-| 2 | Apidana dan Kholifah (2022) | Peran *Self-Control* dalam Memoderasi Pengaruh *Hedonic Motives* dan *Shopping Lifestyle* terhadap *Impulse Buying* | X1: *Hedonic motives*, X2: *Shopping lifestyle*; Y: *Impulse buying*; Mod: *Self-control*; MRA | Motif hedonis positif signifikan; kontrol diri memoderasi *shopping lifestyle* (H4 diterima, $\\beta<0$) tetapi GAGAL memoderasi *hedonic motives* (H3 ditolak, p=0,597). |
+| 2 | Apidana dan Kholifah (2022) | Peran *Self-Control* dalam Memoderasi Pengaruh *Hedonic Motives* dan *Shopping Lifestyle* terhadap *Impulse Buying* | X1: *Hedonic motives*, X2: *Shopping lifestyle*; Y: *Impulse buying*; Mod: *Self-control*; MRA | Motif hedonis positif signifikan; kontrol diri memoderasi *shopping lifestyle* (H4 diterima, $\\beta<0$) tetapi tidak ditemukan bukti moderasi yang signifikan pada *hedonic motives* (H3 tidak terdukung, $p=0,597$). |
 | 3 | Lienardy dan Panasea (2026) | *The Role of Self-Control in Moderating the Influence of Shopping Lifestyle and Hedonistic Behavior on Impulsive Buying* | X1: *Shopping lifestyle*, X2: *Hedonistic behavior*; Y: *Impulsive buying*; Mod: *Self-control*; MRA (160 responden) | Perilaku hedonis menunjukkan hubungan positif yang signifikan dengan pembelian impulsif; kontrol diri terbukti memoderasi dan memperlemah pengaruh perilaku hedonis terhadap *impulsive buying*. |
 | 4 | Gong et al. (2024) | *Unveiling the Enigma of Blind Box Impulse Buying Curiosity: The Moderating Role of Price Consciousness* | X: Lingkungan toko, kejutan, kebaruan kemasan *blind box*; Med: Rasa ingin tahu; Mod: Kesadaran harga; Y: *Impulse buying*; S-O-R, PLS-SEM (306 responden) | Kebaruan dan kejutan produk *blind box* serta suasana toko memicu rasa ingin tahu afektif yang mendorong *impulse buying*; kesadaran harga memoderasi negatif hubungan tersebut. |
 | 5 | Azizah dan Fauzi (2025) | Pengaruh *Hedonic Motivation*, *Shopping Lifestyle*, dan *Positive Emotions* terhadap *Impulse Buying* | X1: *Hedonic motivation*, X2: *Shopping lifestyle*; Med: *Positive emotions*; Y: *Impulse buying*; PLS-SEM, survei e-commerce fashion Indonesia (n=140 purposive) | Motivasi hedonis tercatat berpengaruh positif dan signifikan terhadap pembelian impulsif; emosi positif memediasi parsial dan menjadi jalur terkuat. Bukti domestik terkini untuk H1. |
@@ -803,7 +815,7 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
 | 9 | Artadita dan Firmialy (2024) | *How Does Self-Control Moderate Shopping Enjoyment and Impulse Buying Among Generation Z Online Gamers?* | X: Kenikmatan belanja (*shopping enjoyment*); Y: *Impulse buying*; Mod: *Self-control*; PLS-SEM + regresi dimensional (220 Gen Z Gamers) | Kenikmatan belanja berpengaruh positif kuat ($\\beta=0,581$); interaksi moderasi *self-control* ditolak ($\\beta=0,092$; $p=0,113$), sementara regresi dimensional menunjukkan pengaruh langsung kontrol kognitif pada taraf 10% ($b=-0,347$; $p=0,098$). |
 | 10 | Katauke et al. (2023) | *Financial Literacy and Impulsivity: Evidence from Japan* | X: Literasi finansial; Y: *Impulsivity (hyperbolic discounting)*; Probit + *instrumental variables* | Literasi finansial berhubungan negatif dengan diskonto hiperbolik (proksi impulsivitas) di Jepang; rujukan analogi regulasi rasional, bukan uji moderasi *self-control*. |
 
-*Sumber: Data diolah dari publikasi jurnal ilmiah bereputasi 2021–2026 (2026).*"""
+*Sumber: Data diolah dari publikasi jurnal ilmiah 2021–2026 (2026). Catatan: Studi pada konteks e-dagang, gim daring, dan aset kripto berfungsi sebagai rujukan analogi mekanisme perilaku lintas domain, bukan bukti empiris langsung pasar Pokémon TCG.*"""
         s = tab21_pattern.sub(lambda m: tab21_md, s)
 
     # Convert Bab I figures (Gambar 1.1, 1.2, 1.3)
@@ -844,7 +856,7 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
 
 **Gambar 2.1 Model Rerangka Konseptual Penelitian**
 
-*Keterangan: Garis lurus menunjukkan pengaruh langsung (H1, H2, H3); garis putus-putus menunjukkan jalur moderasi Self-Control (H4, H5, H6) yang diuji dua arah secara netral tanpa mengunci tanda arah sebelumnya.*"""
+*Keterangan: Garis lurus menunjukkan keterkaitan langsung yang dihipotesiskan (H1, H2, H3); garis putus-putus menunjukkan peran moderasi kontrol diri yang diuji dua sisi (H4, H5, H6).*"""
         s = fig21_pattern.sub(fig21_md, s)
 
     # Convert Table 3.1
@@ -890,18 +902,18 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
 | | | 4. Kesenangan berbelanja untuk dihadiahkan atau dinikmati bersama (*role shopping*). | Interval |
 | | | 5. Antusiasme mengikuti tren rilis dan pembaruan desain produk (*idea shopping*). | Interval |
 | | | *Sumber Indikator: \\citet{arnold2003hedonic}.* | |
-| **Desire for Completeness ($X_2$)** | Dorongan psikologis menuntaskan seluruh susunan rangkaian koleksi akibat ketegangan kognitif ketidaklengkapan \\citep{belk1995collecting, gao2014completing, barasz2017pseudo}. | 1. Perasaan tidak nyaman melihat adanya celah kosong pada rangkaian koleksi. | Interval |
+| **Desire for Completeness ($X_2$)** | Dorongan motivasional yang dirasakan untuk melengkapi elemen suatu seri koleksi berbatas tanpa membedakan jalur *single card* \\citep{belk1995collecting, gao2014completing, barasz2017pseudo}. | 1. Perasaan tidak nyaman melihat adanya celah kosong pada rangkaian koleksi. | Interval |
 | | | 2. Ketidaktenangan pikiran saat mengetahui ada unit yang belum dimiliki dalam himpunan. | Interval |
 | | | 3. Dorongan kuat untuk terus menambah unit demi melengkapi rangkaian koleksi. | Interval |
 | | | 4. Kepuasan batin saat berhasil menuntaskan satu set lengkap. | Interval |
 | | | 5. Peningkatan desakan berbelanja saat jumlah unit yang tersisa semakin sedikit. | Interval |
-| | | *Sumber Indikator: \\citet{barasz2017pseudo} dan \\citet{gao2014completing}.* | |
-| **Speculative Motive ($X_3$)** | Ekspektasi memperoleh keuntungan finansial di masa depan melalui apresiasi kenaikan harga aset di pasar sekunder \\citep{shiller2000irrational, colline2024biases, aryadi2024personal}. | 1. Ekspektasi memperoleh unit langka bernilai jual tinggi di masa depan. | Interval |
-| | | 2. Penilaian kelayakan biaya pembelian dibanding potensi keuntungan di masa depan. | Interval |
-| | | 3. Pandangan terhadap produk sebagai aset alternatif yang nilainya dapat terapresiasi. | Interval |
-| | | 4. Persepsi tingginya likuiditas dan kemudahan penjualan kembali di pasar sekunder. | Interval |
-| | | 5. Ketertarikan pada kartu bersertifikasi resmi untuk meningkatkan harga jual kembali. | Interval |
-| | | *Sumber Indikator: Dikembangkan kontekstual berlandaskan \\citealp{colline2024biases} dan \\citealp{aryadi2024personal}; lihat Lampiran 1.* | |
+| | | *Sumber Indikator: Butir 1–4 diadaptasi dari \\citealp{barasz2017pseudo}; \\citealp{gao2014completing}; butir 5 disusun peneliti dengan dukungan konseptual \\citealp{barasz2017pseudo, zeigarnik1927behalten}.* | |
+| **Speculative Motive ($X_3$)** | Ekspektasi memperoleh keuntungan finansial di masa depan melalui apresiasi harga atau arbitrase *grading* di pasar sekunder \\citep{keynes1936general, shiller2000irrational, baur2018bitcoin, colline2024biases, aryadi2024personal}. | 1. Ekspektasi memperoleh kartu langka bernilai jual tinggi di masa depan. | Interval |
+| | | 2. Penilaian kelayakan harga *pack* dibanding potensi keuntungan sekunder. | Interval |
+| | | 3. Pandangan terhadap kartu sebagai aset alternatif yang dapat terapresiasi. | Interval |
+| | | 4. Persepsi likuiditas dan kemudahan jual kembali di pasar sekunder. | Interval |
+| | | 5. Ketertarikan pada kartu bergradasi (*PSA 10*) untuk premi harga. | Interval |
+| | | *Sumber Indikator: Dikembangkan peneliti berbasis \\citealp{keynes1936general, shiller2000irrational, baur2018bitcoin, colline2024biases, aryadi2024personal}; lihat Lampiran 1B.* | |
 | **Self-Control ($M$)** | Kapasitas pengendalian diri individu untuk menolak godaan belanja impulsif, menunda kepuasan sesaat, dan menaati batas rencana anggaran \\citep{tangney2004high, baumeister2002yield, apidana2022peran, lienardy2026role}. | 1. Kemampuan menolak godaan berbelanja di luar rencana anggaran belanja. | Interval |
 | | | 2. Kebiasaan mempertimbangkan konsekuensi keuangan sebelum bertransaksi. | Interval |
 | | | 3. Disiplin diri untuk menahan dorongan belanja spontan saat melihat barang menarik. | Interval |
@@ -932,22 +944,22 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
             r'\\begin\{table\}(?:\[[^\]]*\])?(?:(?!\\end\{table\}).)*?\\label\{tab:jadwal_penelitian\}.*?\\end\{table\}',
             re.DOTALL,
         )
-        tab33_md = """**Tabel 3.3 Jadwal Pelaksanaan Kegiatan Penelitian (Tahun 2026)**
+        tab33_md = """**Tabel 3.3 Jadwal Pelaksanaan Kegiatan Penelitian (Juli–Desember 2026)**
 
-| No | Tahapan Kegiatan Penelitian | B1 | B2 | B3 | B4 | B5 | B6 |
+| No | Tahapan Kegiatan Penelitian | Jul | Agu | Sep | Okt | Nov | Des |
 |:---:|:---|:---:|:---:|:---:|:---:|:---:|:---:|
 | 1 | Identifikasi fenomena pasar dan perumusan topik | • | | | | | |
 | 2 | Studi kepustakaan dan telaah jurnal ilmiah | • | • | | | | |
 | 3 | Penyusunan naskah proposal penelitian (Bab I–III) | | • | • | | | |
-| 4 | Bimbingan intensif dan revisi naskah penelitian | | • | • | | | |
-| 5 | Pelaksanaan Seminar Proposal Skripsi | | | • | | | |
-| 6 | Uji coba instrumen kuesioner (*pilot test* $n = 30$) | | | | • | | |
-| 7 | Pengumpulan data lapangan survei utama ($N = 333$) | | | | • | • | |
-| 8 | Tabulasi data dan pengolahan statistik (OLS, HC3, WLS) | | | | | • | |
-| 9 | Penyusunan laporan Bab IV (Analisis) dan Bab V (Penutup) | | | | | • | • |
-| 10 | Ujian Sidang Tugas Akhir dan Komprehensif | | | | | | • |
+| 4 | Bimbingan intensif dan revisi naskah penelitian | | • | • | • | • | • |
+| 5 | Pelaksanaan Seminar Proposal Skripsi | | | | • | | |
+| 6 | Uji coba instrumen kuesioner (*pilot test* $N = 30$) | | | | | | • |
+| 7 | Pengumpulan data lapangan survei utama ($N = 333$) | | | | | | • |
+| 8 | Tabulasi data dan pengolahan statistik (OLS, HC3, WLS) | | | | | | • |
+| 9 | Penyusunan laporan Bab IV (Analisis) dan Bab V (Penutup) | | | | | | • |
+| 10 | Ujian Sidang Tugas Akhir dan Komprehensif (akhir Desember 2026 / pasca-revisi) | | | | | | • |
 
-*Keterangan: B1 = Bulan ke-1; B2 = Bulan ke-2; B3 = Bulan ke-3; B4 = Bulan ke-4; B5 = Bulan ke-5; B6 = Bulan ke-6 tahun akademik 2026.*"""
+*Keterangan: Kolom Jul–Des merujuk pada bulan kalender Juli sampai Desember 2026; pengumpulan data survei (pilot N = 30 dan sampel utama N = 333) berlangsung pada 8–23 Desember 2026.*"""
         s = tab33_pat.sub(lambda m: tab33_md, s)
 
     # Convert ALL Bab IV tables (both \begingroup...\begin{longtable}...\endgroup and \begin{table}...\end{table})
@@ -1132,8 +1144,14 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
         'tab:robustness_kuadratik': 'Tabel 4.17',
         'tab:sensitivitas_n220': 'Tabel 4.18',
     'tab:sensitivitas_n303': 'Tabel 4.18',
+        'tab:sensitivitas_kontrol': 'Tabel 4.19',
         'tab:lampiran1_skrining': 'Lampiran 1A',
         'tab:lampiran1_likert': 'Lampiran 1B',
+        'tab:lampiran2_kodebook': 'Lampiran 2A',
+        'tab:lampiran2_audit': 'Lampiran 2B',
+        'tab:lampiran3_efa': 'Lampiran 3A',
+        'tab:lampiran3_ci': 'Lampiran 3B',
+        'tab:lampiran3_n303': 'Lampiran 3C',
         'fig:media_franchise_ranking': 'Gambar 1.1',
         'fig:pokemon_card_growth': 'Gambar 1.2',
         'fig:pricecharting_disparity': 'Gambar 1.3',

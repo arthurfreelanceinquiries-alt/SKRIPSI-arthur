@@ -274,7 +274,7 @@ def build_diagram_alur() -> None:
   </div>
   <div class="box" style="top:207px;">
     <div class="t">2. Studi Kepustakaan &amp; Pemetaan Teori</div>
-    <div>Kajian <i>Behavioral Finance</i>, Teori S-O-R (Mehrabian &amp; Russell, 1974), <i>Collection-Goal Tipping Point Effect</i>, &amp; <i>Self-Control</i>.</div>
+    <div>Kajian <i>Behavioral Finance</i>, Teori S-O-R (Mehrabian &amp; Russell, 1974), <i>Goal Adoption &amp; Pseudo-Set Framing</i>, &amp; <i>Self-Control</i>.</div>
   </div>
   <div class="box" style="top:384px;">
     <div class="t">3. Perumusan Model &amp; Hipotesis</div>
@@ -286,7 +286,7 @@ def build_diagram_alur() -> None:
   </div>
   <div class="box" style="top:746px;">
     <div class="t">5. Uji Coba Instrumen (<i>Pilot Test</i>)</div>
-    <div>Uji awal reliabilitas &amp; validitas instrumen terhadap <i>n</i> = 30 responden kolektor Pok&#233;mon TCG.</div>
+    <div>Uji awal reliabilitas &amp; validitas instrumen terhadap <i>N</i> = 30 responden kolektor Pok&#233;mon TCG.</div>
   </div>
 
   <!-- Diamond label -->
@@ -296,7 +296,7 @@ def build_diagram_alur() -> None:
 
   <div class="rbox" style="top:538px; height:150px;">
     <div class="t">6. Pengumpulan Data Survei Utama</div>
-    <div>Penyebaran Google Forms secara daring &amp; fasilitasi tautan QR langsung di lokasi komunitas (target minimal 111 responden; realisasi <i>N</i> = 333 termasuk <i>pilot</i> <i>n</i> = 30).</div>
+    <div>Penyebaran Google Forms secara daring &amp; fasilitasi tautan QR langsung di lokasi komunitas (target minimal 111 responden; realisasi <i>N</i> = 333 termasuk <i>pilot</i> <i>N</i> = 30).</div>
   </div>
 
   <div class="rbox" style="top:268px; height:210px;">
@@ -362,7 +362,7 @@ def build_gambar1_1() -> None:
   <line x1="{left}" y1="{top}" x2="{left}" y2="{bottom}" stroke="#94A3B8" stroke-width="1.5"/>
   <line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="#94A3B8" stroke-width="1.5"/>
   {''.join(bars_svg)}
-  <text x="{(left+right)/2}" y="{bottom+56}" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#000000">Estimasi Pendapatan Kumulatif Sepanjang Masa (Miliar Dolar AS / US$ Billion)</text>
+  <text x="{(left+right)/2}" y="{bottom+56}" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#000000">Estimasi Total Penjualan Sepanjang Masa (Miliar Dolar AS / US$ Billion)</text>
   <text x="{right}" y="{H-16}" text-anchor="end" font-size="14.5" font-style="italic" fill="#64748B">*Estimasi mencakup penjualan merchandise, TCG, box office, dan video game.</text>
 </svg>
 """
@@ -532,7 +532,7 @@ def build_gambar4_1() -> None:
     import json
 
     W, H = 1320, 560
-    json_path = ROOT / ".tmp" / "v2_final341" / "hasil_analisis.json"
+    json_path = ROOT / ".tmp" / "v2_final341_newform" / "hasil_analisis.json"
     data = json.loads(json_path.read_text(encoding="utf-8"))
     ss = data["tables"]["mra"]["simple_slopes"]
     n_main = data["meta"]["n_main"]
@@ -653,6 +653,7 @@ def build_gambar4_1() -> None:
 
 
 def main() -> None:
+    build_gambar1_1()
     build_diagram_alur()
     build_gambar4_1()
 
