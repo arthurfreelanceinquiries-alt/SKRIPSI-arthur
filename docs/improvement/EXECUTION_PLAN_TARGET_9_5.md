@@ -271,3 +271,18 @@ Pekerjaan fase 3 yang masih harus dijalankan:
 - [ ] Audit silang semua tabel/abstrak/kesimpulan agar tidak ada klaim validitas konvergen/diskriminan yang tertinggal.
 
 **Gate pengukuran:** sampai sign-off akademik tersedia, penelitian tidak boleh menyatakan validitas diskriminan terkonfirmasi. Koefisien H1 harus dibahas dengan keterbatasan pemisahan Y–X1.
+
+
+### Reproducibility alignment — pilot pooling default
+
+Audit source review found that `execution/analyze_bab4.py` originally defaulted to `--split-by head`, which excludes the first 30 eligible pilot responses from the analysis sample. That default did not match the final thesis specification (N=333 pools the 30 pilot responses). The pipeline default is now `--split-by none`; excluding the pilot requires the explicit `--split-by head` option.
+
+Canonical run for the final export:
+```bash
+python execution/analyze_bab4.py \
+  --csv "/path/to/final-google-forms-export.xlsx" \
+  --split-by none \
+  --outdir "03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/final_341"
+```
+
+Do **not** add `--exclude-batch` or `--max-rows` for the uploaded final 341 export. The 100-response timing block belongs to an older snapshot and is not reproduced in the final upload. The canonical run above still requires author/supervisor sign-off on pooling pilot cases before final submission.
