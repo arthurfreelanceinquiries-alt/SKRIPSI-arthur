@@ -236,9 +236,10 @@ The raw-data directory `03_Instrumen_&_Data_Survei/02_Data_Mentah_Survei_Excel/`
 Pemeriksaan awal pada file final mereproduksi R² Model 1=0,5539; R² Model 2=0,6589; ΔR²=0,1049. Diagnostik Shapiro–Wilk, Breusch–Pagan, Glejser, dan VIF tidak menunjukkan masalah pada pengujian tersebut, tetapi Ramsey RESET tetap signifikan pada power 2 dan 3 (p<0,001). Blok kuadratik kolektif tidak signifikan (p=0,2359), namun itu tidak menghapus sinyal RESET.
 
 Pekerjaan fase 3 yang masih harus dijalankan:
-- [ ] residual-vs-fitted dan partial-residual/component-plus-residual plots.
+- [x] residual-vs-fitted dan partial-residual/component-plus-residual plots untuk N=333.
 - [ ] leverage, Cook's distance, dan pemeriksaan observasi berpengaruh.
 - [ ] validasi ulang WLS dan interval kepercayaan seluruh spesifikasi dengan skrip kanonis.
+- [x] Uji robust Wald HC3 untuk tambahan fitted² dan fitted³; sinyal RESET tetap signifikan.
 - [ ] spesifikasi alternatif yang dibenarkan teori (bukan pencarian p-value) atau limitation yang disetujui pembimbing.
 
 ### Laporan hasil
@@ -286,3 +287,8 @@ python execution/analyze_bab4.py \
 ```
 
 Do **not** add `--exclude-batch` or `--max-rows` for the uploaded final 341 export. The 100-response timing block belongs to an older snapshot and is not reproduced in the final upload. The canonical run above still requires author/supervisor sign-off on pooling pilot cases before final submission.
+
+
+### Status tambahan diagnostik bentuk fungsi — 26 Desember 2026
+
+Pemeriksaan visual menunjukkan pola LOWESS melengkung pada residual-versus-fitted. Uji Wald HC3 bersama untuk fitted² dan fitted³ juga signifikan (F(2,323)=25,6108; p=4,74×10⁻¹¹). Empat suku kuadratik individual konstruk tetap tidak signifikan secara bersama (Wald HC3 F(4,321)=1,2927; p=0,2727). Maka RESET bukan sekadar artefak uji OLS standar, tetapi penyebab spesifiknya belum diketahui. Jangan melakukan spesifikasi ulang berbasis p-value; pilih model alternatif hanya jika ada alasan teori yang jelas atau nyatakan sebagai keterbatasan dan minta sign-off pembimbing.
