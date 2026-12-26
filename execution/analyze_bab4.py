@@ -1747,8 +1747,8 @@ def main(argv=None):
     ap.add_argument("--max-rows", type=int, default=None, help="Bekukan N baris data pertama (mis. 296)")
     ap.add_argument("--exclude-batch", action="store_true", help="Keluarkan dan arsipkan batch acara 100 baris (14:44-15:52)")
     ap.add_argument("--pilot-n", type=int, default=PILOT_N, help="Jumlah baris pilot bersih di awal (default 30)")
-    ap.add_argument("--split-by", choices=["head", "none"], default="head",
-                    help="'head' = keluarkan pilot dari sampel utama; 'none' = pertahankan semua baris layak di sampel utama")
+    ap.add_argument("--split-by", choices=["head", "none"], default="none",
+                    help="'none' = pertahankan semua baris layak termasuk pilot di sampel utama (default dataset final); 'head' = keluarkan pilot secara eksplisit")
     args = ap.parse_args(argv)
 
     os.makedirs(args.outdir, exist_ok=True)
@@ -1812,7 +1812,7 @@ def main(argv=None):
     res.meta["n_excluded_screening"] = int(excluded_mask.sum())
     res.meta["n_eligible"] = int(len(eligible))
 
-    # 3. Pilot (selalu N=30 pertama bersih) & Sampel Utama
+    # 3. Pilot N=30 pertama yang eligible; sampel utama mengikuti --split-by (default none = pool pilot)
     pilot = eligible.iloc[: args.pilot_n].copy() if args.pilot_n > 0 else eligible.iloc[0:0].copy()
     if args.split_by == "head" and args.pilot_n > 0 and len(eligible) > args.pilot_n:
         main_df = eligible.iloc[args.pilot_n:].copy()
