@@ -257,3 +257,17 @@ Pekerjaan fase 3 yang masih harus dijalankan:
 - [ ] Inspeksi visual residual-vs-fitted dan component/partial-residual plots.
 - [ ] Tinjau observasi ber-leverage tinggi/DFBETAs berdasarkan konteks data dan masukan pembimbing.
 - [ ] Dokumentasikan keputusan final tentang kecukupan bentuk fungsional; jangan menghapus observasi hanya karena melewati ambang statistik.
+
+
+### Status tambahan — audit struktur pengukuran (26 Desember 2026)
+
+- [x] Audit skrip dan koreksi PCA yang sebelumnya salah label EFA.
+- [x] Hapus klaim AVE/Fornell–Larcker yang tidak didukung prosedur penghitungan.
+- [x] Jalankan analisis paralel 2.000 permutasi, seed 20261226 (empat faktor disarankan).
+- [x] Jalankan PAF-Promax lima faktor dan sensitivitas empat faktor.
+- [x] Revisi naskah Bab III/IV/V untuk mengungkap ketidakstabilan pemisahan Y–X1.
+- [ ] Dosen pembimbing mengesahkan interpretasi struktur pengukuran dan keterbatasannya.
+- [ ] CFA pada sampel independen bila waktu, instrumen, dan ketentuan akademik memungkinkan; jangan menyebut PAF sebagai CFA.
+- [ ] Audit silang semua tabel/abstrak/kesimpulan agar tidak ada klaim validitas konvergen/diskriminan yang tertinggal.
+
+**Gate pengukuran:** sampai sign-off akademik tersedia, penelitian tidak boleh menyatakan validitas diskriminan terkonfirmasi. Koefisien H1 harus dibahas dengan keterbatasan pemisahan Y–X1.
