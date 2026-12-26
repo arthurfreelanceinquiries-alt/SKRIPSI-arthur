@@ -1456,7 +1456,7 @@ def hypothesis_table(m: dict) -> dict:
 
 
 def build_robustness_comparison(mra_188: dict, mra_169: dict, wls_188: dict) -> dict:
-    """Bandingkan 4 spesifikasi kanonis (188 OLS, 188 HC3, 169 OLS, WLS 188) + 169 HC3."""
+    """Bandingkan OLS/HC3 pada sampel utama, OLS/HC3 sensitivitas, dan WLS sampel utama."""
     c188 = {r["prediktor"]: r for r in mra_188["model2"]["coef"]}
     c169 = {r["prediktor"]: r for r in mra_169["model2"]["coef"]}
     cwls = {r["prediktor"]: r for r in wls_188["model2"]["coef"]}
@@ -1833,7 +1833,7 @@ def main(argv=None):
     res.meta["min_main_sample"] = MIN_MAIN_SAMPLE
     res.meta["main_sample_cukup"] = bool(len(main_df) >= MIN_MAIN_SAMPLE)
 
-    # 4. Kontradiksi S4 ("Dalam 6 bulan terakhir" = 1) vs P4 ("0 kali" = 5) -> N = 301
+    # 4. Ketidaksesuaian S4/P4 -> bentuk sampel sensitivitas secara dinamis dari aturan yang didokumentasikan
     contra_mask = (main_df["S4_Beli"] == 1) & (main_df["P4_Frek"] == 5)
     contra_raw = main_raw[contra_mask].copy()
     if len(contra_raw):
@@ -1871,7 +1871,7 @@ def main(argv=None):
     res.tables["validitas_169"] = validity_table(sens_df, "Sampel Sensitivitas (Tanpa Kontradiksi S4-P4)")
     res.tables["reliabilitas_169"] = reliability_table(sens_df, "Sampel Sensitivitas (Tanpa Kontradiksi S4-P4)")
 
-    # 8. MRA 2-Tahap (OLS + HC3) & Asumsi Klasik & Simple Slopes + WLS + Kuadratik + CMB/HTMT + N=220
+    # 8. MRA 2-tahap, diagnostik OLS/HC3, WLS, kuadratik, CMB/rasio antarbutir, dan pemeriksaan subkelompok
     mra_188 = mra_two_stage(main_df)
     mra_169 = mra_two_stage(sens_df)
     wls_188 = wls_mra(main_df)
