@@ -1,5 +1,24 @@
 # Open Tasks — Skripsi Arthur
 
+## CURRENT TASKS — D48 final dataset and thesis quality gate (26 Dec 2026)
+
+- [DONE] Verify the uploaded final Google Forms export (341 rows) by SHA-256, map the 27 Likert items from headers, reconcile 341 → 333, and identify 30 strict S4/P4 inconsistencies plus 108 scope-ambiguous pairs.
+- [DONE] Reproduce descriptive statistics, Cronbach's alpha, MRA N=333, HC3, N=303 sensitivity, and demographic distributions from the final export.
+- [DONE] Reconcile historical 296/328 snapshots and the legacy 100-timestamp block; label old reports historical and do not apply their exclusions to the final export.
+- [DONE] Correct PCA/EFA terminology and withdraw unsupported AVE/Fornell–Larcker claims based on PC1.
+- [DONE] Add parallel analysis (2,000 item-wise permutations) and PAF-Promax five-/four-factor exploratory diagnostics; disclose that PA suggests four factors and Y item separation is weaker under that alternative.
+- [DONE] Add residual-versus-fitted/component-plus-residual plots; repeat RESET augmentation with HC3 Wald covariance.
+- [DONE] Align `execution/analyze_bab4.py` default to `--split-by none`, matching the thesis's N=333 pilot pooling.
+- [BLOCKED] Obtain supervisor sign-off that the first 30 eligible complete responses are the internal pilot and may remain pooled; confirm no instrument/procedure change invalidated pooling.
+- [BLOCKED] Obtain supervisor sign-off on wording of S4/P4 and on retaining N=333 as primary with N=303 as sensitivity.
+- [BLOCKED] Confirm whether the oral FEB/UKRIDA age-17 consent-policy guidance recorded on 24 Dec is sufficient for the institution's requirements; do not claim written ethics/IRB approval without evidence.
+- [READY] Rebuild/synchronize Markdown, DOCX, and PDF from the revised TeX; rerun typography, page parity, bibliography, and visual page-by-page checks. The current TeX changes have not yet been compiled into a new PDF.
+- [READY] Review substantive discussion/theory, source provenance for current local market claims, and formal UKRIDA frontmatter fields.
+- [READY] Complete an independent audit scorecard after all human gates and build checks; 9.5/10 remains a target, not a current verified score.
+
+---
+
+
 `[READY]` may be selected by `./task next`; `[BLOCKED]` requires a stated gate or approval; `[DONE]` is complete.
 
 - [DONE] Apply and verify D45 instrument patch (S3 wording, P5 option order, P3a item) on live form (`revisionId 0000002b → 0000002c`).
