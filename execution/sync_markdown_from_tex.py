@@ -156,7 +156,7 @@ def main():
     md_lines.append("    - [4.2.1 Uji Coba Terbatas (Pilot Test)](#421-uji-coba-terbatas-pilot-test)")
     md_lines.append("    - [4.2.2 Uji Validitas Sampel Penelitian Utama](#422-uji-validitas-sampel-penelitian-utama)")
     md_lines.append("  - [4.3 Hasil Uji Reliabilitas Instrumen](#43-hasil-uji-reliabilitas-instrumen)")
-    md_lines.append("    - [4.3.1 Uji Validitas Diskriminan, Validitas Konvergen, dan Common Method Bias](#431-uji-validitas-diskriminan-validitas-konvergen-dan-common-method-bias)")
+    md_lines.append("    - [4.3.1 Pemeriksaan Eksploratif Struktur Pengukuran, Tumpang-Tindih Butir, dan Common Method Bias](#431-pemeriksaan-eksploratif-struktur-pengukuran-tumpang-tindih-butir-dan-common-method-bias)")
     md_lines.append("  - [4.4 Hasil Uji Asumsi Klasik](#44-hasil-uji-asumsi-klasik)")
     md_lines.append("    - [4.4.1 Uji Normalitas Residual](#441-uji-normalitas-residual)")
     md_lines.append("    - [4.4.2 Uji Multikolinearitas](#442-uji-multikolinearitas)")
@@ -188,6 +188,7 @@ def main():
     md_lines.append("  - [Lampiran 1. Kuesioner Penelitian Lengkap dan Keterangan Asal-Usul Butir](#lampiran-1-kuesioner-penelitian-lengkap-dan-keterangan-asal-usul-butir)")
     md_lines.append("  - [Lampiran 2. Buku Kode, Aturan Penyaringan, dan Ringkasan Audit Data Anonim](#lampiran-2-buku-kode-aturan-penyaringan-dan-ringkasan-audit-data-anonim)")
     md_lines.append("  - [Lampiran 3. Spesifikasi Reproduksibilitas Analisis, Matriks PCA Eksploratif dan PAF-Promax, Interval Kepercayaan 95%, dan Keluaran Sensitivitas N = 303](#lampiran-3-spesifikasi-reproduksibilitas-analisis-matriks-pca-eksploratif-dan-paf-promax-interval-kepercayaan-95-dan-keluaran-sensitivitas-n--303)")
+    md_lines.append("- [DAFTAR RIWAYAT HIDUP PENULIS](#daftar-riwayat-hidup-penulis)")
     md_lines.append("")
     md_lines.append("---")
     md_lines.append("")
@@ -304,7 +305,7 @@ def main():
         md_lines.append("")
 
     # LAMPIRAN
-    lamp_match = re.search(r'\\section\*\{LAMPIRAN\}(.*?)(?=\\end\{document\}|\Z)', tex, re.DOTALL)
+    lamp_match = re.search(r'\\section\*\{LAMPIRAN\}(.*?)(?=\\section\*\{DAFTAR RIWAYAT HIDUP PENULIS\}|\\end\{document\}|\Z)', tex, re.DOTALL)
     if lamp_match:
         lamp_text = lamp_match.group(1)
         md_lines.append("---")
@@ -312,6 +313,29 @@ def main():
         md_lines.append("# LAMPIRAN")
         md_lines.append("")
         md_lines.append(convert_tex_section(lamp_text, 6, cite_dict))
+        md_lines.append("")
+
+    # DAFTAR RIWAYAT HIDUP PENULIS
+    drh_match = re.search(r'\\section\*\{DAFTAR RIWAYAT HIDUP PENULIS\}(.*?)(?=\\end\{document\}|\Z)', tex, re.DOTALL)
+    if drh_match:
+        md_lines.append("---")
+        md_lines.append("")
+        md_lines.append("# DAFTAR RIWAYAT HIDUP PENULIS")
+        md_lines.append("")
+        md_lines.append("**Catatan Kelengkapan Administratif:** Kolom bertanda garis bawah merupakan data pribadi atau administratif yang wajib dilengkapi langsung oleh penulis sebelum pencetakan berkas final; tidak ada data biografis yang dibuat secara otomatis tanpa bukti.")
+        md_lines.append("")
+        md_lines.append("| **Keterangan** | **:** | **Data Penulis** |")
+        md_lines.append("|:---|:---:|:---|")
+        md_lines.append("| Nama Lengkap | : | Arthur Reezan |")
+        md_lines.append("| Nomor Induk Mahasiswa (NIM) | : | 312023002 |")
+        md_lines.append("| Tempat / Tanggal Lahir | : | _________________________ (belum diisi) |")
+        md_lines.append("| Alamat Domisili | : | _________________________ (belum diisi) |")
+        md_lines.append("| Surel Institusi | : | arthur.312023002@civitas.ukrida.ac.id |")
+        md_lines.append("| Program Studi / Konsentrasi | : | Program Studi S1 Manajemen / Manajemen Keuangan |")
+        md_lines.append("| Fakultas / Perguruan Tinggi | : | Fakultas Ekonomi dan Bisnis, Universitas Kristen Krida Wacana |")
+        md_lines.append("| Tahun Masuk / Angkatan | : | 2023 |")
+        md_lines.append("| Riwayat Pendidikan Pra-Kuliah | : | _________________________ (belum diisi) |")
+        md_lines.append("| Pengalaman Organisasi / Kerja | : | _________________________ (belum diisi) |")
         md_lines.append("")
 
     output_text = "\n".join(md_lines)
@@ -909,13 +933,13 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
 | | | 3. Dorongan kuat untuk terus menambah unit demi melengkapi rangkaian koleksi. | Interval |
 | | | 4. Kepuasan batin saat berhasil menuntaskan satu set lengkap. | Interval |
 | | | 5. Peningkatan desakan berbelanja saat jumlah unit yang tersisa semakin sedikit. | Interval |
-| | | *Sumber Indikator: Butir 1–4 diadaptasi dari \\citealp{barasz2017pseudo}; \\citealp{gao2014completing}; butir 5 disusun peneliti dengan dukungan konseptual \\citealp{barasz2017pseudo, zeigarnik1927behalten}.* | |
-| **Speculative Motive ($X_3$)** | Ekspektasi memperoleh keuntungan finansial di masa depan melalui apresiasi harga atau arbitrase *grading* di pasar sekunder \\citep{keynes1936general, shiller2000irrational, baur2018bitcoin, colline2024biases, aryadi2024personal}. | 1. Ekspektasi memperoleh kartu langka bernilai jual tinggi di masa depan. | Interval |
+| | | *Sumber Indikator: Disusun peneliti dalam format Likert dari kerangka konseptual dan eksperimental \\citealp{barasz2017pseudo, gao2014completing, zeigarnik1927behalten, belk1995collecting}; bukan adaptasi skala Likert baku.* | |
+| **Speculative Motive ($X_3$)** | Ekspektasi subjektif memperoleh keuntungan finansial di masa depan melalui apresiasi harga atau arbitrase *grading* di pasar sekunder \\citep{keynes1936general, shiller2000irrational, baur2018bitcoin, colline2024biases, aryadi2024personal}. | 1. Ekspektasi memperoleh kartu langka bernilai jual tinggi di masa depan. | Interval |
 | | | 2. Penilaian kelayakan harga *pack* dibanding potensi keuntungan sekunder. | Interval |
 | | | 3. Pandangan terhadap kartu sebagai aset alternatif yang dapat terapresiasi. | Interval |
 | | | 4. Persepsi likuiditas dan kemudahan jual kembali di pasar sekunder. | Interval |
 | | | 5. Ketertarikan pada kartu bergradasi (*PSA 10*) untuk premi harga. | Interval |
-| | | *Sumber Indikator: Dikembangkan peneliti berbasis \\citealp{keynes1936general, shiller2000irrational, baur2018bitcoin, colline2024biases, aryadi2024personal}; lihat Lampiran 1B.* | |
+| | | *Sumber Indikator: Disusun peneliti tanpa skala baku terdahulu berbasis \\citealp{keynes1936general, shiller2000irrational, baur2018bitcoin, colline2024biases, aryadi2024personal}; lihat Lampiran 1B.* | |
 | **Self-Control ($M$)** | Kapasitas pengendalian diri individu untuk menolak godaan belanja impulsif, menunda kepuasan sesaat, dan menaati batas rencana anggaran \\citep{tangney2004high, baumeister2002yield, apidana2022peran, lienardy2026role}. | 1. Kemampuan menolak godaan berbelanja di luar rencana anggaran belanja. | Interval |
 | | | 2. Kebiasaan mempertimbangkan konsekuensi keuangan sebelum bertransaksi. | Interval |
 | | | 3. Disiplin diri untuk menahan dorongan belanja spontan saat melihat barang menarik. | Interval |

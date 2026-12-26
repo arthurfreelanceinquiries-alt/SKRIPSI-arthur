@@ -215,9 +215,9 @@ def apply_apa7_table_borders(table):
 
 
 def add_page_number_to_footer(section, is_roman=False, start_num=None):
-    """Configure footer with UKRIDA Accent Bar 4 and dynamic page number.
-    Ensures seamless Times New Roman 10pt Bold Black typography in both
-    Microsoft Word Desktop and Google Docs Web.
+    """Configure footer per Pedoman FEB UKRIDA 2023 §3.2:
+    - Frontmatter (is_roman=True): Roman numeral centered at bottom, no institution prefix.
+    - Main text (is_roman=False): Accent Bar 4 ('Universitas Kristen Krida Wacana | N') bottom right.
     """
     footer = section.footer
     p = footer.paragraphs[0]
@@ -225,16 +225,18 @@ def add_page_number_to_footer(section, is_roman=False, start_num=None):
         p.style = 'Footer'
     except Exception:
         pass
-    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER if is_roman else WD_ALIGN_PARAGRAPH.RIGHT
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(0)
     p.paragraph_format.line_spacing = 1.0
+    p.paragraph_format.first_line_indent = Cm(0)
 
-    run_text = p.add_run("Universitas Kristen Krida Wacana | ")
-    run_text.font.name = "Times New Roman"
-    run_text.font.size = Pt(10)
-    run_text.font.bold = True
-    run_text.font.color.rgb = RGBColor(0, 0, 0)
+    if not is_roman:
+        run_text = p.add_run("Universitas Kristen Krida Wacana | ")
+        run_text.font.name = "Times New Roman"
+        run_text.font.size = Pt(10)
+        run_text.font.bold = True
+        run_text.font.color.rgb = RGBColor(0, 0, 0)
 
     # Fallback initial value for Google Docs Web and previewers
     if is_roman:
@@ -682,6 +684,29 @@ def add_body_paragraph(doc, text, bold_prefix=None, indent=True):
     return p
 
 
+def make_run_cover_gold(run, font_name="Times New Roman", font_size=Pt(12), bold=None, italic=None):
+    """Apply Pedoman 2023 §3.3 hardcover gold #B8860B explicitly (zero themeColor)."""
+    if font_name is not None:
+        run.font.name = font_name
+    if font_size is not None:
+        run.font.size = font_size
+    if bold is not None:
+        run.font.bold = bold
+    if italic is not None:
+        run.font.italic = italic
+    run.font.color.rgb = RGBColor(184, 134, 11)
+
+    rPr = run._r.get_or_add_rPr()
+    for c in rPr.findall(qn('w:color')):
+        rPr.remove(c)
+    rPr.append(parse_xml(f'<w:color {nsdecls("w")} w:val="B8860B"/>'))
+    if font_name is not None and font_name != "Cambria Math":
+        for rf in rPr.findall(qn('w:rFonts')):
+            rPr.remove(rf)
+        rPr.append(parse_xml(f'<w:rFonts {nsdecls("w")} w:ascii="{font_name}" w:hAnsi="{font_name}" w:cs="{font_name}"/>'))
+    return run
+
+
 def make_run_pure_black(run, font_name="Times New Roman", font_size=Pt(12), bold=None, italic=None):
     """Guarantees pure black #000000 run formatting at both python-docx and raw OpenXML levels."""
     if font_name is not None:
@@ -971,9 +996,9 @@ def _setup_doc_base_styles(doc):
 
 
 def build_formal_approval_sheets(doc, id_data):
-    """Generates the 3 formal academic sheets required for full thesis proposals with borderless tables and perfect alignment."""
-    # 1. Pernyataan Keaslian (hal. ii)
-    add_frontmatter_heading(doc, "PERNYATAAN KEASLIAN KARYA TUGAS AKHIR", page_break=False)
+    """Generates the formal academic sheets required by Pedoman FEB UKRIDA 2023 (§2.1.c–f)."""
+    # 1. Pernyataan Keaslian (hal. ii, after unnumbered Halaman Judul hal. i)
+    add_frontmatter_heading(doc, "PERNYATAAN KEASLIAN KARYA TUGAS AKHIR", page_break=True)
 
     add_body_paragraph(doc, "Saya mahasiswa Universitas Kristen Krida Wacana:", indent=False)
 
@@ -1175,57 +1200,77 @@ def build_formal_approval_sheets(doc, id_data):
     rj3 = p_j3.add_run("“PENGARUH HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, DAN SPECULATIVE MOTIVE TERHADAP IMPULSIVE BUYING BOOSTER PACK KARTU POKÉMON TCG DENGAN SELF-CONTROL SEBAGAI VARIABEL MODERASI (STUDI PADA KONSUMEN DI JAKARTA BARAT)”")
     make_run_pure_black(rj3, "Times New Roman", Pt(11), bold=True)
 
-    add_body_paragraph(doc, "Telah dipertahankan di hadapan Tim Penguji Tugas Akhir Program Studi S1 Manajemen Fakultas Ekonomi dan Bisnis Universitas Kristen Krida Wacana pada tanggal yang ditetapkan dan dinyatakan telah memenuhi syarat kelayakan.", indent=False)
+    add_body_paragraph(doc, "Telah dipertahankan di hadapan Tim Penguji Tugas Akhir Program Studi S1 Manajemen Fakultas Ekonomi dan Bisnis Universitas Kristen Krida Wacana pada:", indent=False)
 
-    tbl_penguji = doc.add_table(rows=2, cols=2)
+    p_tgl = doc.add_paragraph()
+    p_tgl.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p_tgl.paragraph_format.space_before = Pt(4)
+    p_tgl.paragraph_format.space_after = Pt(8)
+    p_tgl.paragraph_format.first_line_indent = Cm(0)
+    make_run_pure_black(p_tgl.add_run("Hari / Tanggal Sidang: _________________, _________________ 2026"), "Times New Roman", Pt(12), bold=True)
+
+    # Susunan Penguji sesuai Pedoman FEB UKRIDA 2023 §2.1.e & §4.2.1
+    tbl_penguji = doc.add_table(rows=3, cols=3)
     tbl_penguji.alignment = WD_TABLE_ALIGNMENT.CENTER
-    set_col_widths_fixed(tbl_penguji, [Cm(7.0), Cm(7.0)])
+    set_col_widths_fixed(tbl_penguji, [Cm(4.8), Cm(5.7), Cm(3.5)])
     remove_table_borders(tbl_penguji)
 
-    c_p1 = tbl_penguji.rows[0].cells[0]
-    c_p2 = tbl_penguji.rows[0].cells[1]
-    c_p3 = tbl_penguji.rows[1].cells[0]
-    c_p4 = tbl_penguji.rows[1].cells[1]
+    examiner_rows = [
+        ("1. Ketua Penguji", "_________________________\nNIDN: _________________", "( _________________ )"),
+        ("2. Penguji I (Dosen Pembimbing)", "Dr. Fredella Colline, S.E., M.M., CFP®, PFM, CHCP-A\nNIDN: _________________", "( _________________ )"),
+        ("3. Penguji II", "_________________________\nNIDN: _________________", "( _________________ )"),
+    ]
+    for r_idx, (role_txt, name_txt, sig_txt) in enumerate(examiner_rows):
+        for c_idx, val in enumerate([role_txt, name_txt, sig_txt]):
+            cell = tbl_penguji.rows[r_idx].cells[c_idx]
+            set_cell_margins(cell, top=180, bottom=180, left=40, right=40)
+            p_ex = cell.paragraphs[0]
+            p_ex.alignment = WD_ALIGN_PARAGRAPH.RIGHT if c_idx == 2 else WD_ALIGN_PARAGRAPH.LEFT
+            p_ex.paragraph_format.line_spacing = 1.15
+            p_ex.paragraph_format.first_line_indent = Cm(0)
+            make_run_pure_black(p_ex.add_run(val), "Times New Roman", Pt(11.5), bold=(c_idx == 0))
 
-    p_p1 = c_p1.paragraphs[0]
-    p_p1.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_p1.paragraph_format.line_spacing = 1.15
-    p_p1.paragraph_format.first_line_indent = Cm(0)
-    p_p1.paragraph_format.space_before = Pt(6)
-    r = p_p1.add_run("Ketua Tim Penguji\n\n\n\n\n_________________________\n")
-    make_run_pure_black(r, "Times New Roman", Pt(12), bold=True)
-    r_nidn = p_p1.add_run("NIDN: _________________")
-    make_run_pure_black(r_nidn, "Times New Roman", Pt(12))
+    # 4. Pernyataan Persetujuan Publikasi Karya Tugas Akhir (Lampiran 7 Pedoman 2023, hal. v)
+    add_frontmatter_heading(doc, "PERNYATAAN PERSETUJUAN PUBLIKASI KARYA TUGAS AKHIR", page_break=True)
 
-    p_p2 = c_p2.paragraphs[0]
-    p_p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_p2.paragraph_format.line_spacing = 1.15
-    p_p2.paragraph_format.first_line_indent = Cm(0)
-    p_p2.paragraph_format.space_before = Pt(6)
-    r = p_p2.add_run("Anggota Penguji 1\n\n\n\n\n_________________________\n")
-    make_run_pure_black(r, "Times New Roman", Pt(12), bold=True)
-    r_nidn = p_p2.add_run("NIDN: _________________")
-    make_run_pure_black(r_nidn, "Times New Roman", Pt(12))
+    add_body_paragraph(doc, "Saya mahasiswa Universitas Kristen Krida Wacana yang bertanda tangan di bawah ini:", indent=False)
 
-    p_p3 = c_p3.paragraphs[0]
-    p_p3.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_p3.paragraph_format.line_spacing = 1.15
-    p_p3.paragraph_format.first_line_indent = Cm(0)
-    p_p3.paragraph_format.space_before = Pt(12)
-    r = p_p3.add_run("Anggota Penguji 2 / Pembimbing\n\n\n\n\nDr. Fredella Colline, S.E., M.M.\n")
-    make_run_pure_black(r, "Times New Roman", Pt(12), bold=True)
-    r_nidn = p_p3.add_run("NIDN: _________________")
-    make_run_pure_black(r_nidn, "Times New Roman", Pt(12))
+    tbl_pub_id = doc.add_table(rows=2, cols=3)
+    tbl_pub_id.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_col_widths_fixed(tbl_pub_id, [Cm(2.4), Cm(0.4), Cm(11.2)])
+    remove_table_borders(tbl_pub_id)
+    for row_idx, (c1, c2, c3) in enumerate([("Nama", ":", "Arthur Reezan"), ("NIM", ":", "312023002")]):
+        for c_idx, val in enumerate([c1, c2, c3]):
+            cell = tbl_pub_id.rows[row_idx].cells[c_idx]
+            set_cell_margins(cell, top=20, bottom=20, left=0 if c_idx == 0 else 40, right=40)
+            p_cell = cell.paragraphs[0]
+            p_cell.paragraph_format.space_before = Pt(0)
+            p_cell.paragraph_format.space_after = Pt(0)
+            p_cell.paragraph_format.first_line_indent = Cm(0)
+            make_run_pure_black(p_cell.add_run(val), "Times New Roman", Pt(12), bold=(c_idx == 2))
 
-    p_p4 = c_p4.paragraphs[0]
-    p_p4.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_p4.paragraph_format.line_spacing = 1.15
-    p_p4.paragraph_format.first_line_indent = Cm(0)
-    p_p4.paragraph_format.space_before = Pt(12)
-    r = p_p4.add_run("Mengetahui,\nKetua Program Studi S1 Manajemen\n\n\n\n\nRita Amelinda, S.E., M.M.\n")
-    make_run_pure_black(r, "Times New Roman", Pt(12), bold=True)
-    r_nidn = p_p4.add_run("NIDN: _________________")
-    make_run_pure_black(r_nidn, "Times New Roman", Pt(12))
+    add_body_paragraph(doc, "demi pengembangan ilmu pengetahuan, menyetujui untuk memberikan kepada Universitas Kristen Krida Wacana **Hak Bebas Royalti Non-Eksklusif (*Non-exclusive Royalty-Free Right*)** atas karya tugas akhir saya yang berjudul:", indent=False)
+
+    p_jpub = doc.add_paragraph()
+    p_jpub.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_jpub.paragraph_format.space_before = Pt(6)
+    p_jpub.paragraph_format.space_after = Pt(6)
+    p_jpub.paragraph_format.line_spacing = 1.15
+    p_jpub.paragraph_format.first_line_indent = Cm(0)
+    make_run_pure_black(p_jpub.add_run("“PENGARUH HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, DAN SPECULATIVE MOTIVE TERHADAP IMPULSIVE BUYING BOOSTER PACK KARTU POKÉMON TCG DENGAN SELF-CONTROL SEBAGAI VARIABEL MODERASI (STUDI PADA KONSUMEN DI JAKARTA BARAT)”"), "Times New Roman", Pt(11), bold=True)
+
+    add_body_paragraph(doc, "beserta perangkat yang diperlukan (bila ada). Dengan Hak Bebas Royalti Non-Eksklusif ini, Universitas Kristen Krida Wacana berhak menyimpan, mengalihmedia/formatkan, mengelolanya dalam bentuk pangkalan data (*database*), mendistribusikannya, dan menampilkan/mempublikasikannya di internet atau media lain untuk kepentingan akademis tanpa perlu meminta izin dari saya selama tetap mencantumkan nama saya sebagai penulis/pencipta.", indent=False)
+    add_body_paragraph(doc, "Saya bersedia untuk menanggung secara pribadi, tanpa melibatkan pihak Universitas Kristen Krida Wacana, segala bentuk tuntutan hukum yang timbul atas pelanggaran Hak Cipta dalam karya ilmiah saya ini.", indent=False)
+    add_body_paragraph(doc, "Demikian surat pernyataan ini yang saya buat dengan sebenarnya.", indent=False)
+
+    p_pub_sig = doc.add_paragraph()
+    p_pub_sig.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    p_pub_sig.paragraph_format.space_before = Pt(18)
+    p_pub_sig.paragraph_format.line_spacing = 1.15
+    p_pub_sig.paragraph_format.first_line_indent = Cm(0)
+    make_run_pure_black(p_pub_sig.add_run("Dibuat di : Jakarta\nTanggal   : ______________ 2026\nYang membuat pernyataan,\n\n\n\n\n"), "Times New Roman", Pt(12))
+    make_run_pure_black(p_pub_sig.add_run("(Arthur Reezan)\n"), "Times New Roman", Pt(12), bold=True)
+    make_run_pure_black(p_pub_sig.add_run("NIM: 312023002"), "Times New Roman", Pt(12))
 
 
 def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = False):
@@ -1368,30 +1413,35 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
     p_fc = footer_cover.paragraphs[0]
     p_fc.text = ""
 
-    # Cover Logo
+    # Cover Logo (Pedoman §3.3: 5x5 cm emas)
+    img_pentagram_gold = base_dir / "images" / "ukrida_pentagram_gold.png"
     img_pentagram = base_dir / "images" / "ukrida_pentagram.png"
-    if img_pentagram.exists():
+    cov_logo = img_pentagram_gold if img_pentagram_gold.exists() else img_pentagram
+    if cov_logo.exists():
         p_logo = doc.add_paragraph()
         p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_logo.paragraph_format.space_before = Pt(0)
-        p_logo.paragraph_format.space_after = Pt(18)
+        p_logo.paragraph_format.space_after = Pt(14)
         p_logo.paragraph_format.first_line_indent = Cm(0)
-        p_logo.add_run().add_picture(str(img_pentagram), width=Cm(3.2))
+        p_logo.add_run().add_picture(str(cov_logo), width=Cm(5.0), height=Cm(5.0))
 
-    # Cover Content
+    # Cover Content (Hardcover Gold #B8860B, 1.5 spasi)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(6)
-    p.paragraph_format.space_after = Pt(18)
+    p.paragraph_format.space_before = Pt(4)
+    p.paragraph_format.space_after = Pt(14)
+    p.paragraph_format.line_spacing = 1.5
+    p.paragraph_format.first_line_indent = Cm(0)
     r = p.add_run("TUGAS AKHIR")
-    make_run_pure_black(r, "Times New Roman", Pt(14), bold=True)
+    make_run_cover_gold(r, "Times New Roman", Pt(14), bold=True)
 
     # Title
     p_title = doc.add_paragraph()
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_title.paragraph_format.space_before = Pt(12)
-    p_title.paragraph_format.space_after = Pt(24)
-    p_title.paragraph_format.line_spacing = 1.15
+    p_title.paragraph_format.space_before = Pt(8)
+    p_title.paragraph_format.space_after = Pt(18)
+    p_title.paragraph_format.line_spacing = 1.5
+    p_title.paragraph_format.first_line_indent = Cm(0)
 
     title_parts = [
         ("PENGARUH ", False),
@@ -1410,52 +1460,49 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
     ]
     for text_val, is_italic in title_parts:
         run = p_title.add_run(text_val)
-        make_run_pure_black(run, "Times New Roman", Pt(14), bold=True, italic=is_italic)
+        make_run_cover_gold(run, "Times New Roman", Pt(14), bold=True, italic=is_italic)
 
     # Subtitle
     p_sub = doc.add_paragraph()
     p_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_sub.paragraph_format.space_before = Pt(18)
-    p_sub.paragraph_format.space_after = Pt(24)
-    p_sub.paragraph_format.line_spacing = 1.15
+    p_sub.paragraph_format.space_before = Pt(12)
+    p_sub.paragraph_format.space_after = Pt(18)
+    p_sub.paragraph_format.line_spacing = 1.5
+    p_sub.paragraph_format.first_line_indent = Cm(0)
     r = p_sub.add_run("Diajukan Kepada Program Studi S1 Manajemen\nUntuk Memenuhi Salah Satu Syarat Memperoleh Gelar Sarjana Manajemen (S.M.)")
-    make_run_pure_black(r, "Times New Roman", Pt(12))
+    make_run_cover_gold(r, "Times New Roman", Pt(12))
 
     # Author
     p_auth = doc.add_paragraph()
     p_auth.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_auth.paragraph_format.space_before = Pt(24)
-    p_auth.paragraph_format.space_after = Pt(36)
-    p_auth.paragraph_format.line_spacing = 1.15
-    r1 = p_auth.add_run("Diajukan Oleh:\n\n")
-    r1.font.name = "Times New Roman"
-    r1.font.size = Pt(12)
+    p_auth.paragraph_format.space_before = Pt(16)
+    p_auth.paragraph_format.space_after = Pt(24)
+    p_auth.paragraph_format.line_spacing = 1.5
+    p_auth.paragraph_format.first_line_indent = Cm(0)
+    r1 = p_auth.add_run("Diajukan Oleh:\n")
+    make_run_cover_gold(r1, "Times New Roman", Pt(12))
     r2 = p_auth.add_run("Arthur Reezan\n(312023002)")
-    r2.font.name = "Times New Roman"
-    r2.font.size = Pt(12)
-    r2.font.bold = True
+    make_run_cover_gold(r2, "Times New Roman", Pt(12), bold=True)
 
     # Institution Footer
     p_inst = doc.add_paragraph()
     p_inst.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_inst.paragraph_format.space_before = Pt(48)
+    p_inst.paragraph_format.space_before = Pt(24)
     p_inst.paragraph_format.space_after = Pt(0)
-    p_inst.paragraph_format.line_spacing = 1.15
+    p_inst.paragraph_format.line_spacing = 1.5
+    p_inst.paragraph_format.first_line_indent = Cm(0)
     r_inst = p_inst.add_run(
         "PROGRAM STUDI S1 MANAJEMEN\n"
         "FAKULTAS EKONOMI DAN BISNIS\n"
         "UNIVERSITAS KRISTEN KRIDA WACANA\n"
         "JAKARTA 2026"
     )
-    r_inst.font.name = "Times New Roman"
-    r_inst.font.size = Pt(12)
-    r_inst.font.bold = True
+    make_run_cover_gold(r_inst, "Times New Roman", Pt(12), bold=True)
 
     # ------------------------------------------------------------------------
-    # SECTION 2: FRONTMATTER (Halaman ii s.d. x - Roman Numerals)
+    # SECTION 2: FRONTMATTER (Halaman Judul i tak tercetak + ii.. Roman tengah bawah)
     # ------------------------------------------------------------------------
     sec_front = doc.add_section(WD_SECTION.NEW_PAGE)
-    sec_front.different_first_page_header_footer = False
     sec_front.page_width = Cm(21.0)
     sec_front.page_height = Cm(29.7)
     sec_front.top_margin = Cm(3.0)
@@ -1466,10 +1513,69 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
     sec_front.footer.is_linked_to_previous = False
 
     if skip_frontmatter:
-        # No formal pages: Daftar Isi starts at roman i
+        sec_front.different_first_page_header_footer = False
         add_page_number_to_footer(sec_front, is_roman=True, start_num=1)
     else:
-        add_page_number_to_footer(sec_front, is_roman=True, start_num=2)
+        # Halaman Judul (hal. i pertama di Section 2): dihitung i tapi nomor tidak ditulis (§3.2.a.3)
+        sec_front.different_first_page_header_footer = True
+        sec_front.first_page_footer.is_linked_to_previous = False
+        sec_front.first_page_footer.paragraphs[0].text = ""
+        add_page_number_to_footer(sec_front, is_roman=True, start_num=1)
+
+        if img_pentagram.exists():
+            pj_logo = doc.add_paragraph()
+            pj_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            pj_logo.paragraph_format.space_before = Pt(0)
+            pj_logo.paragraph_format.space_after = Pt(14)
+            pj_logo.paragraph_format.first_line_indent = Cm(0)
+            pj_logo.add_run().add_picture(str(img_pentagram), width=Cm(5.0), height=Cm(5.0))
+
+        pj_type = doc.add_paragraph()
+        pj_type.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pj_type.paragraph_format.space_before = Pt(4)
+        pj_type.paragraph_format.space_after = Pt(14)
+        pj_type.paragraph_format.line_spacing = 1.5
+        pj_type.paragraph_format.first_line_indent = Cm(0)
+        make_run_pure_black(pj_type.add_run("TUGAS AKHIR"), "Times New Roman", Pt(14), bold=True)
+
+        pj_title = doc.add_paragraph()
+        pj_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pj_title.paragraph_format.space_before = Pt(8)
+        pj_title.paragraph_format.space_after = Pt(18)
+        pj_title.paragraph_format.line_spacing = 1.5
+        pj_title.paragraph_format.first_line_indent = Cm(0)
+        for text_val, is_italic in title_parts:
+            make_run_pure_black(pj_title.add_run(text_val), "Times New Roman", Pt(14), bold=True, italic=is_italic)
+
+        pj_sub = doc.add_paragraph()
+        pj_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pj_sub.paragraph_format.space_before = Pt(12)
+        pj_sub.paragraph_format.space_after = Pt(18)
+        pj_sub.paragraph_format.line_spacing = 1.5
+        pj_sub.paragraph_format.first_line_indent = Cm(0)
+        make_run_pure_black(pj_sub.add_run("Diajukan Kepada Program Studi S1 Manajemen\nUntuk Memenuhi Salah Satu Syarat Memperoleh Gelar Sarjana Manajemen (S.M.)"), "Times New Roman", Pt(12))
+
+        pj_auth = doc.add_paragraph()
+        pj_auth.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pj_auth.paragraph_format.space_before = Pt(16)
+        pj_auth.paragraph_format.space_after = Pt(24)
+        pj_auth.paragraph_format.line_spacing = 1.5
+        pj_auth.paragraph_format.first_line_indent = Cm(0)
+        make_run_pure_black(pj_auth.add_run("Diajukan Oleh:\n"), "Times New Roman", Pt(12))
+        make_run_pure_black(pj_auth.add_run("Arthur Reezan\n(312023002)"), "Times New Roman", Pt(12), bold=True)
+
+        pj_inst = doc.add_paragraph()
+        pj_inst.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pj_inst.paragraph_format.space_before = Pt(24)
+        pj_inst.paragraph_format.space_after = Pt(0)
+        pj_inst.paragraph_format.line_spacing = 1.5
+        pj_inst.paragraph_format.first_line_indent = Cm(0)
+        make_run_pure_black(pj_inst.add_run(
+            "PROGRAM STUDI S1 MANAJEMEN\n"
+            "FAKULTAS EKONOMI DAN BISNIS\n"
+            "UNIVERSITAS KRISTEN KRIDA WACANA\n"
+            "JAKARTA 2026"
+        ), "Times New Roman", Pt(12), bold=True)
 
     # ------------------------------------------------------------------------
     # SECTION 2: FRONTMATTER
@@ -1542,7 +1648,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         for p_abs_text in [
             "Penelitian ini menguji keterkaitan asosiatif *hedonic motivation*, *desire for completeness*, dan *speculative motive* terhadap *impulsive buying* *booster pack* kartu Pokémon *Trading Card Game* (TCG) fisik resmi berbahasa Indonesia di Jakarta Barat serta peran moderasi *self-control*.",
             "Penelitian survei *cross-sectional* kuantitatif asosiatif (*purposive sampling*) ini menyasar WNI berusia minimal 17 tahun di Jakarta Barat yang membeli *booster pack* resmi dalam 12 bulan terakhir. Dari 341 respons mentah (8–23 Desember 2026), 8 tidak lolos penyaringan sehingga diperoleh sampel utama *N* = 333 (melampaui ambang 111 menurut Green, 1991) dan sub-sampel sensitivitas *N* = 303 tanpa 30 kontradiksi S4–P4, yang dianalisis via *Moderated Regression Analysis* (MRA) dua tahap *mean-centered* (Aiken & West, 1991; Hayes, 2018) dengan galat baku robust HC3 dan uji ketahanan *Weighted Least Squares* (WLS).",
-            "Seluruh butir valid dan reliabel pada sampel utama (α ≥ 0,899), bebas multikolinearitas (VIF ≤ 1,092), normal (Shapiro-Wilk *p* = 0,113), dan homoskedastis (Breusch-Pagan *p* = 0,656; Glejser *p* = 0,716). Meskipun blok kuadratik tidak signifikan (*p* = 0,236), Ramsey RESET signifikan (*p* < 0,001) mengindikasikan potensi salah spesifikasi bentuk fungsional yang belum teratasi blok kuadratik, HC3, maupun WLS, sehingga model linear ditafsirkan sebagai aproksimasi orde pertama. Model 1 mencapai *R*² = 0,5539; penambahan blok interaksi pada Model 2 menaikkan *R*² menjadi 0,6589 (*Adjusted R*² = 0,6515; Δ*R*² = 0,1049; *F*(3, 325) = 33,323; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,467; *p* < 0,001) dan *speculative motive* (*b* = 0,315; *p* < 0,001) berasosiasi positif signifikan dengan *impulsive buying*, sedangkan *desire for completeness* tidak signifikan (*b* = −0,013; *p* = 0,708). *Self-control* melemahkan kaitan *hedonic motivation* (*b* = −0,159; *p* OLS = 0,0001; *p* HC3 < 0,001) dan *speculative motive* (*b* = −0,342; *p* < 0,001), hingga tidak lagi signifikan pada kendali diri tinggi (+1 SD), namun belum memoderasi jalur *desire for completeness* (*b* = −0,032; *p* OLS = 0,463; *p* HC3 = 0,406)."
+            "Seluruh 27 butir menunjukkan korelasi skor butir-total signifikan (*p* < 0,001) serta konsistensi internal memadai pada sampel utama (α ≥ 0,899), bebas multikolinearitas (VIF ≤ 1,092), tidak melanggar asumsi normalitas (Shapiro-Wilk *p* = 0,113) maupun homoskedastisitas (Breusch-Pagan *p* = 0,656; Glejser *p* = 0,716), meskipun validitas diskriminan tidak terkonfirmasi (analisis paralel menyarankan 4 faktor; butir *X*3 dan *X*2 belum melalui validasi pengembangan skala formal CVI). Meskipun blok kuadratik tidak signifikan (*p* = 0,236), Ramsey RESET signifikan (*p* < 0,001) mengindikasikan potensi salah spesifikasi bentuk fungsional yang belum teratasi blok kuadratik, HC3, maupun WLS, sehingga model linear ditafsirkan sebagai aproksimasi orde pertama. Model 1 mencapai *R*² = 0,5539; penambahan blok interaksi pada Model 2 menaikkan *R*² menjadi 0,6589 (*Adjusted R*² = 0,6515; Δ*R*² = 0,1049; *F*(3, 325) = 33,323; *p* < 0,001). Secara parsial, *hedonic motivation* (*b* = 0,467; *p* < 0,001) dan *speculative motive* (*b* = 0,315; *p* < 0,001) berasosiasi positif signifikan dengan *impulsive buying*, sedangkan *desire for completeness* tidak signifikan (*b* = −0,013; *p* = 0,708). *Self-control* melemahkan kaitan *hedonic motivation* (*b* = −0,159; *p* OLS = 0,0001; *p* HC3 < 0,001) dan *speculative motive* (*b* = −0,342; *p* < 0,001), hingga tidak lagi signifikan pada kendali diri tinggi (+1 SD), namun belum memoderasi jalur *desire for completeness* (*b* = −0,032; *p* OLS = 0,463; *p* HC3 = 0,406)."
         ]:
             p_abs = doc.add_paragraph()
             p_abs.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -1589,7 +1695,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         for p_abs_en_text in [
             "This study examines the associations of hedonic motivation, desire for completeness, and speculative motive with impulsive buying of official Indonesian physical Pokémon Trading Card Game (Pokémon TCG) booster packs in West Jakarta, and evaluates the moderating role of self-control.",
             "Using an associative quantitative cross-sectional survey (purposive sampling), primary data were collected from Indonesian citizens aged 17+ residing or transacting in West Jakarta who bought official booster packs within 12 months. From 341 raw entries (Dec 8–23, 2026), screening removed 8 non-eligible rows, leaving N = 333 primary respondents (exceeding the minimum 111-respondent threshold; Green, 1991) plus an N = 303 sensitivity subsample excluding 30 S4–P4 contradictions, analyzed via two-stage mean-centered Moderated Regression Analysis (MRA) with HC3 robust standard errors and WLS.",
-            "All 27 items passed validity and reliability criteria in the primary sample (α ≥ 0.899), with normal residuals (Shapiro-Wilk p = 0.113), no multicollinearity (VIF ≤ 1.092), and homoscedastic variance (Breusch-Pagan p = 0.656; Glejser p = 0.716); although quadratic blocks were non-significant (p = 0.236), Ramsey RESET (p < 0.001) indicates potential functional-form misspecification in the linear model not resolved by quadratic terms, HC3, or WLS, so the linear MRA is interpreted as a first-order approximation. Model 1 achieved R² = 0.5539, and adding the interaction block in Model 2 raised R² to 0.6589 (Adjusted R² = 0.6515; ΔR² = 0.1049; F(3, 325) = 33.323; p < 0.001). Hedonic motivation (b = 0.467; p < 0.001) and speculative motive (b = 0.315; p < 0.001) were positively associated with impulsive buying, whereas desire for completeness showed no significant direct association (b = −0.013; p = 0.708). Self-control statistically attenuated both hedonic motivation (b = −0.159, p OLS = 0.0001, p HC3 < 0.001) and speculative motive (b = −0.342, p < 0.001), while no moderation evidence was found for desire for completeness (b = −0.032, p OLS = 0.463, p HC3 = 0.406). Overall, stronger self-control dampens hedonic impulses and statistically attenuates speculative tendencies to non-significance at high levels (+1 SD)."
+            "All 27 items demonstrated significant item-total correlations (p < 0.001) and adequate internal consistency in the primary sample (α ≥ 0.899), with no multicollinearity (VIF ≤ 1.092) and no violation of residual normality (Shapiro-Wilk p = 0.113) or homoscedasticity (Breusch-Pagan p = 0.656; Glejser p = 0.716), though discriminant validity remains unconfirmed (parallel analysis suggested 4 factors, and X3 and X2 lacked formal CVI scale validation); although quadratic blocks were non-significant (p = 0.236), Ramsey RESET (p < 0.001) indicates potential functional-form misspecification in the linear model not resolved by quadratic terms, HC3, or WLS, so the linear MRA is interpreted as a first-order approximation. Model 1 achieved R² = 0.5539, and adding the interaction block in Model 2 raised R² to 0.6589 (Adjusted R² = 0.6515; ΔR² = 0.1049; F(3, 325) = 33.323; p < 0.001). Hedonic motivation (b = 0.467; p < 0.001) and speculative motive (b = 0.315; p < 0.001) were positively associated with impulsive buying, whereas desire for completeness showed no significant direct association (b = −0.013; p = 0.708). Self-control statistically attenuated both hedonic motivation (b = −0.159, p OLS = 0.0001, p HC3 < 0.001) and speculative motive (b = −0.342, p < 0.001), while no moderation evidence was found for desire for completeness (b = −0.032, p OLS = 0.463, p HC3 = 0.406). Overall, stronger self-control dampens hedonic impulses and statistically attenuates speculative tendencies to non-significance at high levels (+1 SD)."
         ]:
             p_abs_en = doc.add_paragraph()
             p_abs_en.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -1676,11 +1782,13 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("PERNYATAAN KEASLIAN KARYA TUGAS AKHIR", "ii"),
         ("HALAMAN PERSETUJUAN TUGAS AKHIR", "iii"),
         ("HALAMAN PENGESAHAN TIM PENGUJI TUGAS AKHIR", "iv"),
-        ("KATA PENGANTAR", "v"),
-        ("ABSTRAK", "vii"),
-        ("ABSTRACT", "viii"),
-        ("DAFTAR TABEL", "xii"),
-        ("DAFTAR GAMBAR", "xiii"),
+        ("PERNYATAAN PERSETUJUAN PUBLIKASI KARYA TUGAS AKHIR", "v"),
+        ("KATA PENGANTAR", "vi"),
+        ("ABSTRAK", "viii"),
+        ("ABSTRACT", "ix"),
+        ("DAFTAR TABEL", "xiii"),
+        ("DAFTAR GAMBAR", "xiv"),
+        ("DAFTAR PERSAMAAN", "xv"),
         ("BAB I PENDAHULUAN", "1"),
         ("  1.1 Latar Belakang Penelitian", "1"),
         ("  1.2 Perumusan Masalah", "12"),
@@ -1733,7 +1841,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("      4.2.1 Uji Coba Terbatas (Pilot Test)", "52"),
         ("      4.2.2 Uji Validitas Sampel Penelitian Utama", "54"),
         ("  4.3 Hasil Uji Reliabilitas Instrumen", "55"),
-        ("      4.3.1 Uji Validitas Diskriminan, Validitas Konvergen, dan Common Method Bias", "55"),
+        ("      4.3.1 Pemeriksaan Eksploratif Struktur Pengukuran, Tumpang-Tindih Butir, dan Common Method Bias", "55"),
         ("  4.4 Hasil Uji Asumsi Klasik", "58"),
         ("      4.4.1 Uji Normalitas Residual", "58"),
         ("      4.4.2 Uji Multikolinearitas", "58"),
@@ -1761,7 +1869,8 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         ("  5.3 Keterbatasan Penelitian", "79"),
         ("  5.4 Saran", "81"),
         ("DAFTAR PUSTAKA", "83"),
-        ("LAMPIRAN", "89")
+        ("LAMPIRAN", "89"),
+        ("DAFTAR RIWAYAT HIDUP PENULIS", "100")
     ]
 
     toc_items = toc_items_nobab3 if skip_chapter3 else toc_items_full
@@ -1891,6 +2000,30 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         r_page = p_lof.add_run(f"\t{fig_page}")
         make_run_pure_black(r_page, "Times New Roman", Pt(10.5), bold=False)
 
+    # 10. Daftar Persamaan (Pedoman FEB UKRIDA 2023 §2.1.m)
+    add_frontmatter_heading(doc, "DAFTAR PERSAMAAN", page_break=True)
+    loe_items = [
+        ("Persamaan (3.1)", "Ambang ukuran sampel keseluruhan menurut Green (1991)", "33"),
+        ("Persamaan (3.2)", "Ambang ukuran sampel prediktor individual menurut Green (1991)", "33"),
+        ("Persamaan (3.3)", "Model 1 aditif baseline terpusat (mean-centered)", "36"),
+        ("Persamaan (3.4)", "Model 2 interaksi penuh MRA terpusat (mean-centered)", "36"),
+        ("Persamaan (4.1)", "Estimasi empiris Model 1 aditif (N = 333)", "61"),
+        ("Persamaan (4.2)", "Estimasi empiris Model 2 interaksi penuh MRA (N = 333)", "61"),
+    ]
+    for eq_num_lbl, eq_title, eq_page in loe_items:
+        p_loe = doc.add_paragraph(style='TOC 1')
+        p_loe.paragraph_format.line_spacing = 1.15
+        p_loe.paragraph_format.space_before = Pt(0)
+        p_loe.paragraph_format.space_after = Pt(4)
+        p_loe.paragraph_format.left_indent = Cm(0)
+        p_loe.paragraph_format.first_line_indent = Cm(0)
+        p_loe.paragraph_format.right_indent = Cm(0)
+        _clear_latent_tab_stops(p_loe)
+        _add_dot_tab_7938(p_loe)
+        make_run_pure_black(p_loe.add_run(f"{eq_num_lbl}.  "), "Times New Roman", Pt(10.5), bold=True)
+        make_run_pure_black(p_loe.add_run(eq_title), "Times New Roman", Pt(10.5), bold=False)
+        make_run_pure_black(p_loe.add_run(f"\t{eq_page}"), "Times New Roman", Pt(10.5), bold=False)
+
     # ------------------------------------------------------------------------
     # SECTION 3: BAGIAN INTI / MAIN TEXT (BAB 1 s.d. BAB 3 & DAFTAR PUSTAKA)
     # Arabic Numerals (1, 2, 3...)
@@ -1912,8 +2045,8 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
     with open(md_file, "r", encoding="utf-8") as f:
         md_text = f.read()
 
-    # Split markdown into BAB I/1..V/5, DAFTAR PUSTAKA, and LAMPIRAN
-    parts = re.split(r'\n#+\s+(BAB\s+(?:\d+|[IVXLCDM]+).*?|DAFTAR PUSTAKA.*?|LAMPIRAN.*?)\n', md_text)
+    # Split markdown into BAB I/1..V/5, DAFTAR PUSTAKA, LAMPIRAN, and DAFTAR RIWAYAT HIDUP PENULIS
+    parts = re.split(r'\n#+\s+(BAB\s+(?:\d+|[IVXLCDM]+).*?|DAFTAR PUSTAKA.*?|LAMPIRAN.*?|DAFTAR RIWAYAT HIDUP.*?)\n', md_text)
     
     has_inserted_fig11 = False
     has_inserted_fig12 = False
@@ -1938,6 +2071,8 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
             add_heading_1(doc, sec_header, page_break=False if idx == 1 else True)
         elif "LAMPIRAN" in sec_header:
             add_heading_1(doc, "LAMPIRAN", page_break=True)
+        elif "DAFTAR RIWAYAT HIDUP" in sec_header:
+            add_heading_1(doc, "DAFTAR RIWAYAT HIDUP PENULIS", page_break=True)
         elif "DAFTAR PUSTAKA" in sec_header:
             add_heading_1(doc, "DAFTAR PUSTAKA", page_break=True)
             dp_paras = build_daftar_pustaka(doc, sec_content) or []
@@ -2697,16 +2832,21 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
     else:
         print('[WARN] sitasi hyperlink dilewati (bookmark/aux tak lengkap).')
     link_static_toc_entries(doc)
-    for p in doc.paragraphs:
+    tugas_hits = [i for i, _pp in enumerate(doc.paragraphs) if _pp.text.strip() == "TUGAS AKHIR"]
+    cover_end_idx = tugas_hits[1] if len(tugas_hits) >= 2 else None
+    for p_idx, p in enumerate(doc.paragraphs):
+        in_cover = cover_end_idx is not None and p_idx < cover_end_idx
         for r in p.runs:
             if not r.text:
                 continue
-            r.font.color.rgb = RGBColor(0, 0, 0)
-            rPr = r._r.get_or_add_rPr()
-            for c in rPr.findall(qn('w:color')):
-                rPr.remove(c)
-            rPr.append(parse_xml(f'<w:color {nsdecls("w")} w:val="000000"/>'))
+            if not in_cover:
+                r.font.color.rgb = RGBColor(0, 0, 0)
+                rPr = r._r.get_or_add_rPr()
+                for c in rPr.findall(qn('w:color')):
+                    rPr.remove(c)
+                rPr.append(parse_xml(f'<w:color {nsdecls("w")} w:val="000000"/>'))
             if r.font.name != "Cambria Math":
+                rPr = r._r.get_or_add_rPr()
                 for rf in rPr.findall(qn('w:rFonts')):
                     rPr.remove(rf)
                 rPr.append(parse_xml(f'<w:rFonts {nsdecls("w")} w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'))

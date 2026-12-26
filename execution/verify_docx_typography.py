@@ -274,7 +274,7 @@ def audit_docx(docx_path: Path) -> bool:
     # masing-masing wajib berdiri sendiri pada halaman baru terpisah dengan angka romawi kecil.
     print(f"[*] Inspecting frontmatter headings for mandatory standalone page breaks...")
     W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-    for required_heading in ["DAFTAR TABEL", "DAFTAR GAMBAR"]:
+    for required_heading in ["DAFTAR TABEL", "DAFTAR GAMBAR", "DAFTAR PERSAMAAN"]:
         found_heading = False
         for p_idx, p in enumerate(doc.paragraphs):
             raw_text = p.text.strip()
@@ -303,10 +303,23 @@ def audit_docx(docx_path: Path) -> bool:
         if not found_heading:
             issues.append(f"Frontmatter heading '{required_heading}' not found as standalone paragraph in document!")
 
-    # 4. Audit Run Font Color (Pure Black #000000, zero blue/themeColor)
-    print(f"[*] Inspecting all runs across document for pure black (#000000) color...")
+    # 4. Audit Run Font Color (Pure Black #000000 on all inner/body pages;
+    # Cover Page / Halaman Sampul allows official Pedoman 2023 §3.3 gold #B8860B)
+    print(f"[*] Inspecting all runs across document for pure black (#000000) color (gold #B8860B allowed on Cover only)...")
+    cover_end_idx = None
+    for idx_c, p_c in enumerate(doc.paragraphs):
+        if "PERNYATAAN KEASLIAN" in p_c.text.upper() or "DAFTAR ISI" in p_c.text.upper():
+            cover_end_idx = idx_c
+            break
+    # Also stop cover window at the inner Halaman Judul if present (second TUGAS AKHIR)
+    tugas_hits = [i for i, p_c in enumerate(doc.paragraphs) if p_c.text.strip() == "TUGAS AKHIR"]
+    if len(tugas_hits) >= 2:
+        cover_end_idx = min(cover_end_idx or tugas_hits[1], tugas_hits[1])
+
     non_black_runs = 0
     for p_idx, p in enumerate(doc.paragraphs):
+        in_cover = cover_end_idx is not None and p_idx < cover_end_idx
+        allowed_vals = ("000000", "auto", "B8860B") if in_cover else ("000000", "auto")
         for r_idx, r in enumerate(p.runs):
             rPr = r._element.find("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}rPr")
             if rPr is not None:
@@ -314,7 +327,7 @@ def audit_docx(docx_path: Path) -> bool:
                 if color_elem is not None:
                     val = color_elem.get("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}val")
                     theme_color = color_elem.get("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}themeColor")
-                    if val != "000000" and val != "auto":
+                    if val not in allowed_vals:
                         issues.append(f"Non-black run color val='{val}' at P{p_idx} R{r_idx}: {repr(r.text[:30])}")
                         non_black_runs += 1
                     if theme_color is not None:
