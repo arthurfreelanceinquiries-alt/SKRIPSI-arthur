@@ -7,6 +7,22 @@
 
 ---
 
+## 📅 Sesi 26 Desember 2026 (Sesi 44): Rekonsiliasi Ekspor Final 341, Reproduksi MRA, dan Audit Struktur Pengukuran
+
+- **Sumber data final:** workbook yang diserahkan penulis pada 26 Desember 2026, 341 respons, 39 kolom; SHA-256 dicatat pada dokumen D48. File mentah tidak dimasukkan ke GitHub.
+- **Flow sampel:** 341 mentah; 8 respons berhenti setelah screening (7 tidak memenuhi S4; 1 tidak memenuhi S3); 333 respons lengkap/eligible. N=333 menjadi sampel utama sementara sesuai naskah; 30 respons pertama disebut pilot dan masih menunggu sign-off pooling. N=303 sensitivitas mengeluarkan 30 jawaban S4 “Dalam 6 bulan terakhir” + P4 “0 kali”.
+- **Cakupan S4/P4:** 108 pasangan S4 “6–12 bulan terakhir” + P4>0 tidak disebut kontradiksi karena S4 membatasi produk lebih spesifik dibanding P4; diperlakukan sebagai ambiguitas cakupan.
+- **Reproduksi MRA:** Model 1 R²=0,5539; Model 2 R²=0,6589; ΔR²=0,1049. H1/H3/H4/H6 didukung; H2/H5 tidak didukung. Sensitivitas N=303 mempertahankan pola umum.
+- **Model specification:** Ramsey RESET tetap signifikan; Wald HC3 untuk fitted²+fitted³ juga signifikan. Empat suku kuadratik X1/X2/X3/M tidak signifikan bersama. Grafik residual-versus-fitted menunjukkan pola LOWESS melengkung. Bentuk fungsi dicatat belum terselesaikan.
+- **Pengukuran:** skrip lama menggunakan PCA lima komponen Varimax, bukan common-factor EFA. AVE yang sebelumnya dihitung dari PC1 bukan AVE dan klaim AVE/Fornell–Larcker ditarik. Analisis paralel 2.000 permutasi menyarankan empat faktor. PAF-Promax lima faktor yang dipaksakan memiliki loading utama kuat; pada alternatif empat faktor, item Y dan X1 paling kuat berasosiasi dengan faktor dominan yang sama, tetapi item Y memiliki loading lebih rendah dan cross-loading lebih tinggi. Validitas diskriminan tidak diklaim terkonfirmasi.
+- **Sinkronisasi pipeline:** default `execution/analyze_bab4.py --split-by` diubah dari `head` ke `none` agar default reproduksi pool pilot dan menghasilkan N=333; pengecualian pilot kini eksplisit melalui `--split-by head`.
+- **Artefak:** PR #1 tetap draft pada branch `improvement/target-audit-9-5`; tidak ada merge dan `main` tidak berubah.
+- **Human gates:** sign-off pooling pilot, S4/P4, dan sufficiency dokumentasi etika institusional tetap terbuka. PDF/DOCX/Markdown belum direbuild dari revisi TeX ini.
+
+**Dokumen hasil:** `docs/improvement/AUDIT_DATASET_FINAL_341_REKONSILIASI.md`, `REPRODUKSI_ANALISIS_DATASET_FINAL_341.md`, `AUDIT_STRUKTUR_PENGUKURAN_FINAL_341.md`, `EXECUTION_PLAN_TARGET_9_5.md`.
+
+---
+
 ## 📅 Sesi 24 Desember 2026 (Sesi 43): Penguncian A1–A5 ($N = 188$ Primer + $N = 169$ Sensitivitas), Penulisan Bab III (Batch 100), Bab IV–V, dan Sinkronisasi TUGAS AKHIR
 
 > [!SUMMARY] Tujuan & Solusi Catatan Ini
