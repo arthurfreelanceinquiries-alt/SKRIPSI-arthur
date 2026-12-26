@@ -197,3 +197,21 @@ A fresh recursive inventory of `main` found multiple analysis snapshots that mus
 - [ ] Create one immutable canonical dataset plus separate, reproducible analysis populations and logs; keep historical snapshots archived and clearly labeled.
 
 **Gate 0 revised:** no score improvement claim and no substantive thesis rewrite until these discrepancies are resolved. Treat this as a critical blocker, not a cosmetic documentation task.
+
+
+## Addendum 2026-12-26 — author confirms final dataset = 341
+
+The author explicitly confirmed that the final research dataset contains **341 responses**. Record this as the authoritative dataset selection for the next phase. See `KEPUTUSAN_DATASET_FINAL_341.md`.
+
+### Repository verification result
+The raw-data directory `03_Instrumen_&_Data_Survei/02_Data_Mentah_Survei_Excel/` currently contains only `.gitkeep` and the codebook; no 341-row CSV/XLSX/SAV is tracked. The repository contains historic 296-row and 328-row analysis artifacts, but not the raw 341-row export needed to independently reproduce N=333/N=303.
+
+### Phase 0 status update
+- [x] Author confirms 341 is the final dataset.
+- [x] Record the decision and distinguish historical snapshots.
+- [x] Verify raw-data directory contents.
+- [ ] Obtain final 341-row raw export and export metadata.
+- [ ] Verify Form revision/collection cutoff and pilot/batch provenance.
+- [ ] Reproduce 341 → 333 → 303 filtering and all reported results from the raw export.
+
+**Gate 0 remains BLOCKED for empirical implementation** until the raw 341-row export is available. Non-data-dependent documentation and formal checks may proceed, but do not revise statistical results or claims from summaries alone.
