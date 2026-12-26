@@ -120,3 +120,23 @@ Pemeriksaan pengaruh dilakukan pada Model 2 menggunakan leverage, residual stude
 - Mengeluarkan sementara satu observasi dengan Cook's distance tertinggi menghasilkan pola yang sama: X1 b=0,463 (p<0,001), X2 b=-0,013 (p=0,692), X3 b=0,325 (p<0,001), X1×M b=-0,153 (p<0,001), X2×M b=-0,034 (p=0,380), X3×M b=-0,359 (p<0,001).
 
 Analisis pengaruh ini **tidak menjadi dasar eksklusi sampel**. N=333 tetap menjadi sampel utama dan setiap observasi tetap dipertahankan. Proporsi penanda leverage/DFBETAs yang melewati ambang perlu diulas bersama grafik diagnostik dan konteks substantif sebelum model dinyatakan memadai.
+
+
+## 9. Pemeriksaan silang profil demografi terhadap naskah
+
+Frekuensi dan persentase pada file final cocok dengan uraian demografi Bab IV. Ringkasan ini berguna untuk menegaskan bahwa struktur kolom profil telah dibaca berdasarkan header:
+
+| Variabel | Kategori terbesar | n | % |
+|---|---|---:|---:|
+| Jenis kelamin | Laki-laki | 212 | 63,66 |
+| Usia | 21–25 tahun | 116 | 34,83 |
+| Kecamatan | Kembangan | 57 | 17,12 |
+| Keterkaitan Jakbar | Tempat kuliah di Jakarta Barat | 99 | 29,73 |
+| Frekuensi pembelian 6 bulan | Lebih dari 6 kali | 123 | 36,94 |
+| Kanal utama | Marketplace daring/e-commerce | 93 | 27,93 |
+
+Seluruh distribusi ini dihitung dengan denominator N=333 dan sesuai dengan frekuensi/persentase narasi demografi naskah yang diperiksa.
+
+## 10. Simple slopes X3 pada N=303
+
+Untuk sampel sensitivitas N=303, simple slope X3 pada self-control +1 SD adalah b=0,0505; p OLS=0,2777 dan p HC3=0,2942. Dengan demikian, slope pada titik moderator tinggi juga tidak signifikan pada sampel sensitivitas. Hasil ini konsisten dengan kehati-hatian interpretasi: interaksi X3×M signifikan negatif, tetapi slope X3 pada +1 SD tidak berbeda signifikan dari nol dalam simple-slope test yang dilaporkan.
