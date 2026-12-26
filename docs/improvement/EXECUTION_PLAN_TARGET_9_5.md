@@ -1,0 +1,173 @@
+# Execution Plan — Roadmap Peningkatan Skripsi ke Target Audit 9,5/10
+
+- **Baseline main:** `6f4ceac6bbf6582f9a3532a757ecf0029fbbbdc3`
+- **Working branch:** `improvement/target-audit-9-5`
+- **Companion PRD:** `docs/improvement/PRD_PENINGKATAN_MUTU_TARGET_9_5.md`
+- **Execution status:** Not started beyond planning branch/docs. No thesis data or conclusions changed by this plan.
+
+## Operating protocol
+
+1. Kerjakan berdasarkan satu sumber data/analisis kanonis.
+2. Buat snapshot/backup sebelum perubahan.
+3. Setiap perubahan naskah harus memiliki evidence reference (data, output, source, pedoman, atau arahan pembimbing).
+4. Jalankan validasi setelah tiap fase dan simpan log.
+5. Jangan mengubah `main` sampai review penulis/pembimbing; gunakan draft PR.
+6. Jika bukti tidak tersedia, tulis sebagai open issue/limitation, bukan mengarang.
+7. Pisahkan revisi format dari revisi metodologi.
+
+## Phase 0 — Repository reconnaissance & evidence freeze (P0)
+
+- [ ] Verifikasi HEAD branch dan file skripsi terbaru.
+- [ ] Inventarisasi semua sumber: TeX, DOCX, PDF, Markdown, BibTeX, data mentah, codebook, Google Form/instrumen, skrip, output statistik, pedoman UKRIDA.
+- [ ] Identifikasi sumber kanonis untuk setiap angka.
+- [ ] Bandingkan status dokumen proyek/dashboard dengan naskah terbaru; tandai artefak yang stale.
+- [ ] Buat manifest file, hash, dan tanggal modifikasi untuk data/output.
+- [ ] Buat daftar klaim yang belum memiliki bukti.
+
+**Gate 0:** tidak ada perubahan angka atau narasi hasil sampai sumber kanonis ditetapkan.
+
+## Phase 1 — Data integrity and sample adjudication (P0)
+
+- [ ] Reconstruct respondent flow: raw N=341, exclusions=8, primary candidate N=333, conflict subset=30, sensitivity candidate N=303.
+- [ ] Inspect wording and raw response records for S4/P4; preserve original responses.
+- [ ] Determine whether discrepancy is logically irreconcilable under the actual question wording and skip logic.
+- [ ] Draft decision memo comparing N=333 and N=303, with exact rule, strengths, limitations, and implications.
+- [ ] Obtain author/supervisor decision on primary sample.
+- [ ] Re-run every model on both samples using identical code/specification.
+- [ ] Generate a single machine-readable results table and reconcile every manuscript number.
+
+**Gate 1:** primary sample decision is documented; sensitivity is complete; no unexplained N drift.
+
+## Phase 2 — Ethics review (P0; parallel with Phase 1)
+
+- [ ] Inspect consent text and actual recruitment flow.
+- [ ] Verify whether any formal institutional review/permission exists.
+- [ ] Ask supervisor or authorized UKRIDA office how 17-year-old respondents should be treated for this study, including assent/guardian permission requirements.
+- [ ] Record actual procedure, evidence, and any limitation.
+- [ ] Revise ethics subsection without implying retroactive approval.
+
+**Gate 2:** ethical account is factually accurate and institutionally checked. If no retrospective remedy exists, disclose limitation rather than fabricate one.
+
+## Phase 3 — Statistical specification and robustness (P0)
+
+- [ ] Reproduce descriptive statistics, reliability, correlations, diagnostics, MRA, HC3, WLS, simple slopes, and N=303 sensitivity.
+- [ ] Re-check all p-values, confidence intervals, degrees of freedom, coefficient signs, and rounded values.
+- [ ] Investigate RESET: residual-vs-fitted, partial residual/component-plus-residual plots, influential cases, leverage, Cook's distance, and residual patterns.
+- [ ] Evaluate theoretically defensible nonlinearity (e.g., pre-specified polynomial terms/splines) only if substantively justified.
+- [ ] Report model comparisons transparently; do not select the model with the most favorable p-values.
+- [ ] Explain that HC3 adjusts inference for heteroskedasticity; it does not repair functional-form misspecification. WLS likewise requires a defensible variance model.
+- [ ] If no defensible alternative is supported, retain transparent caveat: first-order linear interaction model is an approximation.
+- [ ] Reconcile ΔR² displayed rounding (e.g., difference of rounded R² may differ by 0.0001 from unrounded ΔR²).
+- [ ] Create analysis provenance: script version, package versions, input checksum, run timestamp, output checksum.
+
+**Gate 3:** no unexplained mismatch; model caveats are explicit; statistical claims reproducible.
+
+## Phase 4 — Measurement model and instrument defense (P1)
+
+- [ ] Map each item to construct, dimension, and source/adaptation.
+- [ ] Verify whether factor analysis used PCA or common-factor extraction; correct labels throughout.
+- [ ] Document extraction, rotation, retention rule, KMO/Bartlett, loading/cross-loading thresholds, and limitations in Bab III.
+- [ ] Verify AVE, Fornell–Larcker, HTMT computations and their exact item sets.
+- [ ] Evaluate Y–M semantic overlap item-by-item; do not rely on one discriminant-validity statistic as complete proof.
+- [ ] Reframe X3 as self-developed exploratory measure; distinguish internal consistency from content validity.
+- [ ] Add future validation recommendations (expert review/CVI, cognitive interviews, pilot, CFA) as future work, not completed work.
+- [ ] Ensure no post-collection item rewrite is represented as if it were administered.
+
+**Gate 4:** method chapter fully specifies only the procedures actually conducted; instrument limitations are candid.
+
+## Phase 5 — Theory, novelty, and financial-management contribution (P1)
+
+- [ ] Build theory-to-hypothesis matrix for X1, X2, X3, M, and each interaction.
+- [ ] Verify conceptual role of S-O-R and avoid claiming unestimated mediation.
+- [ ] Separate TCG investment intention/decision studies from impulsive buying outcome studies.
+- [ ] Explain relevance to financial management through consumer financial behavior, budgeting/self-control, and purchase decision quality.
+- [ ] Bound claims: no inference about realized returns, portfolio performance, debt, or investment effectiveness unless measured.
+- [ ] Strengthen gap and novelty with specific comparison table of population, context, constructs, outcome, and method.
+- [ ] Recheck every theory citation against original source.
+
+**Gate 5:** every hypothesis has a coherent and accurately cited rationale; contribution is proportionate to measured outcomes.
+
+## Phase 6 — Results discussion and conclusion (P1)
+
+- [ ] Build discussion matrix for H1–H6: estimate, CI, p, direction, theory, prior studies, plausible interpretation, limitation.
+- [ ] Explain unsupported H2/H5 without converting non-significance into proof of no effect.
+- [ ] Interpret simple slopes and interaction regions accurately.
+- [ ] Remove causal verbs unless design supports them; use association language.
+- [ ] Rework managerial implications to fit the sampled population and measured behavior.
+- [ ] Ensure conclusion answers research questions without adding new findings.
+- [ ] Align abstract, executive summary, conclusion, tables, and appendix with final sample/model.
+
+**Gate 6:** discussion is not a restatement of tables and no claim exceeds evidence.
+
+## Phase 7 — Source and bibliography verification (P1)
+
+- [ ] Build claim-to-source matrix for local TCG prices, booster contents, distribution timeline, stores, and community events.
+- [ ] Prioritize official Pokémon/authorized distributor and credible local primary sources.
+- [ ] Verify each article's DOI, authors, journal, year, methods, sample, and indexing status.
+- [ ] Distinguish primary research, review, industry reporting, and contextual sources.
+- [ ] Check every in-text citation against BibTeX and bibliography output.
+- [ ] Resolve stale or conflicting sources and archive retrieval dates.
+
+**Gate 7:** all material claims have appropriate sources and citation metadata is complete.
+
+## Phase 8 — UKRIDA formal compliance (P1)
+
+- [ ] Compare every front matter and end matter section against 2023 guide.
+- [ ] Confirm publication consent, formula list if applicable, author CV, and all required declarations.
+- [ ] Correct preliminary Roman page-number position, logo size, bibliography spacing/color, and other identified deviations.
+- [ ] Confirm identity/title/NIDN/date details from official sources; leave unresolved fields as placeholders pending confirmation.
+- [ ] Regenerate DOCX/PDF from the designated source of truth.
+- [ ] Inspect every PDF page visually: pagination, orphan/widow, tables, figures, equation breaks, hyperlinks, blank pages, headers/footers.
+- [ ] Verify page count and body-page requirement from final PDF, not stale dashboard metadata.
+- [ ] Re-run automated compliance scripts and manually review their false positives/false negatives.
+
+**Gate 8:** final artifacts comply with the guide and are visually inspected.
+
+## Phase 9 — Independent re-audit and defense readiness (P2)
+
+- [ ] Run a blind audit against PRD scorecard.
+- [ ] Require evidence for every score ≥9/10.
+- [ ] Resolve all critical findings; document accepted limitations.
+- [ ] Prepare concise defense memo for sample conflict, ethics, RESET, X3, Y–M overlap, moderation interpretation, and financial-management contribution.
+- [ ] Build question bank with page/table/output references.
+- [ ] Re-score after corrections; do not pre-award 9.5.
+
+**Release condition:** weighted internal score ≥95/100, no critical unresolved issue, all P0 gates passed, and independent auditor can reproduce critical results.
+
+## Risk register
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Raw data/output missing | Cannot verify claims | Stop statistical edits; request canonical files |
+| Sample rule changed post hoc | Selection bias concern | Document rule, supervisor sign-off, dual-sample sensitivity |
+| 17-year-old ethics unclear | Ethical defensibility | Institutional confirmation and accurate disclosure |
+| RESET persists | Model specification limitation | Diagnostics, theory-led alternatives, candid caveat |
+| X3 unvalidated content | Construct validity limitation | Bound claims; no retrospective fabrication |
+| Y–M overlap | Criterion contamination | Item-level analysis and qualified interpretation |
+| TeX/DOCX/PDF diverge | Final artifact inconsistency | Single source of truth and build verification |
+| UKRIDA guide ambiguity | Formal rejection risk | Confirm with official guide/supervisor |
+
+## Required author inputs before closing P0
+
+1. Evidence/status of UKRIDA ethics permission and procedure for 17-year-old respondents.
+2. Supervisor's current preference/approval for N=333 vs N=303.
+3. Location of raw dataset, questionnaire, codebook, and analysis scripts.
+4. Any supervisor feedback not yet represented in repository.
+
+## Progress log
+
+| Phase | Status | Evidence |
+|---|---|---|
+| 0 Reconnaissance | In progress | Baseline commit verified |
+| 1 Sample adjudication | Blocked pending evidence/decision | 30 S4–P4 conflicts identified in prior audit |
+| 2 Ethics | Blocked pending author/institution confirmation | 17-year-old respondents identified |
+| 3 Statistics | Planned | RESET caveat and diagnostics required |
+| 4 Measurement | Planned | Bab III procedure gap identified |
+| 5 Theory/contribution | Planned | Scope and construct positioning required |
+| 6 Discussion | Planned | H2/H5 and interaction interpretation |
+| 7 Sources | Planned | Local factual claims need primary sourcing |
+| 8 Formal compliance | Planned | UKRIDA guide findings recorded |
+| 9 Re-audit | Not started | Must follow implementation |
+
+---
+**Important:** This plan authorizes no data alteration, no fabricated ethics approval, and no automatic sample exclusion. The target is evidence-led academic quality, not p-value optimization.
