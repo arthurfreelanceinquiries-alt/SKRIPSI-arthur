@@ -173,6 +173,6 @@ Korelasi antarfaktor oblique (diurutkan Y, X1, X2, X3, M):
 
 ### Sensitivitas PAF empat faktor
 
-Y dan X1 sama-sama paling kuat berasosiasi dengan faktor 1 (mean absolute loading Y=0,4907; X1=0,8870). Ini menandakan pemisahan konstruk dependen Y dan prediktor X1 tidak stabil terhadap alternatif retensi empat faktor. Hasil ini perlu menjadi batas interpretasi H1, meskipun koefisien regresi dan pola hipotesis dapat direproduksi.
+Y dan X1 sama-sama paling kuat berasosiasi dengan faktor 1 menurut rerata muatan absolut (Y=0,4907; X1=0,8870). Namun, item Y hanya memiliki muatan utama 0,4736–0,5098 pada faktor tersebut dan cross-loading maksimum 0,3525, sedangkan item X1 memiliki muatan utama 0,8202–0,9264. Ini bukan bukti bahwa dua konstruk identik, tetapi mengindikasikan pemisahan item Y kurang bersih pada alternatif retensi empat faktor. Hasil ini perlu menjadi batas interpretasi H1, meskipun koefisien regresi dan pola hipotesis dapat direproduksi.
 
 Rincian 27 item, matriks faktor, dan benchmark eigenvalue tersedia di `docs/improvement/AUDIT_STRUKTUR_PENGUKURAN_FINAL_341.md`. Tidak ada butir atau respons yang dihapus/dimodifikasi berdasarkan hasil faktor ini.
