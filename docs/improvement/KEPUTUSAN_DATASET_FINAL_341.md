@@ -1,45 +1,65 @@
 # Keputusan Dataset Final — 341 Respons
 
-- **Tanggal keputusan:** 26 Desember 2026
-- **Pernyataan pemilik penelitian:** dataset final penelitian adalah dataset dengan 341 baris respons.
-- **Status:** keputusan otoritatif dari penulis telah dicatat; verifikasi file mentah dan lineage masih tertunda.
-- **Tidak ada data yang diubah melalui dokumen ini.**
+- **Tanggal keputusan penulis:** 26 Desember 2026
+- **Tanggal verifikasi file:** 26 Desember 2026
+- **Keputusan penulis:** dataset final penelitian adalah dataset 341 baris respons.
+- **Status verifikasi:** file final sudah diunggah dalam percakapan, dibaca, dihitung ulang, dan direkonsiliasi dengan naskah.
+- **SHA-256 input:** `3967c4fa9f03f537b96c16666ea980f97c2bab02e582db29435a658ed0331204`
+- **Privasi:** file mentah tidak dimasukkan ke repository; repository hanya menyimpan ringkasan agregat dan temuan audit.
 
 ## 1. Keputusan yang sudah ditetapkan
 
-Untuk pekerjaan lanjutan, angka **341 respons** diperlakukan sebagai jumlah baris dataset final yang dinyatakan penulis. Snapshot 296 dan 328 tidak boleh menggantikan dataset 341 tanpa keputusan baru dari penulis dan bukti asal-usulnya.
+Untuk pekerjaan lanjutan, dataset 341 baris yang diunggah penulis diperlakukan sebagai ekspor final yang menjadi dasar analisis. Snapshot 296 dan 328 tidak boleh menggantikan ekspor ini. Setiap analisis lama yang berbeda harus dilabeli sebagai snapshot historis.
 
-## 2. Pemeriksaan repository
+## 2. Bukti file final
 
-Pada baseline main `6f4ceac6bbf6582f9a3532a757ecf0029fbbbdc3`, folder `03_Instrumen_&_Data_Survei/02_Data_Mentah_Survei_Excel/` hanya memuat `.gitkeep` dan `KODEBOOK_DAN_TEMPLATE_TABULASI.md`. Tidak ditemukan file CSV/XLSX/SAV berisi 341 respons di folder data mentah.
+Workbook `Survei Perilaku Pembelian Booster Pack Kartu Pokémon TCG — Konsumen Jakarta Barat  (Responses).xlsx`, sheet `Form Responses 1`, memiliki 342 baris termasuk header dan 39 kolom: 341 respons dan satu baris header.
 
-File analisis yang ada menunjukkan beberapa snapshot berbeda: `bab4/data_frozen_296.csv`, `bab4/hasil_analisis.json`, dan `bab4_n328/hasil_analisis.json`.
+Rekonsiliasi file menghasilkan:
+- 341 respons mentah;
+- seluruh 341 menyatakan persetujuan, WNI, dan berusia minimal 17 tahun;
+- 340 memenuhi kriteria keterkaitan Jakarta Barat; satu memilih tidak;
+- 7 respons menyatakan terakhir membeli lebih dari 12 bulan lalu atau belum pernah;
+- 8 respons gagal screening/berhenti sebelum profil dan 27 butir Likert;
+- **333 respons lengkap dan memenuhi kriteria**;
+- 30 respons pada N=333 memiliki pasangan S4 “Dalam 6 bulan terakhir” dan P4 “0 kali”;
+- mengeluarkan 30 respons tersebut menghasilkan **N=303** sebagai sub-sampel sensitivitas.
 
-Dengan demikian, pernyataan penulis bahwa dataset final adalah 341 sudah diterima sebagai keputusan, tetapi dataset 341 itu sendiri belum dapat direproduksi dari artefak yang saat ini terlacak di repository.
+Rincian dan pembatasan interpretasi tercatat dalam:
+- `AUDIT_DATASET_FINAL_341_REKONSILIASI.md`
+- `REPRODUKSI_ANALISIS_DATASET_FINAL_341.md`
 
-## 3. Konsekuensi metodologis
+## 3. Aturan S4/P4
 
-Sebelum Bab IV, abstrak, tabel, atau kesimpulan diubah, harus tersedia:
-1. Ekspor mentah final 341 baris (CSV/XLSX) dari sumber pengumpulan data.
-2. Waktu ekspor dan tanggal penutupan pengumpulan data.
-3. Identitas/revisi Google Form yang menghasilkan ekspor.
-4. Data dictionary/codebook yang cocok dengan nama kolom aktual.
-5. Penanda/metadata batch 100 respons dan status inklusinya.
-6. Penanda responden pilot serta versi instrumen yang mereka isi.
-7. Aturan screening dan eksklusi yang dapat dijalankan ulang.
+S4 secara spesifik menanyakan pembelian booster pack fisik resmi Pokémon TCG berbahasa Indonesia. P4 menanyakan frekuensi pembelian booster pack dalam enam bulan terakhir tanpa mengulang seluruh batasan produk tersebut.
 
-## 4. Perlakuan sementara terhadap analisis lama
+Karena itu:
+- 30 kasus S4 “Dalam 6 bulan terakhir” + P4 “0 kali” diperlakukan sebagai ketidaksesuaian jawaban yang layak diuji sensitivitas;
+- 108 kasus S4 “6–12 bulan terakhir” + P4 lebih dari nol diperlakukan sebagai ambiguitas cakupan pertanyaan, bukan kontradiksi tambahan dan bukan alasan eksklusi otomatis.
 
-- N=333 dan N=303 dalam naskah saat ini diperlakukan sebagai hasil yang diklaim berasal dari dataset 341, belum sebagai hasil yang sudah direplikasi secara independen.
-- N=320/N=301 dan N=188/N=169 diperlakukan sebagai analisis snapshot historis terpisah.
-- Jangan menggabungkan angka, tabel, atau kesimpulan antar-snapshot.
-- Jangan menyimpulkan 100 respons tidak valid hanya karena jeda waktu teratur.
-- Jangan menghapus 30 konflik S4/P4 secara otomatis; evaluasi dengan redaksi pertanyaan, aturan screening, dan bukti sumber.
-- Jangan memasukkan atau mengeluarkan pilot secara otomatis; pastikan instrumen dan protokolnya sama.
-- Jangan menimpa data mentah; semua transformasi dibuat sebagai skrip reproducible dan output turunan baru.
+Sampel utama N=333 tetap mengikuti aturan screening S4 dalam 12 bulan; N=303 tetap dilaporkan sebagai sensitivitas yang mengecualikan 30 ketidaksesuaian tegas. Sign-off akhir atas interpretasi pertanyaan tetap diminta dari penulis/pembimbing.
 
-## 5. Next action yang diperlukan
+## 4. Batch lama dan snapshot terdahulu
 
-Penulis perlu menambahkan atau mengunggah ekspor final 341 baris ke folder data mentah (atau menyediakan file di percakapan ini). Setelah file tersedia, lakukan pemeriksaan jumlah baris/kolom, duplikasi, missingness, timestamp, eligibility, konsistensi S4/P4, rekonstruksi flow 341 → 333 → 303, pemeriksaan batch dan pilot, re-run statistik, serta pembandingan dengan naskah.
+Artefak lama `bab4/log_batch100.csv` berisi 100 timestamp rapat pada 23 Desember 2026. Dalam file final yang diunggah sekarang hanya satu timestamp berada di jendela waktu lama tersebut dan tidak ada blok 100 respons rapat. Filter batch lama tidak diterapkan pada ekspor final baru tanpa bukti lineage yang menghubungkan baris-baris tersebut.
 
-**Kesimpulan:** dataset final secara keputusan adalah 341 baris, tetapi file 341 baris belum tersedia dalam repository yang diperiksa. Ini blocker teknis untuk rekonsiliasi empiris, bukan penolakan atas keputusan penulis.
+Snapshot N=296/N=188 dan N=328/N=320 dipertahankan sebagai riwayat analisis, bukan sumber untuk mengubah hasil file final 341.
+
+## 5. Reproduksi statistik
+
+Dari ekspor final, model MRA utama N=333 menghasilkan R² Model 1=0,5539, R² Model 2=0,6589, ΔR²=0,1049. Koefisien dan alpha konstruk pada abstrak/naskah cocok pada tingkat pembulatan. Sensitivitas N=303 menghasilkan R² Model 2=0,6644 dengan pola keputusan hipotesis yang sama secara umum.
+
+Ramsey RESET tetap signifikan pada power 2 dan 3 (p<0,001). Ini merupakan batasan bentuk fungsional yang belum ditangani; HC3 dan WLS tidak boleh dijelaskan seolah menyelesaikan masalah tersebut.
+
+Lihat laporan reproduksi statistik untuk angka lengkap dan interpretasi per hipotesis.
+
+## 6. Keputusan dan pekerjaan yang masih terbuka
+
+1. Penulis/pembimbing mengonfirmasi bahwa 30 respons lengkap pertama adalah internal pilot dan boleh dipool ke sampel utama karena instrumen/prosedur tidak berubah.
+2. Penulis/pembimbing mengesahkan N=333 sebagai analisis utama dan N=303 sebagai sensitivitas.
+3. Penulis/pembimbing menyetujui interpretasi 108 pasangan sebagai ambiguitas cakupan pertanyaan, bukan eksklusi.
+4. Telusuri provenance batch 100 pada snapshot lama, bila masih relevan.
+5. Verifikasi prosedur etika UKRIDA terhadap partisipan berusia 17 tahun.
+6. Selesaikan diagnostik bentuk fungsional, influential cases, dan audit formal naskah.
+
+**Kesimpulan:** ekspor final 341 baris kini tersedia dan hasil N=333/N=303 dapat direproduksi. Blocker teknis karena file final tidak tersedia telah ditutup; sign-off metodologis, etika, dan diagnostik lanjutan tetap terbuka.
