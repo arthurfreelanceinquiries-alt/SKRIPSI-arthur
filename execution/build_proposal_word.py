@@ -3274,6 +3274,11 @@ def _get_table_col_widths_and_align(data_rows, num_cols):
             widths_cm = [2.6, 1.8, 2.0, 2.0, 1.8, 1.9, 1.9]
             aligns = [WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.CENTER] * 6
             return widths_cm, aligns
+        elif h0 == 'butir':
+            # Lampiran 3G (PAF-Promax 4 Faktor)
+            widths_cm = [1.5, 1.95, 1.75, 1.75, 1.75, 1.95, 3.35]
+            aligns = [WD_ALIGN_PARAGRAPH.CENTER] * 7
+            return widths_cm, aligns
     elif num_cols == 8:
         if h0 == 'butir':
             # Lampiran 3B (PAF-Promax 27 Butir)

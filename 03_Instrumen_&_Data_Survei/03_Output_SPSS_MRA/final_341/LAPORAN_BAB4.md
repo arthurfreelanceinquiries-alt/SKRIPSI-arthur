@@ -7,7 +7,7 @@
 | Tahap Penyaringan | Jumlah Awal | Eksklusi | Sisa Layak |
 |---|---:|---:|---:|
 | Total baris mentah survei (N = 341) | 341 | 0 | 341 |
-| Eksklusi gelombang acara komunitas (14:44-15:51 WIB) | 341 | 0 | 341 |
+| Tidak ada gelombang berjeda pada ekspor final D48 | 341 | 0 | 341 |
 | Eksklusi penolakan C0 & gagal screening S1-S4 | 341 | 8 | 333 |
 | Sampel penelitian utama (inklusi pilot N=30) | 333 | 0 | 333 |
 | Sampel uji sensitivitas (minus kontradiksi S4-P4) | 333 | 30 | 303 |
@@ -593,11 +593,39 @@ SD M* = 0,8353
 | Q3 | 83 | 3,4545 | 0,0937 | 0,4859 |
 | Q4 (Tertinggi) | 83 | 4,4385 | 0,0073 | 0,5259 |
 
-## 10f. Sensitivitas Sub-Sampel Komunitas (N = 332) dan Restriksi Rentang Pilot
+## 10f. Catatan Presisi R2 / Delta R2 dan Sensitivitas S4-P4
 
-- Komposisi Pilot N = 30: 30 pra-batch + 0 dalam batch acara komunitas.
-- Di luar Batch-100 (N = 332): Model 2 R2 = 0,6594, Delta R2 = 0,1054, Breusch-Pagan p = 0,653, Blok Kuadratik HC3 F = 1,2384 (p = 0,294).
+- Selisih presisi penuh R2: Model 2 = 0,658856 dan Model 1 = 0,553922 -> Delta R2 = 0,658856 - 0,553922 = 0,104934 ≈ 0,1049 (perbedaan 0,0001 dibanding 0,6589 - 0,5539 = 0,1050 semata akibat pembulatan empat desimal).
+- Catatan: Ekspor final D48 tidak mengandung sub-sampel gelombang berjeda; sensitivitas utama adalah sub-sampel konsisten S4-P4 (N = 303, Section 10c).
 
-## 11. Catatan Audit dan Integritas Data
+## 11. Pemeriksaan Struktur Pengukuran Eksploratif (PA, PAF-Promax 5 & 4 Faktor)
 
-- Terdapat 30 baris pada sampel utama (N=333) yang menyatakan S4 'Dalam 6 bulan terakhir' namun P4 '0 kali'; diarsipkan ke log_kontradiksi_s4_p4.csv dan diuji pada sampel sensitivitas N=303.
+> Sumber kanonis: `measurement_structure_results.json` (27 butir lengkap pada N = 333). Prosedur bersifat eksploratif, bukan konfirmatori (CFA/AVE/Fornell-Larcker tidak dihitung).
+
+- KMO = 0,9273; Uji Bartlett chi2 = 6403,61 (df = 351; p < 0,001).
+- PCA 5 komponen (eigenvalue > 1: 8,7064; 3,5898; 3,3253; 3,1078; 1,2097) menjelaskan 73,85% varians; uji faktor tunggal Harman PCA = 32,25%, PAF = 30,08%.
+- **Analisis Paralel (2.000 permutasi, seed 20261226, P95):** menyarankan **4 faktor** (eigenvalue ke-1 s.d. ke-4 melampaui acak P95: 8,7064 vs 1,6476; 3,5898 vs 1,5376; 3,3253 vs 1,4671; 3,1078 vs 1,4060; eigenvalue ke-5 = 1,2097 < 1,3525).
+- **PAF-Promax 5 Faktor Dipaksakan (SMC, power = 4):** seluruh 27 butir memetakan pada konstruk target (muatan utama Y: 0,7500-0,8583; X1: 0,7775-0,8639; X2: 0,7948-0,8454; X3: 0,7927-0,8125; M: 0,7641-0,8456; silang maks <= 0,1090); korelasi antarfaktor r_phi(Y, X1) = 0,5775, r_phi(Y, M) = -0,5639.
+- **PAF-Promax 4 Faktor (Sesuai Retensi PA):** butir Y (0,4736-0,5098, afinitas rerata 0,4907) dan X1 (0,8202-0,9264, afinitas rerata 0,8870) keduanya berasosiasi paling kuat ke Faktor 1, dengan muatan silang Y terhadap M hingga 0,3525 (matriks lengkap pada `Lampiran 3G` naskah).
+
+## 12. Diagnostik Pengaruh Observasi & Bentuk Fungsional Model 2 (HC3)
+
+> Sumber kanonis: `regression_diagnostics_333.json` (N = 333, p = 8 parameter Model 2).
+
+- **Diagnostik Pengaruh:**
+  - *Cook's Distance* maksimum = `0,0452` (0 observasi > 1,00; 22 observasi > 4/n = 0,0120).
+  - Leverage (h_i) > 2p/n (0,0480): 37 kasus; > 3p/n (0,0721): 11 kasus.
+  - |r_studentized| > 2: 13 kasus; > 3: 1 kasus; |DFFITS| > 0,3100: 22 kasus; |DFBETAS| > 0,1096: 68 kasus.
+  - **Uji Hapus Kasus Diagnostik (tanpa menghapus data utama):**
+    - Keluarkan 22 kasus *Cook's D* > 4/n (N = 311): R2 = 0,7157; X1* = 0,4681 (p_HC3 < 0,001); X2* = -0,0181 (p = 0,531); X3* = 0,3637 (p < 0,001); X1* x M* = -0,1647 (p < 0,001); X2* x M* = -0,0247 (p = 0,443); X3* x M* = -0,3848 (p < 0,001).
+    - Keluarkan 1 kasus *Cook's D* maksimum (N = 332): R2 = 0,6697; X1* = 0,4626 (p < 0,001); X2* = -0,0132 (p = 0,689); X3* = 0,3237 (p < 0,001); X1* x M* = -0,1530 (p < 0,001); X2* x M* = -0,0336 (p = 0,380); X3* x M* = -0,3591 (p < 0,001).
+- **Diagnostik Bentuk Fungsional Model 2:**
+  - Ramsey RESET OLS power=2: F(1, 324) = 25,4687 (p < 0,001); power=3: F(2, 323) = 13,4450 (p < 0,001).
+  - Ramsey RESET Wald HC3 (fitted^2, fitted^3): F(2, 323) = 25,6108 (p < 0,001).
+  - Blok 4 suku kuadratik serentak: OLS F(4, 321) = 1,3935 (p = 0,236); Wald HC3 F(4, 321) = 1,2927 (p = 0,273).
+  - Rerata residual per desil prediksi (`decile 1..10`): `-0,0567; -0,1849; -0,0109; -0,0222; +0,0216; +0,0283; +0,1782; +0,1635; +0,0517; -0,1626` (selaras indikasi kurvatur/batas skala Likert pada plot `residual_vs_fitted_model2.png`).
+
+## 13. Catatan Audit dan Integritas Data
+
+- Terdapat 30 baris pada sampel utama (N = 333) yang menyatakan S4 'Dalam 6 bulan terakhir' namun P4 '0 kali'; dicatat sebagai ketidaksesuaian S4-P4 dan diuji sensitivitasnya pada sub-sampel N = 303 (seluruh keputusan hipotesis H1-H6 identik).
+- Sebanyak 108 baris menyatakan S4 '6-12 bulan terakhir' namun P4 > 0 kali dan diperlakukan sebagai ambiguitas cakupan redaksi pertanyaan antara S4 dan P4.

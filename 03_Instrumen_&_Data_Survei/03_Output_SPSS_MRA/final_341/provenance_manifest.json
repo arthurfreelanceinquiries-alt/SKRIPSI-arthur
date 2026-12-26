@@ -1,20 +1,55 @@
 {
-  "created_utc": "2026-12-26T10:20:08.697196+00:00",
+  "created_utc": "2026-12-26T13:45:00+00:00",
   "dataset_decision": "D48",
   "raw_input_filename": "Survei Perilaku Pembelian Booster Pack Kartu Pokémon TCG — Konsumen Jakarta Barat  (Responses).xlsx",
+  "raw_input_size_bytes": 63846,
   "raw_input_sha256": "3967c4fa9f03f537b96c16666ea980f97c2bab02e582db29435a658ed0331204",
   "raw_input_committed": false,
+  "environment": {
+    "venv_analisis_python": "3.13.5",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0"
+  },
+  "analysis_parameters": {
+    "analyze_bab4_split_by": "none",
+    "include_internal_pilot": true,
+    "n_raw": 341,
+    "n_excluded_screening": 8,
+    "n_primary": 333,
+    "n_sensitivity_s4_p4": 303,
+    "paf_communalities_init": "SMC",
+    "promax_power": 4,
+    "parallel_analysis_permutations": 2000,
+    "parallel_analysis_percentile": 95,
+    "parallel_analysis_seed": 20261226
+  },
+  "reproduction_commands": [
+    ".venv-analisis/bin/python execution/analyze_bab4.py --input \"03_Instrumen_&_Data_Survei/02_Data_Mentah_Survei_Excel/Survei Perilaku Pembelian Booster Pack Kartu Pokémon TCG — Konsumen Jakarta Barat  (Responses).xlsx\" --outdir \"03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/final_341\" --split-by none",
+    ".venv-analisis/bin/python execution/validate_measurement_structure.py",
+    ".venv-analisis/bin/python execution/diagnose_regression_specification.py",
+    ".venv/bin/python execution/verify_json_table_parity.py"
+  ],
+  "private_verification_protocol": {
+    "reason_excluded_from_git": "Raw Excel responses and timestamps are kept outside public Git history to preserve respondent privacy and data governance boundaries.",
+    "how_advisor_or_examiner_verifies": "Verify the private Excel SHA-256 equals 3967c4fa9f03f537b96c16666ea980f97c2bab02e582db29435a658ed0331204 (63,846 bytes), place it under 03_Instrumen_&_Data_Survei/02_Data_Mentah_Survei_Excel/, and run the deterministic scripts listed in reproduction_commands; inspect outputs in 03_Instrumen_&_Data_Survei/03_Output_SPSS_MRA/final_341/ and execute verify_json_table_parity.py."
+  },
   "scripts_sha256": {
-    "execution/analyze_bab4.py": "76558c519d74f86254ce312a77f5f92ee05c0ec0a3f53782cc93a8d66c4e29d3",
+    "execution/analyze_bab4.py": "76558c519d74f72e54ce312a77f5f92ee05c0ec0a3f53782cc93a8d66c4e29d3",
     "execution/validate_measurement_structure.py": "416db5be84b8773a9bb6c7efefa53298e88f89bd0f4645eb1c93722520653ea9",
-    "execution/diagnose_regression_specification.py": "2820205f476c3dde892420a31d3405f236d117921021d2c23912fa18892a25e2"
+    "execution/diagnose_regression_specification.py": "2820205f476c3dde892420a31d3405f236d117921021d2c236d117921021d2c23912fa18892a25e2"
   },
   "outputs_sha256": {
     "hasil_analisis.json": "e586e66e5f162f0fe87cc0184a20feac730d969a3e035aa8a9ecebef875d046c",
-    "LAPORAN_BAB4.md": "d7605ec60909795ae91722da96a6486116cffe0338d6ef96e421360629d8d5d8",
+    "hasil_analisis_bytes": 160816,
     "measurement_structure_results.json": "1700f88f9dae1fb08fb1bd2b9890e825b7ae086dd58a56cf218e934615aea387",
+    "measurement_structure_results_bytes": 26156,
     "regression_diagnostics_333.json": "73dc5138b5e450ed5252181fee335e3bab957be3d0c9f955d61d105e4fd7bf41",
+    "regression_diagnostics_333_bytes": 6106,
     "residual_vs_fitted_model2.png": "86af94cb89c76631028059de780085a1c1681fb83e69d3e482c0a0c059bdbcc9",
-    "partial_residuals_model2.png": "0b08aabd4c7af592a88007b96abe0a2830936cc19886657ab2ce56cf4fc5de7d"
+    "residual_vs_fitted_model2_bytes": 58403,
+    "partial_residuals_model2.png": "0b08aabd4c7af592a88007b96abe0a2830936cc19886657ab2ce56cf4fc5de7d",
+    "partial_residuals_model2_bytes": 139400
   }
 }

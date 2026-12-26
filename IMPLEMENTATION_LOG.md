@@ -59,9 +59,9 @@
 | `WS-08` Haluskan interpretasi diagnostik | FASE 2 (P1) | `IMPLEMENTED` | Normalitas/homoskedastisitas/kuadratik dinyatakan dengan penolakan/non-penolakan hipotesis nol pada 5%; RESET tetap ditegaskan belum terselesaikan oleh HC3/WLS/kuadratik |
 | `WS-09` Decision memo sampel + gerbang pembimbing | FASE 2 (P1) | `IMPLEMENTED` | Ditulis `docs/improvement/MEMO_KEPUTUSAN_PEMBIMBING_D48.md` memuat 4 gerbang terbuka + penanda `PENDING SUPERVISOR APPROVAL` & `NEEDS PROGRAM/ETHICS CONFIRMATION` |
 | `WS-10` Batasi klaim keuangan & klaim lokal | FASE 2 (P1) | `IMPLEMENTED` | Klaim "bernilai investasi", "terbesar di Jabodetabek", & direktori toko tak bertanggal dibersihkan/dibatasi; ditegaskan $X_3$ mengukur ekspektasi subjektif, bukan spending/return/profit |
-| `WS-11` Validator deterministik JSON ↔ tabel | FASE 3 (P2) | `PENDING` | Skrip validator `verify_json_table_parity.py` |
-| `WS-12` Perbarui `LAPORAN_BAB4.md` | FASE 3 (P2) | `PENDING` | Sinkronkan dengan PAF, PA, Cook's D, RESET/Wald HC3, kuadratik, N=303 |
-| `WS-13` Lengkapi Lampiran 3 empat faktor | FASE 3 (P2) | `PENDING` | Tambah matriks loading 4-faktor PAF-Promax item-level dari JSON |
-| `WS-14` Perkuat provenance | FASE 3 (P2) | `PENDING` | Catat ukuran file, env, seed, instruksi reproduksi privat; raw tetap non-Git |
+| `WS-11` Validator deterministik JSON ↔ tabel | FASE 3 (P2) | `IMPLEMENTED` | `execution/verify_json_table_parity.py`: 431 assertions checked, PASS across `.tex`, `.md`, `hasil_analisis.json`, `measurement_structure_results.json`, `regression_diagnostics_333.json` |
+| `WS-12` Perbarui `LAPORAN_BAB4.md` | FASE 3 (P2) | `IMPLEMENTED` | Memperbarui `final_341/LAPORAN_BAB4.md` dengan catatan $\Delta R^2$, PA 2.000 permutasi, PAF-Promax 5 & 4-faktor, Cook's D, case-deletion N=311/N=332, RESET Wald HC3, desil residual, dan hapus sisa label N=332 batch |
+| `WS-13` Lengkapi Lampiran 3 empat faktor | FASE 3 (P2) | `IMPLEMENTED` | Menambahkan `Lampiran 3G` (`tab:lampiran3_paf4`: matriks pola PAF 4-faktor 27 butir + korelasi antarfaktor Promax) ke `.tex`, `sync_markdown_from_tex.py`, & `build_proposal_word.py` |
+| `WS-14` Perkuat provenance | FASE 3 (P2) | `IMPLEMENTED` | Memperkuat `final_341/provenance_manifest.json` dengan ukuran file (63.846 bytes), versi Python/library `.venv-analisis`, parameter/seed PA (`20261226`), perintah reproduksi, & protokol verifikasi privat (`raw_input_committed: false`) |
 | `WS-15` Tetapkan satu gaya sitasi + audit 56 ref | FASE 4 (P3) | `PENDING` | Tentukan satu gaya akhir (APA 7th vs Pedoman), audit 56 ref & log |
 | `WS-16` Final wording review & presisi ΔR² | FASE 4 (P3) | `PENDING` | Audit istilah overclaim/kausal & jelaskan presisi penuh ΔR² |

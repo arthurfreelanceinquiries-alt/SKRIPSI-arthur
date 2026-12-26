@@ -545,6 +545,7 @@ _TAB_LABEL_NUM = {
     'tab:lampiran3_ci': 'Lampiran 3D',
     'tab:lampiran3_n303': 'Lampiran 3E',
     'tab:lampiran3_wls': 'Lampiran 3F',
+    'tab:lampiran3_paf4': 'Lampiran 3G',
 }
 
 
@@ -1181,6 +1182,7 @@ def convert_tex_section(tex_str, chapter_num, cite_dict=None):
         'tab:lampiran3_ci': 'Lampiran 3D',
         'tab:lampiran3_n303': 'Lampiran 3E',
         'tab:lampiran3_wls': 'Lampiran 3F',
+        'tab:lampiran3_paf4': 'Lampiran 3G',
         'fig:media_franchise_ranking': 'Gambar 1.1',
         'fig:pokemon_card_growth': 'Gambar 1.2',
         'fig:pricecharting_disparity': 'Gambar 1.3',

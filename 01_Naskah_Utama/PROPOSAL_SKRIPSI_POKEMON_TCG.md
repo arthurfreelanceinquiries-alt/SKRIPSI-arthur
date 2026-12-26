@@ -829,7 +829,7 @@ Nilai KMO sebesar $0{,}9273$ dan uji Bartlett yang signifikan ($\chi^2 = 6403{,}
 
 Untuk menilai sensitivitas jumlah faktor, dilakukan analisis paralel berbasis 2.000 permutasi independen pada setiap butir dengan distribusi empiris butir dipertahankan dan ambang persentil ke-95. Empat eigenvalue observasi pertama (8,7064; 3,5898; 3,3253; 3,1078) melampaui ambang acak masing-masing (1,6476; 1,5376; 1,4671; 1,4060), sedangkan eigenvalue kelima (1,2097) berada di bawah ambang acak kelima (1,3525). Dengan demikian, analisis paralel menyarankan empat faktor, bukan lima; jumlah faktor yang paling tepat belum dapat dianggap final hanya dari satu kriteria retensi.
 
-PAF lima faktor yang dipaksakan dengan rotasi Promax menghasilkan muatan primer per konstruk sebesar $0{,}7500$–$0{,}8583$ untuk $Y$, $0{,}7775$–$0{,}8639$ untuk $X_1$, $0{,}7948$–$0{,}8454$ untuk $X_2$, $0{,}7927$–$0{,}8125$ untuk $X_3$, dan $0{,}7641$–$0{,}8456$ untuk $M$; muatan silang absolut maksimum masing-masing konstruk tidak melebihi $0{,}1090$. Namun, korelasi antarfaktor hasil rotasi oblique menunjukkan hubungan yang cukup kuat antara faktor $Y$ dan $X_1$ ($r_{\phi}=0{,}5775$), serta antara faktor $Y$ dan $M$ ($r_{\phi}=-0{,}5639$). Lebih lanjut, pada solusi PAF empat faktor, berdasarkan aturan pengaitan konstruk ke faktor dengan rerata muatan absolut tertinggi, butir $Y$ dan $X_1$ sama-sama paling kuat berasosiasi dengan faktor pertama (rerata masing-masing $0{,}4907$ dan $0{,}8870$). Muatan utama item $Y$ pada faktor tersebut hanya berkisar $0{,}4736$–$0{,}5098$ dan memiliki muatan silang maksimum hingga $0{,}3525$, sedangkan item $X_1$ memiliki muatan utama $0{,}8202$–$0{,}9264$. Karena itu, hasil ini tidak berarti kedua konstruk identik, tetapi menunjukkan bahwa pada retensi empat faktor pemisahan item $Y$ kurang bersih dan beririsan dengan faktor yang juga paling kuat memuat $X_1$. Temuan ini merupakan sinyal ketidakstabilan struktur dan perlu ditafsirkan bersama landasan teori, bukan sebagai bukti final penggabungan konstruk. Oleh sebab itu, struktur lima konstruk dalam penelitian ini diperlakukan sebagai spesifikasi teoritis yang diuji secara eksploratif, bukan sebagai struktur pengukuran yang telah dikonfirmasi.
+PAF lima faktor yang dipaksakan dengan rotasi Promax menghasilkan muatan primer per konstruk sebesar $0{,}7500$–$0{,}8583$ untuk $Y$, $0{,}7775$–$0{,}8639$ untuk $X_1$, $0{,}7948$–$0{,}8454$ untuk $X_2$, $0{,}7927$–$0{,}8125$ untuk $X_3$, dan $0{,}7641$–$0{,}8456$ untuk $M$; muatan silang absolut maksimum masing-masing konstruk tidak melebihi $0{,}1090$. Namun, korelasi antarfaktor hasil rotasi oblique menunjukkan hubungan yang cukup kuat antara faktor $Y$ dan $X_1$ ($r_{\phi}=0{,}5775$), serta antara faktor $Y$ dan $M$ ($r_{\phi}=-0{,}5639$). Lebih lanjut, pada solusi PAF empat faktor, berdasarkan aturan pengaitan konstruk ke faktor dengan rerata muatan absolut tertinggi, butir $Y$ dan $X_1$ sama-sama paling kuat berasosiasi dengan faktor pertama (rerata masing-masing $0{,}4907$ dan $0{,}8870$). Muatan utama item $Y$ pada faktor tersebut hanya berkisar $0{,}4736$–$0{,}5098$ dan memiliki muatan silang maksimum hingga $0{,}3525$, sedangkan item $X_1$ memiliki muatan utama $0{,}8202$–$0{,}9264$. Karena itu, hasil ini tidak berarti kedua konstruk identik, tetapi menunjukkan bahwa pada retensi empat faktor pemisahan item $Y$ kurang bersih dan beririsan dengan faktor yang juga paling kuat memuat $X_1$. Temuan ini merupakan sinyal ketidakstabilan struktur dan perlu ditafsirkan bersama landasan teori, bukan sebagai bukti final penggabungan konstruk (matriks pola lengkap 27 butir solusi PAF empat faktor tercantum pada Lampiran 3G). Oleh sebab itu, struktur lima konstruk dalam penelitian ini diperlakukan sebagai spesifikasi teoritis yang diuji secara eksploratif, bukan sebagai struktur pengukuran yang telah dikonfirmasi.
 
 Uji faktor tunggal Harman menghasilkan proporsi varians faktor tunggal sebesar 32,25% pada PCA dan 30,08% pada PAF. Hasil ini hanya merupakan diagnostik awal *Common Method Bias* (CMB), tidak menghilangkan kemungkinan bias metode bersama, dan tidak boleh ditafsirkan sebagai bukti bahwa CMB tidak terjadi.
 
@@ -1522,6 +1522,40 @@ Seluruh analisis di Bab IV diproduksi secara deterministik dengan execution/anal
 | $X_3^* \cdot M^*$ | $-$0,3504 | 0,0392 | $-$8,9393 | $<$ 0,001 | Signifikan |
 
 *Catatan: Bobot $w_i = 1 / \max(\hat{\sigma}_i, 0{,}0001)^2$ ($\hat{\sigma}_i$ berkisar $0{,}2887\text{–}0{,}5248$); Model 1 WLS $R^2 = 0{,}5326$; Model 2 WLS $R^2 = 0{,}6577$, $\text{Adjusted } R^2 = 0{,}6503$, $\Delta R^2 = 0{,}1250$ ($F(7, 325) = 89{,}1895; p < 0{,}001$; $F_{\text{blok}}(3, 325) = 39{,}5610; p < 0{,}001$). Sumber: Keluaran deterministik execution/analyze_bab4.py.*
+
+**Lampiran 3G Matriks Pola PAF Empat Faktor dengan Rotasi Promax ($N = 333$)**
+
+| **Butir** | **F1 ($X_1/Y$)** | **F2 ($X_2$)** | **F3 ($X_3$)** | **F4 ($M$)** | **Utama** | **Silang Maks.** |
+|:---:|---:|---:|---:|---:|---:|---:|
+| Y1 | 0,4914 | -0,0659 | 0,1490 | -0,3272 | 0,4914 | 0,3272 |
+| Y2 | 0,4736 | -0,0892 | 0,1744 | -0,3135 | 0,4736 | 0,3135 |
+| Y3 | 0,5065 | -0,0260 | 0,1674 | -0,2951 | 0,5065 | 0,2951 |
+| Y4 | 0,5098 | -0,1035 | 0,1486 | -0,3403 | 0,5098 | 0,3403 |
+| Y5 | 0,4835 | -0,0701 | 0,1562 | -0,3525 | 0,4835 | 0,3525 |
+| Y6 | 0,4796 | -0,0912 | 0,1877 | -0,2985 | 0,4796 | 0,2985 |
+| X1_1 | 0,8981 | 0,0363 | -0,0750 | 0,1430 | 0,8981 | 0,1430 |
+| X1_2 | 0,9098 | 0,0882 | -0,1962 | 0,1536 | 0,9098 | 0,1962 |
+| X1_3 | 0,8202 | 0,0162 | -0,0595 | 0,1213 | 0,8202 | 0,1213 |
+| X1_4 | 0,9264 | 0,0424 | -0,1212 | 0,2252 | 0,9264 | 0,2252 |
+| X1_5 | 0,8803 | 0,1057 | -0,1422 | 0,1643 | 0,8803 | 0,1643 |
+| X2_1 | 0,0598 | 0,8187 | 0,0777 | -0,0468 | 0,8187 | 0,0777 |
+| X2_2 | 0,0382 | 0,7929 | 0,0741 | -0,0232 | 0,7929 | 0,0741 |
+| X2_3 | -0,0128 | 0,8288 | -0,0079 | -0,0330 | 0,8288 | 0,0330 |
+| X2_4 | 0,0856 | 0,8000 | 0,0092 | -0,0649 | 0,8000 | 0,0856 |
+| X2_5 | 0,0375 | 0,7811 | 0,0278 | -0,0687 | 0,7811 | 0,0687 |
+| X3_1 | -0,0853 | 0,0281 | 0,8828 | 0,1284 | 0,8828 | 0,1284 |
+| X3_2 | -0,0738 | 0,0807 | 0,8342 | 0,0411 | 0,8342 | 0,0807 |
+| X3_3 | -0,0334 | -0,0011 | 0,8213 | 0,1093 | 0,8213 | 0,1093 |
+| X3_4 | -0,1211 | 0,0098 | 0,8063 | 0,0674 | 0,8063 | 0,1211 |
+| X3_5 | -0,0949 | 0,0443 | 0,8551 | 0,0844 | 0,8551 | 0,0949 |
+| M1 | 0,1086 | -0,0634 | 0,1377 | 0,9103 | 0,9103 | 0,1377 |
+| M2 | 0,1307 | -0,0465 | 0,0321 | 0,8813 | 0,8813 | 0,1307 |
+| M3 | 0,1134 | 0,0185 | 0,0794 | 0,8330 | 0,8330 | 0,1134 |
+| M4 | 0,0698 | -0,0675 | 0,0471 | 0,8624 | 0,8624 | 0,0698 |
+| M5 | 0,1311 | -0,0226 | 0,1043 | 0,8800 | 0,8800 | 0,1311 |
+| M6 | 0,0642 | -0,0530 | 0,0920 | 0,8534 | 0,8534 | 0,0920 |
+
+*Catatan: PAF empat faktor diekstraksi dengan communalities awal SMC, dirotasi oblique Promax (power=4), merespons hasil analisis paralel (retensi 4 faktor). Korelasi antarfaktor Promax: $r(\text{F1},\text{F2})=0{,}1030$; $r(\text{F1},\text{F3})=0{,}3568$; $r(\text{F1},\text{F4})=-0{,}5002$; $r(\text{F2},\text{F3})=0{,}0911$; $r(\text{F2},\text{F4})=-0{,}0737$; $r(\text{F3},\text{F4})=-0{,}3851$. Pada solusi empat faktor, butir $Y$ maupun $X_1$ sama-sama berasosiasi paling kuat dengan F1 (afinitas rerata absolut $0{,}4907$ dan $0{,}8870$), dengan muatan silang $Y$ tertinggi terhadap F4 ($M$) mencapai $0{,}3525$. Sumber: execution/validate_measurement_structure.py (measurement_structure_results.json, $N=333$).*
 
 ---
 
