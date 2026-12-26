@@ -44,7 +44,7 @@ def _render_svg_to_png(svg_path: Path, png_path: Path, width: int, height: int) 
     html_path = svg_path.with_suffix(".html")
     svg_text = svg_path.read_text(encoding="utf-8")
     html = (
-        f"<!DOCTYPE html><html><body style='margin:0;padding:0;background:#fff;'>"
+        f"<!DOCTYPE html><html><body style='margin:0;padding:0;overflow:hidden;background:#fff;'>"
         f"{svg_text}</body></html>"
     )
     html_path.write_text(html, encoding="utf-8")
@@ -54,6 +54,7 @@ def _render_svg_to_png(svg_path: Path, png_path: Path, width: int, height: int) 
             "--headless=new",
             "--disable-gpu",
             "--no-sandbox",
+            "--hide-scrollbars",
             f"--window-size={width},{height}",
             f"--screenshot={png_path}",
             html_path.resolve().as_uri(),

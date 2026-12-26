@@ -1184,7 +1184,7 @@ Berdasarkan temuan empiris dan enam keterbatasan di atas, diajukan saran sebagai
 
 6. Artadita, S., & Firmialy, S. D. (2024). How Does Self-Control Moderate Shopping Enjoyment and Impulse Buying Among Generation Z Online Gamers? *Binus Business Review*, *15*(2), 179–189. https://doi.org/10.21512/bbr.v15i2.10697
 
-7. Aryadi, A., & Lingga, M. (2024). Personal Traits and Motivation Impact on Collectibles as an Alternative Investment: A Case Study of Trading Card Game Community in Greater Jakarta. Dalam *Proceedings of the 5th International Conference on Global Innovation and Trends in Economy (INCOGITE 2024)* (hlm. 1–12). Atlantis Press. https://doi.org/10.2991/978-94-6463-585-0_7
+7. Aryadi, A., & Lingga, M. (2024). Personal Traits and Motivation Impact on Collectibles as an Alternative Investment: A Case Study of Trading Card Game Community in Greater Jakarta. Dalam *Proceedings of the 5th International Conference on Global Innovation and Trends in Economy (INCOGITE 2024)* (hlm. 77–93). Atlantis Press. https://doi.org/10.2991/978-94-6463-585-0_7
 
 8. Azizah, N. L., & Fauzi, M. (2025). Exploring the drivers of impulsive buying in e-commerce: the role of hedonic motivation, shopping lifestyle, and positive emotions. *Jurnal Inovasi Ekonomi*, *10*(2), 79–94. https://ejournal.umm.ac.id/index.php/JIKO/article/view/35353
 
@@ -1212,7 +1212,7 @@ Berdasarkan temuan empiris dan enam keterbatasan di atas, diajukan saran sebagai
 
 20. Gächter, S., Johnson, E. J., & Herrmann, A. (2022). Individual-Level Loss Aversion in Riskless and Risky Choices. *Theory and Decision*, *92*(3–4), 599–624. https://doi.org/10.1007/s11238-021-09839-8
 
-21. Gao, L., Huang, Y., & Simonson, I. (2014). The Influence of Initial Possession Level on Consumers' Adoption of a Collection Goal: A Tipping Point Effect. *Journal of Marketing*, *78*, 143–156. https://doi.org/10.1509/jm.13.0475
+21. Gao, L., Huang, Y., & Simonson, I. (2014). The Influence of Initial Possession Level on Consumers' Adoption of a Collection Goal: A Tipping Point Effect. *Journal of Marketing*, *78*(6), 143–156. https://doi.org/10.1509/jm.13.0475
 
 22. Ghozali, I. (2018). *Aplikasi Analisis Multivariate dengan Program IBM SPSS 25* (9 ed.). Badan Penerbit Universitas Diponegoro.
 
@@ -1236,7 +1236,7 @@ Berdasarkan temuan empiris dan enam keterbatasan di atas, diajukan saran sebagai
 
 32. Keynes, J. M. (1936). *The General Theory of Employment, Interest and Money*. Macmillan.
 
-33. Lienardy, G. V., & Panasea, I. G. N. O. (2026). The Role of Self-Control in Moderating the Influence of Shopping Lifestyle and Hedonistic Behavior on Impulsive Buying (A Study on Gurlbucket Consumers in Shopee E-Commerce, Denpasar City). *Business and Investment Review*, *4*(3). https://doi.org/10.61292/birev.258
+33. Lienardy, G. V., & Panasea, I. G. N. O. (2026). The Role of Self-Control in Moderating the Influence of Shopping Lifestyle and Hedonistic Behavior on Impulsive Buying (A Study on Gurlbucket Consumers in Shopee E-Commerce, Denpasar City). *Business and Investment Review*, *4*(3), 1–7. https://doi.org/10.61292/birev.258
 
 34. Lubis, A. N., Lumbanraja, P., & Hasibuan, B. K. (2022). Evaluation on E-Marketing Exposure Practice to Minimize the Customers' Online Shopping Purchase Regret. *Cogent Business & Management*, *9*(1), 2016039. https://doi.org/10.1080/23311975.2021.2016039
 
@@ -1252,7 +1252,7 @@ Berdasarkan temuan empiris dan enam keterbatasan di atas, diajukan saran sebagai
 
 40. PriceCharting. (2026). *Pokémon Shining Fates Card Price Guide: Market Value Tracker for Ungraded and Graded Cards*. Basis data pelacak harga pasar dinamis daring (snapshot per 18 September 2026, dalam USD). (Diakses 18 September 2026) https://www.pricecharting.com/console/pokemon-shining-fates
 
-41. Prihatiningrum, Y., & Said, L. R. (2021). The Effect of Imprudence, Self-Indulgence, and Lack of Self-Control on Male Shoppers' Impulse Buying Behavior: A Case in Indonesia. *Advances in Economics, Business and Management Research*, *193*, 76–82. https://doi.org/10.2991/aebmr.k.211117.015
+41. Prihatiningrum, Y., & Said, L. R. (2021). The Effect of Imprudence, Self-Indulgence, and Lack of Self-Control on Male Shoppers' Impulse Buying Behavior: A Case in Indonesia. *Advances in Economics, Business and Management Research*, *194*, 102–108. https://doi.org/10.2991/aebmr.k.211117.015
 
 42. Qu, Y., Khan, J., Su, Y., Tong, J., & Zhao, S. (2023). Impulse Buying Tendency in Live-Stream Commerce: The Role of Viewing Frequency and Anticipated Emotions Influencing Scarcity-Induced Purchase Decision. *Journal of Retailing and Consumer Services*, *75*, 103534. https://doi.org/10.1016/j.jretconser.2023.103534
 

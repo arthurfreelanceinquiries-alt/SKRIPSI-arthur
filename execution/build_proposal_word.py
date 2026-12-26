@@ -1574,7 +1574,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         p_j5 = doc.add_paragraph()
         p_j5.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_j5.paragraph_format.space_before = Pt(0)
-        p_j5.paragraph_format.space_after = Pt(1)
+        p_j5.paragraph_format.space_after = Pt(0)
         p_j5.paragraph_format.line_spacing = 1.0
         rj5 = p_j5.add_run(
             "THE EFFECT OF HEDONIC MOTIVATION, DESIRE FOR COMPLETENESS, AND SPECULATIVE MOTIVE "
@@ -1595,7 +1595,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
             p_abs_en.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             p_abs_en.paragraph_format.line_spacing = 1.0
             p_abs_en.paragraph_format.space_before = Pt(0)
-            p_abs_en.paragraph_format.space_after = Pt(1)
+            p_abs_en.paragraph_format.space_after = Pt(0)
             p_abs_en.paragraph_format.first_line_indent = Cm(1.25)
             r_abs_en = p_abs_en.add_run(p_abs_en_text)
             make_run_pure_black(r_abs_en, "Times New Roman", Pt(12), italic=True)
@@ -1604,7 +1604,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         p_kw_en.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p_kw_en.paragraph_format.line_spacing = 1.0
         p_kw_en.paragraph_format.space_before = Pt(2)
-        p_kw_en.paragraph_format.space_after = Pt(2)
+        p_kw_en.paragraph_format.space_after = Pt(0)
         p_kw_en.paragraph_format.first_line_indent = Cm(0)
         r_kw_en_pre = p_kw_en.add_run("Keywords: ")
         make_run_pure_black(r_kw_en_pre, "Times New Roman", Pt(12), bold=True, italic=True)
@@ -1614,7 +1614,7 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
         # UKRIDA §2.1.i Wet-Signature Block on ABSTRACT
         tbl_abs_sig = doc.add_table(rows=1, cols=2)
         tbl_abs_sig.alignment = WD_TABLE_ALIGNMENT.CENTER
-        set_col_widths_fixed(tbl_abs_sig, [Cm(3.2), Cm(10.8)])
+        set_col_widths_fixed(tbl_abs_sig, [Cm(3.4), Cm(10.6)])
         remove_table_borders(tbl_abs_sig)
         for c_idx, (role_lbl, name_lbl, id_lbl) in enumerate([
             ("Mahasiswa", "(Arthur Reezan)", "NIM: 312023002"),
@@ -1624,11 +1624,11 @@ def build_full_proposal(skip_chapter3: bool = False, skip_frontmatter: bool = Fa
             set_cell_margins(cell, top=0, bottom=0, left=0, right=0)
             p_s = cell.paragraphs[0]
             p_s.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            p_s.paragraph_format.space_before = Pt(4)
+            p_s.paragraph_format.space_before = Pt(2)
             p_s.paragraph_format.space_after = Pt(0)
             p_s.paragraph_format.line_spacing = 1.0
             p_s.paragraph_format.first_line_indent = Cm(0)
-            make_run_pure_black(p_s.add_run(f"{role_lbl}\n"), "Times New Roman", Pt(12))
+            make_run_pure_black(p_s.add_run(f"{role_lbl}\n\n"), "Times New Roman", Pt(12))
             make_run_pure_black(p_s.add_run(f"{name_lbl}\n"), "Times New Roman", Pt(12), bold=True)
             make_run_pure_black(p_s.add_run(id_lbl), "Times New Roman", Pt(12))
 
@@ -4009,7 +4009,7 @@ def build_daftar_pustaka(doc, content):
             continue
 
         p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p.paragraph_format.line_spacing = 1.15
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(6)

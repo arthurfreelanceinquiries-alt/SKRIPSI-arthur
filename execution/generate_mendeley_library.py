@@ -41,13 +41,10 @@ RESOLVED_URLS = {
     "apidana2022peran": "https://doi.org/10.32639/jdbm.v1i1.38",
     "lienardy2026role": "https://doi.org/10.61292/birev.258",  # BIREV 4(3)/2026 terverifikasi HTTP 200 ke article/view/258
     "keynes1936general": "https://doi.org/10.4324/9781912281138",  # reprint Routledge karya yg sama
-    "cohen1988statistical": "https://doi.org/10.1016/c2013-0-10517-x",  # karya yg sama; metadata edisi lama
-    "aiken1991multiple": "https://doi.org/10.1016/0886-1633(93)90008-d",  # judul identik
-    "sekaran2016research": "https://doi.org/10.1016/0024-6301(93)90168-f",  # karya yg sama; metadata edisi lama
-    "zeigarnik1927behalten": "https://doi.org/10.1007/978-3-658-12666-7_16",  # cetak ulang karya yg sama
+    "cohen1988statistical": "https://doi.org/10.4324/9780203771587",  # Routledge ebook edisi ke-2 (1988)
     "mehrabian1974approach": "https://openlibrary.org/works/OL13333149W",
     "belk1995collecting": "https://openlibrary.org/works/OL3515364W",
-    "shiller2000irrational": "https://doi.org/10.1515/9781400865512",
+    "shiller2000irrational": "https://doi.org/10.2307/j.ctt1287kz5",  # Princeton UP Irrational Exuberance (reprint resmi)
     "hayes2018introduction": "https://openlibrary.org/works/OL25343070W",
     "hair2019multivariate": "https://openlibrary.org/works/OL16979906W",
     "ghozali2018aplikasi": "https://openlibrary.org/works/OL28215322W",

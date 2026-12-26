@@ -6,7 +6,6 @@ PY  - 1991
 Y1  - 1991
 PB  - Sage Publications
 CY  - Newbury Park, CA
-UR  - https://doi.org/10.1016/0886-1633(93)90008-d
 ID  - aiken1991multiple
 ER  - 
 
@@ -104,8 +103,8 @@ Y1  - 2024
 BT  - Proceedings of the 5th International Conference on Global Innovation and Trends in Economy (INCOGITE 2024)
 PB  - Atlantis Press
 VL  - 302
-SP  - 1
-EP  - 12
+SP  - 77
+EP  - 93
 DO  - 10.2991/978-94-6463-585-0_7
 UR  - https://doi.org/10.2991/978-94-6463-585-0_7
 T2  - Advances in Economics, Business and Management Research
@@ -263,7 +262,7 @@ PY  - 1988
 Y1  - 1988
 PB  - Lawrence Erlbaum Associates
 CY  - Hillsdale, NJ
-UR  - https://doi.org/10.1016/c2013-0-10517-x
+UR  - https://doi.org/10.4324/9780203771587
 ID  - cohen1988statistical
 ER  - 
 
@@ -311,6 +310,7 @@ Y1  - 2014
 JO  - Journal of Marketing
 JF  - Journal of Marketing
 VL  - 78
+IS  - 6
 SP  - 143
 EP  - 156
 DO  - 10.1509/jm.13.0475
@@ -519,6 +519,8 @@ JO  - Business and Investment Review
 JF  - Business and Investment Review
 VL  - 4
 IS  - 3
+SP  - 1
+EP  - 7
 DO  - 10.61292/birev.258
 UR  - https://doi.org/10.61292/birev.258
 ID  - lienardy2026role
@@ -637,9 +639,9 @@ PY  - 2021
 Y1  - 2021
 JO  - Advances in Economics, Business and Management Research
 JF  - Advances in Economics, Business and Management Research
-VL  - 193
-SP  - 76
-EP  - 82
+VL  - 194
+SP  - 102
+EP  - 108
 DO  - 10.2991/aebmr.k.211117.015
 UR  - https://doi.org/10.2991/aebmr.k.211117.015
 ID  - prihatiningrum2021effect
@@ -704,7 +706,6 @@ PY  - 2016
 Y1  - 2016
 PB  - John Wiley & Sons
 CY  - Chichester, West Sussex
-UR  - https://doi.org/10.1016/0024-6301(93)90168-f
 ID  - sekaran2016research
 ER  - 
 
@@ -715,7 +716,7 @@ PY  - 2000
 Y1  - 2000
 PB  - Princeton University Press
 CY  - Princeton, NJ
-UR  - https://doi.org/10.1515/9781400865512
+UR  - https://doi.org/10.2307/j.ctt1287kz5
 ID  - shiller2000irrational
 ER  - 
 
@@ -836,7 +837,6 @@ JF  - Psychologische Forschung
 VL  - 9
 SP  - 1
 EP  - 85
-UR  - https://doi.org/10.1007/978-3-658-12666-7_16
 ID  - zeigarnik1927behalten
 ER  - 
 
