@@ -1,4 +1,6 @@
 # Kesiapan Data untuk Bab IV dan Bab V
+> **STATUS: AUDIT HISTORIS BERDASARKAN SNAPSHOT 296 RESPONS.** Laporan ini mencerminkan pemeriksaan 24 Desember 2026 terhadap snapshot sebelum ekspor final 341 respons diverifikasi. Angka pilot M2=.313, alpha M=.750, batch 100, dan N=188 tidak boleh dipindahkan ke hasil final 341 tanpa rekonsiliasi. Hasil terbaru ada di `docs/improvement/AUDIT_DATASET_FINAL_341_REKONSILIASI.md` dan `docs/improvement/REPRODUKSI_ANALISIS_DATASET_FINAL_341.md`. Dokumen ini dipertahankan untuk jejak audit historis.
+
 
 Tanggal pemeriksaan: 24 Desember 2026, 00.23 WIB
 Sumber: Google Sheets `15Qr6064kOsp6x2ALlQr3QwZvba7JVDhQRVPhxk-SjhQ`, tab `Form Responses 1`
