@@ -1091,7 +1091,7 @@ def _varimax(Phi: np.ndarray, gamma: float = 1.0, q: int = 100, tol: float = 1e-
 
 
 def discriminant_and_cmb_checks(df: pd.DataFrame) -> dict:
-    """Uji CMB Harman (PCA & PAF), EFA 5-faktor Varimax, AVE Fornell-Larcker, dan HTMT (F024)."""
+    """KMO/Bartlett, Harman, PCA 5-komponen Varimax, dan rasio HTMT eksploratif; bukan CFA/AVE (F024)."""
     comp = build_composites(df).dropna()
     cons_order = ["Y", "X1", "X2", "X3", "M"]
     comp_cols = [f"{c}_mean" for c in cons_order]
@@ -1159,7 +1159,7 @@ def discriminant_and_cmb_checks(df: pd.DataFrame) -> dict:
             break
         np.fill_diagonal(R_red, h2_new)
 
-    # EFA 5-faktor PCA + Varimax
+    # PCA 5-komponen + Varimax (bukan common-factor EFA)
     L5_unrot = eigvecs[:, :5] * np.sqrt(np.maximum(eigvals[:5], 0.0))
     L5_rot = _varimax(L5_unrot)
     total_var_5f_pct = 100.0 * float(eigvals[:5].sum()) / p_items
@@ -1215,18 +1215,6 @@ def discriminant_and_cmb_checks(df: pd.DataFrame) -> dict:
                 "max_cross_loading": round(max_cr, 4),
             })
 
-    # AVE (PC1 dalam konstruk) & Fornell-Larcker
-    ave_rows = {}
-    for c in cons_order:
-        idxs = [item_idx[it] for it in CONSTRUCTS[c] if it in item_idx]
-        Rc = R[np.ix_(idxs, idxs)]
-        ev_c, evec_c = np.linalg.eigh(Rc)
-        idx_top = int(np.argmax(ev_c))
-        load_c = evec_c[:, idx_top] * math.sqrt(max(float(ev_c[idx_top]), 0.0))
-        ave_val = float(np.mean(load_c ** 2))
-        ave_rows[c] = {"AVE": round(ave_val, 4), "sqrt_AVE": round(math.sqrt(ave_val), 4)}
-    min_sqrt_ave = min(v["sqrt_AVE"] for v in ave_rows.values())
-
     # Henseler HTMT (berbasis korelasi mutlak antar-butir)
     R_abs = np.abs(R)
     mono = {}
@@ -1270,18 +1258,13 @@ def discriminant_and_cmb_checks(df: pd.DataFrame) -> dict:
             "paf_var_pct": round(harman_paf_pct, 2),
             "below_50pct": bool(harman_pca_pct < 50.0 and harman_paf_pct < 50.0),
         },
-        "efa_5factor_varimax": {
+        "pca_5component_varimax": {
             "total_var_pct": round(total_var_5f_pct, 2),
             "primary_loading_min": round(primary_min, 4),
             "primary_loading_max": round(primary_max, 4),
             "max_abs_cross_loading": round(max_cross, 4),
             "per_construct": per_cons_efa,
             "item_loadings": efa_item_loadings,
-        },
-        "ave_fornell_larcker": {
-            "constructs": ave_rows,
-            "min_sqrt_AVE": round(min_sqrt_ave, 4),
-            "fornell_larcker_ok": bool(min_sqrt_ave > max_abs_r),
         },
         "htmt": {
             "matrix": htmt,
@@ -2021,30 +2004,30 @@ def main(argv=None):
 
     dc = res.tables["discriminant_cmb"]
     kb = dc["kmo_bartlett"]
-    md.append(f"\n## 10c. Validitas Diskriminan, CMB Harman, EFA 5-Faktor, AVE & HTMT (N = {dc['n']})\n")
+    md.append(f"\n## 10c. Kelayakan Faktor, PCA Eksploratif, CMB Harman, dan Rasio HTMT (N = {dc['n']})\n")
     md.append(f"- KMO MSA = {fmt(kb['kmo_overall'], 4)}; Uji Bartlett: chi2 = {fmt(kb['bartlett_chi2'], 2)}, df = {kb['bartlett_df']}, p = {pfmt(kb['bartlett_p'])}.")
-    md.append(f"- Eigenvalue > 1,0 ({dc['n_eigenvalues_gt_1']} faktor): {', '.join(fmt(v, 4) for v in dc['eigenvalues_top10'][:7])}.")
-    md.append(f"- Harman 1-faktor: PCA = {fmt(dc['harman_single_factor']['pca_var_pct'], 2)}%, PAF = {fmt(dc['harman_single_factor']['paf_var_pct'], 2)}% (< 50%).")
-    md.append(f"- EFA 5-faktor PCA + Varimax: total varians = {fmt(dc['efa_5factor_varimax']['total_var_pct'], 2)}%, muatan primer = {fmt(dc['efa_5factor_varimax']['primary_loading_min'], 4)} s.d. {fmt(dc['efa_5factor_varimax']['primary_loading_max'], 4)}, muatan silang maksimum = {fmt(dc['efa_5factor_varimax']['max_abs_cross_loading'], 4)}.")
-    md.append(f"- Fornell-Larcker: sqrt(AVE) min = {fmt(dc['ave_fornell_larcker']['min_sqrt_AVE'], 4)} > |r| antar-konstruk maks = {fmt(dc['max_abs_interconstruct_r'], 4)}; HTMT maksimum = {fmt(dc['htmt']['max_htmt'], 4)} ({dc['htmt']['max_pair']}) < 0,85.\n")
-    md.append("### Matriks Muatan Faktor Rotasi Varimax 27 Butir\n")
+    md.append("- KMO dan Bartlett hanya menunjukkan kelayakan matriks untuk pemeriksaan faktor; keduanya tidak membuktikan validitas konstruk.")
+    md.append(f"- Eigenvalue PCA > 1,0 ({dc['n_eigenvalues_gt_1']} komponen): {', '.join(fmt(v, 4) for v in dc['eigenvalues_top10'][:7])}; aturan Kaiser ditampilkan sebagai ringkasan deskriptif, bukan satu-satunya dasar retensi.")
+    md.append(f"- Harman 1-faktor: PCA = {fmt(dc['harman_single_factor']['pca_var_pct'], 2)}%, PAF = {fmt(dc['harman_single_factor']['paf_var_pct'], 2)}%; ini hanya diagnostik awal CMB dan tidak menyingkirkan CMB secara definitif.")
+    md.append(f"- PCA 5-komponen + Varimax: varians total = {fmt(dc['pca_5component_varimax']['total_var_pct'], 2)}%, muatan komponen = {fmt(dc['pca_5component_varimax']['primary_loading_min'], 4)} s.d. {fmt(dc['pca_5component_varimax']['primary_loading_max'], 4)}, muatan silang maksimum = {fmt(dc['pca_5component_varimax']['max_abs_cross_loading'], 4)}.")
+    md.append(f"- Rasio HTMT berbasis korelasi absolut antarbutir (eksploratif) maksimum = {fmt(dc['htmt']['max_htmt'], 4)} ({dc['htmt']['max_pair']}); angka ini tidak menggantikan pemeriksaan struktur faktor atau CFA.\n")
+    md.append("### Matriks Komponen PCA dengan Rotasi Varimax 27 Butir")
     md.append("| Butir | Konstruk | KMO | F(Y) | F(X1) | F(X2) | F(X3) | F(M) | Muatan Silang Maks |")
     md.append("|---|---|---:|---:|---:|---:|---:|---:|---:|")
-    for er in dc["efa_5factor_varimax"]["item_loadings"]:
+    for er in dc["pca_5component_varimax"]["item_loadings"]:
         md.append(
             f"| {er['butir']} | {er['konstruk']} | {fmt(er['kmo'], 4)} | {fmt(er['f_Y'], 4)} | {fmt(er['f_X1'], 4)} | "
             f"{fmt(er['f_X2'], 4)} | {fmt(er['f_X3'], 4)} | {fmt(er['f_M'], 4)} | {fmt(er['max_cross_loading'], 4)} |"
         )
 
-    md.append("\n### Matriks AVE, Akar AVE, Korelasi Antar-Konstruk, dan HTMT\n")
+    md.append("\\n### Matriks Korelasi Antar-Konstruk dan Rasio HTMT Eksploratif\\n")
     cons_list = ["Y", "X1", "X2", "X3", "M"]
-    md.append("| Konstruk | AVE | sqrt(AVE) | Y | X1 | X2 | X3 | M |")
-    md.append("|---|---:|---:|---:|---:|---:|---:|---:|")
+    md.append("| Konstruk | Y | X1 | X2 | X3 | M |")
+    md.append("|---|---:|---:|---:|---:|---:|")
     for c1 in cons_list:
-        av = dc["ave_fornell_larcker"]["constructs"][c1]
         corrs = " | ".join(fmt(dc["construct_correlations"][c1][c2], 4) for c2 in cons_list)
-        md.append(f"| {c1} | {fmt(av['AVE'], 4)} | {fmt(av['sqrt_AVE'], 4)} | {corrs} |")
-    md.append("\nHTMT:\n")
+        md.append(f"| {c1} | {corrs} |")
+    md.append("\\nHTMT (korelasi absolut antarbutir; interpretasikan secara eksploratif):\\n")
     md.append("| Konstruk | Y | X1 | X2 | X3 | M |")
     md.append("|---|---:|---:|---:|---:|---:|")
     for c1 in cons_list:
