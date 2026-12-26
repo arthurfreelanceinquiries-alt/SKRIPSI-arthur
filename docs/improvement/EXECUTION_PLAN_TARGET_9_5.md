@@ -3,7 +3,7 @@
 - **Baseline main:** `6f4ceac6bbf6582f9a3532a757ecf0029fbbbdc3`
 - **Working branch:** `improvement/target-audit-9-5`
 - **Companion PRD:** `docs/improvement/PRD_PENINGKATAN_MUTU_TARGET_9_5.md`
-- **Execution status:** Not started beyond planning branch/docs. No thesis data or conclusions changed by this plan.
+- **Execution status:** Dataset audit dan reproduksi statistik inti telah dilakukan dari ekspor final 341 respons; revisi naskah substantif, sign-off akademik/etik, diagnostik lanjutan, dan audit format masih berjalan.
 
 ## Operating protocol
 
@@ -138,7 +138,7 @@
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Raw data/output missing | Cannot verify claims | Stop statistical edits; request canonical files |
+| Raw data/output missing | Cannot verify claims | **Closed for current 341-row export** after hash-verified upload; do not commit respondent-level raw data to the public repository |
 | Sample rule changed post hoc | Selection bias concern | Document rule, supervisor sign-off, dual-sample sensitivity |
 | 17-year-old ethics unclear | Ethical defensibility | Institutional confirmation and accurate disclosure |
 | RESET persists | Model specification limitation | Diagnostics, theory-led alternatives, candid caveat |
@@ -215,3 +215,35 @@ The raw-data directory `03_Instrumen_&_Data_Survei/02_Data_Mentah_Survei_Excel/`
 - [ ] Reproduce 341 → 333 → 303 filtering and all reported results from the raw export.
 
 **Gate 0 remains BLOCKED for empirical implementation** until the raw 341-row export is available. Non-data-dependent documentation and formal checks may proceed, but do not revise statistical results or claims from summaries alone.
+
+
+## Status Update — 26 Desember 2026: ekspor final 341 respons telah diverifikasi
+
+### Data integrity dan sample adjudication
+- [x] Ekspor final 341 baris diterima dan hash input direkam.
+- [x] Struktur workbook 342 × 39 diverifikasi; pemetaan mengikuti teks header, bukan posisi kolom.
+- [x] Flow 341 → 333 direkonsiliasi: 7 gagal S4 (>12 bulan/tidak pernah), 1 gagal S3, seluruh 8 tidak mengisi 27 butir.
+- [x] Pemeriksaan duplikasi vektor, straight-lining seluruh 27 butir, timestamp duplikat, dan urutan timestamp dijalankan.
+- [x] Sensitivitas N=303 direkonstruksi dari 30 pasangan S4 “Dalam 6 bulan terakhir” + P4 “0 kali”.
+- [x] Reproduksi deskriptif, alpha, MRA N=333, HC3, diagnostik dasar, dan sensitivitas N=303 dicatat dalam laporan terpisah.
+- [x] Snapshot lama 296/328 dan batch 100 dibedakan dari ekspor final yang diunggah.
+- [ ] Penulis/pembimbing mengesahkan pooling 30 pilot pertama ke N=333.
+- [ ] Penulis/pembimbing menyetujui definisi dan interpretasi S4/P4, termasuk 108 pasangan yang hanya ambigu cakupan.
+- [ ] Konteks dan provenance batch 100 pada snapshot historis ditutup atau diarsipkan sebagai snapshot yang tidak berlaku untuk ekspor final.
+- [ ] Buat artefak machine-readable hasil analisis kanonis dan provenance lengkap (skrip, package versions, input hash, output hash).
+
+### Status fase statistik
+Pemeriksaan awal pada file final mereproduksi R² Model 1=0,5539; R² Model 2=0,6589; ΔR²=0,1049. Diagnostik Shapiro–Wilk, Breusch–Pagan, Glejser, dan VIF tidak menunjukkan masalah pada pengujian tersebut, tetapi Ramsey RESET tetap signifikan pada power 2 dan 3 (p<0,001). Blok kuadratik kolektif tidak signifikan (p=0,2359), namun itu tidak menghapus sinyal RESET.
+
+Pekerjaan fase 3 yang masih harus dijalankan:
+- [ ] residual-vs-fitted dan partial-residual/component-plus-residual plots.
+- [ ] leverage, Cook's distance, dan pemeriksaan observasi berpengaruh.
+- [ ] validasi ulang WLS dan interval kepercayaan seluruh spesifikasi dengan skrip kanonis.
+- [ ] spesifikasi alternatif yang dibenarkan teori (bukan pencarian p-value) atau limitation yang disetujui pembimbing.
+
+### Laporan hasil
+- `docs/improvement/AUDIT_DATASET_FINAL_341_REKONSILIASI.md`
+- `docs/improvement/REPRODUKSI_ANALISIS_DATASET_FINAL_341.md`
+- `docs/improvement/KEPUTUSAN_DATASET_FINAL_341.md`
+
+**Batas perubahan:** file mentah responden tidak disalin ke repository. `main` tidak diubah; seluruh dokumen audit berada pada branch kerja dan draft PR.
